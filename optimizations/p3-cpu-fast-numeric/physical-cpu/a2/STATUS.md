@@ -50,6 +50,25 @@ The run is left in `/home/ywt/mini/a2/sim_chat` (`chat.log`, `console.out`).
 2. **Icarus SDF throughput.**  Icarus' specify-delay implementation is far too
    slow for the 9.66M-cycle inference loop on this 59k-cell netlist.
 
+## OpenRAM 32x1024 attempt (2026-12-08)
+
+The published 32x512 macro is the wrong geometry for the Routing congestion.
+Generating the exact baseline-style 32x1024 macro with OpenRAM 1.2.50 was
+retried with the missing cell views installed (dp bitcell, dff, decoders,
+sense amp, write driver), the Python 3.14 signature fixes
+(`row_offset`), and `bitcell_2port.end_caps=False`.  The generator now reaches
+`capped_replica_bitcell_array.create_instances()` but still fails on the
+sky130 2-port row-cap pin contract:
+
+```
+Connection mismatch: Inst (524) -> Mod (526)
+```
+
+i.e. the OpenRAM 2-port array expects two more wordline pins than the sky130
+tech object provides.  Fixing this requires porting the 2-port replica/end-cap
+pin construction to the current OpenRAM API; it is not a configuration issue.
+
+
 ## What is not claimed
 
 No routed netlist, SPEF, SDF or STA result is claimed yet; the 11-token Icarus
