@@ -2,8 +2,10 @@
 
 本目录记录一次针对 **CPU 侧 P3** 的单刀优化：把 P3 每个 expert 行里反复执行的
 Q5.11/Q10.22 定点转换，从“每次调用都做 64 位软件除法”改成“每个 expert 只解码一次
-scale，并按精确的移位/预饱和/32 位 RV32M 除法完成”。算法侧改动直接进入 CPU 的
-`mini_native_scalar_expert`，电路侧对应简化 P3 数值 RTL 的宽除法器。
+scale，并按精确的移位/预饱和/32 位 RV32M 除法完成”。
+
+加速器 P3（B12/B13）不在本任务范围；相关 RTL 改动已从本分支回退。这里只保留
+CPU 固件/C 快速路径、交互运行时和 CPU 物理/门级验证。
 
 ## 结果（同一 CPU RTL、同一镜像、同一问题）
 
@@ -15,7 +17,8 @@ scale，并按精确的移位/预饱和/32 位 RV32M 除法完成”。算法侧
 
 | 指标 | baseline | optimized | 变化 |
 |---|---:|---:|---:|
-| CPU Q&A cycles | 11,860,794 | 9,698,379 | **-18.23%** |
+| CPU Q&A cycles（one-shot） | 11,860,794 | 9,698,379 | **-18.23%** |
+| CPU Q&A cycles（interactive） | — | 9,663,201 | 100 MHz 下约 **96.63 ms** |
 | P3 cycles（36 次调用） | 1,792,035 | 972,892 | **-45.71%** |
 | instructions | 6,810,188 | 6,472,185 | -4.96% |
 | I-bus bytes | 3,691,136 | 1,118,752 | **-69.69%** |
@@ -43,60 +46,79 @@ scale，并按精确的移位/预饱和/32 位 RV32M 除法完成”。算法侧
    0.82M cycles，但代码膨胀导致 I-cache 抖动，Q&A 总时间反而升到 11.75M cycles，
    因此丢弃。
 
-电路侧同步把 P3 数值 RTL 的宽组合逻辑缩小：
+## 交互版
 
-- `int32_scale_to_q5_11.sv`：去掉 96 位 quotient/remainder 网络，改为 56 位 product
-  + 64 位 shift/RNE；
-- `q22_requantize_int8.sv`：去掉 81 位 `/` 和 `%`，改为预饱和判断 + radix-16
-  digit search；结构上不再有 `$div`/`$mod`。
+运行时 prompt + UART chat 已在同一 CPU RTL 上跑通：
 
-详细推导见 [`design.md`](design.md)。
+- `STUDENT_CHAT_READY` / `student-mini>`；
+- 运行时 UTF-8 问题 → 镜像 tokenizer → `[BOS, USER, ..., ASSISTANT]`；
+- 流式输出、EOS、12-token 截断；
+- `quit`/`exit` 退出；
+- 12/12 冻结 CPU 问题 token 完全一致；
+- 交互运行 `根号5=？` 为 9,663,201 cycles。
+
+详见 [`interactive/README.md`](interactive/README.md)。
 
 ## 验证
 
 - **24/24** 冻结 CPU/GPU 会话在 host PTQ 参考上逐 token 一致；
 - **12/12** 冻结测试问题在 host C preflight 上 token/hidden/logits 位级一致；
-- **Q5: 20,009/20,009，Q22: 20,011/20,011** 随机/边界向量在 Verilator 上
-  与 `rtl_oracle` 位级一致；
+- **12/12** 交互 chat 回放 token 与冻结 CPU 会话一致；
 - CPU RTL Q&A 的 token 序列与 baseline 完全一致。
 
-证据文件：
+证据：
 
 - [`results/metrics.json`](results/metrics.json)、[`results/metrics.csv`](results/metrics.csv)
 - [`results/baseline-cpu-rtl.txt`](results/baseline-cpu-rtl.txt)
 - [`results/optimized-cpu-rtl.txt`](results/optimized-cpu-rtl.txt)
 - [`results/host-preflight-12of12.json`](results/host-preflight-12of12.json)
-- [`results/rtl-fast-numeric-test.txt`](results/rtl-fast-numeric-test.txt)
+- [`interactive/results/`](interactive/results/)
+
+## CPU 物理 / 门级状态
+
+门级 netlist 已在 WSL 中完成 **零延迟 Verilator 构建**：
+
+- SKY130HD 功能单元模型；
+- CPU 物理 top + 25 个 ROM bank；
+- 缓存宏行为模型；
+- Migen `SDRAMPHYModel`；
+- 门级 testbench。
+
+但用固定 ROM 启动 10M cycles 没有串口输出，交互固件尚未在门级 netlist 上启动。
+因此 **A1 的 gate-level 完整 11-token Q&A 尚未完成**，需要先解决 ROM/serial-boot
+路径。详见 [`physical-cpu/README.md`](physical-cpu/README.md)。
 
 ## 复现
 
-CPU RTL 环境（WSL/LiteX/VexRiscv/Verilator）的构建步骤与本次一致：
+CPU RTL 构建：
 
 ```bash
 cd sources
 python scripts/run_cpu_local.py --image-dir <image-dir>
 ```
 
-其中 `<image-dir>` 是包含 `image.bin`、`manifest.json`、
-`student_mini_native_image.h` 的 P3 CPU 镜像目录。控制台里的
-`STUDENT_NATIVE_OPERATOR op=3` 即 P3 累计 cycles。
+交互构建与回放：
 
-host C 与 RTL 数值单元验证：
+```bash
+python interactive/tools/build_chat_sim.py --image-dir <image-dir> --work /tmp/p3-chat-sim
+python interactive/tools/chat_driver.py --sim /tmp/p3-chat-sim/soc/gateware/obj_dir/Vsim --question '根号5=？'
+python interactive/tools/chat_regression.py --sim /tmp/p3-chat-sim/soc/gateware/obj_dir/Vsim
+```
+
+host C preflight：
 
 ```bash
 python tools/p3_fast_preflight.py
-python tools/make_fast_numeric_vectors.py
-bash tools/run_rtl_fast_numeric.sh
 ```
 
 ## 目录与维护
 
 ```text
 optimizations/
-  README.md                         # 索引
+  README.md
   p3-cpu-fast-numeric/
-    README.md                       # 本文件
-    design.md                       # 算法/电路推导与取舍
+    README.md
+    design.md
     patches/
       0001-p3-cpu-fast-numeric.patch
     results/
@@ -104,18 +126,23 @@ optimizations/
       baseline-cpu-rtl.txt
       optimized-cpu-rtl.txt
       host-preflight-12of12.json
-      rtl-fast-numeric-test.txt
+    interactive/
+      README.md
+      tools/
+      results/
+    physical-cpu/
+      README.md
+      rtl/
+      models/
+      tools/
+      results/
     tools/
       p3_fast_preflight.py
-      make_fast_numeric_vectors.py
-      fast_numeric_tb.sv
-      fast_numeric_tb.cpp
-      run_rtl_fast_numeric.sh
 ```
 
 工作区约定：
 
 - `main` 保持原始发布包不变；
 - 优化提交在分支 `p3-fast-numeric`；
-- 构建产物只留在 WSL 的 `/home/ywt/mini/sources/build/`，不进入工作区；
+- 构建产物只留在 WSL 的 `/home/ywt/mini/`，不进入工作区；
 - 工作区只提交源码改动、补丁、测量结果和文档。

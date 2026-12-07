@@ -12,7 +12,7 @@
 
 | 目录 | 平台/算子 | 状态 | 结果 |
 |---|---|---|---|
-| [`p3-cpu-fast-numeric`](p3-cpu-fast-numeric/README.md) | CPU / P3 | 已完成 | P3 cycles -45.71%，Q&A cycles -18.23%，token 完全一致 |
+| [`p3-cpu-fast-numeric`](p3-cpu-fast-numeric/README.md) | CPU / P3 | RTL 优化与交互完成；物理门级构建完成，启动路径 blocked | P3 cycles -45.71%，Q&A cycles -18.23%，token 完全一致；门级 netlist 可编译，但固定 ROM 未启动交互固件 |
 
 ## 约定
 

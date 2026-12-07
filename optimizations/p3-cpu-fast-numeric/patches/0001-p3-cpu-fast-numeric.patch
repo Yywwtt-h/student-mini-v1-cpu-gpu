@@ -1,336 +1,171 @@
-diff --git a/sources/shared/rtl/int32_scale_to_q5_11.sv b/sources/shared/rtl/int32_scale_to_q5_11.sv
-index 2f86571..bd30864 100644
---- a/sources/shared/rtl/int32_scale_to_q5_11.sv
-+++ b/sources/shared/rtl/int32_scale_to_q5_11.sv
-@@ -1,6 +1,11 @@
+diff --git a/sources/integration/litex/native_nano_bios/student_mini_native_session.c b/sources/integration/litex/native_nano_bios/student_mini_native_session.c
+index 817cf00..1fb72c5 100644
+--- a/sources/integration/litex/native_nano_bios/student_mini_native_session.c
++++ b/sources/integration/litex/native_nano_bios/student_mini_native_session.c
+@@ -1,6 +1,8 @@
  // SPDX-License-Identifier: Apache-2.0
- // Exact integer interpretation of an FP32 scale followed by RNE and Q5.11
- // saturation. The input scale is validated against the project contract.
-+//
-+// P3 fast-numeric cut: the B0 implementation widened the 56-bit product into a
-+// 96-bit quotient/remainder pair.  The only right shift is by a power of two,
-+// so the quotient and the RNE remainder are computed directly from the 56-bit
-+// product.  No general divider and no 96-bit subtract/shift network remain.
- module int32_scale_to_q5_11 #(
-   parameter bit REQUIRE_PROJECT_SCALE_RANGE = 1'b1
- ) (
-@@ -13,11 +18,9 @@ module int32_scale_to_q5_11 #(
-   logic [23:0] significand;
-   logic [31:0] magnitude;
-   logic [55:0] product;
--  logic [95:0] extended;
--  logic [95:0] quotient;
--  logic [95:0] remainder;
--  logic [95:0] half;
--  logic [95:0] rounded_magnitude;
-+  logic [63:0] rounded_magnitude;
-+  logic [63:0] remainder;
-+  logic [63:0] half;
-   integer shift;
-   integer right_shift;
++// Interactive native Nano chat session for the VexRiscv RTL target.
+ #include <stdint.h>
+ #include <stdio.h>
++#include <string.h>
+ #include <generated/mem.h>
+ #include <generated/csr.h>
+ #include "init.h"
+@@ -52,38 +54,133 @@ static int expert(void *user,unsigned id,const int8_t *x,float s,const mini_nati
+  X(ATTN_OUT,ATTENTION_OUT) X(ROUTER,ROUTER) X(GATE,GATE) X(UP,UP) X(DOWN,DOWN) \
+  X(SHARED_GATE,SHARED_GATE) X(SHARED_UP,SHARED_UP) X(SHARED_DOWN,SHARED_DOWN)
  
-@@ -36,33 +39,30 @@ module int32_scale_to_q5_11 #(
-     shift = {24'd0, exponent};
-     shift = shift - 139;
-     right_shift = 0;
--    extended = {{40{1'b0}}, product};
--    quotient = '0;
-     remainder = '0;
-     half = '0;
-     rounded_magnitude = '0;
--    q5_11_o = '0;
- 
-     if (!scale_valid_o || value_i == 0) begin
-       rounded_magnitude = '0;
-     end else if (shift >= 0) begin
--      rounded_magnitude = extended << shift;
-+      rounded_magnitude = {{8{1'b0}}, product} << shift;
-     end else begin
-       right_shift = -shift;
--      quotient = extended >> right_shift;
--      remainder = extended - (quotient << right_shift);
--      half = 96'd1 << (right_shift - 1);
--      rounded_magnitude = quotient;
--      if ((remainder > half) || ((remainder == half) && quotient[0]))
--        rounded_magnitude = quotient + 1'b1;
-+      rounded_magnitude = {{8{1'b0}}, product} >> right_shift;
-+      remainder = {{8{1'b0}}, product} & ((64'd1 << right_shift) - 64'd1);
-+      half = 64'd1 << (right_shift - 1);
-+      if ((remainder > half) ||
-+          ((remainder == half) && rounded_magnitude[0]))
-+        rounded_magnitude = rounded_magnitude + 64'd1;
-     end
- 
-     if (!scale_valid_o) q5_11_o = '0;
-     else if (value_i[31]) begin
--      if (rounded_magnitude >= 96'd32768) q5_11_o = -16'sd32768;
-+      if (rounded_magnitude >= 64'd32768) q5_11_o = -16'sd32768;
-       else q5_11_o = -$signed(rounded_magnitude[15:0]);
-     end else begin
--      if (rounded_magnitude >= 96'd32767) q5_11_o = 16'sd32767;
-+      if (rounded_magnitude >= 64'd32767) q5_11_o = 16'sd32767;
-       else q5_11_o = $signed(rounded_magnitude[15:0]);
-     end
-   end
-diff --git a/sources/shared/rtl/q22_requantize_int8.sv b/sources/shared/rtl/q22_requantize_int8.sv
-index e434015..6fec74c 100644
---- a/sources/shared/rtl/q22_requantize_int8.sv
-+++ b/sources/shared/rtl/q22_requantize_int8.sv
-@@ -1,6 +1,12 @@
- // SPDX-License-Identifier: Apache-2.0
- // Convert signed Q10.22 to INT8 using a positive normal FP32 divisor.
- // Division is RNE ties-to-even, followed by signed INT8 saturation.
-+//
-+// P3 fast-numeric cut: the B0 implementation used an 81-bit general divide for
-+// observably 8-bit results.  Saturation is decided first, then the remaining
-+// quotient (<128) is found with the same radix-16 digit search used by the
-+// pipeline implementation.  The result is bit-identical to the B0 module, but
-+// the wide variable divider is replaced by 24 comparator/multiplier legs.
- module q22_requantize_int8 (
-   input  logic signed [47:0] value_q22_i,
-   input  logic        [31:0] scale_i,
-@@ -10,11 +16,18 @@ module q22_requantize_int8 (
-   logic [7:0] exponent;
-   logic [23:0] significand;
-   logic [47:0] magnitude;
--  logic [80:0] numerator;
--  logic [80:0] quotient, remainder;
--  logic [80:0] rounded;
--  logic [80:0] significand_wide;
--  integer shift;
-+  logic [64:0] numerator;
-+  logic [31:0] numerator32;
-+  logic [31:0] positive_cap, negative_cap;
-+  logic [31:0] high_product [0:7];
-+  logic [31:0] low_product [0:15];
-+  logic [31:0] quotient_product;
-+  logic [32:0] remainder;
-+  logic [7:0] quotient;
-+  logic [3:0] high_digit, low_digit;
-+  logic round_increment;
-+  logic [8:0] rounded;
-+  integer shift, high_index, low_index;
- 
-   always_comb begin
-     exponent = scale_i[30:23];
-@@ -22,23 +35,63 @@ module q22_requantize_int8 (
-     invalid_scale_o = scale_i[31] || exponent == 0 || exponent == 8'hff ||
-                       (scale_i < 32'h37800000) || (scale_i > 32'h47800000);
-     magnitude = value_q22_i[47] ? (~value_q22_i + 1'b1) : value_q22_i;
--    significand_wide = {{57{1'b0}}, significand};
--    numerator = '0; quotient = '0; remainder = '0; rounded = '0;
--    value_i8_o = '0;
-     shift = 128 - {24'd0, exponent};
-+    numerator = '0;
-+    if (shift >= 0) numerator = {17'd0, magnitude} << shift;
-+    else numerator = {17'd0, magnitude} >> (-shift);
-+
-+    positive_cap = significand * 8'd127;
-+    negative_cap = significand * 9'd128;
-+    numerator32 = '0;
-+    high_digit = '0;
-+    low_digit = '0;
-+    for (high_index = 0; high_index < 8; high_index = high_index + 1)
-+      high_product[high_index] = '0;
-+    for (low_index = 0; low_index < 16; low_index = low_index + 1)
-+      low_product[low_index] = '0;
-+    quotient = '0;
-+    quotient_product = '0;
-+    remainder = '0;
-+    round_increment = 1'b0;
-+    rounded = '0;
-+    value_i8_o = '0;
-+
-     if (!invalid_scale_o) begin
--      if (shift >= 0) numerator = {{33{1'b0}}, magnitude} << shift;
--      else numerator = {{33{1'b0}}, magnitude} >> (-shift);
--      quotient = numerator / significand_wide;
--      remainder = numerator % significand_wide;
--      rounded = quotient + (((remainder << 1) > significand_wide) ||
--                            (((remainder << 1) == significand_wide) && quotient[0]));
--      if (!value_q22_i[47]) begin
--        if (rounded > 127) value_i8_o = 8'sd127;
--        else value_i8_o = $signed(rounded[7:0]);
-+      if (value_q22_i == 0) begin
-+        value_i8_o = '0;
-+      end else if ((!value_q22_i[47] && numerator >= {33'd0, positive_cap}) ||
-+                   ( value_q22_i[47] && numerator >= {33'd0, negative_cap})) begin
-+        value_i8_o = value_q22_i[47] ? -8'sd128 : 8'sd127;
-       end else begin
--        if (rounded >= 128) value_i8_o = -8'sd128;
--        else value_i8_o = -$signed(rounded[7:0]);
-+        // numerator < 128*significand < 2^31, so the visible quotient fits in
-+        // 32 bits and the radix-16 search only needs 32-bit products.
-+        numerator32 = numerator[31:0];
-+        high_digit = 4'd0;
-+        for (high_index = 0; high_index < 8; high_index = high_index + 1) begin
-+          high_product[high_index] = significand * 32'(high_index << 4);
-+          if (numerator32 >= high_product[high_index])
-+            high_digit = 4'(high_index);
-+        end
-+        low_digit = 4'd0;
-+        for (low_index = 0; low_index < 16; low_index = low_index + 1) begin
-+          low_product[low_index] = significand *
-+            (32'({high_digit, 4'd0}) + 32'(low_index));
-+          if (numerator32 >= low_product[low_index])
-+            low_digit = 4'(low_index);
-+        end
-+        quotient = {high_digit, low_digit};
-+        quotient_product = significand * {24'd0, quotient};
-+        remainder = {1'b0, numerator32} - {1'b0, quotient_product};
-+        round_increment = ((remainder << 1) > {9'd0, significand}) ||
-+          (((remainder << 1) == {9'd0, significand}) && quotient[0]);
-+        rounded = {1'b0, quotient} + {8'd0, round_increment};
-+        if (!value_q22_i[47]) begin
-+          if (rounded > 9'd127) value_i8_o = 8'sd127;
-+          else value_i8_o = $signed(rounded[7:0]);
-+        end else begin
-+          if (rounded >= 9'd128) value_i8_o = -8'sd128;
-+          else value_i8_o = -$signed(rounded[7:0]);
-+        end
-       end
-     end
-   end
-diff --git a/sources/software/student_mini_native_nano.c b/sources/software/student_mini_native_nano.c
-index 947ba69..1baa516 100644
---- a/sources/software/student_mini_native_nano.c
-+++ b/sources/software/student_mini_native_nano.c
-@@ -3,6 +3,7 @@
- // Compile without fast-math or FP contraction: binary32 boundaries are the ABI.
- #include "include/student_mini_native_nano.h"
- #include "include/operator_scalar.h"
-+#include "include/numeric_luts.h"
- #include <string.h>
- 
- static float bf(uint16_t x) {
-@@ -116,6 +117,97 @@ int mini_native_scalar_attention(void *user, unsigned prefill, unsigned rows,
-     return 0;
- }
- 
-+/* P3 fast numeric cut: predecode fixed-point scales once per expert call.
-+ *
-+ * The baseline helpers accept a float scale for every element and perform
-+ * 64-bit software division for every Q5.11 and Q10.22 conversion.  On RV32IM
-+ * that dominates the scalar P3 row.  The deployment scales are constant for a
-+ * whole expert, so decode exponent/significand once.  The Q5.11 right shift is
-+ * a power of two and the Q10.22 quotient is first checked against its
-+ * saturation cap, after which a 32-bit RV32M divide is sufficient.  Both paths
-+ * are exact: they are algebraically identical to the B0 helpers, including
-+ * RNE ties-to-even and signed saturation.
-+ */
-+typedef struct { uint32_t significand; int shift; } mini_q5_scale;
-+typedef struct { uint32_t significand; int shift; } mini_q22_scale;
-+
-+static int mini_scale_decode(float scale, uint32_t *significand, int *exponent) {
-+    union { float f; uint32_t u; } bits = {.f=scale};
-+    uint32_t e=(bits.u >> 23) & 0xffu;
-+    if((bits.u >> 31) || !e || e == 0xffu ||
-+       scale < 0x1p-16f || scale > 0x1p16f) return -1;
-+    *significand=0x800000u | (bits.u & 0x7fffffu);
-+    *exponent=(int)e;
-+    return 0;
+-static void student_mini_native_session(void) {
+-    uint8_t *image=(uint8_t *)MAIN_RAM_BASE;
+-    mini_native_model model;
+-    const float *scales=(const float *)(image+COURSE_NANO_SEGMENT_SCALES_FP32_OFFSET);
+-#define LOAD(ID,NAME) model.weight[MINI_##ID]=(const int8_t *)(image+COURSE_NANO_SEGMENT_WEIGHT_##NAME##_OFFSET); model.scale[MINI_##ID]=scales[COURSE_NANO_SCALE_##NAME##_INDEX];
+-    TENSOR_MAP(LOAD)
+-#undef LOAD
+-    mini_native_result *result=(mini_native_result *)(image+COURSE_NANO_SEGMENT_OPERATOR_SCRATCH_OFFSET);
++static const uint32_t *tokenizer_offsets(const uint8_t *image) {
++    return (const uint32_t *)(image+COURSE_NANO_SEGMENT_TOKENIZER_OFFSETS_U32_OFFSET);
 +}
-+static int mini_q5_scale_init(float scale, mini_q5_scale *out) {
-+    int exponent;
-+    if(mini_scale_decode(scale,&out->significand,&exponent)) return -1;
-+    out->shift=exponent-139;
-+    return 0;
++static const uint8_t *tokenizer_bytes(const uint8_t *image) {
++    return image+COURSE_NANO_SEGMENT_TOKENIZER_BYTES_OFFSET;
 +}
-+static int mini_q22_scale_init(float scale, mini_q22_scale *out) {
-+    int exponent;
-+    if(mini_scale_decode(scale,&out->significand,&exponent)) return -1;
-+    out->shift=128-exponent;
-+    return 0;
-+}
-+static int16_t mini_q5_round(int32_t value, const mini_q5_scale *scale) {
-+    if(!value) return 0;
-+    uint32_t magnitude=value<0 ? (uint32_t)(-(int64_t)value) : (uint32_t)value;
-+    uint64_t product=(uint64_t)magnitude*scale->significand;
-+    uint64_t rounded;
-+    if(scale->shift>=0) {
-+        rounded=product << scale->shift;
-+    } else {
-+        unsigned right=(unsigned)(-scale->shift);
-+        rounded=product >> right;
-+        uint64_t remainder=product & ((UINT64_C(1) << right) - 1u);
-+        uint64_t half=UINT64_C(1) << (right - 1u);
-+        if(remainder > half || (remainder == half && (rounded & 1u))) ++rounded;
++/* The model tokenizer is a character vocabulary.  Match one complete UTF-8
++ * codepoint against the frozen token bytes; unknown codepoints become UNK. */
++static uint32_t token_for_utf8(const uint8_t *image,const uint8_t *p,unsigned n) {
++    const uint32_t *offsets=tokenizer_offsets(image);
++    const uint8_t *bytes=tokenizer_bytes(image);
++    for(unsigned token=6;token<256;++token) {
++        unsigned begin=offsets[token], end=offsets[token+1];
++        if(end-begin==n && memcmp(bytes+begin,p,n)==0) return token;
 +    }
-+    if(value<0) return rounded>=32768u ? INT16_MIN : (int16_t)-(int32_t)rounded;
-+    return rounded>=32767u ? INT16_MAX : (int16_t)rounded;
++    return (uint32_t)COURSE_NANO_TOKEN_UNK;
 +}
-+static int8_t mini_q22_round(int64_t value, const mini_q22_scale *scale) {
-+    if(!value) return 0;
-+    int negative=value<0;
-+    uint64_t magnitude=negative ? (uint64_t)(-value) : (uint64_t)value;
-+    uint64_t numerator;
-+    if(scale->shift>=0) {
-+        if(magnitude > (UINT64_MAX >> scale->shift))
-+            return negative ? INT8_MIN : INT8_MAX;
-+        numerator=magnitude << scale->shift;
-+    } else {
-+        numerator=magnitude >> (-scale->shift);
++static unsigned utf8_length(const uint8_t *p,unsigned remaining) {
++    if(!remaining) return 0;
++    if(p[0]<0x80u) return 1;
++    if((p[0]&0xe0u)==0xc0u && remaining>=2) return 2;
++    if((p[0]&0xf0u)==0xe0u && remaining>=3) return 3;
++    if((p[0]&0xf8u)==0xf0u && remaining>=4) return 4;
++    return 1;
++}
++static int build_prompt(const uint8_t *image,const uint8_t *text,unsigned length,
++    uint32_t *prompt,unsigned *count) {
++    unsigned n=0;
++    prompt[n++]=(uint32_t)COURSE_NANO_TOKEN_BOS;
++    prompt[n++]=(uint32_t)COURSE_NANO_TOKEN_USER;
++    for(unsigned i=0;i<length;) {
++        unsigned width=utf8_length(text+i,length-i);
++        if(!width || n>=20u) return -1;
++        prompt[n++]=token_for_utf8(image,text+i,width);
++        i+=width;
 +    }
-+    uint64_t cap=(uint64_t)scale->significand*(negative ? 128u : 127u);
-+    if(numerator >= cap) return negative ? INT8_MIN : INT8_MAX;
-+    /* numerator < 128*significand < 2^31, so RV32M divu is exact here. */
-+    uint32_t n=(uint32_t)numerator, d=scale->significand;
-+    uint32_t quotient=n/d, remainder=n-quotient*d;
-+    if((uint32_t)(remainder*2u) > d ||
-+       ((uint32_t)(remainder*2u) == d && (quotient & 1u))) ++quotient;
-+    if(negative) return quotient>=128u ? INT8_MIN : (int8_t)-(int32_t)quotient;
-+    return quotient>127u ? INT8_MAX : (int8_t)quotient;
++    prompt[n++]=(uint32_t)COURSE_NANO_TOKEN_ASSISTANT;
++    *count=n;
++    return 0;
 +}
-+static inline int16_t mini_silu_q11(int32_t value) {
-+    uint32_t magnitude=value<0 ? (uint32_t)(-value) : (uint32_t)value;
-+    uint32_t quotient=magnitude >> 5;
-+    uint32_t remainder=magnitude & 31u;
-+    if(remainder > 16u || (remainder == 16u && (quotient & 1u))) ++quotient;
-+    int32_t index=value<0 ? -(int32_t)quotient : (int32_t)quotient;
-+    if(index > 1024) index=1024;
-+    if(index < -1024) index=-1024;
-+    return course_silu_q11_q6_lut[index + 1024];
++static void print_token_text(const uint8_t *image,uint32_t token) {
++    const uint32_t *offsets=tokenizer_offsets(image);
++    const uint8_t *bytes=tokenizer_bytes(image);
++    unsigned begin=offsets[token], end=offsets[token+1];
++    for(unsigned i=begin;i<end;++i) putchar(bytes[i]);
 +}
-+static inline uint16_t mini_bf16_rne(float value) {
-+    union { float f; uint32_t u; } bits = {.f=value};
-+    uint32_t upper=bits.u >> 16, lower=bits.u & 0xffffu;
-+    if(lower > 0x8000u || (lower == 0x8000u && (upper & 1u))) ++upper;
-+    return (uint16_t)upper;
++static unsigned read_line(char *buffer,unsigned capacity) {
++    unsigned length=0;
++    for(;;) {
++        int value=getchar();
++        if(value<0) continue;
++        if(value=='\r' || value=='\n') { putchar('\n'); break; }
++        if(value==8 || value==127) {
++            if(length) { --length; printf("\b \b"); }
++            continue;
++        }
++        if(length+1u>=capacity) {
++            printf("\nSTUDENT_CHAT_ERROR line_too_long\n");
++            while((value=getchar())>=0 && value!='\r' && value!='\n') { }
++            length=0;
++            break;
++        }
++        buffer[length++]=(char)value;
++        putchar(value);
++    }
++    buffer[length]=0;
++    return length;
++}
++static void chat_once(const uint8_t *image,const mini_native_model *model,
++    mini_native_result *result,const mini_native_backend *backend,
++    const uint8_t *question,unsigned length) {
++    uint32_t prompt[32];
++    unsigned count=0;
++    if(build_prompt(image,question,length,prompt,&count)) {
++        printf("STUDENT_CHAT_ERROR prompt_too_long\n");
++        return;
++    }
+     timings timer={0};
+-    mini_native_backend backend={&timer,attention,expert,step_done};
+-    printf("STUDENT_NATIVE_CPU_BEGIN prompt_tokens=%u max_tokens=12\n",COURSE_NANO_PROMPT_TOKENS);
++    mini_native_backend local=*backend;
++    local.user=&timer;
++    printf("STUDENT_CHAT_BEGIN prompt_tokens=%u\n",count);
+     cpu_traffic_reset_write(1);cpu_traffic_reset_write(0);
+-    uint64_t inst=counter(1);timer.start=counter(0);
+-    int status=mini_native_generate(&model,(const uint32_t *)(image+COURSE_NANO_SEGMENT_PROMPT_TOKENS_U32_OFFSET),COURSE_NANO_PROMPT_TOKENS,&backend,result);
++    uint64_t inst=counter(1);
++    timer.start=counter(0);
++    int status=mini_native_generate(model,prompt,count,&local,result);
+     uint64_t cycles=counter(0)-timer.start,instructions=counter(1)-inst;
+     cpu_traffic_capture_write(1);cpu_traffic_capture_write(0);
+     uint64_t ibus=cpu_traffic_ibus_bytes_read(),dbus=cpu_traffic_dbus_bytes_read(),dma=cpu_traffic_dma_bytes_read();
+-    printf("STUDENT_NATIVE_CPU status=%d count=%u cycles=",status,result->count);print64(cycles);
++    printf("STUDENT_CHAT_STATUS status=%d count=%u cycles=",status,result->count);print64(cycles);
+     printf(" instructions=");print64(instructions);
+     printf(" ibus_bytes=");print64(ibus);printf(" dbus_bytes=");print64(dbus);printf(" dma_bytes=");print64(dma);printf("\n");
+-    if(status || result->count>12) return;
+-    uint32_t *generated=(uint32_t *)(image+COURSE_NANO_SEGMENT_GENERATED_TOKENS_U32_OFFSET);
++    if(status || result->count>12) {
++        printf("STUDENT_CHAT_DONE count=0\n");
++        return;
++    }
+     for(unsigned step=0;step<result->count;++step) {
+-        generated[step]=result->tokens[step];
+-        printf("STUDENT_NATIVE_TOKEN step=%u token=%lu elapsed_cycles=",step,(unsigned long)generated[step]);print64(timer.step[step]);
+-        printf(" hidden=");
+-        for(unsigned j=0;j<16;++j) printf("%s%04x",j?",":"",result->final_hidden[step][j]);
+-        printf(" logits=");
+-        for(unsigned j=0;j<256;++j) printf("%s%04x",j?",":"",result->logits[step][j]);
+-        printf("\n");
++        printf("STUDENT_CHAT_TOKEN step=%u token=%lu\n",step,(unsigned long)result->tokens[step]);
++    }
++    printf("STUDENT_CHAT_TEXT ");
++    for(unsigned step=0;step<result->count;++step) {
++        uint32_t token=result->tokens[step];
++        if(token==COURSE_NANO_TOKEN_EOS) break;
++        print_token_text(image,token);
++    }
++    printf("\n");
++    printf("STUDENT_CHAT_DONE count=%u p1=%u p2=%u p3=%u\n",result->count,
++        result->p1_calls,result->p2_calls,result->p3_calls);
 +}
 +
- int mini_native_scalar_expert(void *user, unsigned expert, const int8_t *x,
-     float input_scale, const mini_native_model *m, uint16_t *out) {
-     (void)user;
-@@ -124,21 +216,27 @@ int mini_native_scalar_expert(void *user, unsigned expert, const int8_t *x,
-     unsigned up=expert==2 ? MINI_SHARED_UP : MINI_UP;
-     unsigned down=expert==2 ? MINI_SHARED_DOWN : MINI_DOWN;
-     unsigned offset=expert==2 ? 0 : expert*256;
-+    mini_q5_scale gate_scale, up_scale;
-+    mini_q22_scale requant_scale;
-+    if(mini_q5_scale_init(input_scale*m->scale[gate],&gate_scale) ||
-+       mini_q5_scale_init(input_scale*m->scale[up],&up_scale) ||
-+       mini_q22_scale_init(0x1p-6f,&requant_scale)) return -2;
-+    float output_scale=0x1p-6f*m->scale[down];
-     int8_t intermediate[16];
-     for(unsigned j=0;j<16;++j) {
--        int32_t ga=0, ua=0; int16_t g,u;
-+        int32_t ga=0, ua=0;
-         for(unsigned k=0;k<16;++k) {
-             ga+=(int32_t)x[k]*m->weight[gate][offset+k*16+j];
-             ua+=(int32_t)x[k]*m->weight[up][offset+k*16+j];
-         }
--        if(course_int32_scale_to_q5_11(ga,input_scale*m->scale[gate],&g) ||
--           course_int32_scale_to_q5_11(ua,input_scale*m->scale[up],&u) ||
--           course_q22_requantize_int8((int64_t)course_silu_q11(g)*u,0x1p-6f,&intermediate[j])) return -2;
-+        int16_t g=mini_q5_round(ga,&gate_scale);
-+        int16_t u=mini_q5_round(ua,&up_scale);
-+        intermediate[j]=mini_q22_round((int64_t)mini_silu_q11(g)*u,&requant_scale);
++static void student_mini_native_session(void) {
++    uint8_t *image=(uint8_t *)MAIN_RAM_BASE;
++    mini_native_model model;
++    const float *scales=(const float *)(image+COURSE_NANO_SEGMENT_SCALES_FP32_OFFSET);
++#define LOAD(ID,NAME) model.weight[MINI_##ID]=(const int8_t *)(image+COURSE_NANO_SEGMENT_WEIGHT_##NAME##_OFFSET); model.scale[MINI_##ID]=scales[COURSE_NANO_SCALE_##NAME##_INDEX];
++    TENSOR_MAP(LOAD)
++#undef LOAD
++    mini_native_result *result=(mini_native_result *)(image+COURSE_NANO_SEGMENT_OPERATOR_SCRATCH_OFFSET);
++    mini_native_backend backend={0,attention,expert,step_done};
++    char line[160];
++    printf("STUDENT_CHAT_READY\n");
++    for(;;) {
++        printf("student-mini> ");
++        unsigned length=read_line(line,sizeof(line));
++        if(!length) continue;
++        if(!strcmp(line,"quit") || !strcmp(line,"exit")) break;
++        chat_once(image,&model,result,&backend,(const uint8_t *)line,length);
      }
-     for(unsigned j=0;j<16;++j) {
-         int32_t acc=0;
-         for(unsigned k=0;k<16;++k) acc+=(int32_t)intermediate[k]*m->weight[down][offset+k*16+j];
--        out[j]=course_bf16_rne_bits((float)acc*(0x1p-6f*m->scale[down]));
-+        out[j]=mini_bf16_rne((float)acc*output_scale);
-     }
-     return 0;
+-    for(unsigned op=0;op<3;++op) { printf("STUDENT_NATIVE_OPERATOR op=%u cycles=",op+1);print64(timer.op_cycles[op]);printf("\n"); }
+-    printf("STUDENT_NATIVE_CPU_COMPLETE count=%u p1=%u p2=%u p3=%u\n",result->count,result->p1_calls,result->p2_calls,result->p3_calls);
++    printf("STUDENT_NATIVE_CPU_COMPLETE count=0 p1=0 p2=0 p3=0\n");
  }
+ define_init_func(student_mini_native_session);

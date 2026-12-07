@@ -11,8 +11,8 @@
 - P3 输出 BF16-RNE；
 - 生成 token 序列不变。
 
-优化只针对 **CPU（VexRiscv RV32IM + scalar C）**。GPU 和 accelerator 路径未参与本次
-Q&A 计时。
+优化只针对 **CPU（VexRiscv RV32IM + scalar C）**。GPU 和 accelerator 路径不参与
+本次 Q&A 计时；accelerator P3 的 RTL 改动已从本分支回退。
 
 ## 2. 基线瓶颈
 
@@ -107,35 +107,22 @@ if (2*r > d || (2*r == d && (q & 1))) ++q;
   膨胀使 I-bus bytes 从 2.3M 升到 4.5M，Q&A 总 cycles 反而从 10.48M 升到 11.75M，
   因此回退到简单循环。
 
-## 4. 电路改动（P3 数值 RTL）
+## 4. CPU 物理/门级
 
-`int32_scale_to_q5_11.sv`：
+CPU 网表不变：算法优化在固件/C 层，物理 top 仍是交付的
+`physical/cpu/top` + 25 个 ROM bank。
 
-- 基线使用 96 位 `extended/quotient/remainder/half`，再右移得到商并做 RNE；
-- 优化后只用 56 位 `product`，右移/掩码/半值比较均在 64 位内完成；
-- 保留 `fp32_scale_check` 合同检查。
+门级部分已经在 WSL 完成零延迟 Verilator 构建：
 
-`q22_requantize_int8.sv`：
+- SKY130HD 功能单元模型；
+- CPU 物理 top + 25 个 ROM bank；
+- 缓存宏行为模型；
+- Migen `SDRAMPHYModel`；
+- 门级 testbench。
 
-- 基线直接写 `numerator / significand_wide` 和 `%`，Yosys 中对应一个 81 位
-  `$div` 和一个 `$mod`；
-- 优化后先比较 `positive_cap/negative_cap`，未饱和时用 8+16 组 24×8 比较/乘法
-  leg 做 radix-16 digit search；
-- 结构上不再有 `$div`/`$mod`，且所有中间乘积都在 32 位内。
-
-Yosys `proc; opt; stat` 结构对比：
-
-- 旧 `q22_requantize_int8`：`$div` 1 个、`$mod` 1 个；
-- 新 `q22_requantize_int8`：`$div/$mod` 0 个，`$mul` 21 个、`$ge` 26 个；
-- 旧 `int32_scale_to_q5_11`：wire bits 1396；
-- 新 `int32_scale_to_q5_11`：wire bits 1076。
-
-RTL 单元验证使用 Verilator 组合测试台，向量由 `rtl_oracle` 生成：
-
-```text
-Q5  cases=20009 mismatches=0
-Q22 cases=20011 mismatches=0
-```
+但用固定 ROM 启动 10M cycles 没有串口输出，交互固件尚未在门级 netlist 上启动。
+因此 A1 的 gate-level 完整 11-token Q&A 尚未完成，需要先解决 ROM/serial-boot
+路径。详见 [`physical-cpu/README.md`](physical-cpu/README.md)。
 
 ## 5. 为什么 Q&A 会变快
 
@@ -143,7 +130,8 @@ CPU Q&A 的 P3 调用次数固定为 36（1 次 prefill + 10 次 decode，每次
 两个 expert）。优化直接减少每次 P3 的指令数和 I-cache 压力：
 
 - P3 cycles：1,792,035 → 972,892（-45.71%）；
-- 总 Q&A cycles：11,860,794 → 9,698,379（-18.23%）；
+- 总 Q&A cycles：11,860,794 → 9,698,379（one-shot，-18.23%）；
+- 交互版：9,663,201 cycles（100 MHz 下约 96.63 ms）；
 - I-bus bytes：3,691,136 → 1,118,752（-69.69%）。
 
 P1/P2 代码未改；P2 也因代码布局/缓存效应略有下降，P1 有 ~3.8% 上升，但总时间仍
@@ -157,9 +145,11 @@ P1/P2 代码未改；P2 也因代码布局/缓存效应略有下降，P1 有 ~3.
 4. RNE 的 tie 判断使用 `2*remainder` 与分母比较，和基线一致；
 5. 输出仍走 `course_bf16_rne_bits` 的同一 RNE 规则；
 6. 12/12 host preflight 的 token、hidden、logits 位级一致；
-7. CPU RTL Q&A 的 11 个 token 完全一致。
+7. CPU RTL Q&A 的 11 个 token 完全一致；
+8. 交互 chat 回放 12/12 冻结问题 token 完全一致。
 
 ## 7. 可复现命令
 
-见 [`README.md`](README.md) 与 `tools/`。所有中间构建产物只写到 WSL 的
-`/home/ywt/mini/sources/build/`，本目录只保存源码补丁、验证脚本、日志和指标。
+见 [`README.md`](README.md)、[`interactive/README.md`](interactive/README.md) 和
+[`physical-cpu/README.md`](physical-cpu/README.md)。所有中间构建产物只写到 WSL
+的 `/home/ywt/mini/`，本目录只保存源码补丁、验证脚本、日志和指标。

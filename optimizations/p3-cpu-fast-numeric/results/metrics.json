@@ -41,10 +41,15 @@
     "p2_cycles_percent": 9.492,
     "p1_cycles_percent": -3.773
   },
+  "interactive": {
+    "cpu_cycles": 9663201,
+    "latency_ms_at_100mhz": 96.63201,
+    "frozen_regression": "12/12 token-exact"
+  },
   "validation": {
     "frozen_sessions": "24/24 token-exact host replay",
     "host_c_preflight": "12/12 token/hidden/logits bit-exact",
-    "rtl_numeric_unit": "Q5 20009/20009, Q22 20011/20011 bit-exact",
+    "interactive_chat": "12/12 frozen CPU questions token-exact",
     "tokens_unchanged": true
   }
 }

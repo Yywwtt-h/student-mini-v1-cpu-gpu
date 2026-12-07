@@ -1,0 +1,181 @@
+[xgmii_ethernet] loaded (0x5bd5f25bf060)
+[jtagremote] loaded (0x5bd5f25bf060)
+[clocker] loaded
+[gmii_ethernet] loaded (0x5bd5f25bf060)
+[spdeeprom] loaded (addr = 0x0)
+[serial2console] loaded (0x5bd5f25bf060)
+[serial2tcp] loaded (0x5bd5f25bf060)
+[ethernet] loaded (0x5bd5f25bf060)
+[clocker] sys_clk: freq_hz=1000000, phase_deg=0
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2024 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (66ff4750)
+
+ LiteX git sha1: --------
+
+--=============== [1mSoC[0m ==================--
+[1mCPU[0m:		VexRiscv_Full @ 1MHz
+[1mBUS[0m:		wishbone 32-bit @ 4GiB
+[1mCSR[0m:		32-bit data
+[1mROM[0m:		128.0KiB
+[1mSRAM[0m:		8.0KiB
+[1mL2[0m:		8.0KiB
+[1mSDRAM[0m:		256.0MiB 128-bit @ 1MT/s (CL-2 CWL-2)
+[1mMAIN-RAM[0m:	256.0MiB
+
+--========== [1mInitialization[0m ============--
+
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Switching SDRAM to hardware control.
+
+STUDENT_CHAT_READY
+student-mini> 你好呀
+STUDENT_CHAT_BEGIN prompt_tokens=6
+STUDENT_CHAT_STATUS status=0 count=4 cycles=0:3877636 instructions=0:2569056 ibus_bytes=0:434560 dbus_bytes=0:682998 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=23
+STUDENT_CHAT_TOKEN step=1 token=52
+STUDENT_CHAT_TOKEN step=2 token=109
+STUDENT_CHAT_TOKEN step=3 token=4
+STUDENT_CHAT_TEXT 你好！
+STUDENT_CHAT_DONE count=4 p1=1 p2=3 p3=18
+student-mini> 早上好
+STUDENT_CHAT_BEGIN prompt_tokens=6
+STUDENT_CHAT_STATUS status=0 count=4 cycles=0:3869586 instructions=0:2561227 ibus_bytes=0:432928 dbus_bytes=0:686090 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=23
+STUDENT_CHAT_TOKEN step=1 token=52
+STUDENT_CHAT_TOKEN step=2 token=109
+STUDENT_CHAT_TOKEN step=3 token=4
+STUDENT_CHAT_TEXT 你好！
+STUDENT_CHAT_DONE count=4 p1=1 p2=3 p3=18
+student-mini> 嗨
+STUDENT_CHAT_BEGIN prompt_tokens=4
+STUDENT_CHAT_STATUS status=0 count=4 cycles=0:3147509 instructions=0:2088557 ibus_bytes=0:339008 dbus_bytes=0:553072 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=23
+STUDENT_CHAT_TOKEN step=1 token=52
+STUDENT_CHAT_TOKEN step=2 token=109
+STUDENT_CHAT_TOKEN step=3 token=4
+STUDENT_CHAT_TEXT 你好！
+STUDENT_CHAT_DONE count=4 p1=1 p2=3 p3=14
+student-mini> 你叫什么
+STUDENT_CHAT_BEGIN prompt_tokens=7
+STUDENT_CHAT_STATUS status=0 count=7 cycles=0:6239995 instructions=0:4161069 ibus_bytes=0:674528 dbus_bytes=0:1087560 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=67
+STUDENT_CHAT_TOKEN step=1 token=73
+STUDENT_CHAT_TOKEN step=2 token=58
+STUDENT_CHAT_TOKEN step=3 token=30
+STUDENT_CHAT_TOKEN step=4 token=68
+STUDENT_CHAT_TOKEN step=5 token=8
+STUDENT_CHAT_TOKEN step=6 token=4
+STUDENT_CHAT_TEXT 我是小助手。
+STUDENT_CHAT_DONE count=7 p1=1 p2=6 p3=26
+student-mini> 你是谁呀
+STUDENT_CHAT_BEGIN prompt_tokens=7
+STUDENT_CHAT_STATUS status=0 count=7 cycles=0:6226085 instructions=0:4159049 ibus_bytes=0:671264 dbus_bytes=0:1073236 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=67
+STUDENT_CHAT_TOKEN step=1 token=73
+STUDENT_CHAT_TOKEN step=2 token=58
+STUDENT_CHAT_TOKEN step=3 token=30
+STUDENT_CHAT_TOKEN step=4 token=68
+STUDENT_CHAT_TOKEN step=5 token=8
+STUDENT_CHAT_TOKEN step=6 token=4
+STUDENT_CHAT_TEXT 我是小助手。
+STUDENT_CHAT_DONE count=7 p1=1 p2=6 p3=26
+student-mini> 介绍自己
+STUDENT_CHAT_BEGIN prompt_tokens=7
+STUDENT_CHAT_STATUS status=0 count=7 cycles=0:6231769 instructions=0:4161620 ibus_bytes=0:674464 dbus_bytes=0:1076872 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=67
+STUDENT_CHAT_TOKEN step=1 token=73
+STUDENT_CHAT_TOKEN step=2 token=58
+STUDENT_CHAT_TOKEN step=3 token=30
+STUDENT_CHAT_TOKEN step=4 token=68
+STUDENT_CHAT_TOKEN step=5 token=8
+STUDENT_CHAT_TOKEN step=6 token=4
+STUDENT_CHAT_TEXT 我是小助手。
+STUDENT_CHAT_DONE count=7 p1=1 p2=6 p3=26
+student-mini> 今天天气怎么样？
+STUDENT_CHAT_BEGIN prompt_tokens=11
+STUDENT_CHAT_STATUS status=0 count=11 cycles=0:11113300 instructions=0:7446909 ibus_bytes=0:1181408 dbus_bytes=0:1948508 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=67
+STUDENT_CHAT_TOKEN step=1 token=69
+STUDENT_CHAT_TOKEN step=2 token=84
+STUDENT_CHAT_TOKEN step=3 token=97
+STUDENT_CHAT_TOKEN step=4 token=90
+STUDENT_CHAT_TOKEN step=5 token=56
+STUDENT_CHAT_TOKEN step=6 token=71
+STUDENT_CHAT_TOKEN step=7 token=51
+STUDENT_CHAT_TOKEN step=8 token=82
+STUDENT_CHAT_TOKEN step=9 token=8
+STUDENT_CHAT_TOKEN step=10 token=4
+STUDENT_CHAT_TEXT 我无法获知实时天气。
+STUDENT_CHAT_DONE count=11 p1=1 p2=10 p3=42
+student-mini> 今天会下雨吗？
+STUDENT_CHAT_BEGIN prompt_tokens=10
+STUDENT_CHAT_STATUS status=0 count=11 cycles=0:10617022 instructions=0:7104477 ibus_bytes=0:1119392 dbus_bytes=0:1866378 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=67
+STUDENT_CHAT_TOKEN step=1 token=69
+STUDENT_CHAT_TOKEN step=2 token=84
+STUDENT_CHAT_TOKEN step=3 token=97
+STUDENT_CHAT_TOKEN step=4 token=90
+STUDENT_CHAT_TOKEN step=5 token=56
+STUDENT_CHAT_TOKEN step=6 token=71
+STUDENT_CHAT_TOKEN step=7 token=51
+STUDENT_CHAT_TOKEN step=8 token=82
+STUDENT_CHAT_TOKEN step=9 token=8
+STUDENT_CHAT_TOKEN step=10 token=4
+STUDENT_CHAT_TEXT 我无法获知实时天气。
+STUDENT_CHAT_DONE count=11 p1=1 p2=10 p3=40
+student-mini> 现在冷不冷？
+STUDENT_CHAT_BEGIN prompt_tokens=9
+STUDENT_CHAT_STATUS status=0 count=11 cycles=0:10124154 instructions=0:6781122 ibus_bytes=0:1064448 dbus_bytes=0:1769834 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=67
+STUDENT_CHAT_TOKEN step=1 token=69
+STUDENT_CHAT_TOKEN step=2 token=84
+STUDENT_CHAT_TOKEN step=3 token=97
+STUDENT_CHAT_TOKEN step=4 token=90
+STUDENT_CHAT_TOKEN step=5 token=56
+STUDENT_CHAT_TOKEN step=6 token=71
+STUDENT_CHAT_TOKEN step=7 token=51
+STUDENT_CHAT_TOKEN step=8 token=82
+STUDENT_CHAT_TOKEN step=9 token=8
+STUDENT_CHAT_TOKEN step=10 token=4
+STUDENT_CHAT_TEXT 我无法获知实时天气。
+STUDENT_CHAT_DONE count=11 p1=1 p2=10 p3=38
+student-mini> 一加一等于几？
+STUDENT_CHAT_BEGIN prompt_tokens=10
+STUDENT_CHAT_STATUS status=0 count=5 cycles=0:6022313 instructions=0:3992935 ibus_bytes=0:684064 dbus_bytes=0:1065490 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=92
+STUDENT_CHAT_TOKEN step=1 token=16
+STUDENT_CHAT_TOKEN step=2 token=15
+STUDENT_CHAT_TOKEN step=3 token=8
+STUDENT_CHAT_TOKEN step=4 token=4
+STUDENT_CHAT_TEXT 等于二。
+STUDENT_CHAT_DONE count=5 p1=1 p2=4 p3=28
+student-mini> 1+1是多少？
+STUDENT_CHAT_BEGIN prompt_tokens=10
+STUDENT_CHAT_STATUS status=0 count=5 cycles=0:6012188 instructions=0:3991742 ibus_bytes=0:686656 dbus_bytes=0:1051334 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=92
+STUDENT_CHAT_TOKEN step=1 token=16
+STUDENT_CHAT_TOKEN step=2 token=15
+STUDENT_CHAT_TOKEN step=3 token=8
+STUDENT_CHAT_TOKEN step=4 token=4
+STUDENT_CHAT_TEXT 等于二。
+STUDENT_CHAT_DONE count=5 p1=1 p2=4 p3=28
+student-mini> 一加一？
+STUDENT_CHAT_BEGIN prompt_tokens=7
+STUDENT_CHAT_STATUS status=0 count=5 cycles=0:4871903 instructions=0:3234267 ibus_bytes=0:539232 dbus_bytes=0:858528 dma_bytes=0:0
+STUDENT_CHAT_TOKEN step=0 token=92
+STUDENT_CHAT_TOKEN step=1 token=16
+STUDENT_CHAT_TOKEN step=2 token=15
+STUDENT_CHAT_TOKEN step=3 token=8
+STUDENT_CHAT_TOKEN step=4 token=4
+STUDENT_CHAT_TEXT 等于二。
+STUDENT_CHAT_DONE count=5 p1=1 p2=4 p3=22

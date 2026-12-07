@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: Apache-2.0
+// Interactive native Nano chat session for the VexRiscv RTL target.
 #include <stdint.h>
 #include <stdio.h>
+#include <string.h>
 #include <generated/mem.h>
 #include <generated/csr.h>
 #include "init.h"
@@ -52,6 +54,115 @@ static int expert(void *user,unsigned id,const int8_t *x,float s,const mini_nati
  X(ATTN_OUT,ATTENTION_OUT) X(ROUTER,ROUTER) X(GATE,GATE) X(UP,UP) X(DOWN,DOWN) \
  X(SHARED_GATE,SHARED_GATE) X(SHARED_UP,SHARED_UP) X(SHARED_DOWN,SHARED_DOWN)
 
+static const uint32_t *tokenizer_offsets(const uint8_t *image) {
+    return (const uint32_t *)(image+COURSE_NANO_SEGMENT_TOKENIZER_OFFSETS_U32_OFFSET);
+}
+static const uint8_t *tokenizer_bytes(const uint8_t *image) {
+    return image+COURSE_NANO_SEGMENT_TOKENIZER_BYTES_OFFSET;
+}
+/* The model tokenizer is a character vocabulary.  Match one complete UTF-8
+ * codepoint against the frozen token bytes; unknown codepoints become UNK. */
+static uint32_t token_for_utf8(const uint8_t *image,const uint8_t *p,unsigned n) {
+    const uint32_t *offsets=tokenizer_offsets(image);
+    const uint8_t *bytes=tokenizer_bytes(image);
+    for(unsigned token=6;token<256;++token) {
+        unsigned begin=offsets[token], end=offsets[token+1];
+        if(end-begin==n && memcmp(bytes+begin,p,n)==0) return token;
+    }
+    return (uint32_t)COURSE_NANO_TOKEN_UNK;
+}
+static unsigned utf8_length(const uint8_t *p,unsigned remaining) {
+    if(!remaining) return 0;
+    if(p[0]<0x80u) return 1;
+    if((p[0]&0xe0u)==0xc0u && remaining>=2) return 2;
+    if((p[0]&0xf0u)==0xe0u && remaining>=3) return 3;
+    if((p[0]&0xf8u)==0xf0u && remaining>=4) return 4;
+    return 1;
+}
+static int build_prompt(const uint8_t *image,const uint8_t *text,unsigned length,
+    uint32_t *prompt,unsigned *count) {
+    unsigned n=0;
+    prompt[n++]=(uint32_t)COURSE_NANO_TOKEN_BOS;
+    prompt[n++]=(uint32_t)COURSE_NANO_TOKEN_USER;
+    for(unsigned i=0;i<length;) {
+        unsigned width=utf8_length(text+i,length-i);
+        if(!width || n>=20u) return -1;
+        prompt[n++]=token_for_utf8(image,text+i,width);
+        i+=width;
+    }
+    prompt[n++]=(uint32_t)COURSE_NANO_TOKEN_ASSISTANT;
+    *count=n;
+    return 0;
+}
+static void print_token_text(const uint8_t *image,uint32_t token) {
+    const uint32_t *offsets=tokenizer_offsets(image);
+    const uint8_t *bytes=tokenizer_bytes(image);
+    unsigned begin=offsets[token], end=offsets[token+1];
+    for(unsigned i=begin;i<end;++i) putchar(bytes[i]);
+}
+static unsigned read_line(char *buffer,unsigned capacity) {
+    unsigned length=0;
+    for(;;) {
+        int value=getchar();
+        if(value<0) continue;
+        if(value=='\r' || value=='\n') { putchar('\n'); break; }
+        if(value==8 || value==127) {
+            if(length) { --length; printf("\b \b"); }
+            continue;
+        }
+        if(length+1u>=capacity) {
+            printf("\nSTUDENT_CHAT_ERROR line_too_long\n");
+            while((value=getchar())>=0 && value!='\r' && value!='\n') { }
+            length=0;
+            break;
+        }
+        buffer[length++]=(char)value;
+        putchar(value);
+    }
+    buffer[length]=0;
+    return length;
+}
+static void chat_once(const uint8_t *image,const mini_native_model *model,
+    mini_native_result *result,const mini_native_backend *backend,
+    const uint8_t *question,unsigned length) {
+    uint32_t prompt[32];
+    unsigned count=0;
+    if(build_prompt(image,question,length,prompt,&count)) {
+        printf("STUDENT_CHAT_ERROR prompt_too_long\n");
+        return;
+    }
+    timings timer={0};
+    mini_native_backend local=*backend;
+    local.user=&timer;
+    printf("STUDENT_CHAT_BEGIN prompt_tokens=%u\n",count);
+    cpu_traffic_reset_write(1);cpu_traffic_reset_write(0);
+    uint64_t inst=counter(1);
+    timer.start=counter(0);
+    int status=mini_native_generate(model,prompt,count,&local,result);
+    uint64_t cycles=counter(0)-timer.start,instructions=counter(1)-inst;
+    cpu_traffic_capture_write(1);cpu_traffic_capture_write(0);
+    uint64_t ibus=cpu_traffic_ibus_bytes_read(),dbus=cpu_traffic_dbus_bytes_read(),dma=cpu_traffic_dma_bytes_read();
+    printf("STUDENT_CHAT_STATUS status=%d count=%u cycles=",status,result->count);print64(cycles);
+    printf(" instructions=");print64(instructions);
+    printf(" ibus_bytes=");print64(ibus);printf(" dbus_bytes=");print64(dbus);printf(" dma_bytes=");print64(dma);printf("\n");
+    if(status || result->count>12) {
+        printf("STUDENT_CHAT_DONE count=0\n");
+        return;
+    }
+    for(unsigned step=0;step<result->count;++step) {
+        printf("STUDENT_CHAT_TOKEN step=%u token=%lu\n",step,(unsigned long)result->tokens[step]);
+    }
+    printf("STUDENT_CHAT_TEXT ");
+    for(unsigned step=0;step<result->count;++step) {
+        uint32_t token=result->tokens[step];
+        if(token==COURSE_NANO_TOKEN_EOS) break;
+        print_token_text(image,token);
+    }
+    printf("\n");
+    printf("STUDENT_CHAT_DONE count=%u p1=%u p2=%u p3=%u\n",result->count,
+        result->p1_calls,result->p2_calls,result->p3_calls);
+}
+
 static void student_mini_native_session(void) {
     uint8_t *image=(uint8_t *)MAIN_RAM_BASE;
     mini_native_model model;
@@ -60,30 +171,16 @@ static void student_mini_native_session(void) {
     TENSOR_MAP(LOAD)
 #undef LOAD
     mini_native_result *result=(mini_native_result *)(image+COURSE_NANO_SEGMENT_OPERATOR_SCRATCH_OFFSET);
-    timings timer={0};
-    mini_native_backend backend={&timer,attention,expert,step_done};
-    printf("STUDENT_NATIVE_CPU_BEGIN prompt_tokens=%u max_tokens=12\n",COURSE_NANO_PROMPT_TOKENS);
-    cpu_traffic_reset_write(1);cpu_traffic_reset_write(0);
-    uint64_t inst=counter(1);timer.start=counter(0);
-    int status=mini_native_generate(&model,(const uint32_t *)(image+COURSE_NANO_SEGMENT_PROMPT_TOKENS_U32_OFFSET),COURSE_NANO_PROMPT_TOKENS,&backend,result);
-    uint64_t cycles=counter(0)-timer.start,instructions=counter(1)-inst;
-    cpu_traffic_capture_write(1);cpu_traffic_capture_write(0);
-    uint64_t ibus=cpu_traffic_ibus_bytes_read(),dbus=cpu_traffic_dbus_bytes_read(),dma=cpu_traffic_dma_bytes_read();
-    printf("STUDENT_NATIVE_CPU status=%d count=%u cycles=",status,result->count);print64(cycles);
-    printf(" instructions=");print64(instructions);
-    printf(" ibus_bytes=");print64(ibus);printf(" dbus_bytes=");print64(dbus);printf(" dma_bytes=");print64(dma);printf("\n");
-    if(status || result->count>12) return;
-    uint32_t *generated=(uint32_t *)(image+COURSE_NANO_SEGMENT_GENERATED_TOKENS_U32_OFFSET);
-    for(unsigned step=0;step<result->count;++step) {
-        generated[step]=result->tokens[step];
-        printf("STUDENT_NATIVE_TOKEN step=%u token=%lu elapsed_cycles=",step,(unsigned long)generated[step]);print64(timer.step[step]);
-        printf(" hidden=");
-        for(unsigned j=0;j<16;++j) printf("%s%04x",j?",":"",result->final_hidden[step][j]);
-        printf(" logits=");
-        for(unsigned j=0;j<256;++j) printf("%s%04x",j?",":"",result->logits[step][j]);
-        printf("\n");
+    mini_native_backend backend={0,attention,expert,step_done};
+    char line[160];
+    printf("STUDENT_CHAT_READY\n");
+    for(;;) {
+        printf("student-mini> ");
+        unsigned length=read_line(line,sizeof(line));
+        if(!length) continue;
+        if(!strcmp(line,"quit") || !strcmp(line,"exit")) break;
+        chat_once(image,&model,result,&backend,(const uint8_t *)line,length);
     }
-    for(unsigned op=0;op<3;++op) { printf("STUDENT_NATIVE_OPERATOR op=%u cycles=",op+1);print64(timer.op_cycles[op]);printf("\n"); }
-    printf("STUDENT_NATIVE_CPU_COMPLETE count=%u p1=%u p2=%u p3=%u\n",result->count,result->p1_calls,result->p2_calls,result->p3_calls);
+    printf("STUDENT_NATIVE_CPU_COMPLETE count=0 p1=0 p2=0 p3=0\n");
 }
 define_init_func(student_mini_native_session);
