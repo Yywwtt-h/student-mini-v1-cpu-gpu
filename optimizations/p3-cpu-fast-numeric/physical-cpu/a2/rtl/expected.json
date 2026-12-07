@@ -1,0 +1,6 @@
+{
+  "question": "根号5=？",
+  "tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+  "count": 11,
+  "note": "Frozen CPU session answer used by the interactive chat regression (12/12 token-exact)."
+}

@@ -1,0 +1,34 @@
+# A2 CPU memory library: 32-bit, byte-masked, 1 write + 1 read synchronous RAM.
+# Real hard macro: OpenRAM sky130_sram_2kbyte_1rw1r_32x512_8 (32 x 512, 8-bit writes).
+# No wrtrans: same-address read/write in the same bank is INDETERMINATE.
+ram block $__STUDENT_CPU_SRAM32X1024_ {
+    abits 10;
+    width 32;
+    byte 8;
+    cost 600;
+    init none;
+    style "block";
+    port sw "W" {
+        clock posedge "C";
+    }
+    port sr "R" {
+        clock posedge "C";
+        rden;
+    }
+}
+
+ram block $__STUDENT_CPU_SRAM32X2048_ {
+    abits 11;
+    width 32;
+    byte 8;
+    cost 700;
+    init none;
+    style "block";
+    port sw "W" {
+        clock posedge "C";
+    }
+    port sr "R" {
+        clock posedge "C";
+        rden;
+    }
+}
