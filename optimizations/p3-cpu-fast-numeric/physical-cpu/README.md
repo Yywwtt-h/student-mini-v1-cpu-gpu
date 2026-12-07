@@ -44,8 +44,9 @@ firmware in this testbench**.  This is a real blocker, not a passing result.
 Likely causes to resolve:
 
 1. The delivered physical top's fixed ROM is a baseline/replay firmware, not
-   the native Nano chat firmware; the model image is in SDRAM, but the CPU may
-   execute a different ROM program.
+   the native Nano chat firmware.  This is now directly observable: physical
+   ROM bank 0 word 0 is `0x0b00006c`, while the interactive chat BIOS
+   `sim_rom.init` word 0 is `0x0b00006f`.  They are different builds.
 2. The physical top may boot from SDRAM with a program image rather than the
    model image; our SDRAM init currently contains the native model image at
    offset 0.
@@ -53,6 +54,8 @@ Likely causes to resolve:
    both reset polarities were tried, with no output.
 4. The physical top may expect a serial-boot application (a standalone binary
    loaded into SDRAM) instead of a self-contained BIOS ROM.
+5. `sim_trace` remained constant high, so the gate-level testbench currently
+   has no evidence of CPU execution progress.
 
 ## Consequence for A1
 

@@ -9,6 +9,7 @@ Result:
   serial bytes captured: 1 (non-printing start artifact)
   BOOT banner: none
   STUDENT_NATIVE_* / STUDENT_CHAT_* markers: none
+  sim_trace: constant 1 (no CPU progress indication)
   reset-high and reset-low polarity both tried
   one-million-cycle and ten-million-cycle runs both silent
 

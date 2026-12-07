@@ -40,6 +40,7 @@ int main(int argc, char **argv) {
     uint8_t current = 0;
     std::string transcript;
     uint64_t emitted = 1;
+    int last_trace = -1;
     for (uint64_t cycle = 0; cycle < cycles; ++cycle) {
         if (!have_byte && input_index < input.size()) {
             current = input[input_index++];
@@ -62,6 +63,11 @@ int main(int argc, char **argv) {
         }
         top->sys_clk = 0;
         top->eval();
+        if ((int)top->sim_trace != last_trace) {
+            last_trace = (int)top->sim_trace;
+            std::fprintf(stderr, "[trace] cycle=%llu value=%d\n",
+                         (unsigned long long)cycle, last_trace);
+        }
         if (!stop_on.empty() && transcript.find(stop_on) != std::string::npos) {
             std::fprintf(stderr, "\nSTOP_ON after %llu cycles\n", (unsigned long long)cycle);
             break;
