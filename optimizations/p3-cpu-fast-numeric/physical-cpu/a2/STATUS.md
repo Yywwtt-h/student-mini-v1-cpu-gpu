@@ -68,6 +68,15 @@ i.e. the OpenRAM 2-port array expects two more wordline pins than the sky130
 tech object provides.  Fixing this requires porting the 2-port replica/end-cap
 pin construction to the current OpenRAM API; it is not a configuration issue.
 
+After the pin-connection fix and `bitcell_2port.end_caps=False`, OpenRAM now
+builds the complete 32x1024 netlist, places it and routes it
+(1069.73 x 670.115 um, routing 151 s).  The run then stops in the magic DRC
+step because the installed `sky130_fd_bd_sram` source has no
+`sky130_fd_bd_sram__openram_sp_cell_opt1_noblcon.mag` view (the available PDK
+only ships `opt1`/`opt1a` dummy/replica variants, not `noblcon`).  No
+LEF/LIB/GDS was exported, so this macro cannot replace the 32x512 wrapper yet.
+
+
 
 ## What is not claimed
 
