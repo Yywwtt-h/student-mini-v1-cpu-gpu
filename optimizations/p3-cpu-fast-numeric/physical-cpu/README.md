@@ -1,6 +1,15 @@
 # CPU physical / gate-level status
 
-## Scope
+## A2 independent implementation
+
+The new A2 flat physical implementation lives in [`a2/`](a2/README.md).  It
+rebuilds the boundary from the interactive `chat-work` RTL, maps the CPU
+memories onto the published OpenRAM 32x512 macro through banked wrappers,
+embeds the 12,865-word interactive firmware as 13 synthesised ROM banks, and
+drives ORFS `sky130hd` at 100 MHz.  Current state and blockers are recorded in
+[`a2/STATUS.md`](a2/STATUS.md).
+
+## A1 (baseline physical top)
 
 A1: the CPU netlist is unchanged.  The optimization is the firmware/C P3 fast
 numeric path plus the interactive chat runtime.  Physical implementation is the
