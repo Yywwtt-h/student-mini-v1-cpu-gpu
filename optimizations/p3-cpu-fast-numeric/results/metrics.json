@@ -1,0 +1,50 @@
+{
+  "id": "p3-cpu-fast-numeric",
+  "platform": "cpu",
+  "backend": "vexriscv-rtl",
+  "operator": "p3",
+  "date": "2026-12-07",
+  "question": "根号5=？",
+  "prompt_tokens": [1, 2, 5, 5, 5, 5, 111, 3],
+  "generated_tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+  "generated_text": "我无法获知实时天气。",
+  "image_size_bytes": 1066432,
+  "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+  "baseline": {
+    "cpu_cycles": 11860794,
+    "instructions": 6810188,
+    "ibus_bytes": 3691136,
+    "dbus_bytes": 1783852,
+    "p1_cycles": 261995,
+    "p2_cycles": 992141,
+    "p3_cycles": 1792035,
+    "p3_calls": 36
+  },
+  "optimized": {
+    "cpu_cycles": 9698379,
+    "instructions": 6472185,
+    "ibus_bytes": 1118752,
+    "dbus_bytes": 1642764,
+    "p1_cycles": 271881,
+    "p2_cycles": 897966,
+    "p3_cycles": 972892,
+    "p3_calls": 36
+  },
+  "delta": {
+    "cpu_cycles_saved": 2162415,
+    "cpu_cycles_percent": 18.232,
+    "p3_cycles_saved": 819143,
+    "p3_cycles_percent": 45.710,
+    "instructions_percent": 4.963,
+    "ibus_bytes_percent": 69.691,
+    "dbus_bytes_percent": 7.909,
+    "p2_cycles_percent": 9.492,
+    "p1_cycles_percent": -3.773
+  },
+  "validation": {
+    "frozen_sessions": "24/24 token-exact host replay",
+    "host_c_preflight": "12/12 token/hidden/logits bit-exact",
+    "rtl_numeric_unit": "Q5 20009/20009, Q22 20011/20011 bit-exact",
+    "tokens_unchanged": true
+  }
+}

@@ -1,0 +1,17 @@
+STUDENT_NATIVE_CPU_BEGIN prompt_tokens=8 max_tokens=12
+STUDENT_NATIVE_CPU status=0 count=11 cycles=0:11860794 instructions=0:6810188 ibus_bytes=0:3691136 dbus_bytes=0:1783852 dma_bytes=0:0
+STUDENT_NATIVE_OPERATOR op=1 cycles=0:261995
+STUDENT_NATIVE_OPERATOR op=2 cycles=0:992141
+STUDENT_NATIVE_OPERATOR op=3 cycles=0:1792035
+STUDENT_NATIVE_CPU_COMPLETE count=11 p1=1 p2=10 p3=36
+STUDENT_NATIVE_TOKEN step=0 token=67 elapsed_cycles=0:3368158
+STUDENT_NATIVE_TOKEN step=1 token=69 elapsed_cycles=0:4112540
+STUDENT_NATIVE_TOKEN step=2 token=84 elapsed_cycles=0:4878858
+STUDENT_NATIVE_TOKEN step=3 token=97 elapsed_cycles=0:5670095
+STUDENT_NATIVE_TOKEN step=4 token=90 elapsed_cycles=0:6480687
+STUDENT_NATIVE_TOKEN step=5 token=56 elapsed_cycles=0:7318675
+STUDENT_NATIVE_TOKEN step=6 token=71 elapsed_cycles=0:8179921
+STUDENT_NATIVE_TOKEN step=7 token=51 elapsed_cycles=0:9063896
+STUDENT_NATIVE_TOKEN step=8 token=82 elapsed_cycles=0:9974422
+STUDENT_NATIVE_TOKEN step=9 token=8 elapsed_cycles=0:10904953
+STUDENT_NATIVE_TOKEN step=10 token=4 elapsed_cycles=0:11860545

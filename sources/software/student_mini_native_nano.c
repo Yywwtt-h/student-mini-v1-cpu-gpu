@@ -3,6 +3,7 @@
 // Compile without fast-math or FP contraction: binary32 boundaries are the ABI.
 #include "include/student_mini_native_nano.h"
 #include "include/operator_scalar.h"
+#include "include/numeric_luts.h"
 #include <string.h>
 
 static float bf(uint16_t x) {
@@ -116,6 +117,97 @@ int mini_native_scalar_attention(void *user, unsigned prefill, unsigned rows,
     return 0;
 }
 
+/* P3 fast numeric cut: predecode fixed-point scales once per expert call.
+ *
+ * The baseline helpers accept a float scale for every element and perform
+ * 64-bit software division for every Q5.11 and Q10.22 conversion.  On RV32IM
+ * that dominates the scalar P3 row.  The deployment scales are constant for a
+ * whole expert, so decode exponent/significand once.  The Q5.11 right shift is
+ * a power of two and the Q10.22 quotient is first checked against its
+ * saturation cap, after which a 32-bit RV32M divide is sufficient.  Both paths
+ * are exact: they are algebraically identical to the B0 helpers, including
+ * RNE ties-to-even and signed saturation.
+ */
+typedef struct { uint32_t significand; int shift; } mini_q5_scale;
+typedef struct { uint32_t significand; int shift; } mini_q22_scale;
+
+static int mini_scale_decode(float scale, uint32_t *significand, int *exponent) {
+    union { float f; uint32_t u; } bits = {.f=scale};
+    uint32_t e=(bits.u >> 23) & 0xffu;
+    if((bits.u >> 31) || !e || e == 0xffu ||
+       scale < 0x1p-16f || scale > 0x1p16f) return -1;
+    *significand=0x800000u | (bits.u & 0x7fffffu);
+    *exponent=(int)e;
+    return 0;
+}
+static int mini_q5_scale_init(float scale, mini_q5_scale *out) {
+    int exponent;
+    if(mini_scale_decode(scale,&out->significand,&exponent)) return -1;
+    out->shift=exponent-139;
+    return 0;
+}
+static int mini_q22_scale_init(float scale, mini_q22_scale *out) {
+    int exponent;
+    if(mini_scale_decode(scale,&out->significand,&exponent)) return -1;
+    out->shift=128-exponent;
+    return 0;
+}
+static int16_t mini_q5_round(int32_t value, const mini_q5_scale *scale) {
+    if(!value) return 0;
+    uint32_t magnitude=value<0 ? (uint32_t)(-(int64_t)value) : (uint32_t)value;
+    uint64_t product=(uint64_t)magnitude*scale->significand;
+    uint64_t rounded;
+    if(scale->shift>=0) {
+        rounded=product << scale->shift;
+    } else {
+        unsigned right=(unsigned)(-scale->shift);
+        rounded=product >> right;
+        uint64_t remainder=product & ((UINT64_C(1) << right) - 1u);
+        uint64_t half=UINT64_C(1) << (right - 1u);
+        if(remainder > half || (remainder == half && (rounded & 1u))) ++rounded;
+    }
+    if(value<0) return rounded>=32768u ? INT16_MIN : (int16_t)-(int32_t)rounded;
+    return rounded>=32767u ? INT16_MAX : (int16_t)rounded;
+}
+static int8_t mini_q22_round(int64_t value, const mini_q22_scale *scale) {
+    if(!value) return 0;
+    int negative=value<0;
+    uint64_t magnitude=negative ? (uint64_t)(-value) : (uint64_t)value;
+    uint64_t numerator;
+    if(scale->shift>=0) {
+        if(magnitude > (UINT64_MAX >> scale->shift))
+            return negative ? INT8_MIN : INT8_MAX;
+        numerator=magnitude << scale->shift;
+    } else {
+        numerator=magnitude >> (-scale->shift);
+    }
+    uint64_t cap=(uint64_t)scale->significand*(negative ? 128u : 127u);
+    if(numerator >= cap) return negative ? INT8_MIN : INT8_MAX;
+    /* numerator < 128*significand < 2^31, so RV32M divu is exact here. */
+    uint32_t n=(uint32_t)numerator, d=scale->significand;
+    uint32_t quotient=n/d, remainder=n-quotient*d;
+    if((uint32_t)(remainder*2u) > d ||
+       ((uint32_t)(remainder*2u) == d && (quotient & 1u))) ++quotient;
+    if(negative) return quotient>=128u ? INT8_MIN : (int8_t)-(int32_t)quotient;
+    return quotient>127u ? INT8_MAX : (int8_t)quotient;
+}
+static inline int16_t mini_silu_q11(int32_t value) {
+    uint32_t magnitude=value<0 ? (uint32_t)(-value) : (uint32_t)value;
+    uint32_t quotient=magnitude >> 5;
+    uint32_t remainder=magnitude & 31u;
+    if(remainder > 16u || (remainder == 16u && (quotient & 1u))) ++quotient;
+    int32_t index=value<0 ? -(int32_t)quotient : (int32_t)quotient;
+    if(index > 1024) index=1024;
+    if(index < -1024) index=-1024;
+    return course_silu_q11_q6_lut[index + 1024];
+}
+static inline uint16_t mini_bf16_rne(float value) {
+    union { float f; uint32_t u; } bits = {.f=value};
+    uint32_t upper=bits.u >> 16, lower=bits.u & 0xffffu;
+    if(lower > 0x8000u || (lower == 0x8000u && (upper & 1u))) ++upper;
+    return (uint16_t)upper;
+}
+
 int mini_native_scalar_expert(void *user, unsigned expert, const int8_t *x,
     float input_scale, const mini_native_model *m, uint16_t *out) {
     (void)user;
@@ -124,21 +216,27 @@ int mini_native_scalar_expert(void *user, unsigned expert, const int8_t *x,
     unsigned up=expert==2 ? MINI_SHARED_UP : MINI_UP;
     unsigned down=expert==2 ? MINI_SHARED_DOWN : MINI_DOWN;
     unsigned offset=expert==2 ? 0 : expert*256;
+    mini_q5_scale gate_scale, up_scale;
+    mini_q22_scale requant_scale;
+    if(mini_q5_scale_init(input_scale*m->scale[gate],&gate_scale) ||
+       mini_q5_scale_init(input_scale*m->scale[up],&up_scale) ||
+       mini_q22_scale_init(0x1p-6f,&requant_scale)) return -2;
+    float output_scale=0x1p-6f*m->scale[down];
     int8_t intermediate[16];
     for(unsigned j=0;j<16;++j) {
-        int32_t ga=0, ua=0; int16_t g,u;
+        int32_t ga=0, ua=0;
         for(unsigned k=0;k<16;++k) {
             ga+=(int32_t)x[k]*m->weight[gate][offset+k*16+j];
             ua+=(int32_t)x[k]*m->weight[up][offset+k*16+j];
         }
-        if(course_int32_scale_to_q5_11(ga,input_scale*m->scale[gate],&g) ||
-           course_int32_scale_to_q5_11(ua,input_scale*m->scale[up],&u) ||
-           course_q22_requantize_int8((int64_t)course_silu_q11(g)*u,0x1p-6f,&intermediate[j])) return -2;
+        int16_t g=mini_q5_round(ga,&gate_scale);
+        int16_t u=mini_q5_round(ua,&up_scale);
+        intermediate[j]=mini_q22_round((int64_t)mini_silu_q11(g)*u,&requant_scale);
     }
     for(unsigned j=0;j<16;++j) {
         int32_t acc=0;
         for(unsigned k=0;k<16;++k) acc+=(int32_t)intermediate[k]*m->weight[down][offset+k*16+j];
-        out[j]=course_bf16_rne_bits((float)acc*(0x1p-6f*m->scale[down]));
+        out[j]=mini_bf16_rne((float)acc*output_scale);
     }
     return 0;
 }
