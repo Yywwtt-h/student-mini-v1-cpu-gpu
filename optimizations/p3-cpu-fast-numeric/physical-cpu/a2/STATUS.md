@@ -111,3 +111,46 @@ The OpenRAM 32x1024 GDS/LEF/LIB/V and its generation scripts/patches are kept
 under `/home/ywt/mini/a2/openram/run` for reference; they are not signoff
 inputs.
 
+## 2026-12-09: pdngen root cause, 2 KiB SRAM macros, ROM hard banks
+
+The 128x256 macro is **not usable with this OpenROAD build**.  Every
+`pdngen` run on a floorplan containing it allocates without bound and is
+killed at 12-14 GB in 30 s, at `Inserting grid: grid`, before any macro grid;
+the same flow completes on the identical floorplan without that macro.  The
+cause is the macro LEF: its `vdd`/`gnd` pins are ~2000 tiny met3 abutment
+rectangles, and pdngen's per-pin via-array construction never terminates.
+All 128x256 experiment variants are therefore abandoned.
+
+Two changes fix the power grid and the routing problem:
+
+1. **SRAM macros.**  A2 uses the ORFS `sky130_sram_2kbyte_1rw1r_32x512_8`
+   (683.1 x 416.54 um, 512 x 32 bit, clean `vccd1`/`vssd1` pins on
+   met3/met4).  The 32x1024 memory is two macros with an `addr[9]` bank
+   select; the 32x2048 memory is four macros with a registered two-bit select
+   (`rtl/student_mini_cpu_sram_32x1024.sv`, `..._32x2048.sv`).  Yosys maps the
+   CPU to 15 physical macros.
+2. **ROM banks are hard macros again.**  The 13 routed 1024-word banks
+   (`.../student_mini_cpu_rom_bank_NN/qNN/`) are instantiated as BLOCKs in the
+   top netlist.  This keeps the dense ROM logic local to a 500x500 block, so
+   global routing no longer sees the flat ROM plane.  Their met5 power stripes
+   need explicit met4 straps inside the macro grid (`config/pdn.tcl`):
+   without them pdngen reports `PDN-0232`/`PDN-0233`.
+
+With 15 SRAM macros + 13 ROM macros (28 BLOCKs) on 5600 x 4800 um, PDN
+completes in 13 s at 0.9 GB RSS, and floorplan, global placement, detailed
+placement and CTS all pass.
+
+Global routing state:
+
+| Variant | PLACE_DENSITY | Die | GRT total overflow | Usage | Result |
+| --- | --- | --- | --- | --- | --- |
+| flat ROM, 15 macro | 0.30 | 5200x4200 | 43,197 | 10.5% | fail |
+| ROM hard banks | 0.30 | 5200x4200 | 43,197 | 10.5% | fail |
+| ROM hard banks | 0.15 | 5200x4200 | 15,478 | 11.4% | fail |
+| ROM hard banks | 0.08 | 5600x4800 | pending | — | pending |
+
+Lowering the placement density by ~2x cut global-route overflow by ~3x, so
+the remaining congestion is local to the macro pin fields rather than a
+capacity problem (total utilisation is 10-11%).  The final iteration widens
+every macro channel to ~300 um and places at density 0.08.
+

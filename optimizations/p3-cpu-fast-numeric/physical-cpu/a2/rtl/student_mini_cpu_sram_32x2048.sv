@@ -1,5 +1,6 @@
 // A2 physical memory: 32-bit x 2048 words, 4 byte-lane write enables,
-// 1 write + 1 read port, two 128x256 macro adapters with a bank select.
+// 1 write + 1 read port, built from four ORFS sky130 32x512 (2 KiB) 1RW1R
+// macros with a registered two-bit bank select.
 module student_mini_cpu_sram_32x2048 (
     input wire clk,
     input wire [10:0] write_address, read_address,
@@ -8,27 +9,42 @@ module student_mini_cpu_sram_32x2048 (
     input wire read_enable,
     output wire [31:0] read_data
 );
-  wire [31:0] d0, d1;
-  reg bank_r;
-  always @(posedge clk) bank_r <= read_address[10];
+  wire write = |write_enable;
+  wire [1:0] sel_w = write_address[10:9];
+  reg  [1:0] sel_r;
+  wire [31:0] q0, q1, q2, q3;
 
-  student_mini_cpu_sram_32x1024 storage_bank0 (
-    .clk(clk),
-    .write_address(write_address[9:0]),
-    .read_address(read_address[9:0]),
-    .write_data(write_data),
-    .write_enable(write_enable & {4{~write_address[10]}}),
-    .read_enable(read_enable),
-    .read_data(d0)
+  always @(posedge clk) sel_r <= read_address[10:9];
+
+  sky130_sram_2kbyte_1rw1r_32x512_8 bank0 (
+    .clk0(clk), .csb0(~(write & (sel_w == 2'd0))), .web0(~write), .wmask0(write_enable),
+    .addr0(write_address[8:0]), .din0(write_data), .dout0(),
+    .clk1(clk), .csb1(~(read_enable & (sel_r == 2'd0))), .addr1(read_address[8:0]), .dout1(q0)
   );
-  student_mini_cpu_sram_32x1024 storage_bank1 (
-    .clk(clk),
-    .write_address(write_address[9:0]),
-    .read_address(read_address[9:0]),
-    .write_data(write_data),
-    .write_enable(write_enable & {4{write_address[10]}}),
-    .read_enable(read_enable),
-    .read_data(d1)
+  sky130_sram_2kbyte_1rw1r_32x512_8 bank1 (
+    .clk0(clk), .csb0(~(write & (sel_w == 2'd1))), .web0(~write), .wmask0(write_enable),
+    .addr0(write_address[8:0]), .din0(write_data), .dout0(),
+    .clk1(clk), .csb1(~(read_enable & (sel_r == 2'd1))), .addr1(read_address[8:0]), .dout1(q1)
   );
-  assign read_data = bank_r ? d1 : d0;
+  sky130_sram_2kbyte_1rw1r_32x512_8 bank2 (
+    .clk0(clk), .csb0(~(write & (sel_w == 2'd2))), .web0(~write), .wmask0(write_enable),
+    .addr0(write_address[8:0]), .din0(write_data), .dout0(),
+    .clk1(clk), .csb1(~(read_enable & (sel_r == 2'd2))), .addr1(read_address[8:0]), .dout1(q2)
+  );
+  sky130_sram_2kbyte_1rw1r_32x512_8 bank3 (
+    .clk0(clk), .csb0(~(write & (sel_w == 2'd3))), .web0(~write), .wmask0(write_enable),
+    .addr0(write_address[8:0]), .din0(write_data), .dout0(),
+    .clk1(clk), .csb1(~(read_enable & (sel_r == 2'd3))), .addr1(read_address[8:0]), .dout1(q3)
+  );
+
+  reg [31:0] rd;
+  always @* begin
+    case (sel_r)
+      2'd0: rd = q0;
+      2'd1: rd = q1;
+      2'd2: rd = q2;
+      default: rd = q3;
+    endcase
+  end
+  assign read_data = rd;
 endmodule

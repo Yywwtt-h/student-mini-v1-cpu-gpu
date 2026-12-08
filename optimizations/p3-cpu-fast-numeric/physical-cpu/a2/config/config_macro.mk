@@ -1,38 +1,72 @@
 export PLATFORM = sky130hd
 export DESIGN_NAME = cpu_student_mini_physical_top_asic
-export VERILOG_FILES = /a2/top/sky130_sram_1rw1r_128x256_8.v \
-  /a2/top/student_mini_cpu_sram_32x1024.sv \
-  /a2/top/student_mini_cpu_sram_32x2048.sv \
+export VERILOG_FILES = /a2/top/sky130_sram_2kbyte_1rw1r_32x512_8.v \
+  /a2/top/student_mini_cpu_sram_32x1024_2k.sv \
+  /a2/top/student_mini_cpu_sram_32x2048_2k.sv \
   /a2/top/rom_block.v \
-  /a2/top/student_mini_cpu_rom_bank_00.v \
-  /a2/top/student_mini_cpu_rom_bank_01.v \
-  /a2/top/student_mini_cpu_rom_bank_02.v \
-  /a2/top/student_mini_cpu_rom_bank_03.v \
-  /a2/top/student_mini_cpu_rom_bank_04.v \
-  /a2/top/student_mini_cpu_rom_bank_05.v \
-  /a2/top/student_mini_cpu_rom_bank_06.v \
-  /a2/top/student_mini_cpu_rom_bank_07.v \
-  /a2/top/student_mini_cpu_rom_bank_08.v \
-  /a2/top/student_mini_cpu_rom_bank_09.v \
-  /a2/top/student_mini_cpu_rom_bank_10.v \
-  /a2/top/student_mini_cpu_rom_bank_11.v \
-  /a2/top/student_mini_cpu_rom_bank_12.v \
+  /a2/top/rom_bank_bb.v \
   /a2/top/mapped_rom.v
-export SYNTH_BLACKBOXES = sky130_sram_1rw1r_128x256_8
-export ADDITIONAL_LEFS = /a2/macros/sky130_sram_1rw1r_128x256_8/sky130_sram_1rw1r_128x256_8.lef
-export ADDITIONAL_LIBS = /a2/macros/sky130_sram_1rw1r_128x256_8/sky130_sram_1rw1r_128x256_8_TT_1p8V_25C.lib
-export ADDITIONAL_GDS = /a2/macros/sky130_sram_1rw1r_128x256_8/sky130_sram_1rw1r_128x256_8.gds
+export SYNTH_BLACKBOXES = sky130_sram_2kbyte_1rw1r_32x512_8 \
+  student_mini_cpu_rom_bank_00 student_mini_cpu_rom_bank_01 \
+  student_mini_cpu_rom_bank_02 student_mini_cpu_rom_bank_03 \
+  student_mini_cpu_rom_bank_04 student_mini_cpu_rom_bank_05 \
+  student_mini_cpu_rom_bank_06 student_mini_cpu_rom_bank_07 \
+  student_mini_cpu_rom_bank_08 student_mini_cpu_rom_bank_09 \
+  student_mini_cpu_rom_bank_10 student_mini_cpu_rom_bank_11 \
+  student_mini_cpu_rom_bank_12
+export ADDITIONAL_LEFS = /a2/top/sky130_sram_2kbyte_1rw1r_32x512_8.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_00/q00/student_mini_cpu_rom_bank_00.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_01/q01/student_mini_cpu_rom_bank_01.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_02/q02/student_mini_cpu_rom_bank_02.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_03/q03/student_mini_cpu_rom_bank_03.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_04/q04/student_mini_cpu_rom_bank_04.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_05/q05/student_mini_cpu_rom_bank_05.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_06/q06/student_mini_cpu_rom_bank_06.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_07/q07/student_mini_cpu_rom_bank_07.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_08/q08/student_mini_cpu_rom_bank_08.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_09/q09/student_mini_cpu_rom_bank_09.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_10/q10/student_mini_cpu_rom_bank_10.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_11/q11/student_mini_cpu_rom_bank_11.lef \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_12/q12/student_mini_cpu_rom_bank_12.lef
+export ADDITIONAL_LIBS = /a2/top/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_00/q00/student_mini_cpu_rom_bank_00_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_01/q01/student_mini_cpu_rom_bank_01_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_02/q02/student_mini_cpu_rom_bank_02_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_03/q03/student_mini_cpu_rom_bank_03_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_04/q04/student_mini_cpu_rom_bank_04_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_05/q05/student_mini_cpu_rom_bank_05_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_06/q06/student_mini_cpu_rom_bank_06_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_07/q07/student_mini_cpu_rom_bank_07_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_08/q08/student_mini_cpu_rom_bank_08_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_09/q09/student_mini_cpu_rom_bank_09_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_10/q10/student_mini_cpu_rom_bank_10_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_11/q11/student_mini_cpu_rom_bank_11_typ.lib \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_12/q12/student_mini_cpu_rom_bank_12_typ.lib
+export ADDITIONAL_GDS = /a2/top/sky130_sram_2kbyte_1rw1r_32x512_8.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_00/q00/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_01/q01/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_02/q02/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_03/q03/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_04/q04/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_05/q05/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_06/q06/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_07/q07/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_08/q08/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_09/q09/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_10/q10/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_11/q11/6_final.gds \
+  /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_12/q12/6_final.gds
 export SDC_FILE = /a2/top/cpu_constraint.sdc
 export DIE_AREA = 0 0 5200 4200
 export CORE_AREA = 20 20 5180 4180
-export PLACE_DENSITY = 0.35
+export PLACE_DENSITY = 0.30
 export SYNTH_MEMORY_MAX_BITS = 500000
 export SYNTH_MOCK_LARGE_MEMORIES = 0
 export NUM_CORES = 8
-export PDN_TCL = /a2/top/pdn_128.tcl
+export PDN_TCL = /a2/top/pdn_rb.tcl
 export MACRO_PLACE_HALO = 20 20
 export GPL_TIMING_DRIVEN = 0
 export GPL_ROUTABILITY_DRIVEN = 0
 export SKIP_CTS_REPAIR_TIMING = 1
 export POST_FINAL_REPORT_TCL = /a2/top/sdf.tcl
-export MACRO_PLACEMENT_TCL = /a2/top/macro-placement-macro.tcl
+export MACRO_PLACEMENT_TCL = /a2/top/macro-placement-512rb.tcl
