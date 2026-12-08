@@ -83,3 +83,31 @@ LEF/LIB/GDS was exported, so this macro cannot replace the 32x512 wrapper yet.
 No routed netlist, SPEF, SDF or STA result is claimed yet; the 11-token Icarus
 SDF transcript is not complete.  The RTL/Verilator 11-token proof and the
 gate-level boot transcript are real and are kept in this tree.
+
+## 2026-12-08 continuation: 128x256 macro path
+
+The generated OpenRAM 32x1024 macro could not be completed with power pins:
+`route_supplies=False` leaves the `vccd1`/`vssd1` LEF ports empty, and
+`route_supplies=True` was still in `connect_vbus` supply routing after 42
+minutes.  The macro was therefore not used for P&R.
+
+The top now uses the ORFS-provided `sky130_sram_1rw1r_128x256_8` macro
+(1141.72 x 632.475 um, 128-bit x 256, 16-bit write mask, real `vdd`/`vss`
+power pins) with a 4:1 word-lane wrapper:
+
+* `student_mini_cpu_sram_32x1024`: one macro, `addr[9:2]`, word lane
+  `addr[1:0]`, byte enables -> 16-bit mask, registered read lane;
+* `student_mini_cpu_sram_32x2048`: two of those adapters with a bank select.
+
+Status with this macro:
+
+* synthesis: 11 macro instances, 59k standard cells;
+* floorplan + explicit macro placement + PDN: PASS (`pdn_128.tcl` binds
+  `^vdd$`/`^vss$` in addition to the platform names);
+* global placement, detailed placement, CTS: PASS;
+* global routing: still running overflow-removal iterations.
+
+The OpenRAM 32x1024 GDS/LEF/LIB/V and its generation scripts/patches are kept
+under `/home/ywt/mini/a2/openram/run` for reference; they are not signoff
+inputs.
+

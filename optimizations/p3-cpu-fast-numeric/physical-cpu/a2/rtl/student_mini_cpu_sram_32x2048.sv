@@ -1,4 +1,5 @@
-// A2 32x2048 adaptation: same semantics as the 32x1024 wrapper.
+// A2 physical memory: 32-bit x 2048 words, 4 byte-lane write enables,
+// 1 write + 1 read port, two 128x256 macro adapters with a bank select.
 module student_mini_cpu_sram_32x2048 (
     input wire clk,
     input wire [10:0] write_address, read_address,
@@ -7,17 +8,27 @@ module student_mini_cpu_sram_32x2048 (
     input wire read_enable,
     output wire [31:0] read_data
 );
-  wire [31:0] macro_data;
-  reg read_live;
-  reg [31:0] held_data;
-  always @(posedge clk) begin
-    read_live <= read_enable;
-    if (read_live) held_data <= macro_data;
-  end
-  assign read_data = read_live ? macro_data : held_data;
-  vortex_sp_32x2048_w4 storage (
-    .clk0(clk), .csb0(~(|write_enable)), .wmask0(write_enable),
-    .addr0(write_address), .din0(write_data),
-    .clk1(clk), .csb1(~read_enable), .addr1(read_address), .dout1(macro_data)
+  wire [31:0] d0, d1;
+  reg bank_r;
+  always @(posedge clk) bank_r <= read_address[10];
+
+  student_mini_cpu_sram_32x1024 storage_bank0 (
+    .clk(clk),
+    .write_address(write_address[9:0]),
+    .read_address(read_address[9:0]),
+    .write_data(write_data),
+    .write_enable(write_enable & {4{~write_address[10]}}),
+    .read_enable(read_enable),
+    .read_data(d0)
   );
+  student_mini_cpu_sram_32x1024 storage_bank1 (
+    .clk(clk),
+    .write_address(write_address[9:0]),
+    .read_address(read_address[9:0]),
+    .write_data(write_data),
+    .write_enable(write_enable & {4{write_address[10]}}),
+    .read_enable(read_enable),
+    .read_data(d1)
+  );
+  assign read_data = bank_r ? d1 : d0;
 endmodule
