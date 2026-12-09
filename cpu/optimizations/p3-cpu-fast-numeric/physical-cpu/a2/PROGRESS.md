@@ -28,8 +28,8 @@ time; the GPU block flows were left untouched.
 | SRAM macro choice | 15 x `sky130_sram_2kbyte_1rw1r_32x512_8`; 32x1024 = 2 depth-selected macros, 32x2048 = 4 (wrappers in `rtl/`) |
 | 128x256 macro | rejected: its ~2000 tiny met3 `vdd`/`gnd` pins make `pdngen` allocate without bound (>14 GB, no progress) |
 | Top floorplan + PDN (15 SRAM + 13 ROM macros) | PASS in 13 s / 0.9 GB after adding met4 straps in the macro PDN grid |
-| Top global/detailed placement + CTS | PASS; CTS (repair skipped) setup WS −3.83 ns, hold WS −2.17 ns |
-| Global routing | not converged; best overflow 5,671 at 9.9% utilisation (density 0.12 + 2 detail-placement pads) |
+| Top global/detailed placement + CTS | PASS; the 2026-12-10 placement/repair recipe gives **post-CTS setup WNS +0.0012 ns, hold WNS +0.0067 ns (clean)** |
+| Global routing | not re-attempted with the 2026-12-10 placement; earlier best was 5,671 overflow at 9.9% utilisation |
 | Detailed route / SPEF / SDF / post-route STA | not reached |
 | Icarus SDF 11-token run | not done (throughput ~30–50 cycles/s ⇒ 50–90 h) |
 

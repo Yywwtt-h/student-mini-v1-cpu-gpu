@@ -33,3 +33,17 @@
 2. 先解决 GRT，再跑 route/finish/abstract 和 OpenSTA；结果写回 `optimizations/.../a2/results/` 或 `cpu/work/`。
 3. 门级启动单独推进：确认 ROM 内容/SDRAM 启动/串口路径；在拿到完整 11-token 转录前不要声明门级 PASS。
 4. 启动长任务用 `cpu/scripts/start-a2.sh`；与 GPU 并行时保持合计内存 ≤ 约 11 GiB，并避免 `wsl --shutdown`。
+
+## Update 2026-12-10 (host A2 rerun)
+
+- All 13 ROM bank macros were rebuilt on the host ORFS flow; the top
+  synth -> floorplan -> place -> CTS completed and **post-CTS timing is now
+  clean**: setup WNS +0.0012 ns, hold WNS +0.0067 ns (independent OpenSTA,
+  `optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/host-sta-post-cts.log`).
+- Changes that closed it: clock pin on the top edge at x~2800
+  (`config/pins_sysclk_center.tcl`), the `data_mem_quad` macros in the top
+  SRAM row, ROM rows moved up to y=1000/1610, CTS repair enabled, and a
+  best-snapshot `repair_timing` loop in
+  `scripts/host/cpu_close_timing.sh`.
+- Global routing / detailed route / SPEF / SDF / post-route STA are still
+  pending; GRT has not been re-attempted with this placement.

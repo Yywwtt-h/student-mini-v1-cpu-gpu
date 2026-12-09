@@ -128,22 +128,62 @@ EOF
 
 ws_of() { grep -E "$1=" "$2" 2>/dev/null | tail -1 | cut -d= -f2; }
 
+# Post-CTS repair with best-snapshot tracking: repair_timing's moves are
+# non-monotonic, so keep the best database seen (including the untouched CTS
+# database) instead of the last one.
 if [ -f "$TD/4_cts.odb" ]; then
-  for it in 1 2 3 4 5 6; do
-    write_sta_tcl "$TD/4_cts.odb" "$TD/4_cts.sdc" /tmp/sta_cts_it.tcl
-    "$OPENROAD_EXE" -no_init -exit /tmp/sta_cts_it.tcl > "$ROOT/sta_cts_it$it.log" 2>&1
-    setup_ws=$(ws_of WORST_SETUP "$ROOT/sta_cts_it$it.log")
-    hold_ws=$(ws_of WORST_HOLD "$ROOT/sta_cts_it$it.log")
-    echo "iter $it setup_ws=$setup_ws hold_ws=$hold_ws"
-    if [ -n "$setup_ws" ] && [ -n "$hold_ws" ] && \
-       awk "BEGIN{exit !($setup_ws >= 0 && $hold_ws >= 0)}"; then
-      echo "post-CTS setup and hold clean at iteration $it"
-      break
+  cp "$TD/4_cts.odb" "$ROOT/4cts_seed.odb"
+  write_sta_tcl "$ROOT/4cts_seed.odb" "$TD/4_cts.sdc" /tmp/sta_seed.tcl
+  "$OPENROAD_EXE" -no_init -exit /tmp/sta_seed.tcl > "$ROOT/sta_seed.log" 2>&1
+  best_s=$(ws_of WORST_SETUP "$ROOT/sta_seed.log")
+  best_h=$(ws_of WORST_HOLD "$ROOT/sta_seed.log")
+  echo "seed setup=$best_s hold=$best_h"
+  best_db="$ROOT/4cts_seed.odb"
+  clean=0
+  if [ -n "$best_s" ] && [ -n "$best_h" ] && \
+     awk "BEGIN{exit !($best_s >= 0 && $best_h >= 0)}"; then
+    clean=1; echo "post-CTS already clean"
+  fi
+  prev="$ROOT/4cts_seed.odb"
+  it=0
+  while [ "$clean" -eq 0 ] && [ "$it" -lt 10 ]; do
+    it=$((it+1))
+    out="$ROOT/4cts_it$it.odb"
+    cat > /tmp/repair_cts_it.tcl <<EOF
+set lib_std $FLOW/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_liberty \$lib_std
+read_liberty $ROOT/top/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib
+foreach b {00 01 02 03 04 05 06 07 08 09 10 11 12} {
+  read_liberty $ROOT/work/results/sky130hd/student_mini_cpu_rom_bank_\$b/q\$b/student_mini_cpu_rom_bank_\${b}_typ.lib
+}
+read_db $prev
+read_sdc $TD/4_cts.sdc
+source $FLOW/platforms/sky130hd/setRC.tcl
+set_propagated_clock [all_clocks]
+estimate_parasitics -placement
+repair_design -verbose
+repair_timing -setup -hold -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+if {[catch {worst_slack -max} a]} { set a NA }
+if {[catch {worst_slack -min} b]} { set b NA }
+puts "WORST_SETUP=\$a"
+puts "WORST_HOLD=\$b"
+write_db $out
+EOF
+    "$OPENROAD_EXE" -no_init -exit /tmp/repair_cts_it.tcl > "$ROOT/repair_cts_it$it.log" 2>&1
+    s=$(ws_of WORST_SETUP "$ROOT/repair_cts_it$it.log")
+    h=$(ws_of WORST_HOLD "$ROOT/repair_cts_it$it.log")
+    echo "repair iter $it setup=$s hold=$h"
+    if [ -f "$out" ]; then
+      prev="$out"
+      if [ -n "$s" ] && awk "BEGIN{exit !($s > $best_s)}"; then best_s=$s; best_db=$out; fi
+      if [ -n "$s" ] && [ -n "$h" ] && \
+         awk "BEGIN{exit !($s >= 0 && $h >= 0)}"; then
+        clean=1; echo "post-CTS clean at iter $it"
+      fi
     fi
-    write_repair_tcl /tmp/repair_cts.tcl
-    "$OPENROAD_EXE" -no_init -exit /tmp/repair_cts.tcl > "$ROOT/repair_cts_it$it.log" 2>&1
-    echo "iter $it repair rc=$? repair_setup=$(ws_of WORST_SETUP "$ROOT/repair_cts_it$it.log") repair_hold=$(ws_of WORST_HOLD "$ROOT/repair_cts_it$it.log")"
   done
+  cp "$best_db" "$TD/4_cts.odb"
+  echo "restored $best_db (setup=$best_s)"
 fi
 
 echo "--- top grt $(date +%H:%M) ---"

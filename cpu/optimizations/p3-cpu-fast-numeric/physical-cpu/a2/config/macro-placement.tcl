@@ -1,6 +1,6 @@
 # A2 flat top: 15 x 2 KiB SRAM macros + 13 x ROM bank hard macros.
-# Wide (300 um) routing channels below every macro row so the dense pin
-# fields can escape without met1/met2 hotspots.
+# Wide channels below each macro row; data_mem_quad3 is moved to the top row
+# under the top-edge DFI pin field because its read data feeds dfi_p0_wrdata.
 set block [ord::get_db_block]
 set sram {}
 set rom {}
@@ -12,6 +12,14 @@ foreach inst [$block getInsts] {
 if {[llength $sram] != 15} { error "expected 15 SRAM macros, found [llength $sram]" }
 if {[llength $rom] != 13} { error "expected 13 ROM macros, found [llength $rom]" }
 set sram [lsort $sram]
+# swap data_mem_quad3 with the IBus-tags macro so it lands at row 0, col 2
+set i_tags [lsearch -glob $sram {*IBusCachedPlugin_cache.ways_0_tags*}]
+set i_q3 [lsearch -glob $sram {*data_mem_quad3*}]
+if {$i_tags >= 0 && $i_q3 >= 0 && $i_tags != $i_q3} {
+  set t [lindex $sram $i_tags]
+  lset sram $i_tags [lindex $sram $i_q3]
+  lset sram $i_q3 $t
+}
 set ys_s {3960.0 3244.0 2528.0}
 set i 0
 foreach name $sram {
@@ -21,7 +29,7 @@ foreach name $sram {
   incr i
 }
 set rom [lsort $rom]
-set ys_r {200.0 1010.0}
+set ys_r {1000.0 1610.0}
 set i 0
 foreach name $rom {
   set row [expr {$i / 7}]

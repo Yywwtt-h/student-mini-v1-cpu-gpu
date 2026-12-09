@@ -1,0 +1,23 @@
+A2 CPU host timing closure — 2026-12-10
+
+Post-CTS STA (OpenSTA on 4_cts.odb):
+  setup WNS = +0.001196 ns
+  hold WNS  = +0.006666 ns
+  violated paths in the 6-path report = 0
+
+Recipe:
+  * clock input sys_clk constrained to the top die edge at x~2800
+    (config/pins_sysclk_center.tcl, PRE_IO_PLACEMENT_TCL)
+  * data_mem_quad macros placed in the top SRAM row under the DFI pin field
+  * ROM rows moved up to y=1000/1610 (config/macro-placement.tcl)
+  * CTS repair enabled (SKIP_CTS_REPAIR_TIMING=0, margins 0, TNS 100%)
+  * best-snapshot repair_timing loop, up to 10 iterations, keeps the best
+    database including the untouched CTS one (scripts/host/cpu_close_timing.sh)
+
+Evidence:
+  results/host-sta-post-cts.log
+  results/flow-json/host_4_1_cts_closed.json
+  results/host-repair-closed.log
+
+Pending:
+  global routing with this placement, detailed route, SPEF/SDF, post-route STA.
