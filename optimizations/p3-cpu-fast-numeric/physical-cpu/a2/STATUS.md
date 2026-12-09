@@ -164,7 +164,10 @@ So the state is:
 * ROM: 13 hard bank macros routed and gate-swept; firmware bytes identical to
   `sim_rom.init`;
 * top: synthesized (15 SRAM macros + 13 ROM macros), floorplanned, PDN PASS,
-  global placement PASS, detailed placement PASS, CTS PASS;
+  global placement PASS, detailed placement PASS, CTS PASS.  CTS (with
+  `SKIP_CTS_REPAIR_TIMING=1`) reports setup WS -3.83 ns / hold WS -2.17 ns and
+  4.3% standard-cell utilisation; post-route repair is not reached because
+  global routing does not converge;
 * global routing: not converged (last failure 10,418 overflow at 12.3%
   utilisation); no detailed route, SPEF, SDF or STA yet;
 * Icarus SDF: only the earlier synthesized-netlist boot transcript
