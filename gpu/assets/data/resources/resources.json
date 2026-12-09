@@ -1,0 +1,434 @@
+[
+  {
+    "record": "gpu-platform-rtl-build-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 842579968,
+    "elapsed_seconds": 355.9628757850005,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_platform_rtl.py build --boundary build/student-mini/gpu-timing-boundary/13ab94a264ee072d8176ff1f10159f64d1ac7be5af3081c64dec6113cb8a4545/boundary --functional build/student-mini/gpu-fault/c6f5e417caf1bfd81395e21cc7597a2c515a64f81a793054a305385215f511ab"
+  },
+  {
+    "record": "gpu-platform-rtl-shard0-of4-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 178315264,
+    "elapsed_seconds": 3405.790402299004,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_platform_rtl.py run --work /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-platform-rtl/357b6e6c6fe0b010c9b458e1e6d2087712cbb063ad41658051eee2bf8615b49b --shard 0 --shards 4"
+  },
+  {
+    "record": "gpu-platform-rtl-shard1-of4-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 193851392,
+    "elapsed_seconds": 3405.7911744489975,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_platform_rtl.py run --work /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-platform-rtl/357b6e6c6fe0b010c9b458e1e6d2087712cbb063ad41658051eee2bf8615b49b --shard 1 --shards 4"
+  },
+  {
+    "record": "gpu-platform-rtl-shard2-of4-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 176590848,
+    "elapsed_seconds": 3473.093715029994,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_platform_rtl.py run --work /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-platform-rtl/357b6e6c6fe0b010c9b458e1e6d2087712cbb063ad41658051eee2bf8615b49b --shard 2 --shards 4"
+  },
+  {
+    "record": "gpu-platform-rtl-shard3-of4-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 184700928,
+    "elapsed_seconds": 3473.1437766550007,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_platform_rtl.py run --work /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-platform-rtl/357b6e6c6fe0b010c9b458e1e6d2087712cbb063ad41658051eee2bf8615b49b --shard 3 --shards 4"
+  },
+  {
+    "record": "gpu-platform-rtl-assemble-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 175964160,
+    "elapsed_seconds": 26.866952773001685,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_platform_rtl.py assemble --work /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-platform-rtl/357b6e6c6fe0b010c9b458e1e6d2087712cbb063ad41658051eee2bf8615b49b --vectors grading/evidence/student-mini-v1/golden/ae10e98c1a2167d4281eb8bc6f60d218e8"
+  },
+  {
+    "record": "gpu-protocol-rtl-build-20261009-r11.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 827428864,
+    "elapsed_seconds": 352.0858757069982,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_protocol_rtl.py --vectors grading/evidence/student-mini-v1/golden/ae10e98c1a2167d4281eb8bc6f60d218e8e57d83e5d52f0e48df5bc50d8d6fc1/vectors.jsonl build --boundary build/student-mini/gpu-timing-boundary/13ab94a264ee072d8176ff1f10159f64d1ac7be5af3081c64dec6113cb8a45"
+  },
+  {
+    "record": "gpu-protocol-r11-shard0-of3-20261009.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 261967872,
+    "elapsed_seconds": 457.79481891699834,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_protocol_rtl.py --vectors grading/evidence/student-mini-v1/golden/ae10e98c1a2167d4281eb8bc6f60d218e8e57d83e5d52f0e48df5bc50d8d6fc1/vectors.jsonl run --work /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-protocol-rtl/4427a4c19558b5fdde997b1e0"
+  },
+  {
+    "record": "gpu-protocol-r11-shard1-of3-20261009.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 263454720,
+    "elapsed_seconds": 504.4650166089996,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_protocol_rtl.py --vectors grading/evidence/student-mini-v1/golden/ae10e98c1a2167d4281eb8bc6f60d218e8e57d83e5d52f0e48df5bc50d8d6fc1/vectors.jsonl run --work /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-protocol-rtl/4427a4c19558b5fdde997b1e0"
+  },
+  {
+    "record": "gpu-protocol-r11-shard2-of3-20261009.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 256937984,
+    "elapsed_seconds": 498.9640728400009,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_protocol_rtl.py --vectors grading/evidence/student-mini-v1/golden/ae10e98c1a2167d4281eb8bc6f60d218e8e57d83e5d52f0e48df5bc50d8d6fc1/vectors.jsonl run --work /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-protocol-rtl/4427a4c19558b5fdde997b1e0"
+  },
+  {
+    "record": "gpu-protocol-assemble-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 37101568,
+    "elapsed_seconds": 1.6519761130039115,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/assemble_student_mini_gpu_protocol.py --work build/student-mini/gpu-protocol-rtl/4427a4c19558b5fdde997b1e0fd8bc1dc836f6c0f856d1f770d59fb51ef22ebb --baseline /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/gpu-platform-rtl/357b6e6c6fe0b010c9b458e1e6d2087712cbb063ad416"
+  },
+  {
+    "record": "gpu-activity-rtl-build-20261009-r2.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 808800256,
+    "elapsed_seconds": 738.5989802549993,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_activity_trace.py build --boundary build/student-mini/gpu-timing-boundary/13ab94a264ee072d8176ff1f10159f64d1ac7be5af3081c64dec6113cb8a4545/boundary --functional build/student-mini/gpu-fault/c6f5e417caf1bfd81395e21cc7597a2c515a64f81a793054a305385215f511ab"
+  },
+  {
+    "record": "gpu-activity-traces-20261009.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 192610304,
+    "elapsed_seconds": 153.33549751300234,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_activity_trace.py run --work build/student-mini/gpu-activity-rtl/919d1e7bbceda4974c7c1283120bbf97b2b4f13e196873c5d364335e87ba9863 --ordinals 0 1 2 3 4 5 6 7 8 9 330 331 332 333 334 335 336 337 338 339 660 661 662 663 664 665 666 667 668 669"
+  },
+  {
+    "record": "gpu-block-q0_LL-physical-clean-20261014d.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 8589934592,
+    "elapsed_seconds": 27900.763089111,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 67890,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_platform_physical.py --platform gpu-block --abstract --fresh-drt --post-route-eco --eco-passes 4 --config build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533ed743c31a6bf71ebc7626050e5fd727b/q0_LL/config.mk --parent build/student-mini/gpu-partition/4c30e"
+  },
+  {
+    "record": "gpu-block-q1_LR-physical-clean-20261014d.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 8589934592,
+    "elapsed_seconds": 10619.130835767999,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 33912,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_platform_physical.py --platform gpu-block --abstract --fresh-drt --post-route-eco --eco-passes 4 --config build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533ed743c31a6bf71ebc7626050e5fd727b/q1_LR/config.mk --parent build/student-mini/gpu-partition/4c30e"
+  },
+  {
+    "record": "gpu-block-q2_UL-physical-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 8589934592,
+    "elapsed_seconds": 11593.028635119997,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 15835,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_platform_physical.py --platform gpu-block --abstract --fresh-drt --post-route-eco --eco-passes 4 --config build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533ed743c31a6bf71ebc7626050e5fd727b/q2_UL/config.mk --parent build/student-mini/gpu-partition/4c30e"
+  },
+  {
+    "record": "gpu-block-q3_UR-physical-clean-20261014.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 8589934592,
+    "elapsed_seconds": 7518.811173666003,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 25405,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_platform_physical.py --platform gpu-block --abstract --fresh-drt --post-route-eco --eco-passes 4 --config build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533ed743c31a6bf71ebc7626050e5fd727b/q3_UR/config.mk --parent build/student-mini/gpu-partition/4c30e"
+  },
+  {
+    "record": "gpu-block-context-clean-20261014-i2.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 3240660992,
+    "elapsed_seconds": 132.37344821199804,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/derive_student_mini_gpu_block_context.py --top /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/platform-physical/a674da82bde3113d835a2f1479aa7b85b15c749bceba70a16b163057c2d7a1ed/completion.json --blocks /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini"
+  },
+  {
+    "record": "gpu-block-q1_LR-ctx-eco-clean-20261014-i2.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 8589934592,
+    "elapsed_seconds": 2109.596572689996,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 6905,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_platform_physical_ctx.py --platform gpu-block --abstract --fresh-drt --config build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533ed743c31a6bf71ebc7626050e5fd727b/q1_LR/config.mk --parent build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533e"
+  },
+  {
+    "record": "gpu-block-q2_UL-ctx-eco-clean-20261014-i2.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 8518582272,
+    "elapsed_seconds": 2407.5857701729983,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_platform_physical_ctx.py --platform gpu-block --abstract --fresh-drt --config build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533ed743c31a6bf71ebc7626050e5fd727b/q2_UL/config.mk --parent build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533e"
+  },
+  {
+    "record": "gpu-top-config-clean-20261014-i3.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 125349888,
+    "elapsed_seconds": 2.2479477130036685,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/prepare_student_mini_gpu_top.py --blocks build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533ed743c31a6bf71ebc7626050e5fd727b --block-runs /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/platform-physical/1161c4163d2556ad3b4ab04dd1226c277e11aef190adcb05f"
+  },
+  {
+    "record": "gpu-top-physical-clean-20261014-i3.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 4351049728,
+    "elapsed_seconds": 369.69175137399725,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_platform_physical.py --platform gpu --config build/student-mini/gpu-top-config/clean-20261014-i3/config.mk --parent build/student-mini/gpu-partition/4c30e4a61f2980527f94fc9f1a599533ed743c31a6bf71ebc7626050e5fd727b/completion.json --expected-macros 4 --timeout 64000"
+  },
+  {
+    "record": "gpu-fullchip-sta-clean-20261014-i3.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 3208916992,
+    "elapsed_seconds": 131.77048939299857,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_fullchip_sta.py --top /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/platform-physical/b7ec62286c94677474a495782359ff5af3ea7f129b927c507ad3db93a0cc7a51/completion.json --blocks /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/pla"
+  },
+  {
+    "record": "gpu-gate-power-clean-20261014-i3.json",
+    "status": "PASS",
+    "cpu_limit": 2,
+    "memory_limit_bytes": 8589934592,
+    "memory_peak_bytes": 3029778432,
+    "elapsed_seconds": 5903.4222042699985,
+    "exit_code": 0,
+    "memory_events": {
+      "low": 0,
+      "high": 0,
+      "max": 0,
+      "oom": 0,
+      "oom_kill": 0,
+      "oom_group_kill": 0
+    },
+    "command": "python3 scripts/run_student_mini_gpu_gate_power.py --top /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/platform-physical/b7ec62286c94677474a495782359ff5af3ea7f129b927c507ad3db93a0cc7a51 --blocks /mnt/c/Users/admin/Downloads/open-soc-ai-labs/build/student-mini/platform-physical/116"
+  }
+]

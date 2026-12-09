@@ -1,0 +1,9 @@
+import re
+
+# Vortex MPM report lines (sw/runtime/common/perf.cpp):
+#   PERF: core0: dcache: reqs=..., miss_r=..., ...
+#   PERF: memory: reqs=N (r=N, w=N), lat=..., ...
+#   PERF: instrs=N, cycles=N, IPC=...
+PERF = re.compile(r'^PERF: instrs=(\d+), cycles=(\d+), IPC=[0-9.]+$')
+DCACHE = re.compile(r'^PERF: core(\d+): dcache: reqs=(\d+),.*$')
+MEMORY = re.compile(r'^PERF: memory: reqs=(\d+) \(r=(\d+), w=(\d+)\),.*$')

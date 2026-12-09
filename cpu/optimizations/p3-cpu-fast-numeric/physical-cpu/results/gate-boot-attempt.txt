@@ -1,0 +1,20 @@
+Gate-level boot attempt (zero-delay, Verilator 5.032)
+=====================================================
+
+Command:
+  cd /home/ywt/cpu-resignoff/mini/gate-work
+  ./obj_phys/phys_tb --cycles 10000000
+
+Result:
+  serial bytes captured: 1 (non-printing start artifact)
+  BOOT banner: none
+  STUDENT_NATIVE_* / STUDENT_CHAT_* markers: none
+  sim_trace: constant 1 (no CPU progress indication)
+  reset-high and reset-low polarity both tried
+  one-million-cycle and ten-million-cycle runs both silent
+
+Interpretation:
+  The delivered physical CPU top elaborates and simulates at gate level with
+  SKY130 cell models, 25 ROM banks, the cache macro model and a Migen SDRAM
+  model.  It does not produce the interactive firmware console in this
+  testbench.  Gate-level full 11-token Q&A is therefore not yet established.

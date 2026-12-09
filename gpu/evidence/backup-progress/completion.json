@@ -1,0 +1,31 @@
+{
+  "status": "GPU_TIMING_BOUNDARY_DERIVED",
+  "boundary_complete": true,
+  "parent": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-macro-boundary/f684124d3bdf8cb2a70209b402395e1e821bf97cfef0ec462250b8fded0f7c5a",
+  "bindings": {
+    "/home/ywt/gpu-resignoff/sources/scripts/prepare_student_mini_gpu_timing_boundary.py": "81027233125d45482fd7eb7295d2bf8412262ee32cb8ce7f5e7897874362e66a",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-macro-boundary/f684124d3bdf8cb2a70209b402395e1e821bf97cfef0ec462250b8fded0f7c5a/completion.json": "fa598290502a6b27ede72c219b03fd8dd22a07acaede06aa197d015889fa3b3a",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-macro-boundary/f684124d3bdf8cb2a70209b402395e1e821bf97cfef0ec462250b8fded0f7c5a/project-banked.v": "9380c1bc864d215ba55f2dd79ba6ba3bd276a1594f2a295efdbe15271559cc14",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-macro-boundary/f684124d3bdf8cb2a70209b402395e1e821bf97cfef0ec462250b8fded0f7c5a/macros-blackboxes.v": "f35b76cc55f25c8e9727829b64aed6d05059debec3bb912d16b60cb1244898ba",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-macro-boundary/f684124d3bdf8cb2a70209b402395e1e821bf97cfef0ec462250b8fded0f7c5a/macro-placement.tcl": "39e10794e68c29bce0b55bf7c7ae93c663e9cb4d8f16e0ae37d6602bb939d2b6",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/explore/gpu-fault-proof/proof.log": "cf565c65af80ebd50407b7b98d1c009d50ca59bb3306dfed5e2a60e259b6166c",
+    "/home/ywt/gpu-resignoff/sources/integration/student-mini/gpu_fault_physical_top.sv": "26274b6f1acd07f130292440af011d3ee1598fb28d43ae7eb3b6a4434c177c6c",
+    "/home/ywt/gpu-resignoff/sources/integration/student-mini/gpu_status_command_adapter.sv": "9709855410d00767ed0dec79d2ae0d71971a51187ecdb7d400397f22b2b41f04",
+    "/home/ywt/gpu-resignoff/sources/integration/student-mini/gpu_fault_memory_adapter.sv": "5ef56b0c67bc08c9e3629b6bdbd0b0fe443f084a413075e9e0210f36ab402663"
+  },
+  "changes": [
+    "fma-split-partial-products",
+    "perf-pending-delta-registers",
+    "bus-fault-adapters"
+  ],
+  "formal_baseline": false,
+  "physical_evidence_complete": false,
+  "artifacts": {
+    "gpu_status_command_adapter.sv": "9709855410d00767ed0dec79d2ae0d71971a51187ecdb7d400397f22b2b41f04",
+    "gpu_fault_memory_adapter.sv": "5ef56b0c67bc08c9e3629b6bdbd0b0fe443f084a413075e9e0210f36ab402663",
+    "macros-blackboxes.v": "f35b76cc55f25c8e9727829b64aed6d05059debec3bb912d16b60cb1244898ba",
+    "macro-placement.tcl": "39e10794e68c29bce0b55bf7c7ae93c663e9cb4d8f16e0ae37d6602bb939d2b6",
+    "project-banked.v": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "vortex_physical_top.sv": "26274b6f1acd07f130292440af011d3ee1598fb28d43ae7eb3b6a4434c177c6c"
+  }
+}

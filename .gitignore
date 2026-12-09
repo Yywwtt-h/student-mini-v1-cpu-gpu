@@ -2,3 +2,24 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .venv/
+*.swp
+.DS_Store
+
+# Local run output
+cpu/work/
+gpu/work/
+cpu/logs/
+gpu/logs/
+*/work/*
+*/logs/*
+
+# Frozen-evidence mirrors (canonical copies stay verifiable in release/)
+cpu/assets/physical/
+cpu/assets/power/
+gpu/assets/physical/
+gpu/assets/power/
+
+# Local source mirrors of release/sources.  Fork deliberately with
+# `git add -f cpu/sources/...` if a chip needs to version source changes.
+cpu/sources/
+gpu/sources/

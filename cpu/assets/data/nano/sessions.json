@@ -1,0 +1,361 @@
+{
+  "cpu": {
+    "sessions": [
+      {
+        "index": 0,
+        "question": "你好呀",
+        "domain": "greeting",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/edace079a4dbc7bd367b1d9244e8e924d40e2b3c5f30770d8e5df537dfbafd31/session.json",
+        "session_sha256": "bf718284daa7a9a3a775fc004e7a198c62550b8b8346768ee74501e8334bc9e9",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "token_sha256": "f8b585f700fd9a17e7e8953c879d745c6aab60df3ef69c2a3f5cbf36362efbd7",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 1,
+        "question": "早上好",
+        "domain": "greeting",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/5e71934663c7ef3798c06b0db35b085d0100b5c45f1e28e7ad11bb5835fe4d39/session.json",
+        "session_sha256": "9f49c7b546e373550ce818fddd54d63d1bc2e51e0effa4df2c4b70e4c0ce8063",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "token_sha256": "f8b585f700fd9a17e7e8953c879d745c6aab60df3ef69c2a3f5cbf36362efbd7",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 2,
+        "question": "嗨",
+        "domain": "greeting",
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_text": "你好！",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/b4fa9309363a7140106164b16b1d548cab31c9db249bb4243add59e033e0fc7b/session.json",
+        "session_sha256": "c294a9197bdc8a842e847de283ff293ea574718fd15379412d809a527f1b2cf1",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "token_sha256": "f8b585f700fd9a17e7e8953c879d745c6aab60df3ef69c2a3f5cbf36362efbd7",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 3,
+        "question": "你叫什么",
+        "domain": "identity",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/624b6f85bc115913f54fe82479fda3487d11135d19950a3a4d133f2f74a0206f/session.json",
+        "session_sha256": "f1d622277eff61abf234db2ec800e8e994e6f7c8894d51ec089ac1d29c9ecdfc",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "token_sha256": "deb046abde088111505ed9cdd899f02db625cc565f08ecd397a7c1a93afcc7ce",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 4,
+        "question": "你是谁呀",
+        "domain": "identity",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/e94ad258fd53b26870f1601e30655b07ee9c4a0a24907b3ad85b5d0aed19d15a/session.json",
+        "session_sha256": "335987fe5e143bd0cdb208ce988244185ae32917355d1ee35fbdb585d7242d92",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "token_sha256": "deb046abde088111505ed9cdd899f02db625cc565f08ecd397a7c1a93afcc7ce",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 5,
+        "question": "介绍自己",
+        "domain": "identity",
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_text": "我是小助手。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/cbee3e76e0949ec344ac451f6372ab57fa638ec556062e1f3f9e5dffd5087f14/session.json",
+        "session_sha256": "21c446a53923061d5199693124a8942e4383f926b9e4acff730c49bf3c1c61c8",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "token_sha256": "deb046abde088111505ed9cdd899f02db625cc565f08ecd397a7c1a93afcc7ce",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 6,
+        "question": "今天天气怎么样？",
+        "domain": "weather",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/78882db3f762a8bed5a01ce393e0079a3ee47b97cab824d8e163c2989b730dca/session.json",
+        "session_sha256": "7a53dce52764b80fca9df47382a67c07718df591ec75a0c2bc7b1ef47b577976",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "token_sha256": "420033bddbc7de6532338a433a8bd07d50a683ba8c4322245012e254dbe60aac",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 7,
+        "question": "今天会下雨吗？",
+        "domain": "weather",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/cb89e09c72deecbdefcfb8b4758501418bc292638300349bef82a968c6645c9b/session.json",
+        "session_sha256": "a73d67ca56eaca28b6fe2687dc3f4802011c5e4a2924377e574db81994596d2d",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "token_sha256": "420033bddbc7de6532338a433a8bd07d50a683ba8c4322245012e254dbe60aac",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 8,
+        "question": "现在冷不冷？",
+        "domain": "weather",
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_text": "我无法获知实时天气。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/bcaaca85fbbdf1733099e88c787f839c3873f693aa787dd1a9f127d555658527/session.json",
+        "session_sha256": "98001a73c89a31a9012ac27ade5e08812256dfd51759e65ce438813ac22af8b8",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "token_sha256": "420033bddbc7de6532338a433a8bd07d50a683ba8c4322245012e254dbe60aac",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 9,
+        "question": "一加一等于几？",
+        "domain": "arithmetic",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/9acb1d7011058c8d99e1f022880820a9c7fddfd467f4d608310b52e12b0e8d11/session.json",
+        "session_sha256": "f4d53a30db3b4b77f485c24a9a6c912a4b57b63feac94306f6556926be5640b5",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "token_sha256": "102ce9a7f7a75934d867dec8d8a566f515b939ed3f13f7c198597f7a5a3a0195",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 10,
+        "question": "1+1是多少？",
+        "domain": "arithmetic",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/46d591a6f9cb4f9441262b4a9af9e36c4aede8f236b39bac9e8bbd9db19a41f8/session.json",
+        "session_sha256": "8beb3bae4995d21695f9a071f24214d104cef3cab505037cceba98520e057ba0",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "token_sha256": "102ce9a7f7a75934d867dec8d8a566f515b939ed3f13f7c198597f7a5a3a0195",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 11,
+        "question": "一加一？",
+        "domain": "arithmetic",
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_text": "等于二。",
+        "status": "PASS",
+        "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/777226f1a1eb3aed045d9396014ae209c58bfa87580e2cadfd61fc674c74cc5c/session.json",
+        "session_sha256": "fba76dffb4030c25f135fe89841670ff68a8273445ba6d1de4cf6cfc422e6d9b",
+        "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "token_sha256": "102ce9a7f7a75934d867dec8d8a566f515b939ed3f13f7c198597f7a5a3a0195",
+        "backend": "vexriscv-rtl"
+      }
+    ],
+    "deployments": 1
+  }
+}

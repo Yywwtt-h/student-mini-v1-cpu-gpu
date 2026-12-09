@@ -1,57 +1,59 @@
-# student-mini-v1-cpu-gpu：CPU + GPU 课程最小 baseline 工作包
+# student-mini-v1 CPU + GPU 双芯片并行工作区
 
-本包是 `student-mini-v1` 中 **CPU + GPU** 课程（`SPEC.json` 的 route B）的白名单交付：
-CPU（VexRiscv RV32IM）与 GPU（Vortex）× P1/P2/P3 共 **六个 baseline** 的全部输入、golden、实际执行结果、
-逐元素差值、事件、**两份物理实现**证据（CPU 顶层 + 25 个硬化 ROM bank；GPU 层次化实现 = 顶层 + 4 个硬化象限
-block q0_LL/q1_LR/q2_UL/q3_UR，时序以拼装后网表的全芯片 STA 签核，附分区）、逐 seed 功耗、CPU 与 GPU 的
-NanoChat 会话、受限资源运行记录和 SPEC。
+本工作区把原来的单一交付目录拆成 **冻结发布包 + 两个互不干扰的芯片工作区 + 共享工具区**：
 
-**专用加速器不属于本课程。** 加速器 P1/P2/P3 的 baseline、物理实现、功耗和 NanoChat 会话属于另一门
-**CPU + 专用加速器** 课程（route A），在该课程的工作包中交付；本包中加速器既不是“缺失”，也不是“PASS”。
+| 目录 | 角色 | 是否可改 |
+|---|---|---|
+| `release/` | 冻结的 `student-mini-v1-cpu-gpu` 发布包，`MANIFEST.sha256` / `evidence-index.json` 的路径语义保持不变 | **只读**；改动会使发布校验失效 |
+| `cpu/` | CPU（VexRiscv RV32IM）基线证据、P3 优化、A2 独立物理实现的独立工作区 | 是 |
+| `gpu/` | GPU（Vortex 1c2w4t）基线证据、GPU-only 重签核脚本与恢复快照的独立工作区 | 是 |
+| `shared/` | PDK/ORFS/OpenROAD/Yosys/Verilator 等共享工具链脚本，以及双芯片资源协调规则 | 是 |
 
-**发布状态以 `release.json` 为准**（`COMPLETE` 或 `PARTIAL_NOT_RELEASED`，列出每个发布门、
-`course`（包含的平台与实现）以及 `disclosures`（全部 HOLD 与披露事项及其真实原因））。
-一小时目标的计时起点、实际耗时与是否达成写在 `release.json` 的 `one_hour` 中；该目标**未达成**，如实报告。
+## 当前执行状态（2026-12-09 18:30 +08:00）
 
-## 查看
+- **所有 EDA/仿真计算任务已停止**：WSL 内没有 OpenROAD、ORFS、Yosys、Verilator 或 podman 计算进程；内存约 12 GiB 空闲。
+- **发布包完整性**：`release/` 通过 `verify_release.py`，`problems = []`；发布状态仍是 `PARTIAL_NOT_RELEASED`，唯一未通过的门是 `one-hour`（如实保留，未改写）。
+- **CPU**：冻结基线的 1000 条记录、物理实现（top + 25 个 ROM bank）和逐 seed 功耗均已完成；P3 快速数值优化完成；A2 独立平坦物理实现停在全局布线拥塞，门级启动仍未打通。详见 `cpu/STATUS.md`。
+- **GPU**：1000/1000 RTL 重放通过；OpenRAM 宏、分区和 7400 块流程已做过但 DRC 不收敛；9000 die 的配置已就绪，但平面 floorplan/GP、分区、四块、顶层和全芯片 STA 尚未开始。详见 `gpu/STATUS.md`。
+- **外部风险**：另一个会话如果执行 `wsl --shutdown`，会同时杀掉两个芯片的任务；目录隔离无法隔离 WSL 内核。恢复长任务前请确认没有这种循环。
 
-- 打开 `report.html`（离线单文件，无需网络）：六个 baseline 汇总 → 每个 case → 每个 seed 的输入、
-  golden 位模式/数值、actual 位模式/数值、signed delta、事件证据与计数器。
-- 原始数据：`data/records/{cpu,gpu}.jsonl`、`data/arrays/{cpu,gpu}.npz`、
-  `data/summary/*.csv`（case、baseline、逐 seed 功耗）、`data/golden/vectors.jsonl`（冻结输入与 golden）。
-- 物理实现：`physical/cpu/top`、`physical/cpu/rom-bank-00..24`；`physical/gpu/top`、
-  `physical/gpu/vortex_physical_top_q0..q3`（4 个象限 block；以 `--eco-from` 续跑的 block 附 `eco-from/` 前序运行与
-  `eco-context/` 芯片时序上下文 SDC）、`physical/gpu/fullchip-sta`、`physical/gpu/partition`。
-- 四层候选结构：`data/candidates.json`（runtime/algorithm/microarchitecture/physical，全部 `NOT_RUN`，无 PROMOTE）。
-- NanoChat：`data/nano/sessions.json`（12 个冻结测试问题 × CPU/GPU，逐 token 对比），`data/nano/model-card.json`（模型卡）。
-- 资源：`data/resources/`（每个受限任务的 guard 记录：2 vCPU / 8 GiB、峰值内存、耗时；`resource-measurements.json`
-  为软件依赖与重建临时空间的单独实测）。
+## 隔离规则
 
-## 校验（无需 EDA 工具，仅需 Python 3 标准库）
+1. **只在自己的目录里写文件**：
+   - CPU：Windows `cpu/`；WSL `/home/ywt/cpu-resignoff/a2`、`/home/ywt/cpu-resignoff/orfs-flow/flow`。
+   - GPU：Windows `gpu/`；WSL `/home/ywt/gpu-resignoff`、`/home/ywt/src/orfs-clean-aabf2a/flow`。
+2. **不要修改 `release/`**。需要新的物理/功耗/数据结果时，写到 `cpu/work/`、`gpu/work/` 或各自的 `assets/` 工作副本，再由对应芯片的汇总脚本生成证据。
+3. **停任务用芯片自己的脚本**：
+   - CPU：`wsl -e bash cpu/scripts/stop.sh`
+   - GPU：`wsl -e bash gpu/scripts/stop.sh`
+   - `shared/tools/stop_all.sh` 会同时停两个芯片，只在确认两边都要停时使用。
+4. **并行时先看内存**：两个重任务同时跑时，单边默认 2 vCPU；建议合计不超过约 10–11 GiB。启动脚本会调用 `shared/tools/chip-guard.sh` 检查另一侧是否在跑、剩余内存是否足够。
+5. **WSL 生命周期是共享故障域**：不要在任一侧有任务时执行 `wsl --shutdown`；需要重启时先确认两边都空闲。
+
+## 快速开始
+
+在仓库根目录执行（Windows 下用 WSL）：
 
 ```bash
-python3 verify_release.py
+# 校验冻结发布包（约 2 分钟）
+wsl -e bash verify-release.sh
+
+# 看 CPU 当前进程/结果/日志
+wsl -e bash cpu/scripts/status.sh
+
+# 看 GPU 当前进程/结果/日志
+wsl -e bash gpu/scripts/status.sh
+
+# 进入各自的工作根
+wsl -e bash cpu/scripts/enter-wsl.sh
+wsl -e bash gpu/scripts/enter-wsl.sh
 ```
 
-它逐文件核对 `MANIFEST.sha256` 与 `evidence-index.json`（含 gzip 前 SHA-256 及功耗记录与网表/SPEF 的绑定，
-GPU 功耗记录同时绑定顶层与每个 block 的网表/SPEF），并从原始 BF16 位模式独立重新比较每条记录与 golden；
-课程包只检查本课程平台，并确认不含被排除平台的记录。
+## 资产口径
 
-## 内容边界
+- `release/` 内的 `data/`、`physical/`、`power/`、`sources/` 是**冻结原件**，也是 `MANIFEST.sha256` / `evidence-index.json` 的校验对象。
+- `cpu/assets/`、`gpu/assets/` 是**按芯片切分的工作副本**：数据已按平台过滤，物理/功耗证据按实现复制；`cpu/sources`、`gpu/sources` 是 `release/sources` 的独立工作镜像（默认不纳入 git，见 `.gitignore`）。
+- `gpu/evidence/backup-progress/` 是 2026-12-09 18:20 的 GPU 恢复最小集合（43 个文件 + 清单）。
+- `cpu/optimizations/p3-cpu-fast-numeric/` 是 CPU P3 优化和 A2 物理快照，已从根目录迁入。
 
-- 功耗：SKY130HD tt 25 °C 1.8 V，100 MHz；活动来自布线后网表本身的逐周期重放（与 RTL 端口逐周期比对），
-  寄生参数来自最终 SPEF。GPU 为核心 die（顶层 + 4 个象限 block），不含主机、外部 DRAM 与板级功耗；
-  OpenRAM 宏的访问能量因其模型无有效表征而不计入（保留宏漏电与引脚电容，并报告逐宏访问次数）。
-- CPU 与 GPU 的 P1/P2/P3 各自共享同一物理网表，但每个算子、每个 seed 的功耗各自由其负载活动计算。
-- 协议用例（MINI-31/32/33）在各平台真实的握手接口上施加：GPU 为 `vortex_physical_top` 的存储请求/响应端口与
-  主机命令响应；CPU 为 UART 结果流与 `asic_reset_i`（DFI 为固定时延接口，无握手）。具体映射见 `SPEC.json` 的
-  `protocol_interfaces`。
-- 不包含：软件安装包、Python 环境、容器镜像、编译缓存、中间 ODB、训练优化器状态。依赖通过
-  `sources/third_party/sources.lock.json`、`sources/requirements-lock.txt`、`sources/requirements-bootstrap-lock.txt`
-  与 `sources/sbom.spdx.json` 锁定；OpenROAD 补丁见 `sources/third_party/patches/`。
-
-## 重跑
-
-安装依赖后（`sources/scripts/install_and_run_p1_p4.sh`），各阶段入口脚本位于 `sources/scripts/`，
-其输入/输出 SHA 绑定记录在各阶段证据中；所有重跑均在 2 vCPU / 8 GiB 限制下执行
-（`sources/scripts/student_mini_resource_guard.py`）。
+详细目录映射见 `WORKSPACE-MAP.md`。

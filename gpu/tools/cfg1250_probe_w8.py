@@ -1,0 +1,15 @@
+word_size = 32
+num_words = 256
+write_size = 8
+num_banks = 1
+num_rw_ports = 0
+num_r_ports = 1
+num_w_ports = 1
+use_nix = False
+tech_name = "sky130"
+nominal_corner_only = True
+route_supplies = "ring"
+check_lvsdrc = False
+uniquify = True
+output_name = "probe_sp_32x256_w8"
+output_path = "/home/ywt/gpu-resignoff/openram/out1250/probe_sp_32x256_w8/"

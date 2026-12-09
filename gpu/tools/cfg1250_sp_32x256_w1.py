@@ -1,0 +1,16 @@
+word_size = 32
+num_words = 256
+write_size = 32
+num_banks = 1
+words_per_row = 2
+num_rw_ports = 0
+num_r_ports = 1
+num_w_ports = 1
+use_nix = False
+tech_name = "sky130"
+nominal_corner_only = True
+route_supplies = "ring"
+check_lvsdrc = True
+uniquify = True
+output_name = "vortex_sp_32x256_w1"
+output_path = "/home/ywt/gpu-resignoff/openram/out1250/sp_32x256_w1/"

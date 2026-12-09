@@ -1,0 +1,17 @@
+word_size = 32
+num_words = 256
+write_size = 32
+num_banks = 1
+num_rw_ports = 0
+num_r_ports = 1
+num_w_ports = 1
+local_array_size = 16
+use_nix = False
+tech_name = "sky130"
+nominal_corner_only = True
+route_supplies = False
+perimeter_pins = False
+check_lvsdrc = False
+uniquify = True
+output_name = "probe_1w_a2opts_32x256_w1"
+output_path = "/home/ywt/cpu-resignoff/openram/out1250/probe_1w_a2opts_32x256_w1/"

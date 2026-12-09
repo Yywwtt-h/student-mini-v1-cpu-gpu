@@ -1,0 +1,46 @@
+{
+  "status": "GPU_QUADRANT_PARTITION_STAGE_PASS",
+  "bindings": {
+    "/home/ywt/gpu-resignoff/sources/integration/student-mini/gpu_quadrant_partition.tcl": "834a99d25625199bf3de70a0bd4e0c3d2eaba090e4555974ee3fdc494ef093fa",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/gpu-flat-fault/3_3_place_gp.odb": "a03d95b32fc19087f3c28f4561fddac4bf8bac33be6cafb4b4787e7f7b5677ab",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/gpu-flat-fault/2_floorplan.sdc": "02a9b6af4ec50ceb509476bdd46842143279d511ed60357752951bcb5966bae7",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-flat-fault/config.mk": "7b8573d8e93065587cdcebef7bea3189f3484a9123fec0c7ca2105ccb608385c",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-timing-boundary/ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884/boundary/completion.json": "a8d3089a14f4e311314e109b06711a000e2389cc4a44864e757e494a79ee740d",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/platforms/sky130hd/setRC.tcl": "6aeade350bf498177ea61506db8849a064a71848b05c18ad6a6e1fc5d62c962a",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "/home/ywt/gpu-resignoff/sources/build/openram/vortex-banked/vortex_dp_80x64_w4/vortex_dp_80x64_w4_TT_1p8V_25C.lib": "ec6941236fead3d40d69cf4c3b845965cd07d2607046ff8dbb025fe234cab40a",
+    "/home/ywt/gpu-resignoff/sources/build/openram/vortex-banked/vortex_sp_128x128_w16/vortex_sp_128x128_w16_TT_1p8V_25C.lib": "1ae09678d2e27e2d70da67a22ea4da923920f04c316136f0a95718c13df46736",
+    "/home/ywt/gpu-resignoff/sources/build/openram/vortex-banked/vortex_sp_32x1024_w4/vortex_sp_32x1024_w4_TT_1p8V_25C.lib": "7ac793f3b4a45498dd28ab4351680b982766028d768ea93933190eb7189ed0b4",
+    "/home/ywt/gpu-resignoff/sources/build/openram/vortex-banked/vortex_sp_32x256_w1/vortex_sp_32x256_w1_TT_1p8V_25C.lib": "daff50e8afb325b7d66b6b9d45c5b8cbff30ce8b1b05b50052a74834e9f7bc2a",
+    "/home/ywt/gpu-resignoff/sources/build/openram/vortex-banked/vortex_sp_32x512_w4/vortex_sp_32x512_w4_TT_1p8V_25C.lib": "a8d1317ee7cf99d5fc649d93264cf8870cbb398fca3daf4da13eb74e88f9dd46",
+    "/home/ywt/gpu-resignoff/sources/build/openram/vortex-banked/vortex_sp_64x128_w8/vortex_sp_64x128_w8_TT_1p8V_25C.lib": "54193517f4836a7cbfc0a102134bbd33fa68ee95cec39e8087c259d1e69e1e87"
+  },
+  "split": "3962 3400 3799 3400",
+  "knobs": {
+    "STUDENT_MINI_CRIT_THR": "1e9",
+    "STUDENT_MINI_CONE_THR": "2.5",
+    "STUDENT_MINI_MAX_NET_FANOUT": "512",
+    "STUDENT_MINI_FEEDTHROUGH_PASSES": "6"
+  },
+  "flat_odb": "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/gpu-flat-fault/3_3_place_gp.odb",
+  "flat_sdc": "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/gpu-flat-fault/2_floorplan.sdc",
+  "flat_config": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-flat-fault/config.mk",
+  "parent": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-timing-boundary/ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884/boundary/completion.json",
+  "clock_period_ns": 10,
+  "reason": "placed flat design cut into four quadrant modules at the 7400 um die",
+  "physical_only_removed": 575580,
+  "cut_nets": 17992,
+  "macros": 37,
+  "quadrants": [
+    "vortex_physical_top_q0",
+    "vortex_physical_top_q1",
+    "vortex_physical_top_q2",
+    "vortex_physical_top_q3"
+  ],
+  "artifacts": {
+    "quad.v": "5790e4ebd9939b74528af258f602b58ac03ad9b5252e28e54f2fecf278550143",
+    "nets.tsv": "c26adcb6a4456c56e046bc682f11d8dc272de478bff7d5dc97c43217cd14a069",
+    "ports.tsv": "a138ba1af963a9abc97bbcb0833feb6ba3a5063781c898ff6df6dbe3a7a35257",
+    "macros.tsv": "2f4d9bcb9c0d76150c7e86707ec8285edbd9c8c83315154bc9288519f60cb53e"
+  }
+}
