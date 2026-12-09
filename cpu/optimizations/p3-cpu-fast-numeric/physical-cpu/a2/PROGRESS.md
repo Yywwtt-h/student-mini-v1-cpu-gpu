@@ -1,13 +1,15 @@
-# A2 CPU — progress snapshot before directory restructure
+# A2 CPU — progress snapshot (post-restructure)
 
-> **Post-restructure note (2026-12-09 18:30).** This directory now lives at
-> `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/`. New human entry points are
-> `cpu/scripts/status.sh`, `cpu/scripts/start-a2.sh`, `cpu/scripts/stop.sh`.
-> `cpu_close_timing.sh` has its repository result path rewritten to the new location. The
-> WSL CPU roots were consolidated to `/home/ywt/cpu-resignoff/{a2,mini,orfs-flow}`; the
-> old `/home/ywt/{cpu-a2,cpu-flow,mini/a2}` paths are gone. The GPU controller that used to
-> kill CPU work is now under `gpu/tools/`; still check that the GPU is idle and that memory
-> is available before resuming, and never run `wsl --shutdown`.
+> **Post-restructure note (2026-12-09 18:30, committed `09a2b26`).** This
+> directory lives at `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/`.
+> Human entry points are `cpu/scripts/status.sh`, `cpu/scripts/start-a2.sh`,
+> `cpu/scripts/stop.sh`. The WSL CPU roots are consolidated to
+> `/home/ywt/cpu-resignoff/{a2,mini,orfs-flow}`. The old tool scripts in
+> `gpu/tools/` were also updated: `stop_blocks_cpu.sh` / `stop_all.sh` now stop
+> `/home/ywt/cpu-resignoff/...` by name, so still never run CPU work while the
+> GPU flow is active. The old background automations were deleted; the CPU run
+> is started by `cpu/scripts/start-a2.sh` (chip-guard: free-memory and
+> duplicate-flow checks). Do not run `wsl --shutdown`.
 
 Timestamp: 2026-12-09 18:20 CST
 Branch: `p3-fast-numeric`
@@ -37,7 +39,8 @@ time; the GPU block flows were left untouched.
   5600x4800, `PLACE_DENSITY=0.12`, detail pad 2, `SKIP_CTS_REPAIR_TIMING=0`).
 * `config/macro-placement.tcl` — 15 SRAM + 13 ROM macro placement.
 * `config/pdn.tcl` — PDN with the met4 straps required by the ROM met5 pins.
-* `config/tapcell30.tcl`, `config/pins_bottom.tcl`.
+* `config/tapcell30.tcl`, `config/pins_bottom.tcl`, `config/rom_block.sdc`
+  (bank SDC; the top SDC is `cpu/sources/integration/student-mini/cpu_constraint.sdc`).
 * `rtl/student_mini_cpu_sram_32x1024.sv`, `..._2048.sv` — 2 KiB macro wrappers.
 * `rtl/rom_block.v`, `rtl/rom_bank_bb.v`, `rtl/student_mini_cpu_rom_bank_NN.v`,
   `rtl/mapped_rom.v` — exact top inputs.
@@ -58,30 +61,31 @@ time; the GPU block flows were left untouched.
 * `/home/ywt/cpu-resignoff/mini/a2/orfs/` — CPU results tree; deleted by the GPU controller,
   currently empty/nonexistent.
 
-## Paused automations (do not run during the restructure)
+## Restart rules (post-restructure)
 
-| id | name | trigger | status |
-| --- | --- | --- | --- |
-| `aut_259ba0fd7001JtUYOdy4dg5KSh` | CPU timing closure after GPU idle | every 5 min | **paused** |
-| `aut_259bae992001cjuZ67x8EEay0m` | CPU timing closure check-in | at 18:35 | **paused** |
+The two pre-restructure automations were deleted.  Supported ways to start:
 
-Resume after the restructure with the automation tools, or simply run
-`scripts/host/cpu_close_timing.sh` in a free window.
+* `wsl -e bash cpu/scripts/start-a2.sh` — starts `scripts/host/cpu_close_timing.sh`
+  detached; `shared/tools/chip-guard.sh cpu` refuses when the GPU flow is active,
+  when another CPU flow is already running, or when free memory is below 3 GiB
+  (`CO_RESIDENT=1` allows deliberate co-residency).
+* `scripts/host/gpu_guard.sh` — optional guard: waits for 30 min of GPU idleness
+  and >= 4 GiB free, then invokes `start-a2.sh`; it is idempotent and stops
+  launching once `/home/ywt/cpu-resignoff/a2/DONE` exists.
 
 ## Resume checklist after the directory move
 
-1. Re-point the paths in `scripts/host/cpu_close_timing.sh`:
-   `ROOT`, `FLOW`, `CFG`, `WORK`, the repo results path, and the
-   `/home/ywt/cpu-resignoff/a2/top/...` liberty/input paths.
-2. Re-point the paths in `scripts/host/gpu_guard.sh` (`ROOT`, script path).
-3. Regenerate host configs from this tree's `config/` with the mapping
-   `/a2/top/ → <new a2 root>/top/`, `/a2/orfs/results/ → <new work root>/results/`
-   (the repository configs use the container `/a2/...` prefix).
-4. Ensure the ORFS flow copy exists at the new `FLOW` path (any recent ORFS
-   tree with `sky130hd` works; host needs `OPENROAD_EXE` and `YOSYS_EXE`).
-5. Run when the GPU controller is idle (it `pkill`s `mini/a2`, `orfs-cpu`,
-   `cpu-flow`, `cpu-a2` and deletes `/home/ywt/cpu-resignoff/mini/a2/orfs`).
-6. Acceptance for the current goal: post-CTS `worst_slack -max >= 0` and
+Paths were already re-pointed in restructure commit `09a2b26`.  Remaining steps:
+
+1. (only if the tree moves again) Regenerate host configs from this tree's
+   `config/` with the mapping `/a2/top/ -> <a2 root>/top/`,
+   `/a2/orfs/results/ -> <work root>/results/`.
+2. Ensure the ORFS flow copy exists at
+   `/home/ywt/cpu-resignoff/orfs-flow/flow` (host needs `OPENROAD_EXE` and
+   `YOSYS_EXE`).
+3. Run when the GPU flow is idle (its stop scripts now also match
+   `/home/ywt/cpu-resignoff/...`).
+4. Acceptance for the current goal: post-CTS `worst_slack -max >= 0` and
    `worst_slack -min >= 0`; then post-route `6_report` setup/hold WNS >= 0.
 
 ## GPU-side constraint (unchanged)

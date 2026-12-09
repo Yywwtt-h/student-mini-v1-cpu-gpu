@@ -33,10 +33,21 @@ if [ -f "$ROOT/DONE" ]; then
   exit 0
 fi
 
+avail=$(free -g | awk '/^Mem:/{print $7}')
+if [ "${avail:-0}" -lt 4 ]; then
+  echo "$(date +%H:%M) gpu idle but only ${avail}GiB free, waiting" >> "$LOG"
+  exit 0
+fi
+
+START=/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/scripts/start-a2.sh
 if [ "$idle_for" -ge 1800 ]; then
+  if [ ! -f "$START" ]; then
+    echo "$(date +%H:%M) missing $START" >> "$LOG"
+    exit 1
+  fi
   echo "$(date +%H:%M) gpu idle ${idle_for}s, starting CPU timing closure" >> "$LOG"
-  setsid nohup bash "$HERE/cpu_close_timing.sh" \
-    > "$ROOT/cpu_run.log" 2>&1 < /dev/null &
+  # start-a2.sh runs shared/tools/chip-guard.sh itself (duplicate/memory checks).
+  setsid nohup bash "$START" > "$ROOT/cpu_start.log" 2>&1 < /dev/null &
   echo "started $now" > "$STATE"
 fi
 exit 0
