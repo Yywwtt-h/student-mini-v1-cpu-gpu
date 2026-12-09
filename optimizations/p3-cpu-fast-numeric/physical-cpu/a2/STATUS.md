@@ -175,3 +175,35 @@ So the state is:
 
 No routed signoff result is claimed.
 
+## 2026-12-09 (later): GPU-side contention
+
+The machine is shared with an active GPU block flow
+(`student-mini-gpu-block-q0_LL` / `q1_LR`, host OpenROAD in
+`/home/ywt/src/orfs-clean-aabf2a`).  That controller repeatedly runs scripts
+(`kill_cpu3.sh`, `kill_cpu4.sh`, `stop_blocks_cpu.sh`) that
+
+* `pkill` every process whose command line contains `mini/a2`, `orfs-cpu`,
+  `cpu-flow` or `cpu-a2`;
+* kill all `podman` containers;
+* `rm -rf /home/ywt/mini/a2/orfs` (the CPU results tree).
+
+Consequently the 13 ROM bank macros and the top results have been deleted twice
+and every CPU flow launched during a GPU window is terminated within minutes
+(observed at bank global-route and at Yosys).  Under the "do not disturb the GPU
+work" constraint, CPU physical work is paused until the GPU flow is finished;
+the timing-closure recipe is prepared and stored in this tree so it can be
+launched immediately in a free window:
+
+1. rebuild the 13 ROM banks with the host ORFS copy
+   (`/home/ywt/cpu-flow/flow`, `WORK_HOME=/home/ywt/cpu-a2/work`), targeting
+   `finish` and then `do-generate_abstract ABSTRACT_SOURCE=6_final` (LEF/LIB do
+   not need KLayout; host has no KLayout, so GDS merge is deferred);
+2. top: synth -> floorplan -> place -> CTS with `SKIP_CTS_REPAIR_TIMING=0`,
+   `SETUP_SLACK_MARGIN=0`, `HOLD_SLACK_MARGIN=0`, `TNS_END_PERCENT=100`
+   (CTS repair, which the earlier runs skipped);
+3. inspect `report_wns/report_tns` plus worst paths; repeat `repair_timing`
+   until setup/hold >= 0; then global/detailed route and the post-route
+   `repair_timing` + `6_report` STA.
+
+The exact configs are mirrored under `config/` in this repository.
+
