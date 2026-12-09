@@ -1,0 +1,34 @@
+# A2 top flow metrics (2026-12-09, variant a2s512rb)
+
+Design: `cpu_student_mini_physical_top_asic`
+- 15 x `sky130_sram_2kbyte_1rw1r_32x512_8` SRAM macros
+- 13 x `student_mini_cpu_rom_bank_NN` ROM hard macros (500 x 500)
+- die 5600 x 4800 um
+
+Synthesis: `1_2_yosys.v` (7,330,672 bytes)
+CTS: `4_cts.odb` 134,753,126 bytes; design area 8,340,119 um^2 (32% util)
+Global placement target density: 0.10
+
+ROM bank macro artifacts (LEF / LIB / GDS bytes), one per bank:
+00 8514 / 38839 / 10914276
+01 8510 / 38839 / 10519562
+02 8518 / 38839 / 11506208
+03 8518 / 38839 / 10861834
+04 8521 / 38839 / 10894016
+05 8510 / 38839 / 10764080
+06 8495 / 38839 / 11468434
+07 8516 / 38839 / 10378732
+08 8542 / 40721 / 11744276
+09 8568 / 40721 / 7735526
+10 8527 / 40721 / 5686952
+11 8531 / 39780 / 5786842
+12 8526 / 40720 / 5139850
+
+Global routing (not converged). Overflow history:
+- 43,197 at PLACE_DENSITY 0.30, die 5200x4200
+- 15,478 at 0.15
+- 10,418 at 0.08, die 5600x4800, 300 um macro channels
+- 5,671 at 0.12 + 2 detail sites padding (best)
+- 17,866 at 0.10 + 4 detail sites + 1 global site padding
+Total utilisation 10-13% in every run; failure is local met1/met2
+pin-escape congestion, not capacity.

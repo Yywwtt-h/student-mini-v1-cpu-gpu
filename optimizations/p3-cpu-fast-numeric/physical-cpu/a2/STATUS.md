@@ -142,15 +142,33 @@ placement and CTS all pass.
 
 Global routing state:
 
-| Variant | PLACE_DENSITY | Die | GRT total overflow | Usage | Result |
-| --- | --- | --- | --- | --- | --- |
-| flat ROM, 15 macro | 0.30 | 5200x4200 | 43,197 | 10.5% | fail |
-| ROM hard banks | 0.30 | 5200x4200 | 43,197 | 10.5% | fail |
-| ROM hard banks | 0.15 | 5200x4200 | 15,478 | 11.4% | fail |
-| ROM hard banks | 0.08 | 5600x4800 | pending | — | pending |
+| Variant | PLACE_DENSITY | Detail pad | Die | GRT total overflow | Usage | Result |
+| --- | --- | --- | --- | --- | --- | --- |
+| flat ROM, 15 macro | 0.30 | 1 | 5200x4200 | 43,197 | 10.5% | fail |
+| ROM hard banks | 0.30 | 1 | 5200x4200 | 43,197 | 10.5% | fail |
+| ROM hard banks | 0.15 | 1 | 5200x4200 | 15,478 | 11.4% | fail |
+| ROM hard banks | 0.08 | 1 | 5600x4800 | 10,418 | 12.3% | fail |
+| ROM hard banks | 0.12 | 2 | 5600x4800 | 5,671 | 9.9% | fail |
+| ROM hard banks | 0.10 | 4 | 5600x4800 | 17,866 | 12.8% | fail |
 
-Lowering the placement density by ~2x cut global-route overflow by ~3x, so
-the remaining congestion is local to the macro pin fields rather than a
-capacity problem (total utilisation is 10-11%).  The final iteration widens
-every macro channel to ~300 um and places at density 0.08.
+Lowering the placement density and adding two sites of placement padding cut
+global-route overflow from 43k to 5.7k.  More padding (four sites) and lower
+density increased wirelength and made it worse (17.9k), so
+`PLACE_DENSITY = 0.12` with two detail-placement sites is the best result.  The
+residue is local pin-escape congestion under the macro rows (met1/met2), not a
+capacity problem (total utilisation 10-13%).  `GPL_ROUTABILITY_DRIVEN` diverged
+with this placer earlier and was not retried.
+
+So the state is:
+
+* ROM: 13 hard bank macros routed and gate-swept; firmware bytes identical to
+  `sim_rom.init`;
+* top: synthesized (15 SRAM macros + 13 ROM macros), floorplanned, PDN PASS,
+  global placement PASS, detailed placement PASS, CTS PASS;
+* global routing: not converged (last failure 10,418 overflow at 12.3%
+  utilisation); no detailed route, SPEF, SDF or STA yet;
+* Icarus SDF: only the earlier synthesized-netlist boot transcript
+  (`results/sim/icarus-sdf-boot-prefix.*`); the full 11-token run was not done.
+
+No routed signoff result is claimed.
 

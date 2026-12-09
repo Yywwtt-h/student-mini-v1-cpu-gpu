@@ -57,9 +57,9 @@ export ADDITIONAL_GDS = /a2/top/sky130_sram_2kbyte_1rw1r_32x512_8.gds \
   /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_11/q11/6_final.gds \
   /a2/orfs/results/sky130hd/student_mini_cpu_rom_bank_12/q12/6_final.gds
 export SDC_FILE = /a2/top/cpu_constraint.sdc
-export DIE_AREA = 0 0 5200 4200
-export CORE_AREA = 20 20 5180 4180
-export PLACE_DENSITY = 0.30
+export DIE_AREA = 0 0 5600 4800
+export CORE_AREA = 20 20 5580 4780
+export PLACE_DENSITY = 0.12
 export SYNTH_MEMORY_MAX_BITS = 500000
 export SYNTH_MOCK_LARGE_MEMORIES = 0
 export NUM_CORES = 8
@@ -70,3 +70,4 @@ export GPL_ROUTABILITY_DRIVEN = 0
 export SKIP_CTS_REPAIR_TIMING = 1
 export POST_FINAL_REPORT_TCL = /a2/top/sdf.tcl
 export MACRO_PLACEMENT_TCL = /a2/top/macro-placement-512rb.tcl
+export CELL_PAD_IN_SITES_DETAIL_PLACEMENT = 2
