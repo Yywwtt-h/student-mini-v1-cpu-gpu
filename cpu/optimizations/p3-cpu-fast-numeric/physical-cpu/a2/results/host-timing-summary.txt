@@ -1,23 +1,29 @@
-A2 CPU host timing closure — 2026-12-10
+A2 CPU host timing closure — 2026-12-10 (legal placement)
 
-Post-CTS STA (OpenSTA on 4_cts.odb):
-  setup WNS = +0.001196 ns
+Post-CTS STA (OpenSTA 4_cts.odb, check_placement clean):
+  setup WNS = +0.073172 ns
   hold WNS  = +0.006666 ns
-  violated paths in the 6-path report = 0
 
 Recipe:
   * clock input sys_clk constrained to the top die edge at x~2800
     (config/pins_sysclk_center.tcl, PRE_IO_PLACEMENT_TCL)
   * data_mem_quad macros placed in the top SRAM row under the DFI pin field
   * ROM rows moved up to y=1000/1610 (config/macro-placement.tcl)
-  * CTS repair enabled (SKIP_CTS_REPAIR_TIMING=0, margins 0, TNS 100%)
-  * best-snapshot repair_timing loop, up to 10 iterations, keeps the best
-    database including the untouched CTS one (scripts/host/cpu_close_timing.sh)
+  * SRAM rows keep a 50 um inter-macro gap (abutting worsened GRT)
+  * SKIP_CTS_REPAIR_TIMING=0
+  * three repair_timing passes with setup margins 0.1 / 0.05 / 0, each
+    followed by detailed_placement (scripts/host/cpu_close_timing.sh)
+
+An earlier +0.0012 ns result had off-grid repair cells and made GRT abort with
+DRT-0073; it is superseded by this legal run.
+
+Routing status:
+  GRT with this placement and a legal repaired database: 5,249 overflow at
+  11.1% utilisation (met1/met2 pin escape near the SRAM rows). Abutting the
+  SRAM macros made it worse (16,082). No detailed route / SPEF / SDF /
+  post-route STA yet.
 
 Evidence:
   results/host-sta-post-cts.log
-  results/flow-json/host_4_1_cts_closed.json
   results/host-repair-closed.log
-
-Pending:
-  global routing with this placement, detailed route, SPEF/SDF, post-route STA.
+  results/flow-json/host_4_1_cts_closed.json

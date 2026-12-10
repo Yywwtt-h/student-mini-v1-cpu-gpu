@@ -208,10 +208,10 @@ launched immediately in a free window:
 The exact configs are mirrored under `config/` in this repository.
 
 
-## 2026-12-10: post-CTS timing closed (setup +0.0012 ns, hold +0.0067 ns)
+## 2026-12-10: post-CTS timing closed (legal placement; setup +0.0732 ns, hold +0.0067 ns)
 
 The host ORFS run rebuilt the 13 ROM bank macros and the top, then closed the
-post-CTS timing:
+post-CTS timing on a **legalized** database (`check_placement` clean):
 
 * clock input `sys_clk` constrained to the top edge at x ~= 2800
   (`config/pins_sysclk_center.tcl`, `PRE_IO_PLACEMENT_TCL`) instead of the
@@ -219,23 +219,28 @@ post-CTS timing:
 * the four `data_mem_quad` macros (their read data feeds `dfi_p0_wrdata`)
   placed in the top SRAM row under the DFI pin field, and the two ROM rows
   moved up to y = 1000 / 1610 (was 200 / 1010), shortening the ROM address
-  path (`config/macro-placement.tcl`);
-* CTS repair enabled (`SKIP_CTS_REPAIR_TIMING=0`, margins 0, TNS 100%) and a
-  best-snapshot `repair_timing` loop in `scripts/host/cpu_close_timing.sh`
-  (repair moves are non-monotonic; keep the best database, including the
-  untouched CTS one).
+  path (`config/macro-placement.tcl`); SRAM rows keep a 50 um inter-macro gap
+  (abutting them made GRT congestion worse);
+* CTS repair enabled (`SKIP_CTS_REPAIR_TIMING=0`);
+* three `repair_timing` passes with setup margins 0.1 / 0.05 / 0, each
+  followed by `detailed_placement` (legalization), from the CTS database
+  (recipe in `scripts/host/cpu_close_timing.sh`).
 
 Verified with an independent OpenSTA run on `4_cts.odb`
 (`results/host-sta-post-cts.log`):
 
 | Check | Value |
 | --- | --- |
-| setup WNS | **+0.001196 ns** |
+| setup WNS | **+0.073172 ns** |
 | hold WNS | **+0.006666 ns** |
-| violated paths in the 6-path report | 0 |
+| `check_placement` | clean |
 
-The router still has to run: global routing has not been re-attempted with
-this placement, and no detailed route / SPEF / SDF / post-route STA exists.
-At the previous placement GRT failed with 5.4-5.7k local overflow; this
-placement moves a large amount of logic and may change that, but it is not
-yet measured.  No routed signoff result is claimed.
+An earlier attempt reached +0.0012 ns but its repair-inserted cells were
+off-grid, which made GRT abort with `DRT-0073` (no pin access); that result is
+superseded by the legal run above.
+
+Global routing is still not closed: with this placement and a legal repaired
+database it failed at 5,249 overflow (11.1% utilisation, met1/met2 pin-escape
+near the SRAM channels); abutting the SRAM macros made it worse (16,082).
+There is no detailed route / SPEF / SDF / post-route STA yet, so no routed
+signoff result is claimed.

@@ -1,4 +1,4 @@
-# CPU 状态（重构后快照）
+﻿# CPU 状态（重构后快照）
 
 时间：2026-12-09 18:30 +08:00（目录重构完成时）
 来源：`optimizations/p3-cpu-fast-numeric/physical-cpu/a2/PROGRESS.md`、`a2/STATUS.md`、`release/release.json`。
@@ -38,7 +38,7 @@
 
 - All 13 ROM bank macros were rebuilt on the host ORFS flow; the top
   synth -> floorplan -> place -> CTS completed and **post-CTS timing is now
-  clean**: setup WNS +0.0012 ns, hold WNS +0.0067 ns (independent OpenSTA,
+  clean**: setup WNS +0.0732 ns (legalized cells), hold WNS +0.0067 ns (independent OpenSTA,
   `optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/host-sta-post-cts.log`).
 - Changes that closed it: clock pin on the top edge at x~2800
   (`config/pins_sysclk_center.tcl`), the `data_mem_quad` macros in the top

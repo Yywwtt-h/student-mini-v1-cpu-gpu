@@ -162,7 +162,15 @@ source $FLOW/platforms/sky130hd/setRC.tcl
 set_propagated_clock [all_clocks]
 estimate_parasitics -placement
 repair_design -verbose
+repair_timing -setup -hold -setup_margin 0.1 -hold_margin 0 -repair_tns 100 -verbose
+detailed_placement
+estimate_parasitics -placement
+repair_timing -setup -hold -setup_margin 0.05 -hold_margin 0 -repair_tns 100 -verbose
+detailed_placement
+estimate_parasitics -placement
 repair_timing -setup -hold -setup_margin 0 -hold_margin 0 -repair_tns 100 -verbose
+detailed_placement
+check_placement
 if {[catch {worst_slack -max} a]} { set a NA }
 if {[catch {worst_slack -min} b]} { set b NA }
 puts "WORST_SETUP=\$a"
