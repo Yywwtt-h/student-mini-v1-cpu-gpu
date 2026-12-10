@@ -1,0 +1,157 @@
+/home/ywt/cpu-resignoff/orfs-flow/flow/scripts/flow.sh 5_1_grt global_route
+Running global_route.tcl, stage 5_1_grt
+read_liberty /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_liberty /home/ywt/cpu-resignoff/a2/top/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_00/q00/student_mini_cpu_rom_bank_00_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_01/q01/student_mini_cpu_rom_bank_01_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_02/q02/student_mini_cpu_rom_bank_02_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_03/q03/student_mini_cpu_rom_bank_03_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_04/q04/student_mini_cpu_rom_bank_04_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_05/q05/student_mini_cpu_rom_bank_05_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_06/q06/student_mini_cpu_rom_bank_06_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_07/q07/student_mini_cpu_rom_bank_07_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_08/q08/student_mini_cpu_rom_bank_08_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_09/q09/student_mini_cpu_rom_bank_09_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_10/q10/student_mini_cpu_rom_bank_10_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_11/q11/student_mini_cpu_rom_bank_11_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_12/q12/student_mini_cpu_rom_bank_12_typ.lib
+read_db /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/4_cts.odb
+read_sdc /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/4_cts.sdc
+source /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     455
+Number of vias:       30
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   cpu_student_mini_physical_top_asic
+Die area:                 ( 0 0 ) ( 5600000 5200000 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     321561
+Number of terminals:      323
+Number of snets:          2
+Number of nets:           43560
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+  Complete 200000 instances.
+  Complete 300000 instances.
+[INFO DRT-0164] Number of unique instances = 374.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0018]   Complete 200000 insts.
+[INFO DRT-0018]   Complete 300000 insts.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 2497522.
+[INFO DRT-0033] mcon shape region query size = 1421298.
+[INFO DRT-0033] met1 shape region query size = 1042386.
+[INFO DRT-0033] via shape region query size = 1419022.
+[INFO DRT-0033] met2 shape region query size = 851879.
+[INFO DRT-0033] via2 shape region query size = 1135226.
+[INFO DRT-0033] met3 shape region query size = 852692.
+[INFO DRT-0033] via3 shape region query size = 1135240.
+[INFO DRT-0033] met4 shape region query size = 367199.
+[INFO DRT-0033] via4 shape region query size = 76962.
+[INFO DRT-0033] met5 shape region query size = 79197.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0076]   Complete 2000 pins.
+[INFO DRT-0076]   Complete 3000 pins.
+[INFO DRT-0078]   Complete 3824 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0079]   Complete 300 unique inst patterns.
+[INFO DRT-0081]   Complete 358 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0084]   Complete 41419 groups.
+#scanned instances     = 321561
+#unique  instances     = 374
+#stdCellGenAp          = 12027
+#stdCellValidPlanarAp  = 216
+#stdCellValidViaAp     = 8342
+#stdCellPinNoAp        = 6
+#stdCellPinCnt         = 135886
+#instTermValidViaApCnt = 0
+#macroGenAp            = 1803
+#macroValidPlanarAp    = 1803
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:01:27, elapsed time = 00:00:43, memory = 1310.40 (MB), peak = 1327.75 (MB)
+Took 46 seconds: pin_access
+global_route -congestion_report_file /home/ywt/cpu-resignoff/a2/work/reports/sky130hd/cpu_student_mini_physical_top_asic/a2host/congestion.rpt -congestion_iterations 30 -allow_congestion
+[WARNING GRT-0273] Disabled NDR (to reduce congestion) for net: net5075
+[WARNING GRT-0273] Disabled NDR (to reduce congestion) for net: clknet_2_0_0_sys_clk_regs
+[WARNING GRT-0273] Disabled NDR (to reduce congestion) for net: clknet_2_1_1_sys_clk
+[WARNING GRT-0273] Disabled NDR (to reduce congestion) for net: sys_clk
+[WARNING GRT-0273] Disabled NDR (to reduce congestion) for net: clknet_2_2_0_sys_clk_regs
+[WARNING GRT-0273] Disabled NDR (to reduce congestion) for net: clknet_1_0_0_sys_clk_regs
+[WARNING GRT-0273] Disabled NDR (to reduce congestion) for net: clknet_2_1_0_sys_clk_regs
+[WARNING GRT-0115] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+Took 474 seconds: global_route -congestion_report_file /home/ywt/cpu-resignoff/a2/work/reports/sky130hd/cpu_student_mini_physical_top_asic/a2host/congestion.rpt -congestion_iterations 30 -allow_congestion
+estimate_parasitics -global_routing
+global_route -start_incremental
+global_route -end_incremental -allow_congestion -congestion_report_file /home/ywt/cpu-resignoff/a2/work/reports/sky130hd/cpu_student_mini_physical_top_asic/a2host/congestion_post_recover_power.rpt
+[WARNING GRT-0115] Global routing finished with congestion. Check the congestion regions in the DRC Viewer.
+Estimate parasitics...
+estimate_parasitics -global_routing
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 8361802 um^2 29% utilization.
+[INFO FLW-0007] clock core_clock period 10.000000
+[INFO FLW-0008] Clock core_clock period 15.991
+[INFO FLW-0009] Clock core_clock slack -6.832
+write_sdc -no_timestamp /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/updated_clks.sdc
+[INFO FLW-0011] Path endpoint path count 14329
+write_db /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/5_1_grt.odb
+write_sdc -no_timestamp /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/5_1_grt.sdc
+Elapsed time: 9:01.92[h:]min:sec. CPU time: user 594.87 sys 5.90 (110%). Peak memory: 2751416KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+5_1_grt                   .odb          541           2686 47ddd5f4e3413231bc9d
+5_1_grt                   .sdc                             d23937823279e6185245

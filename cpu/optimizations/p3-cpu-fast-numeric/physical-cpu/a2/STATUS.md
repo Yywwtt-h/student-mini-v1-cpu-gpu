@@ -244,3 +244,27 @@ database it failed at 5,249 overflow (11.1% utilisation, met1/met2 pin-escape
 near the SRAM channels); abutting the SRAM macros made it worse (16,082).
 There is no detailed route / SPEF / SDF / post-route STA yet, so no routed
 signoff result is claimed.
+
+## 2026-12-10 (later): routing attempt
+
+A routing-oriented floorplan was found: die 5600x5200, SRAM rows at
+y = 4300 / 3400 / 2500 (900 um pitch, ~484 um channels), SRAM x pitch 783 um
+(100 um gaps), ROM rows 1000 / 1610.  On this placement GRT congestion dropped
+from 5,115 to **17** (max 2/2, 7.28% utilisation).
+
+With `GLOBAL_ROUTE_ARGS=-allow_congestion` and the three incremental
+`global_route -end_incremental` calls in the local CPU ORFS copy also given
+`-allow_congestion`, global routing **completes** and writes `5_1_grt.odb`
+(the incremental calls otherwise re-raise GRT-0116).
+
+Detailed route was started from that database.  DRT violations fell from
+21,911 (iteration 3) to 9,996 (iteration 6); the job was then **terminated by
+the GPU-side controller** (`stop_blocks_cpu.sh`, which now kills
+`/home/ywt/cpu-resignoff/...`), not by a routing failure.  There is no
+`5_2_route.odb`, so no SPEF/SDF/post-route STA yet.
+
+Note: the 3-pass timing repair on this routing placement gives post-CTS setup
+-0.119 ns / hold +0.0002 ns, i.e. the +0.0732/+0.0067 closure above belongs to
+the earlier timing-oriented placement (die 4800, SRAM rows 3244/2528, x pitch
+733).  Routing and timing are therefore not yet demonstrated on the same
+floorplan.

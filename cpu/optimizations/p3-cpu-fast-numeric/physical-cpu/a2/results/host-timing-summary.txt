@@ -27,3 +27,14 @@ Evidence:
   results/host-sta-post-cts.log
   results/host-repair-closed.log
   results/flow-json/host_4_1_cts_closed.json
+
+Routing experiment (2026-12-10, die 5600x5200 routing placement):
+  area/config: config/config_routing.mk, config/macro-placement-routing.tcl
+  GRT congestion: 17 overflow (max 2/2) at 7.28% utilisation;
+                  with GLOBAL_ROUTE_ARGS=-allow_congestion and the local ORFS
+                  incremental calls also patched, GRT writes 5_1_grt.odb.
+  detailed route: started; DRT violations 21,911 -> 9,996 (iteration 6);
+                  first attempt terminated by the GPU-side controller.
+  post-CTS timing on this placement (3-pass repair): setup -0.119, hold +0.0002.
+
+No 5_2_route.odb / SPEF / SDF / post-route STA yet.
