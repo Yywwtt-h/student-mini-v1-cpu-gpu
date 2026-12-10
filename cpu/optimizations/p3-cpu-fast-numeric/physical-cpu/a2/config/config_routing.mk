@@ -84,3 +84,9 @@ export GLOBAL_ROUTE_ARGS = -allow_congestion
 export SKIP_INCREMENTAL_REPAIR = 1
 export SKIP_ANTENNA_REPAIR = 1
 export RECOVER_POWER = 0
+export TAPCELL_TCL = /a2/top/tapcell30b.tcl
+# Timing on this routing placement (tapcell30b, clock pin top:1800-2200):
+#   post-CTS after 3-pass repair: setup +0.00107 ns, hold +0.00669 ns
+#   GRT completes with -allow_congestion -> 5_1_grt.odb
+#   detailed route: DRT violations oscillated 10k-18k; stopped when the
+#   co-resident GPU route left only ~1 GiB free RAM.

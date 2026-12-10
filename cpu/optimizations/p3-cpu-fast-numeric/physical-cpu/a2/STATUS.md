@@ -268,3 +268,25 @@ Note: the 3-pass timing repair on this routing placement gives post-CTS setup
 the earlier timing-oriented placement (die 4800, SRAM rows 3244/2528, x pitch
 733).  Routing and timing are therefore not yet demonstrated on the same
 floorplan.
+
+## 2026-12-11: timing and routing on the same floorplan; DRT memory blocker
+
+Routing placement (die 5600x5200, SRAM rows y=4300/3400/2500, x pitch 783,
+ROM rows 1000/1610) with `tapcell30b` (30 um tap pitch, rows kept) and clock
+pin `top:1800-2200`:
+
+* three `repair_timing` passes (margins 0.1 / 0.05 / 0) each followed by
+  `detailed_placement` close the post-CTS timing of this placement:
+  **setup +0.00107 ns, hold +0.00669 ns** (`check_placement` clean,
+  `results/host-routing-cts-repair.log`);
+* GRT with `GLOBAL_ROUTE_ARGS=-allow_congestion` and the patched incremental
+  calls completes and writes `5_1_grt.odb` (`results/host-routing-grt.log`);
+* detailed route was attempted twice.  With the routing placement DRT
+  violations oscillated between ~10k and ~18k per iteration; the runs were
+  stopped when the co-resident GPU route left only ~1 GiB free RAM (a third
+  run was earlier terminated by the GPU controller).  There is no
+  `5_2_route.odb`, SPEF, SDF or post-route STA.
+
+So timing and routing are now demonstrated on the same floorplan up to global
+routing; detailed routing and post-route timing remain open, blocked by
+GPU co-residency memory and DRT convergence, not by the timing repair itself.

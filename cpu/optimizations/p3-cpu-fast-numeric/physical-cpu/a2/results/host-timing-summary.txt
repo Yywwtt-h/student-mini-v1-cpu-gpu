@@ -38,3 +38,11 @@ Routing experiment (2026-12-10, die 5600x5200 routing placement):
   post-CTS timing on this placement (3-pass repair): setup -0.119, hold +0.0002.
 
 No 5_2_route.odb / SPEF / SDF / post-route STA yet.
+
+Timing on the routing floorplan (2026-12-11):
+  config/config_routing.mk, config/macro-placement-routing.tcl,
+  config/tapcell30b.tcl, clock pin top:1800-2200
+  post-CTS 3-pass repair: setup +0.00107 ns, hold +0.00669 ns (legal)
+  GRT: completes with allow_congestion -> 5_1_grt.odb
+  DRT: 10k-18k violations oscillating; stopped at ~1 GiB free RAM with the
+       co-resident GPU route. No 5_2_route/SPEF/SDF/post-route STA.
