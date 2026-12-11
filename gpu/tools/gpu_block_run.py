@@ -53,7 +53,7 @@ def main():
     work = WORKROOT / f'{key}{suffix}'
     work.mkdir(parents=True, exist_ok=True)
     run_config = work / 'config.mk'
-    run_config.write_text(text + f'\nexport NUM_CORES = 2\n# ORFS antenna repair stays in-process for the blocks.\nexport SKIP_ANTENNA_REPAIR_POST_DRT = 0\n')
+    run_config.write_text(text + f'\nexport NUM_CORES = 2\n# Antenna repair runs afterwards as separate antenna_round.tcl processes.\nexport SKIP_ANTENNA_REPAIR_POST_DRT = 1\n')
     results = FLOW / 'results/sky130hd' / design / variant
     logs = FLOW / 'logs/sky130hd' / design / variant
     reports = FLOW / 'reports/sky130hd' / design / variant
