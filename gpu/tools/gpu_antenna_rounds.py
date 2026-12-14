@@ -23,6 +23,10 @@ TCL = ROOT / 'integration/student-mini/antenna_round.tcl'
 def main():
     key = sys.argv[1]
     limit = int(sys.argv[2]) if len(sys.argv) > 2 else 2
+    # optional explicit first mode (e.g. "upsize" for a residual gate-pin side-area violation that
+    # diodes/jumpers cannot reach); the rest stay as fallbacks when the process itself fails
+    first = sys.argv[3] if len(sys.argv) > 3 else ''
+    modes = [first] + [m for m in ('', 'upsize', 'diode', 'jumper') if m != first]
     design = {'q0_LL': 'vortex_physical_top_q0', 'q1_LR': 'vortex_physical_top_q1',
               'q2_UL': 'vortex_physical_top_q2', 'q3_UR': 'vortex_physical_top_q3'}[key]
     results = FLOW / 'results/sky130hd' / design / f'student-mini-gpu-block-{key}'
@@ -40,7 +44,7 @@ def main():
         ant = work / f'antenna{n}.ant'
         out = work / f'antenna{n}.odb'
         code = None
-        for mode in ('', 'diode', 'jumper'):
+        for mode in modes:
             env = dict(os.environ, PATH='/usr/bin:/bin',
                        STUDENT_MINI_ODB=str(odb), STUDENT_MINI_OUT=str(out),
                        STUDENT_MINI_DRC=str(drc), STUDENT_MINI_ANT=str(ant),

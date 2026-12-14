@@ -1,0 +1,21 @@
+{
+  "status": "HOLD",
+  "platform": "gpu-block",
+  "key": "q1_LR",
+  "clock_period_ns": 10,
+  "variant": "student-mini-gpu-block-q1_LR",
+  "result_directory": "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-q1_LR",
+  "metrics_directory": "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-q1_LR",
+  "reports_directory": "/home/ywt/src/orfs-clean-aabf2a/flow/reports/sky130hd/vortex_physical_top_q1/student-mini-gpu-block-q1_LR",
+  "config": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-block-physical/q1_LR/config.mk",
+  "source_config": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-blocks-v1/q1_LR/config.mk",
+  "expected_macros": 8,
+  "bindings": {
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-block-physical/q1_LR/config.mk": "91209fb9957314fab6598918289d40c5ff91437e28413c9fb6be4e3521207b30",
+    "/home/ywt/gpu-resignoff/sources/integration/student-mini/gpu_pdn_no_macro.tcl": "2635bd6598a23aa7a0b0bbe313daff7e912432c09f35c4afe4ec3850273f933f",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-blocks-v1/q1_LR/config.mk": "93de82b6fa51fe6bc66c15e2cbde0eac5ddbfed99213515ba50db1c57307ab31"
+  },
+  "physical_evidence_complete": false,
+  "make_exit_code": 0,
+  "reason": "ValueError: route DRC not zero: 5"
+}

@@ -1,0 +1,44 @@
+{
+  "platform": "gpu",
+  "design": "vortex_physical_top (9000 die, four hardened quadrants)",
+  "clock_period_ns": 10,
+  "status": "HOLD",
+  "reason": "100 MHz not met by the GP-only reconstruction; top-level route blocked by an OpenROAD global-route crash",
+  "blocks": {
+    "q0_LL": {"drc": 0, "antenna_nets": 1, "setup_ws_ns": -7.785, "hold_ws_ns": 0.291, "accept": "gpu/evidence/ll-9000-final/accept.json"},
+    "q1_LR": {"drc": 0, "antenna_nets": 2, "setup_ws_ns": -9.216, "hold_ws_ns": 0.283, "accept": "gpu/evidence/lr-9000-final/accept.json"},
+    "q2_UL": {"drc": 1, "antenna_nets": 1, "setup_ws_ns": -20.128, "hold_ws_ns": 0.307, "accept": "gpu/evidence/ul-9000-final/accept.json"},
+    "q3_UR": {"drc": 0, "antenna_nets": 5, "setup_ws_ns": -8.753, "hold_ws_ns": 0.303, "accept": "gpu/evidence/ur-9000-final/accept.json"}
+  },
+  "block_note": "block setup/hold are boundary-budget numbers, not chip sign-off",
+  "fullchip_sta": {
+    "setup_wns_ns": -19.099,
+    "setup_tns_ns": -12644.094,
+    "hold_wns_ns": 0.254,
+    "hold_tns_ns": 0.0,
+    "top_parasitics": "ideal (zero): the top-level route could not finish, so top wires are not annotated; the real number would be worse",
+    "block_parasitics": "real routed SPEFs of all four blocks",
+    "worst_path": "UL icache SRAM read: macro clk1 -> dout1 -> buffer chain -> core_rsp_queue flop; clk1 reaches 10.906 ns after 16 delaybuf stages plus the top and block clock trees",
+    "evidence": "gpu/evidence/fullchip-sta/fullchip.rpt"
+  },
+  "top_route": {
+    "status": "blocked",
+    "fastroute": "Signal 11 in odb::dbGuide::create during grt saveGuides (null routing layer for a via guide)",
+    "cugr": "assertion __n < size() in grt::GridGraph::rangeSearchRows during CUGR init",
+    "note": "both are OpenROAD crashes on this top database; the blocks route normally with the same binary"
+  },
+  "frozen_baseline": {
+    "setup_wns_ns": 0.090,
+    "hold_wns_ns": 0.178,
+    "drc": 0,
+    "antenna": 0,
+    "power_mw": 1263.7,
+    "source": "release/gpu/assets/data/summary/physical.json"
+  },
+  "macro_view_fixes": [
+    "boundary-only met3 pin tabs (removed internal pin shapes inside the macro obstruction)",
+    "OBS fragmented into <=1 um strips (FastRoute only blocks the first/last gcell column of a wide obstruction)",
+    "macros shifted inward 200 um (LL) / (+200,-200) (UL,UR) to open die-edge bus channels"
+  ],
+  "conclusion": "The rebuilt physical flow can reach block DRC 0 (3 of 4 blocks; UL 1 residual macro-via short) with the three macro-view fixes, and 1-5 residual antenna nets per block. It does not close 100 MHz: the GP-only flat netlist (not the frozen resized netlist) has real chip-level setup WNS -19.099 ns, dominated by SRAM half-cycle read paths with large clock insertion latency. The frozen +0.090 ns relied on its resized netlist plus a chip-context useful-skew ECO, neither of which this reconstruction reproduced; the top-level route additionally hits an OpenROAD global-route crash. Block-budget WNS, block DRC/antenna and the full-chip STA are reported separately and no value is claimed as zero when it is not."
+}

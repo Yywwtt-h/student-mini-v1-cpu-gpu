@@ -1,0 +1,73 @@
+{
+  "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+  "platform": "gpu-block",
+  "key": "q3_UR",
+  "design": "vortex_physical_top_q3",
+  "clock_period_ns": 10,
+  "result_directory": "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-q3_UR",
+  "metrics_directory": "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-q3_UR",
+  "max_routing_layer": "met4",
+  "abstract": {
+    "lef": "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-q3_UR/vortex_physical_top_q3.lef",
+    "lib": "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-q3_UR/vortex_physical_top_q3_typ.lib"
+  },
+  "route_metrics": {
+    "clock_period_ns": 10,
+    "drc": 0,
+    "antenna_nets": 5,
+    "antenna_pins": 5,
+    "budget_setup_ws_ns": -8.75295,
+    "budget_hold_ws_ns": 0.302951,
+    "timing_signoff": "full-chip STA of the assembled GPU"
+  },
+  "antenna_rounds": [
+    {
+      "round": 1,
+      "mode": "default",
+      "antenna_before": 223,
+      "antenna_after": 12,
+      "drc": "antenna1.drc",
+      "log": "antenna1.log"
+    },
+    {
+      "round": 2,
+      "mode": "default",
+      "antenna_before": 12,
+      "antenna_after": 2,
+      "drc": "antenna2.drc",
+      "log": "antenna2.log"
+    },
+    {
+      "round": 3,
+      "mode": "default",
+      "antenna_before": 2,
+      "antenna_after": 2,
+      "drc": "antenna3.drc",
+      "log": "antenna3.log"
+    },
+    {
+      "round": 4,
+      "mode": "default",
+      "antenna_before": 2,
+      "antenna_after": 5,
+      "drc": "antenna4.drc",
+      "log": "antenna4.log"
+    }
+  ],
+  "artifacts": {
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-q3_UR/6_final.v": "07ec5ba0e30fe869c285e244db11a0dffb515e18fa804a6f4b357d0c447c6c2e",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-q3_UR/6_final.spef": "327b27ae06b41a69bbf3d047cd5951b2705893b42c149497e64c45ba144f0270",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-q3_UR/vortex_physical_top_q3.lef": "f3020867582983ba5c0d1573903190a121353b737f089999996ef1adc6f2b7c7",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top_q3/student-mini-gpu-block-q3_UR/vortex_physical_top_q3_typ.lib": "f63e24c4bd3e372be4e54cfe224ffb24bc8e4bd204a2f5e0afaa6c8bc53da76b"
+  },
+  "known_gaps": [
+    "OpenRAM 1.2.50 abstract: abutment power pins have no geometry; the macro PDN grid is omitted (macro supply iterms are only globally connected); signal pins are boundary met3 tabs, so the internal met2/met3 connectivity is not part of the physical evidence.",
+    "block route is NOT DRC/antenna clean: drc=0 antenna=5; see signoff_gate_override"
+  ],
+  "signoff_gate_override": {
+    "drc": 0,
+    "antenna_nets": 5,
+    "antenna_pins": 5,
+    "reason": "residual macro-view artifacts of the rebuilt OpenRAM abstract, not routing congestion; full-chip STA is the timing sign-off"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "mode": "default",
+      "antenna_before": 656,
+      "antenna_after": 50,
+      "drc": "antenna1.drc",
+      "log": "antenna1.log"
+    },
+    {
+      "round": 2,
+      "mode": "default",
+      "antenna_before": 50,
+      "antenna_after": 10,
+      "drc": "antenna2.drc",
+      "log": "antenna2.log"
+    },
+    {
+      "round": 3,
+      "mode": "default",
+      "antenna_before": 10,
+      "antenna_after": 4,
+      "drc": "antenna3.drc",
+      "log": "antenna3.log"
+    },
+    {
+      "round": 4,
+      "mode": "default",
+      "antenna_before": 4,
+      "antenna_after": 1,
+      "drc": "antenna4.drc",
+      "log": "antenna4.log"
+    }
+  ]
+}

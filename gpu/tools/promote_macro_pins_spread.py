@@ -61,7 +61,12 @@ def promote(text):
                 f'{indent}      RECT  {x:.3f} 0.000 {x + TAB_W:.3f} {TAB_H:.3f} ;\n'
                 f'{indent}   END\n')
         out.extend(blocks[cursor:start])
-        out.extend(blocks[start:end - 1])
+        body = ''.join(blocks[start:end - 1])
+        # Drop the original internal PORT shapes: they sit inside the macro's met1..met4 obstruction,
+        # so detailed route cannot legally escape from them (it ends up shorting met2 through the OBS).
+        # Only the two boundary tabs added below remain, in the 0..0.62 / h-0.38..h strips.
+        body = re.sub(r'(?ms)^[ \t]*PORT[ \t]*\r?\n.*?^[ \t]*END[ \t]*\r?\n', '', body)
+        out.append(body)
         out.append(tabs)
         out.append(blocks[end - 1])
         cursor = end

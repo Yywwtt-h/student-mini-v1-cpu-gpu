@@ -23,3 +23,11 @@ gpu/assets/power/
 # `git add -f cpu/sources/...` if a chip needs to version source changes.
 cpu/sources/
 gpu/sources/
+
+# Large local physical run artifacts in gpu/evidence (regenerable; only the text
+# summaries, accept records and small JSON/LEF evidence are versioned)
+gpu/evidence/**/*.odb
+gpu/evidence/**/*.spef
+gpu/evidence/**/*.v
+gpu/evidence/**/*.lib
+gpu/evidence/**/sta-est.log

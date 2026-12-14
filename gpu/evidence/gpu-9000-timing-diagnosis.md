@@ -51,3 +51,10 @@
   3. 完成 finish/abstract 后组顶层、跑全芯片 STA；
   4. 若全芯片 WNS<0，再做 context ECO（LR/UL 的 SRAM 半周期路径）。
 - 若接受 HOLD：现有证据可复现“9000 分区 + 块准备 + LR 布线/STA 诊断”，但不能声称块级 WNS≥0 或 DRC=0。
+
+## 2026-12-12 更新：LR 块最终物理结果（met3 tab + 天线轮次）
+
+- 边界 pin tab 从 met4 改为 **met3** 后：DRT 从 34–36 降到 **5**；finish/PSM 通过（不再有 VSS-met4 pin 短路）
+- 天线轮次：798 → 54 → 8 → 1（共 4 轮；之后 split 模式仍为 1）
+- 剩余天线 1：part__182531_（块输入端口网络）→ input1942/A；met3 side-area 8647 vs required 8511（超 1.6%）。split 模式只从实例输出找驱动，BTerm 驱动时不动作
+- 剩余 DRC 5：均为 met2 上

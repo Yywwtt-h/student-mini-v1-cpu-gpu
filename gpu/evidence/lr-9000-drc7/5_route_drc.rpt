@@ -1,0 +1,21 @@
+violation type: Short
+	srcs: net:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[0\].data_store.g_asic.sp_ram_asic.macro_rdata\[0\] inst:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[5\].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+	bbox = (290.8800, 444.8600) - (291.0200, 811.8600) on Layer met2
+violation type: Short
+	srcs: net:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[0\].data_store.g_asic.sp_ram_asic.macro_rdata\[3\] inst:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[5\].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+	bbox = (354.3600, 444.8600) - (354.5000, 811.8600) on Layer met2
+violation type: Short
+	srcs: net:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[0\].data_store.g_asic.sp_ram_asic.macro_rdata\[8\] inst:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[5\].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+	bbox = (403.1200, 444.8600) - (403.2600, 811.8600) on Layer met2
+violation type: Short
+	srcs: net:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[0\].data_store.g_asic.sp_ram_asic.macro_rdata\[11\] inst:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[5\].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+	bbox = (419.2200, 444.8600) - (419.3600, 811.8600) on Layer met2
+violation type: Short
+	srcs: inst:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[5\].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro net:net69464
+	bbox = (428.4200, 444.8600) - (428.5600, 811.8600) on Layer met2
+violation type: Short
+	srcs: net:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[0\].data_store.g_asic.sp_ram_asic.macro_rdata\[14\] inst:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[5\].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+	bbox = (430.7200, 444.8600) - (430.8600, 811.8600) on Layer met2
+violation type: Short
+	srcs: net:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[0\].data_store.g_asic.sp_ram_asic.macro_rdata\[38\] inst:core.g_clusters\[0\].cluster.g_sockets\[0\].socket.dcache.g_cache_wrap\[0\].cache_wrap.g_cache.cache.g_banks\[1\].bank.cache_data.g_data_slice\[5\].data_store.g_asic.sp_ram_asic.genblk1.genblk1.g_vortex_sp_64x128_w8.u_macro
+	bbox = (507.0800, 444.8600) - (507.2200, 811.8600) on Layer met2

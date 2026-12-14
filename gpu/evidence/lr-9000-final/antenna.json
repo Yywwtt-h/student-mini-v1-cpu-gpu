@@ -1,0 +1,92 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "mode": "default",
+      "antenna_before": 785,
+      "antenna_after": 61,
+      "drc": "antenna1.drc",
+      "log": "antenna1.log"
+    },
+    {
+      "round": 2,
+      "mode": "default",
+      "antenna_before": 61,
+      "antenna_after": 13,
+      "drc": "antenna2.drc",
+      "log": "antenna2.log"
+    },
+    {
+      "round": 3,
+      "mode": "default",
+      "antenna_before": 13,
+      "antenna_after": 6,
+      "drc": "antenna3.drc",
+      "log": "antenna3.log"
+    },
+    {
+      "round": 4,
+      "mode": "default",
+      "antenna_before": 6,
+      "antenna_after": 3,
+      "drc": "antenna4.drc",
+      "log": "antenna4.log"
+    },
+    {
+      "round": 5,
+      "mode": "default",
+      "antenna_before": 3,
+      "antenna_after": 3,
+      "drc": "antenna5.drc",
+      "log": "antenna5.log"
+    },
+    {
+      "round": 6,
+      "mode": "default",
+      "antenna_before": 3,
+      "antenna_after": 2,
+      "drc": "antenna6.drc",
+      "log": "antenna6.log"
+    },
+    {
+      "round": 7,
+      "mode": "upsize",
+      "antenna_before": 2,
+      "antenna_after": 1,
+      "drc": "antenna7.drc",
+      "log": "antenna7-upsize.log"
+    },
+    {
+      "round": 8,
+      "mode": "split",
+      "antenna_before": 1,
+      "antenna_after": 3,
+      "drc": "antenna8.drc",
+      "log": "antenna8-split.log"
+    },
+    {
+      "round": 9,
+      "mode": "upsize",
+      "antenna_before": 3,
+      "antenna_after": 2,
+      "drc": "antenna9.drc",
+      "log": "antenna9-upsize.log"
+    },
+    {
+      "round": 10,
+      "mode": "jumper",
+      "antenna_before": 2,
+      "antenna_after": 2,
+      "drc": "antenna10.drc",
+      "log": "antenna10-jumper.log"
+    },
+    {
+      "round": 11,
+      "mode": "split",
+      "antenna_before": 2,
+      "antenna_after": 2,
+      "drc": "antenna11.drc",
+      "log": "antenna11-split.log"
+    }
+  ]
+}
