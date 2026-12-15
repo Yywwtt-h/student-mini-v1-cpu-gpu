@@ -1,0 +1,65 @@
+{
+  "netlist_instances": 42501,
+  "sdf_cells": 42447,
+  "annotated": 42434,
+  "unannotated": 67,
+  "zero_arc": 0,
+  "unannotated_examples": [
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank0",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank1",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_1",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_10",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_11",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_12",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_13",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_14",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_15",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_16",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_2",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_3",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_4",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "in

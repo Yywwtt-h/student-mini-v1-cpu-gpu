@@ -1,0 +1,65 @@
+{
+  "rows": 33,
+  "by_operator": {
+    "p1": {
+      "runs": 11,
+      "total_mw_mean": 180.29675245740847,
+      "dynamic_mw_mean": 179.8748259214335,
+      "leakage_mw_mean": 0.42192653597495905,
+      "energy_j_mean": 3.080990096890817e-05,
+      "annotation_percent_min": 98.57610412164064,
+      "annotation_percent_max": 98.57610412164064,
+      "unannotated_percent_min": 1.423895878359359,
+      "unannotated_percent_max": 1.423895878359359,
+      "frequency_hz": [
+        "100000000"
+      ],
+      "voltage_v": [
+        "1.8"
+      ],
+      "temperature_c": [
+        "25"
+      ]
+    },
+    "p2": {
+      "runs": 11,
+      "total_mw_mean": 180.78779445909186,
+      "dynamic_mw_mean": 180.36586799426001,
+      "leakage_mw_mean": 0.4219264648318454,
+      "energy_j_mean": 3.1064280111801266e-05,
+      "annotation_percent_min": 98.57610412164064,
+      "annotation_percent_max": 98.57610412164064,
+      "unannotated_percent_min": 1.423895878359359,
+      "unannotated_percent_max": 1.423895878359359,
+      "frequency_hz": [
+        "100000000"
+      ],
+      "voltage_v": [
+        "1.8"
+      ],
+      "temperature_c": [
+        "25"
+      ]
+    },
+    "p3": {
+      "runs": 11,
+      "total_mw_mean": 184.02566716287117,
+      "dynamic_mw_mean": 183.60374138355837,
+      "leakage_mw_mean": 0.42192577931279285,
+      "energy_j_mean": 9.875284760294613e-05,
+      "annotation_percent_min": 98.57610412164064,
+      "annotation_percent_max": 98.57610412164064,
+      "unannotated_percent_min": 1.423895878359359,
+      "unannotated_percent_max": 1.423895878359359,
+      "frequency_hz": [
+        "100000000"
+      ],
+      "voltage_v": [
+        "1.8"
+      ],
+      "temperature_c": [
+        "25"
+      ]
+    }
+  }
+}

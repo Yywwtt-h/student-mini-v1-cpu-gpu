@@ -34,6 +34,9 @@ def main():
         (work / name).write_bytes((results / name).read_bytes())
     for name in ('tb_sdf.sv', 'sdram_model.v', 'macro_sim_model.v'):
         (work / name).write_bytes((ROOT / 'rtl' / name).read_bytes())
+    rom_models = sorted((ROOT / 'rtl').glob('student_mini_cpu_rom_bank_*.v'))
+    for src in rom_models:
+        (work / src.name).write_bytes(src.read_bytes())
     (work / 'question.hex').write_bytes(args.question_hex.read_bytes())
     for index in range(4):
         name = f'mem{"" if index == 0 else "_" + str(index)}.init'
@@ -50,7 +53,7 @@ def main():
 
     command = [str(IVERILOG), '-g2012', '-gspecify', '-o', 'sim.vvp',
                'cells_timing.v', 'macro_sim_model.v', 'sdram_model.v',
-               '6_final.v', 'tb_sdf.sv']
+               *[src.name for src in rom_models], '6_final.v', 'tb_sdf.sv']
     with (work / 'compile.log').open('w') as log:
         code = subprocess.call(command, cwd=work, stdout=log, stderr=subprocess.STDOUT)
     if code:

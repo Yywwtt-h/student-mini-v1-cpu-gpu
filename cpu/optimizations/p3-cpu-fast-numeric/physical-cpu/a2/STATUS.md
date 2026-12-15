@@ -376,6 +376,62 @@ mostly because macro pins saw long/detoured wires.  Work continued:
 * `results/host-2026-12-15/` holds the copied host logs and `README.md`;
   `scripts/host/` has the new working scripts (`insert_macro_buffers.tcl`,
   `bypass_chains.tcl`, `spef_rt_only.tcl`, `spef_eco.tcl`).
-* Open: close the remaining ~0.30 ns post-route setup violations with
-  routed SPEF (without perturbing the placement/routing wildly), restore
-  antenna-clean final route, then run the Icarus SDF 11-token verification.
+* Open (at 2026-12-15 pause): close the remaining ~0.30 ns post-route setup
+  violations with routed SPEF (without perturbing the placement/routing
+  wildly), restore antenna-clean final route, then run the Icarus SDF
+  11-token verification.
+
+## 2026-12-16: CPU A2 timing, DRC, antenna closed; SDF run started
+
+The wide-ROM + 15-SRAM-macro A2 implementation now has a routed state with
+**setup WNS +0.0284146 ns (TNS 0), hold WNS +0.1186369 ns (TNS 0), 0 DRC,
+0 antenna net/pin violations** using actual routed SPEF OpenSTA and the
+final antenna check. Final raw artifacts and logs are preserved on host at
+`/home/ywt/cpu-resignoff/a2/backup_final/` (`5_2_route.odb`, `6_final.v`,
+`6_final.sdc`, `6_final.sdf`, `6_final.spef`, `6_final.def`) and in
+`results/final-2026-12-16/` (compressed artifacts plus README).
+
+What changed (scripts copied to `scripts/host/`):
+
+1. Restored `backup_iter1` and regenerated its detailed route; actual SPEF
+   timing matched `-0.298180 / +0.035819 ns`.
+2. ECO1 (`eco_apply_1.tcl`): removed 106 alternating `wire*` repeater stages
+   on critical macro `dout1` paths; upsized 43 weak cells on the
+   cache/fetch/tag/ROM/output paths; split high-fanout ROM bank06 address
+   nets. 229 nets rerouted with 0 DRC; setup became -0.060 ns (1 endpoint),
+   hold +0.035 ns.
+3. ECO2 (`eco_apply_2.tcl`): upsized 10 cells on the last cache bank0
+   `dout1[20]` path; 24 nets rerouted with 0 DRC; setup +0.035 ns, hold
+   +0.035 ns.
+4. Antenna closure: three `repair_antennas` rounds inserted 2156 + 123 + 26
+   diodes and 171 (106 nets) + 15 (10 nets) + 7 (4 nets) jumpers. Affected
+   nets were rerouted in subsets;
+   preserving guides kept hold positive, and routing the final 24-net round
+   without stale guides converged to 0 DRC / 0 antenna.
+5. ECO3 (`eco_apply_3.tcl`): after antenna repair, 6 setup endpoints remained
+   (builder_grant -> ROM bank paths and `data_mem_quad0` write-data outputs).
+   Upsized 53 cells across those and near-critical SRAM/cache paths; 134 nets
+   rerouted with 0 DRC, 0 antenna; final setup +0.0284 ns, hold +0.1186 ns.
+
+Icarus SDF verification for the final netlist/SDF:
+
+* `build_sdf_sim.py` now copies and compiles the 13 behavioral ROM bank
+  models required by the A2 ROM-macro netlist; `rtl/sdram_model.v` was copied
+  from `physical-cpu/rtl/` into the a2 rtl set so the script is self-contained.
+* `verify_sdf_sim.py` now normalizes SDF escaped instance names and reports
+  timing-cell annotation separately from modeled macros / constant cells.
+* Final compiled work dir: `/home/ywt/cpu-resignoff/a2/sim_final/`
+  (`sim.vvp`, `6_final_icarus.sdf`, `compile.log`).
+* Annotation audit: 42,434 timing standard-cell instances, 42,434 annotated,
+  **0 unannotated, 0 zero-arc**; excluded 67 modeled/constant instances
+  (15 SRAM macros explicitly modeled with liberty delay; 52 `conb_1` tie
+  cells have no timing arcs; 13 ROM banks are behavioral).
+* Full 11-token Icarus SDF chat run was started in `sim_final/` (PID/log:
+  `sim.pid`, `sim.log`, `console.out`). Because Icarus SDF throughput is
+  ~30-50 cycles/s, the full ~9.66M-cycle inference is a long-running job;
+  token/violation verification will be recorded when it completes.
+
+Remaining physical caveat: GDS merge still errors because the host has no
+KLayout and no ROM-bank `6_final.gds`; routed DEF/netlist/SPEF/SDF/SDC and
+OpenROAD DRC/antenna evidence are present. The earlier clean-route GDS
+attempt in the repository history is not a final A2 GDS.

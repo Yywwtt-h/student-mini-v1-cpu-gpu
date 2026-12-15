@@ -1,0 +1,91 @@
+OpenROAD 90e29809c3d41f5ad289576e4c0c05b80c700bcd 
+Features included (+) or not (-): +GPU -GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+UPSIZED _29093_ sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED rebuffer6862 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_16
+UPSIZED wire2018 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED _29194_ sky130_fd_sc_hd__inv_8 -> sky130_fd_sc_hd__inv_16
+UPSIZED rebuffer4604 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED rebuffer4608 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_16
+UPSIZED rebuffer4607 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_16
+UPSIZED rebuffer4606 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_16
+UPSIZED rebuffer5584 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_16
+UPSIZED rebuffer4643 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED _29170_ sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__clkbuf_16
+UPSIZED _29180_ sky130_fd_sc_hd__nor2_1 -> sky130_fd_sc_hd__nor2_8
+UPSIZED rebuffer4657 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED rebuffer4619 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED rebuffer4618 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED load_slew2022 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED output299 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_16
+UPSIZED output310 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_16
+UPSIZED output321 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_16
+UPSIZED output238 sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__clkbuf_16
+UPSIZED _33495_ sky130_fd_sc_hd__nor2_4 -> sky130_fd_sc_hd__nor2_8
+UPSIZED _33491_ sky130_fd_sc_hd__nor2_4 -> sky130_fd_sc_hd__nor2_8
+UPSIZED wire1595 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_16
+UPSIZED wire1594 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_16
+UPSIZED _43831_ sky130_fd_sc_hd__nor2_2 -> sky130_fd_sc_hd__nor2_8
+UPSIZED _43832_ sky130_fd_sc_hd__a21oi_2 -> sky130_fd_sc_hd__a21oi_4
+UPSIZED wire1168 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED _43835_ sky130_fd_sc_hd__nand2_1 -> sky130_fd_sc_hd__nand2_8
+UPSIZED _43836_ sky130_fd_sc_hd__nand3_2 -> sky130_fd_sc_hd__nand3_4
+UPSIZED wire710 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_16
+UPSIZED _43838_ sky130_fd_sc_hd__o21ai_0 -> sky130_fd_sc_hd__o21ai_4
+UPSIZED wire2999 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_16
+UPSIZED wire2998 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_16
+UPSIZED _52254_ sky130_fd_sc_hd__nor2_2 -> sky130_fd_sc_hd__nor2_8
+UPSIZED _52255_ sky130_fd_sc_hd__a21oi_2 -> sky130_fd_sc_hd__a21oi_4
+UPSIZED wire1231 sky130_fd_sc_hd__buf_12 -> sky130_fd_sc_hd__buf_16
+UPSIZED _52258_ sky130_fd_sc_hd__nand2_1 -> sky130_fd_sc_hd__nand2_8
+UPSIZED _52259_ sky130_fd_sc_hd__nand3_2 -> sky130_fd_sc_hd__nand3_4
+UPSIZED wire948 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_16
+UPSIZED _52261_ sky130_fd_sc_hd__o21ai_1 -> sky130_fd_sc_hd__o21ai_4
+UPSIZED _35650_ sky130_fd_sc_hd__o21ai_2 -> sky130_fd_sc_hd__o21ai_4
+UPSIZED _35653_ sky130_fd_sc_hd__a21oi_2 -> sky130_fd_sc_hd__a21oi_4
+UPSIZED _35749_ sky130_fd_sc_hd__clkbuf_2 -> sky130_fd_sc_hd__clkbuf_16
+UPSIZED _35750_ sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_16
+UPSIZED _35751_ sky130_fd_sc_hd__nand2_1 -> sky130_fd_sc_hd__nand2_8
+UPSIZED _35755_ sky130_fd_sc_hd__nand3_1 -> sky130_fd_sc_hd__nand3_4
+UPSIZED _35765_ sky130_fd_sc_hd__nand4_1 -> sky130_fd_sc_hd__nand4_4
+UPSIZED wire2824 sky130_fd_sc_hd__buf_2 -> sky130_fd_sc_hd__buf_16
+UPSIZED wire2823 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_16
+UPSIZED wire1551 sky130_fd_sc_hd__buf_4 -> sky130_fd_sc_hd__buf_16
+UPSIZED _44148_ sky130_fd_sc_hd__nor2_4 -> sky130_fd_sc_hd__nor2_8
+UPSIZED _44152_ sky130_fd_sc_hd__nand2_2 -> sky130_fd_sc_hd__nand2_8
+UPSIZED wire701 sky130_fd_sc_hd__buf_6 -> sky130_fd_sc_hd__buf_16
+[INFO DPL-0006] Core area: 28671318.07 um^2
+[INFO DPL-0007] Movable instances area: 516016.15 um^2
+[INFO DPL-0008] Fixed instances area within core: 7675924.75 um^2
+[INFO DPL-0009] Utilization: 28.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 170948 cells
+[INFO DPL-0393]   height 154 row(s): 15 cells
+[INFO DPL-0393]   height 184 row(s): 13 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         30 |         6 |        24
+        1 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 1.
+[INFO DPL-0500] Runtime: 4.92s
+Placement Analysis
+---------------------------------
+total displacement         79.3 u
+average displacement        0.0 u
+max displacement            8.2 u
+original HPWL         5032540.5 u
+legalized HPWL        5032550.7 u
+delta HPWL                    0 %
+
+DPL_MOVED=27
+MODIFIED_NETS=134
+ECO3_DONE

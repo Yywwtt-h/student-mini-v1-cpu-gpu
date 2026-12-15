@@ -1,0 +1,667 @@
+{
+  "scope": "CPU side only; GPU evidence is maintained separately.",
+  "generated_by": "cpu/submission/scripts/audit_cpu_evidence.py",
+  "test_results": {
+    "optimized_rtl": {
+      "rows": 1000,
+      "unique_cases": 100,
+      "unique_case_seed_pairs": 1000,
+      "unique_case_seed_op_keys": 1000,
+      "by_operator": {
+        "p1": 330,
+        "p2": 340,
+        "p3": 330
+      },
+      "by_seed": {
+        "1": 100,
+        "10": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 100,
+        "7": 100,
+        "8": 100,
+        "9": 100
+      },
+      "by_scenario": {
+        "all-zero": 30,
+        "alternating": 30,
+        "arrival-order": 10,
+        "backpressure": 30,
+        "bad-expert": 10,
+        "bad-hidden": 10,
+        "bad-length": 20,
+        "bad-split": 10,
+        "balanced": 10,
+        "cancellation": 10,
+        "causal": 10,
+        "dma-error": 30,
+        "exp-clamp": 10,
+        "four-splits": 10,
+        "full-page": 20,
+        "inactive-expert-poison": 10,
+        "int8-max": 30,
+        "int8-min": 30,
+        "late-maximum": 20,
+        "minimum": 30,
+        "noncausal": 10,
+        "poison-padding": 20,
+        "random-maximum": 10,
+        "reset-recovery": 30,
+        "response-hold": 30,
+        "rne-negative-even": 30,
+        "rne-negative-odd": 30,
+        "rne-positive-even": 30,
+        "rne-positive-odd": 30,
+        "route-half": 10,
+        "route-one": 10,
+        "route-tie": 10,
+        "route-zero": 10,
+        "row-permutation": 10,
+        "saturate-max": 30,
+        "saturate-min": 30,
+        "scale-max": 30,
+        "scale-min": 30,
+        "scale-nan": 30,
+        "scale-negative": 30,
+        "scale-negative-inf": 30,
+        "scale-positive-inf": 30,
+        "scale-zero": 30,
+        "score-tie": 10,
+        "shuffled-pages": 20,
+        "single-hot": 10,
+        "tail-page": 10,
+        "topk-exceeds-length": 10,
+        "two-query-maximum": 10,
+        "two-splits": 10,
+        "unequal-splits": 10
+      },
+      "by_status": {
+        "PASS": 1000
+      },
+      "by_backend": {
+        "cpu-protocol-run": 90,
+        "vexriscv-rtl": 910
+      },
+      "by_checklist_category": {
+        "A2.1_basic_01_12": 360,
+        "A2.2_boundary_13_24": 360,
+        "A2.3_layout_illegal_25_30": 180,
+        "A2.4_protocol_31_plus": 100
+      },
+      "all_pass": true
+    },
+    "golden": {
+      "rows": 1000,
+      "unique_cases": 100,
+      "by_operator": {
+        "p1": 330,
+        "p2": 340,
+        "p3": 330
+      },
+      "by_scenario": {
+        "all-zero": 30,
+        "alternating": 30,
+        "arrival-order": 10,
+        "backpressure": 30,
+        "bad-expert": 10,
+        "bad-hidden": 10,
+        "bad-length": 20,
+        "bad-split": 10,
+        "balanced": 10,
+        "cancellation": 10,
+        "causal": 10,
+        "dma-error": 30,
+        "exp-clamp": 10,
+        "four-splits": 10,
+        "full-page": 20,
+        "inactive-expert-poison": 10,
+        "int8-max": 30,
+        "int8-min": 30,
+        "late-maximum": 20,
+        "minimum": 30,
+        "noncausal": 10,
+        "poison-padding": 20,
+        "random-maximum": 10,
+        "reset-recovery": 30,
+        "response-hold": 30,
+        "rne-negative-even": 30,
+        "rne-negative-odd": 30,
+        "rne-positive-even": 30,
+        "rne-positive-odd": 30,
+        "route-half": 10,
+        "route-one": 10,
+        "route-tie": 10,
+        "route-zero": 10,
+        "row-permutation": 10,
+        "saturate-max": 30,
+        "saturate-min": 30,
+        "scale-max": 30,
+        "scale-min": 30,
+        "scale-nan": 30,
+        "scale-negative": 30,
+        "scale-negative-inf": 30,
+        "scale-positive-inf": 30,
+        "scale-zero": 30,
+        "score-tie": 10,
+        "shuffled-pages": 20,
+        "single-hot": 10,
+        "tail-page": 10,
+        "topk-exceeds-length": 10,
+        "two-query-maximum": 10,
+        "two-splits": 10,
+        "unequal-splits": 10
+      },
+      "by_seed": {
+        "1": 100,
+        "10": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 100,
+        "7": 100,
+        "8": 100,
+        "9": 100
+      }
+    }
+  },
+  "nanochat": {
+    "sessions": 12,
+    "pass": 12,
+    "token_match": 12,
+    "backends": {
+      "vexriscv-rtl": 12
+    },
+    "domains": {
+      "arithmetic": 3,
+      "greeting": 3,
+      "identity": 3,
+      "weather": 3
+    },
+    "questions": [
+      {
+        "index": 0,
+        "question": "你好呀",
+        "domain": "greeting",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 1,
+        "question": "早上好",
+        "domain": "greeting",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 2,
+        "question": "嗨",
+        "domain": "greeting",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "expected_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 3,
+        "question": "你叫什么",
+        "domain": "identity",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 4,
+        "question": "你是谁呀",
+        "domain": "identity",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 5,
+        "question": "介绍自己",
+        "domain": "identity",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 6,
+        "question": "今天天气怎么样？",
+        "domain": "weather",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 7,
+        "question": "今天会下雨吗？",
+        "domain": "weather",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 8,
+        "question": "现在冷不冷？",
+        "domain": "weather",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 9,
+        "question": "一加一等于几？",
+        "domain": "arithmetic",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 10,
+        "question": "1+1是多少？",
+        "domain": "arithmetic",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      },
+      {
+        "index": 11,
+        "question": "一加一？",
+        "domain": "arithmetic",
+        "tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "expected_tokens": [
+          92,
+          16,
+          15,
+          8,
+          4
+        ],
+        "status": "PASS",
+        "backend": "vexriscv-rtl"
+      }
+    ]
+  },
+  "optimization_metrics": {
+    "id": "p3-cpu-fast-numeric",
+    "platform": "cpu",
+    "backend": "vexriscv-rtl",
+    "operator": "p3",
+    "date": "2026-12-07",
+    "question": "根号5=？",
+    "prompt_tokens": [
+      1,
+      2,
+      5,
+      5,
+      5,
+      5,
+      111,
+      3
+    ],
+    "generated_tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "generated_text": "我无法获知实时天气。",
+    "image_size_bytes": 1066432,
+    "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "baseline": {
+      "cpu_cycles": 11860794,
+      "instructions": 6810188,
+      "ibus_bytes": 3691136,
+      "dbus_bytes": 1783852,
+      "p1_cycles": 261995,
+      "p2_cycles": 992141,
+      "p3_cycles": 1792035,
+      "p3_calls": 36
+    },
+    "optimized": {
+      "cpu_cycles": 9698379,
+      "instructions": 6472185,
+      "ibus_bytes": 1118752,
+      "dbus_bytes": 1642764,
+      "p1_cycles": 271881,
+      "p2_cycles": 897966,
+      "p3_cycles": 972892,
+      "p3_calls": 36
+    },
+    "delta": {
+      "cpu_cycles_saved": 2162415,
+      "cpu_cycles_percent": 18.232,
+      "p3_cycles_saved": 819143,
+      "p3_cycles_percent": 45.71,
+      "instructions_percent": 4.963,
+      "ibus_bytes_percent": 69.691,
+      "dbus_bytes_percent": 7.909,
+      "p2_cycles_percent": 9.492,
+      "p1_cycles_percent": -3.773
+    },
+    "interactive": {
+      "cpu_cycles": 9663201,
+      "latency_ms_at_100mhz": 96.63201,
+      "frozen_regression": "12/12 token-exact"
+    },
+    "validation": {
+      "frozen_sessions": "24/24 token-exact host replay",
+      "host_c_preflight": "12/12 token/hidden/logits bit-exact",
+      "interactive_chat": "12/12 frozen CPU questions token-exact",
+      "tokens_unchanged": true
+    }
+  },
+  "a2_results_present": {
+    "host_2026_12_15_readme": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/host-2026-12-15/README.md",
+    "host_status": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/STATUS.md"
+  },
+  "inventory": [
+    {
+      "path": "release/SPEC.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 57070,
+      "sha256": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20"
+    },
+    {
+      "path": "cpu/assets/data/records/cpu.jsonl",
+      "exists": true,
+      "is_dir": false,
+      "size": 3182119,
+      "sha256": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6"
+    },
+    {
+      "path": "cpu/assets/data/golden/vectors.jsonl",
+      "exists": true,
+      "is_dir": false,
+      "size": 2902103,
+      "sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
+    },
+    {
+      "path": "cpu/assets/data/nano/sessions.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 11040,
+      "sha256": "0f6fc73bc6c851eaf6cc42ffcb53682e2ea477afacc7b2dfe36432440114a526"
+    },
+    {
+      "path": "cpu/assets/data/nano/model-card.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 21327,
+      "sha256": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a"
+    },
+    {
+      "path": "cpu/assets/data/summary/physical.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 50374,
+      "sha256": "ca557dc5a83ffa3eadeeb1bb3e20ff40fa9b3f3aa2460bc9ae3d3069ba9350ae"
+    },
+    {
+      "path": "cpu/assets/power",
+      "exists": true,
+      "is_dir": true,
+      "size": null,
+      "sha256": null
+    },
+    {
+      "path": "cpu/assets/physical",
+      "exists": true,
+      "is_dir": true,
+      "size": null,
+      "sha256": null
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/results/metrics.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 1580,
+      "sha256": "38e96e3c64572b5fe2a4e82a67a1e5bf10588906a2325eac41125ac0eff610d1"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/results/host-preflight-12of12.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 3425,
+      "sha256": "a10fe2b2af9a3b613f547cb5dc71e1f936d98b73f13fa8d5e932f8fc2b6049c8"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/STATUS.md",
+      "exists": true,
+      "is_dir": false,
+      "size": 20192,
+      "sha256": "7b21703cc8e475300b53564c989b78b638466f722486e683191bcdaa16e1e8a2"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/sim/icarus-sdf-boot-prefix.log",
+      "exists": true,
+      "is_dir": false,
+      "size": 714,
+      "sha256": "14697cef47a8743f9cd68b8c9b40daa6d114dc737cb9c3166c994b8f0e57800c"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/scripts/verify_sdf_sim.py",
+      "exists": true,
+      "is_dir": false,
+      "size": 3109,
+      "sha256": "c861fb9592ccd10e7ab98f1ea77701584bb0a78e2ee2c9bcc55b783db931627b"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/scripts/adapt_sdf_for_icarus.py",
+      "exists": true,
+      "is_dir": false,
+      "size": 4140,
+      "sha256": "654a7ca0392f262d1bfce29e87aca0a13d9fcc481806f64072e8258036338de4"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/scripts/build_sdf_sim.py",
+      "exists": true,
+      "is_dir": false,
+      "size": 2771,
+      "sha256": "fb41d7bf7031cc082df1daae9763b675d7895a94f6103e7a0e600171b6cf99a5"
+    }
+  ]
+}

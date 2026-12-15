@@ -1,0 +1,5 @@
+=== ROUND 3 start Tue Dec 15 23:51:55 CST 2026 cur=/home/ywt/cpu-resignoff/a2/eco2_ant3_routed.odb ===
+round 3 repair ANT0=24 -> ANT1=0
+round 3 repaired to zero before route; routing still needed for new diodes
+base 170950 new 26 changed 0
+round 3 affected nets=24

@@ -1,0 +1,111 @@
+{
+  "netlist_instances": 42501,
+  "sdf_cells": 42447,
+  "timing_instances": 42434,
+  "annotated": 42434,
+  "unannotated": 0,
+  "zero_arc": 0,
+  "excluded_modeled_or_constant": 67,
+  "excluded_examples": [
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank0",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank1",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_1",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_10",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_11",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_12",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_13",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_14",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_15",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_16",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_2",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_3",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_4",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_5",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_6",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_7",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_8",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_9",
+      "cell": "sky130_fd_sc_hd__conb_1"
+    },
+    {
+      "instance": "VexRiscv.dataCache_1.ways_0_data_merged.0.0.bank0",
+      "cell": "sky130_sram_2kbyte_1rw1r_32x512_8"
+    }
+  ],
+  "unannotated_examples": [],
+  "zero_arc_examples": [],
+  "chat_done": false,
+  "tokens": [],
+  "expected_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
+  "tokens_match": false,
+  "token_count": 0,
+  "pass": false
+}

@@ -1,0 +1,36 @@
+Startpoint: data_mem_quad0.0.0.bank0
+            (falling edge-triggered flip-flop clocked by core_clock)
+Endpoint: build_soc_coursesimsoc_dfi_p0_wrdata[12]
+          (output port clocked by core_clock)
+Path Group: core_clock
+Path Type: max
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              5.0000    5.0000   clock core_clock (fall edge)
+                              2.4111    7.4111   clock network delay (propagated)
+                    0.2127    0.0000    7.4111 v data_mem_quad0.0.0.bank0/clk1 (sky130_sram_2kbyte_1rw1r_32x512_8)
+     1    0.0109    0.0072    0.4349    7.8460 v data_mem_quad0.0.0.bank0/dout1[12] (sky130_sram_2kbyte_1rw1r_32x512_8)
+                    0.0054    0.0005    7.8466 v _33462_/A0 (sky130_fd_sc_hd__mux2_8)
+    13    0.3433    0.1792    0.3950    8.2416 v _33462_/X (sky130_fd_sc_hd__mux2_8)
+                    0.6301    0.2972    8.5388 v _33463_/B1 (sky130_fd_sc_hd__a221oi_4)
+     1    0.0320    0.4401    0.6290    9.1678 ^ _33463_/Y (sky130_fd_sc_hd__a221oi_4)
+                    0.4402    0.0053    9.1731 ^ _33464_/B (sky130_fd_sc_hd__nor2_4)
+     1    0.0210    0.0969    0.0924    9.2655 v _33464_/Y (sky130_fd_sc_hd__nor2_4)
+                    0.0970    0.0026    9.2681 v output247/A (sky130_fd_sc_hd__clkdlybuf4s15_1)
+     1    0.0030    0.0356    0.2034    9.4715 v output247/X (sky130_fd_sc_hd__clkdlybuf4s15_1)
+                    0.0356    0.0001    9.4716 v build_soc_coursesimsoc_dfi_p0_wrdata[12] (out)
+                                        9.4716   data arrival time
+
+                             10.0000   10.0000   clock core_clock (rise edge)
+                              0.0000   10.0000   clock network delay (propagated)
+                              0.0000   10.0000   clock reconvergence pessimism
+                             -0.5000    9.5000   output external delay
+                                        9.5000   data required time
+-------------------------------------------------------------------------------------
+                                        9.5000   data required time
+                                       -9.4716   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.0284   slack (MET)
+
+

@@ -1,0 +1,9 @@
+OpenROAD 90e29809c3d41f5ad289576e4c0c05b80c700bcd 
+Features included (+) or not (-): +GPU -GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 8 thread(s).
+WORST_SETUP=0.028414604806666313 WORST_HOLD=0.1186368814544899
+TNS_SETUP=0.0 TNS_HOLD=0.0
+NVIOL_SETUP=0
+STA_DONE
