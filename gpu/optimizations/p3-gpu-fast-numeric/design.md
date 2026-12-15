@@ -35,31 +35,26 @@ invalid record is about 1.7k instructions / 25k cycles.
 `software/student_mini_scalar.c` under `#if defined(__HIP_DEVICE_COMPILE__) ||
 defined(__CUDA_ARCH__)`:
 
-1. **Scale pre-decode.** Decode `input*gate`, `input*up`, and `intermediate`
-   scales once per P3 descriptor into exponent + 24-bit significand (`valid`,
-   `exponent`, `sig`), instead of re-parsing float bits inside every element.
-2. **Exact Q5.11 conversion without the generic helper.** Keep the same
-   64-bit product/RNE semantics for arbitrary valid scales, but:
-   - power-of-two scale significands (`sig == 0x800000`) use the exact net
-     shift `exponent - 116` with shift+RNE;
-   - other significands use one explicit shift+RNE rather than the
-     `gpu_round_even_u64` loop.
-3. **Exact Q22→INT8 requantization without 64-bit division.**
+1. **Inline exact Q5.11 conversion** (`p3_scale_to_q5_11`) replacing the
+   noinline/optnone GPU helper:
+   - a float scale is decoded into validity/exponent/24-bit significand;
+   - power-of-two significands (`sig == 0x800000`) use the exact net shift
+     `exponent - 116` with shift+RNE;
+   - other valid significands use one explicit 64-bit product/shift+RNE rather
+     than the generic `gpu_round_even_u64` loop.
+2. **Inline exact Q22→INT8 requantization** (`p3_q22_requantize_int8`)
+   replacing 64-bit software division/rounding:
    - keep the baseline overflow and saturation behavior;
-   - pre-saturate with `numerator >= 128*significand` (which is bit-identical
-     to the baseline `rounded >= 128/127` saturation boundaries);
-   - for `sig == 0x800000` use exact `>>23` + RNE;
-   - for any remaining scale use one 32-bit RV32M `divu` (the numerator is
+   - pre-saturate with `numerator >= 128*significand` (bit-identical to the
+     baseline `rounded >= 128/127` saturation boundaries);
+   - power-of-two `sig == 0x800000` uses exact `>>23` + RNE;
+   - any remaining valid scale uses one 32-bit RV32M `divu` (the numerator is
      `< 128*significand < 2^31`) instead of a 64-bit software division.
-4. **Inline SiLU Q11→Q6 rounding** with the same clamp/RNE/LUT rules.
-5. **Keep the original compact `dot()` byte loop.** An ablation that replaced
-   it with four-word packed loads and explicit sign-extension (hoisting the x
-   row into registers) made sampled valid P3 records about 10% slower than the
-   fast-numeric path despite fewer loads, because the shift/sign-extension
-   instruction count and register pressure outweighed the load savings. The
-   final patch therefore keeps the original dot loop and makes only the
-   numeric-path change.
-6. **Validation unchanged.** Status/error checks (including bus-fault status-6
+3. **Keep existing SiLU/BF16/dot paths.** SiLU and BF16 use the existing GPU
+   helpers unchanged; the original compact `dot()` byte loop is kept. Ablations
+   showed packing tensor loads/hoisting x and a custom SiLU wrapper did not help
+   (the packed-load variant was ~10% slower), so they were removed.
+4. **Validation unchanged.** Status/error checks (including bus-fault status-6
    and invalid-scale status-4) remain before the P3 fast path. Invalid records
    are expected to be unaffected.
 
@@ -73,8 +68,8 @@ defined(__CUDA_ARCH__)`:
 - Q22: saturation threshold `128*sig` is exact; below it the numerator fits
   31 bits so 32-bit `divu/remu` is exact. Power-of-two `sig == 0x800000` uses
   an exact 23-bit shift+RNE. Sign and saturation comparisons match the baseline.
-- SiLU: same clamp bounds, same Q11→Q6 tie-to-even rule, same ±1024 clamp and
-  same `gpu_silu_lut_device` table.
+- SiLU and BF16: existing GPU helpers are called unchanged, so their clamp,
+  tie-to-even and LUT/BF16-RNE behavior is identical.
 - Dot products: the original `dot()` byte loop is unchanged, so its arithmetic
   order and results are identical.
 - Host equivalence test: 1,000 frozen records + 330 P3 records × 50,000 random
@@ -85,24 +80,36 @@ defined(__CUDA_ARCH__)`:
   every output matches the baseline/golden and the three P3 counter classes
   agree on output, instructions and cycles (`results/metrics.json`).
 
-## Ablation (sampled valid P3 records, class 0 cycles)
+## Ablation (sampled P3 records, class 0 cycles; outputs all match baseline)
 
-| Variant | Ordinal 660 cycles | Ordinal 670 cycles | Outcome |
-|---|---:|---:|---|
-| Baseline (`e27a…`) | 194,453 | 360,474 | 1.000× |
-| Dot-only: packed loads/hoisted x, original numeric helpers | 199,208 | 369,587 | ~0.976× (slower) |
-| Fast numeric only (final patch) | 89,507 | 149,262 | 2.17× / 2.42× |
-| Fast numeric + packed loads/hoisted x | 97,828 | 165,679 | 1.99× / 2.18× |
+| Variant | Ordinal 660 cycles | Ordinal 670 cycles | Ordinal 660 instr | Ordinal 670 instr |
+|---|---:|---:|---:|---:|
+| Baseline (`e27a…`) | 194,453 | 360,474 | 18,856 | 35,822 |
+| Fast numeric, Q5.11 power-of-two shift off | 95,621 | 163,456 | 8,845 | 15,831 |
+| Fast numeric, Q22 power-of-two shift off | 88,236 | 148,887 | 7,980 | 14,095 |
+| Fast numeric, both power-of-two shifts off | 95,554 | 163,350 | 8,750 | 15,636 |
+| **Final patch** | **88,191** | **148,753** | **8,036** | **14,211** |
 
-The numeric conversion/rounding change accounts for the entire speedup; the
-packed-load/hoisting idea was dropped after this ablation.
+Alternative design ablations (also output-identical):
+
+| Variant | Ordinal 660 cycles | Ordinal 670 cycles |
+|---|---:|---:|
+| Packed loads/hoisted x only (original numeric helpers) | 199,208 (slower) | 369,587 (slower) |
+| Fast numeric + packed loads/hoisted x | 97,828 | 165,679 |
+| Fast numeric only (kept; original `dot()` loop) | 88,191 | 148,753 |
+
+The main win is replacing the optnone/noinline Q5.11/Q22 helpers and generic
+64-bit rounding/division with inlined exact shifts/32-bit divide; the Q5.11
+power-of-two shift adds ~8%, the Q22 power-of-two shift is neutral (~0.1%)
+because the 32-bit `divu` path is already fast, and packed loads/hoist regressed
+cycles by ~10% and were dropped.
 
 ## Why P3 speeds up on the mapped core
 
 The optimization removes most of the executed instructions and the long
 dependency chains / function-call overhead of the optnone helpers and generic
 rounding loops on valid P3 records. On ordinal 670, instructions fall from
-35,822 to 14,292 (2.51× fewer) and cycles from 360,474 to 149,262 (2.42×
+35,822 to 14,211 (2.52× fewer) and cycles from 360,474 to 148,753 (2.42×
 faster). It does not change clock, inputs, golden, or hardware netlist; the
 GPU physical implementation corresponds to the same mapped Vortex RTL.
 Invalid/bad-descriptor/bad-scale records are dominated by fixed kernel startup

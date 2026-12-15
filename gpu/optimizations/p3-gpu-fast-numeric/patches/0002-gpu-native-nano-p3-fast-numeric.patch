@@ -1,0 +1,118 @@
+diff --git a/software/student_mini_native_nano.c b/software/student_mini_native_nano.c
+index 947ba69..2b25d45 100644
+--- a/software/student_mini_native_nano.c
++++ b/software/student_mini_native_nano.c
+@@ -116,6 +116,97 @@ int mini_native_scalar_attention(void *user, unsigned prefill, unsigned rows,
+     return 0;
+ }
+ 
++#if defined(__HIP_DEVICE_COMPILE__) || defined(__CUDA_ARCH__)
++typedef struct { int32_t valid, exponent; uint32_t sig; } nano_fast_scale_t;
++static nano_fast_scale_t nano_decode_scale(float scale) {
++    nano_fast_scale_t s;
++    uint32_t bits = gpu_float_bits(scale);
++    if ((bits & 0x7f800000u) == 0x7f800000u || !(bits & 0x7fffffffu) ||
++        scale < 0x1p-16f || scale > 0x1p16f) {
++        s.valid = 0; s.exponent = 127; s.sig = 0x800000u; return s;
++    }
++    s.valid = 1; s.exponent = (int32_t)((bits >> 23) & 0xffu);
++    s.sig = 0x800000u | (bits & 0x7fffffu);
++    return s;
++}
++static int nano_scale_to_q5_11(int32_t value, float scale, int16_t *result) {
++    if (!result) return -1;
++    nano_fast_scale_t s = nano_decode_scale(scale);
++    if (!s.valid) return -2;
++    uint32_t mag = gpu_signed_magnitude_i32(value);
++    uint64_t scaled;
++    if (s.sig == 0x800000u) {
++        int shift = s.exponent - 116;
++        if (shift >= 0) {
++            scaled = (uint64_t)mag << shift;
++        } else {
++            unsigned r = (unsigned)(-shift);
++            uint32_t q = mag >> r;
++            uint32_t rem = mag & ((1u << r) - 1u);
++            uint32_t half = 1u << (r - 1u);
++            if (rem > half || (rem == half && (q & 1u))) ++q;
++            scaled = q;
++        }
++    } else {
++        uint64_t product = (uint64_t)mag * (uint64_t)s.sig;
++        int shift = s.exponent - 139;
++        if (shift >= 0) {
++            scaled = product << shift;
++        } else {
++            unsigned r = (unsigned)(-shift);
++            uint64_t q = product >> r;
++            uint64_t rem = product & ((UINT64_C(1) << r) - 1u);
++            uint64_t half = UINT64_C(1) << (r - 1u);
++            if (rem > half || (rem == half && (q & 1u))) ++q;
++            scaled = q;
++        }
++    }
++    if (value < 0) *result = scaled >= 32768u ? INT16_MIN : (int16_t)-(int32_t)scaled;
++    else *result = scaled >= 32767u ? INT16_MAX : (int16_t)scaled;
++    return 0;
++}
++static int nano_q22_requantize_int8(int64_t value_q22, float scale, int8_t *result) {
++    if (!result) return -1;
++    nano_fast_scale_t s = nano_decode_scale(scale);
++    if (!s.valid) return -2;
++    if (value_q22 < -INT64_C(140737488355328) ||
++        value_q22 > INT64_C(140737488355327)) return -3;
++    uint64_t magnitude = gpu_signed_magnitude_i64(value_q22);
++    int shift = 128 - s.exponent;
++    uint64_t numerator;
++    if (shift >= 0) {
++        if (magnitude > (UINT64_MAX >> shift)) {
++            *result = value_q22 < 0 ? INT8_MIN : INT8_MAX;
++            return 0;
++        }
++        numerator = magnitude << shift;
++    } else {
++        numerator = magnitude >> (unsigned)(-shift);
++    }
++    uint64_t d = (uint64_t)s.sig;
++    if (numerator >= (d << 7)) {
++        *result = value_q22 < 0 ? INT8_MIN : INT8_MAX;
++        return 0;
++    }
++    uint32_t q;
++    if (d == 0x800000u) {
++        uint32_t n32 = (uint32_t)numerator;
++        q = n32 >> 23;
++        uint32_t rem = n32 & 0x7fffffu;
++        if (rem > 0x400000u || (rem == 0x400000u && (q & 1u))) ++q;
++    } else {
++        uint32_t n32 = (uint32_t)numerator;
++        uint32_t d32 = (uint32_t)d;
++        q = n32 / d32;
++        uint32_t rem = n32 - q * d32;
++        if (2u * rem > d32 || (2u * rem == d32 && (q & 1u))) ++q;
++    }
++    if (value_q22 < 0) *result = q >= 128u ? INT8_MIN : (int8_t)-(int32_t)q;
++    else *result = q >= 127u ? INT8_MAX : (int8_t)q;
++    return 0;
++}
++#endif
++
+ int mini_native_scalar_expert(void *user, unsigned expert, const int8_t *x,
+     float input_scale, const mini_native_model *m, uint16_t *out) {
+     (void)user;
+@@ -131,9 +222,15 @@ int mini_native_scalar_expert(void *user, unsigned expert, const int8_t *x,
+             ga+=(int32_t)x[k]*m->weight[gate][offset+k*16+j];
+             ua+=(int32_t)x[k]*m->weight[up][offset+k*16+j];
+         }
++#if defined(__HIP_DEVICE_COMPILE__) || defined(__CUDA_ARCH__)
++        if(nano_scale_to_q5_11(ga,input_scale*m->scale[gate],&g) ||
++           nano_scale_to_q5_11(ua,input_scale*m->scale[up],&u) ||
++           nano_q22_requantize_int8((int64_t)course_silu_q11(g)*u,0x1p-6f,&intermediate[j])) return -2;
++#else
+         if(course_int32_scale_to_q5_11(ga,input_scale*m->scale[gate],&g) ||
+            course_int32_scale_to_q5_11(ua,input_scale*m->scale[up],&u) ||
+            course_q22_requantize_int8((int64_t)course_silu_q11(g)*u,0x1p-6f,&intermediate[j])) return -2;
++#endif
+     }
+     for(unsigned j=0;j<16;++j) {
+         int32_t acc=0;

@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "baseline": {
+    "work": "/home/ywt/gpu-resignoff/native-gpu-rtl/786fc3c74c3e5e03aff1ab10c9b1c79b0d23da9319aca07b4f572d665e984bbb",
+    "build_json_sha256": "2063da4d6b07be6cbf9e0a197aa098a5ddf73b05fb8388e074d7849a56ef53b6",
+    "binary_sha256": "249cd2657ede270c78673684ca57b5b836db9beea06c7e57fc814bd3956b44b6",
+    "runs": {
+      "base-bc1": "5d74654b48053fb744c195d2a517bbb8eddf763934cd65dd0f1ce38729fd2201",
+      "base-823": "a10498413abbcba2b3b9d14d6419dfbf9edbaf169f99d3863320a78e4876df31",
+      "base-0a7": "ac2222e20c726d2d2968de0ef63a6dd76cde018082fc3f6b5a3c68f5fcbdb958",
+      "base-2f4": "980432d95a17f158b64a25d3105b9133f3551fdb9c19cd754882757e63065e35"
+    }
+  },
+  "optimized": {
+    "work": "/home/ywt/gpu-resignoff/native-gpu-rtl/42f411c03683810e6d12142c029bd498e98754acd0f846c4569412e823822bf9",
+    "build_json_sha256": "f9a58c6786e16cdc77651e28a9a401bce8d3fc3153fb4b7cd057571fe880dbbe",
+    "binary_sha256": "c31efc632833543f8854eb16607aa11e3526a1888504b7625d5ced08a162ac74",
+    "runs": {
+      "opt-bc1": "7b4935d50d5062a58a71ff01de67523004400afd7b9956521df09c08d5948e89",
+      "opt-0a7": "26287fd5daf11f7e0415a0220cdc3587819273ef7b7d0b7505c0514ce1dd9ef7",
+      "opt-823": "99991e44556ea8e0c28ed866fb9e2dda2c960c34a5beaff07ad8338c792b50ca",
+      "opt-2f4": "31d64f781b02cd3d8bc928f90338aaf472c4092e77c8824149b0f8c3cda2ae47"
+    }
+  },
+  "truncated_first_token": {
+    "baseline_work": "/home/ywt/gpu-resignoff/native-trunc-base-rtl/9f4df5a0c67a9f915b4c5fe117da0b63c312b2e9a90a57cd07c689b696028e97",
+    "optimized_work": "/home/ywt/gpu-resignoff/native-trunc-opt-rtl/72070ea7f14baddec0625f1ea13ace9b5439a10b2f9eb93f68ba3ffcf8453339",
+    "baseline_binary_sha256": "de6743fdd89b2b3ac15316ff75e5e80714dfab4a58a33d46cdd54eea9df48475",
+    "optimized_binary_sha256": "74fc2cf8b4966e64c14a6f66705047a7a1a92e22d3e1c5ebc266f411b2867e1d",
+    "baseline_record_sha256": "c62cab7f6ecebb891a12910d0c90a383bd1b6d6104cf3fb3b30d86ceae65350d",
+    "optimized_record_sha256": "66d79455409b7491e643eb1ebc94b8bb57fee91706bd4e4534948f3807694d3f"
+  },
+  "original_native_source_sha256": "3d45d0a4587ebcc0489f97835dd874781648d9c4561bbe0e044ad8e197cbd1e6",
+  "patched_native_source_sha256": "8e94364938b76c89732430c2a513f723e0decbcb5defebda1b2bff02f4f84f3d",
+  "native_patch_sha256": "283cb0f47d31a7ed799255cc3737ffd42294a699141a29362139700b0fad2ca7"
+}

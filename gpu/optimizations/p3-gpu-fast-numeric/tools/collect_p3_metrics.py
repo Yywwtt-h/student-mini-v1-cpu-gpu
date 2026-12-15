@@ -37,7 +37,9 @@ def expected_check(golden, record):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--baseline-work', required=True)
+    ap.add_argument('--baseline-work', default='')
+    ap.add_argument('--baseline-records', default='',
+                    help='use frozen release record jsonl as baseline (e.g. gpu.jsonl)')
     ap.add_argument('--optimized-work', required=True)
     ap.add_argument('--vectors', required=True)
     ap.add_argument('--frozen-records', default='')
@@ -47,10 +49,29 @@ def main():
 
     vectors = [json.loads(line) for line in Path(args.vectors).read_text(encoding='utf-8').splitlines()]
     frozen = {}
-    if args.frozen_records:
-        for line in Path(args.frozen_records).read_text(encoding='utf-8').splitlines():
+    source_records = args.frozen_records or args.baseline_records
+    if source_records:
+        for line in Path(source_records).read_text(encoding='utf-8').splitlines():
             row = json.loads(line)
-            frozen[row['ordinal']] = row['observation']['cycles']
+            frozen[row['ordinal']] = dict(cycles=row['observation']['cycles'],
+                                          input_sha256=row.get('input_sha256'),
+                                          seed=row.get('seed'))
+    release = {}
+    if args.baseline_records:
+        for line in Path(args.baseline_records).read_text(encoding='utf-8').splitlines():
+            row = json.loads(line)
+            obs = row['observation']
+            out = {k: obs.get(k) for k in ('actual_status', 'primitive', 'actual_bits', 'actual', 'selected')}
+            out['ordinal'] = 0
+            release[row['ordinal']] = dict(
+                complete=True,
+                output=out,
+                cycles=obs.get('cycles'),
+                instructions=obs.get('instructions'),
+                device_fault=obs.get('device_fault', 0),
+                dcache_requests=obs.get('dcache_requests'),
+                memory=[obs.get('memory_requests'), obs.get('memory_reads'), obs.get('memory_writes')],
+            )
 
     ops = None if args.operator == 'all' else set(args.operator.split(','))
     rows = []
@@ -59,7 +80,7 @@ def main():
     for ordinal, vec in enumerate(vectors):
         if ops is not None and vec['case']['operator'] not in ops:
             continue
-        base = load_record(args.baseline_work, ordinal, 0)
+        base = release.get(ordinal) if args.baseline_records else load_record(args.baseline_work, ordinal, 0)
         if base is None:
             mismatches.append(dict(ordinal=ordinal, reason='missing baseline record'))
             continue
@@ -80,7 +101,13 @@ def main():
                 class_drift.append(dict(ordinal=ordinal, counter_class=cls, reason='output'))
             if (rec.get('cycles'), rec.get('instructions')) != (opt.get('cycles'), opt.get('instructions')):
                 class_drift.append(dict(ordinal=ordinal, counter_class=cls, reason='counters'))
-        match_baseline = opt.get('output') == base.get('output')
+        def normalized(out, rec):
+            o = dict(out or {})
+            o.pop('ordinal', None)
+            if o.get('actual_status') == 'UNSUPPORTED_BUS_INJECTION' and rec.get('device_fault') == 1:
+                o['actual_status'] = 'BUS_ERROR'
+            return o
+        match_baseline = normalized(opt.get('output'), opt) == normalized(base.get('output'), base)
         match_golden = expected_check(vec['golden'], opt)
         if not match_baseline:
             mismatches.append(dict(ordinal=ordinal, reason='optimized output != baseline output'))
@@ -88,17 +115,22 @@ def main():
             mismatches.append(dict(ordinal=ordinal, reason='optimized output != golden'))
         bc, oc = base.get('cycles'), opt.get('cycles')
         bi, oi = base.get('instructions'), opt.get('instructions')
-        base4 = load_record(args.baseline_work, ordinal, 4) or {}
+        base4 = load_record(args.baseline_work, ordinal, 4) or {} if args.baseline_work else {}
         opt4 = run_classes.get(4) or {}
-        base7 = load_record(args.baseline_work, ordinal, 7) or {}
+        base7 = load_record(args.baseline_work, ordinal, 7) or {} if args.baseline_work else {}
         opt7 = run_classes.get(7) or {}
-        bdc, odc = base4.get('dcache_requests'), opt4.get('dcache_requests')
-        bmem, omem = base7.get('memory'), opt7.get('memory')
+        bdc = base.get('dcache_requests') if args.baseline_records else base4.get('dcache_requests')
+        odc = opt4.get('dcache_requests')
+        bmem = base.get('memory') if args.baseline_records else base7.get('memory')
+        omem = opt7.get('memory')
         rows.append(dict(
             ordinal=ordinal,
             operator=vec['case']['operator'],
             case_id=vec['case']['id'],
             scenario=vec['case']['scenario'],
+            seed=vec.get('seed'),
+            prng=vec.get('prng'),
+            input_sha256=vec.get('input_sha256') or (frozen.get(ordinal) or {}).get('input_sha256'),
             expected_status=vec['golden']['expected_status'],
             baseline_cycles=bc,
             optimized_cycles=oc,
@@ -106,8 +138,8 @@ def main():
             baseline_instructions=bi,
             optimized_instructions=oi,
             instruction_speedup=(bi / oi) if bi and oi else None,
-            frozen_cycles=frozen.get(ordinal),
-            optimized_over_frozen=(oc / frozen[ordinal]) if frozen.get(ordinal) and oc else None,
+            frozen_cycles=(frozen.get(ordinal) or {}).get('cycles'),
+            optimized_over_frozen=(oc / frozen[ordinal]['cycles']) if frozen.get(ordinal, {}).get('cycles') and oc else None,
             baseline_dcache_requests=bdc,
             optimized_dcache_requests=odc,
             baseline_cache_bytes=(bdc * 8) if bdc is not None else None,

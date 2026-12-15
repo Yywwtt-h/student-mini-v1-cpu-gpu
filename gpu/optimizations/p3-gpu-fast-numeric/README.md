@@ -38,54 +38,71 @@ Host/CPU code and P1/P2 branches stay on the original scalar source.
 
 ## Results
 
-### Measured GPU RTL replay (all 1000 records, baseline `e27a…` → optimized `3a91…`)
+### Measured GPU RTL replay (all 1000 records, baseline `e27a…` → optimized `2fa0…`)
 
 Baseline `e27a…` is the same-toolchain mapped-core RTL replay documented as
 1000/1000 PASS (`0.92×` frozen release cycles), so baseline and optimized are
 compared under identical toolchain, clock and input conditions. Frozen release
-P3 mean cycles are 298,378.2; the optimized replay mean is 116,356.7.
+P3 mean cycles are 298,378.2; the optimized replay mean is 115,893.5.
 
 | Operator | Records | Geomean speedup | Min / max speedup | Mean cycles baseline → optimized | Mean instructions baseline → optimized |
 |---|---:|---:|---:|---:|---:|
-| p1 | 330 (class 0) | **1.00328×** (+0.33%) | 1.00091× / 1.00914× | 102,385 → 102,167 | 9,542.3 → 9,539.9 |
-| p2 | 340 (class 0) | **1.00286×** (+0.29%) | 1.00069× / 1.00832× | 118,338 → 118,139 | 11,211.7 → 11,208.4 |
-| p3 | 330 (classes 0/4/7) | **1.96031×** (+96.03%) | 1.00780× / 2.66841× | 273,794 → 116,357 | 27,002.8 → 10,956.3 |
-| **all 1000** | **1,000** | **1.25129×** (+25.13%) | 1.00069× / 2.66841× | 164,374 → 112,280 | 15,871.9 → 10,574.6 |
+| p1 | 330 (class 0) | **1.00620×** (+0.62%) | 1.00198× / 1.01616× | 102,385 → 101,962 | 9,542.3 → 9,539.8 |
+| p2 | 340 (class 0) | **1.00570×** (+0.57%) | 1.00149× / 1.01592× | 118,338 → 117,929 | 11,211.7 → 11,206.8 |
+| p3 | 330 (classes 0/4/7) | **1.96986×** (+96.99%) | 1.01452× / 2.66869× | 273,794 → 115,893 | 27,002.8 → 10,892.7 |
+| **all 1000** | **1,000** | **1.25571×** (+25.57%) | 1.00149× / 2.66869× | 164,374 → 111,988 | 15,871.9 → 10,553.1 |
 
-- **P3 valid records (250 = 25 cases × 10 seeds):** geomean **2.4252×**
-  (min 2.1571×, max 2.6684×); mean cycles 353,154 → 145,403; mean
-  instructions 35,075 → 13,894 (**2.5218×** fewer).
+- **P3 valid records (250 = 25 cases × 10 seeds):** geomean **2.4348×**
+  (min 2.1920×, max 2.6687×); mean cycles 353,154 → 144,855; mean
+  instructions 35,075 → 13,810 (**2.5375×** fewer).
 - **P3 error records (80: 20 BAD_DESCRIPTOR, 50 NUMERIC_ERROR, 10 BUS_ERROR):**
-  geomean 1.00808×; unchanged validation/status outputs, cycles dominated by
-  fixed kernel startup (25,793 → 25,586).
+  geomean 1.01592×; unchanged validation/status outputs, cycles dominated by
+  fixed kernel startup (25,793 → 25,389).
 - **Correctness:** `records_measured=1000`, `mismatches=[]`,
   `class_drift=[]`; every optimized output is bit-identical to baseline/golden,
   and P3 counter classes 0/4/7 agree on output, instructions and cycles.
-  P3 runs: 990/990 complete; 5 transient startup-crash retries were handled by
+  P3 runs: 990/990 complete; transient startup-crash retries were handled by
   the official runner and every retried record completed (no failures).
 - **Memory traffic (P3, measured via classes 4/7):** D-cache accepted 8-byte
-  requests 1,145,696 → 920,728 (**−19.64%**, cache bytes 9.17M → 7.37M);
-  external accepted 64-byte blocks (DMA bytes) 9,551,232 → 9,243,392
-  (**−3.22%**). P1/P2 traffic counters were not re-measured (`没有测`); their
+  requests 1,145,696 → 893,448 (**−22.02%**, cache bytes 9.17M → 7.15M);
+  external accepted 64-byte blocks (DMA bytes) 9,551,232 → 9,055,872
+  (**−5.19%**). P1/P2 traffic counters were not re-measured (`没有测`); their
   cycle/instruction counts above are from class 0.
-- **Costs:** no problem slowed down; the worst ratio is 1.00069× (P2), i.e.
-  every one of the 1,000 records is at least 0.069% faster. Hardware RTL/
-  netlist, clock, area and power are unchanged (software device-kernel change
-  only); physical signoff was not re-run for this software-only change. A
-  gate-level netlist replay of the optimized kernel was not run in this step.
+- **Costs:** no problem slowed down; the worst ratio is 1.00149× (P2), i.e.
+  every one of the 1,000 records is at least 0.149% faster. Hardware RTL/
+  netlist and clock are unchanged (software device-kernel change only); logic
+  area is unchanged. **Power and energy were not re-measured (`没有测`)**; the
+  frozen physical power report still describes the same hardware netlist but
+  the optimized kernel's dynamic power/energy is not measured here. Physical
+  signoff was not re-run for this software-only change. A gate-level netlist
+  replay of the optimized kernel is not completed for all 1000 records in this
+  step.
 
 ### Ablation (sampled P3 records, class 0)
 
+Feature toggles on the final source (each sample output matched baseline):
+
+| Variant | Ordinal 660 cycles | Ordinal 670 cycles | Ordinal 660 instr | Ordinal 670 instr |
+|---|---:|---:|---:|---:|
+| Baseline (original GPU helpers) | 194,453 | 360,474 | 18,856 | 35,822 |
+| Fast numeric, Q5.11 power-of-two shift disabled | 95,621 | 163,456 | 8,845 | 15,831 |
+| Fast numeric, Q22 power-of-two shift disabled | 88,236 | 148,887 | 7,980 | 14,095 |
+| Fast numeric, both power-of-two shifts disabled | 95,554 | 163,350 | 8,750 | 15,636 |
+| **Final patch** | **88,191** | **148,753** | **8,036** | **14,211** |
+
+Alternative design ablation (earlier variant):
+
 | Variant | Ordinal 660 cycles | Ordinal 670 cycles |
 |---|---:|---:|
-| Baseline | 194,453 | 360,474 |
 | Packed loads/hoisted x only (original numeric helpers) | 199,208 (slower) | 369,587 (slower) |
-| Fast numeric only (final patch) | **89,507** | **149,262** |
 | Fast numeric + packed loads/hoisted x | 97,828 | 165,679 |
+| Fast numeric only (kept; original `dot()` loop) | 88,191 | 148,753 |
 
-The final patch keeps the original `dot()` loop and uses only the fast numeric
-path; the packed-load/hoist variant was dropped after the ablation showed it
-regressed cycles by ~10%.
+The matrix shows the main win is replacing the `noinline,optnone` Q5.11/Q22
+helpers and generic 64-bit rounding with inlined exact shifts/32-bit divide;
+the Q5.11 power-of-two shift adds ~8%, the Q22 power-of-two shift is neutral
+(within ~0.1%) because the 32-bit `divu` path is already fast, and packed
+loads/hoist regressed cycles by ~10% and were dropped.
 
 ## Reproduction
 
@@ -107,10 +124,20 @@ wsl -e bash gpu/optimizations/p3-gpu-fast-numeric/tools/run_fast_equiv.sh \
 gpu/optimizations/p3-gpu-fast-numeric/
   README.md
   design.md
+  NANO.md
+  GATE-REPLAY.md
   patches/0001-p3-gpu-fast-numeric.patch
+  patches/0002-gpu-native-nano-p3-fast-numeric.patch
   results/host-equiv.txt
+  results/native-host-equiv.txt
   results/metrics.json / metrics.csv / provenance.json
-  tools/collect_p3_metrics.py
+  results/native-metrics.json / native-provenance.json
+  results/ablations.json
+  results/gate-replay.json
+  results/rtl-run-summary.txt
+  tools/collect_p3_metrics.py / collect_ablation_metrics.py / collect_native_metrics.py
   tools/test_fast_equiv.c / fast_compat.h / run_fast_equiv.sh
   tools/reproduce_gpu_p3.sh
+  tools/native_prepare_gpu.py / native_run_gpu_rtl.py / native_test_equiv.py
+  tools/native_run_equiv.sh / native_run_matrix.sh / native_run_trunc.sh
 ```

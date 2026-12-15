@@ -6,6 +6,7 @@ static inline uint32_t gpu_float_bits(float value) {
     return bits.u;
 }
 extern const int16_t *gpu_silu_lut_device;
+#define course_gpu_silu_q11 course_silu_q11
 static inline uint32_t gpu_signed_magnitude_i32(int32_t value) {
     uint32_t raw = (uint32_t)value;
     uint32_t sign_mask = 0u - (raw >> 31);

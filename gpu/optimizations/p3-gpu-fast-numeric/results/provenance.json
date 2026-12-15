@@ -9,15 +9,15 @@
     "run_command_sha256": "188f91e7ca259f031cc7a3913fcfd76d9e1040b11929d46e206eb4dbf9649ba9"
   },
   "optimized": {
-    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/3a915f44912c4547117f8a1e9cc4a225951856e92885dcb8f52bef2907915d43",
+    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/2fa05385cd11e2b85100b7e749990271620acc34ffaae28e01055c301fa6a191",
     "status": "GPU_PLATFORM_RTL_BUILD_STAGE_PASS",
-    "input_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/input-images/d41ac875b87298f26f65d8bec915a67112ffccc9db8b1363df7d27d7a7a50937",
-    "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-fault/064086f9dbe1f06761c0f0e3d83f2e331677caabfcb53e46a1773963e515bf4d",
+    "input_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/input-images/1793f3ee12e907a2d9a9b0b22dd8eb5b831d3840222bcfae0bf47092f148dd7e",
+    "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-fault/d3ab48446b2f9bfb2e4189919328a48d7efa2b721ef3f57ab16097f495f5b33a",
     "boundary": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-timing-boundary/ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884/boundary",
-    "build_json_sha256": "d258ba304ac9a924ecec987878a787cf18c3c125087bd5c76e209547c0f9f565",
-    "run_command_sha256": "559ef829c067ed014e4b5a5d6bff48205135ae905b13914ed90fa8a31c82d1ca",
-    "source_scalar_sha256": "6fe2d7341981341417511cd918cd1bbcaafd32ecfa4c92159133c463e4e17021",
-    "patch_sha256": "b57f8717d6d3e0da90cd73da81cd16c929e3ee23a89d533b0a322618c678d025"
+    "build_json_sha256": "c43cbe9246cf85c57e7b1326aef10b1d6c06b0a9de9adc175ee3cde96f4ac8fc",
+    "run_command_sha256": "2591e53a56862942026bc922a63f6eb016dfa0458f3e13d5468480c895fd5f74",
+    "source_scalar_sha256": "9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9",
+    "patch_sha256": "b6d538d5f5151d72396896b97925866c0d5538422d67ebd3f6f70cd48a80b096"
   },
   "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
   "inputs_bin_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6"
