@@ -104,6 +104,39 @@ the Q5.11 power-of-two shift adds ~8%, the Q22 power-of-two shift is neutral
 (within ~0.1%) because the 32-bit `divu` path is already fast, and packed
 loads/hoist regressed cycles by ~10% and were dropped.
 
+### GPU Native Nano P3 (D.4)
+
+A second device-only patch (`patches/0002-gpu-native-nano-p3-fast-numeric.patch`)
+applies the same exact Q5.11/Q22 fast numeric conversions to
+`mini_native_scalar_expert` in `software/student_mini_native_nano.c`. On GPU
+mapped-core RTL, all four measured length-7-prompt questions keep identical
+golden tokens; whole-session geomean speedup is **1.3022×** (+30.2%) and the
+`一加一？` session falls from 8,394,731 to 6,354,437 cycles (**1.3211×**).
+First-token speedup on that question is **1.4254×**; per-token-after-first
+speedup is **1.2249×**; host equivalence is 1,212/1,212 sessions bit-exact
+(all 12 images plus random scale variants). See [`NANO.md`](NANO.md),
+`results/native-metrics.json`, `results/native-provenance.json`.
+
+### Post-route netlist replay (D.2)
+
+The frozen physical netlist was recompiled with `tools/gatesim` (695,257 nets,
+566,226 elements, 126,183 flops, 37 OpenRAM macros). A reconstructed release
+boundary (icache-pipeline + timing cuts; original scalar RTL reproduces the
+frozen baseline cycles exactly: 211,720 for ordinal 660, 393,003 for ordinal
+670) was used to generate optimized port traces. Representative post-route
+replays on the routed top + four block netlists all have **0 mismatched output
+cycles and 0 races**:
+
+| Operator | Ordinal | Checked cycles | Mismatches | Races |
+|---|---:|---:|---:|---:|
+| p3 | 660 | 98,915 | 0 | 0 |
+| p1 | 0 | 107,514 | 0 | 0 |
+| p2 | 330 | 115,555 | 0 | 0 |
+
+This is representative (3 records), not the full 1000-record post-route
+matrix; `results/gate-replay.json` and [`GATE-REPLAY.md`](GATE-REPLAY.md)
+record the boundary hashes, program summary, trace hashes and that limitation.
+
 ## Reproduction
 
 See [`tools/reproduce_gpu_p3.sh`](tools/reproduce_gpu_p3.sh) and the WSL

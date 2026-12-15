@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "physical_netlists": "release frozen GPU top + four quadrant block 6_final.v.gz (top/q0..q3)",
+  "boundary": {
+    "path": "/home/ywt/gpu-resignoff/gate-replay/boundary-icache-timing",
+    "project_banked_sha256": "bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03",
+    "note": "icache-pipeline + timing cuts reconstructed from gpu-macro-boundary/f684; original scalar RTL on this boundary matches frozen baseline cycles exactly (660: 211720, 670: 393003)"
+  },
+  "program": {
+    "top": "vortex_physical_top",
+    "nets": 695257,
+    "elements": 566226,
+    "flops": 126183,
+    "macros": 37,
+    "instances_simulated": 419920,
+    "max_level": 49,
+    "undriven_nets": 0
+  },
+  "replay_port_order": "5 memory port vectors declared [0:1] in replay copy (netlist [1:0]) as release gate-power replay",
+  "records": [
+    {
+      "ordinal": 660,
+      "operator": "p3",
+      "trace_sha256": "fd73a14fb20830adf425d848fc9fe7d8c1288ec9cfea036e77305abe64fe7d50",
+      "rtl_cycles": 95544,
+      "rtl_instructions": 8036,
+      "rtl_complete": true,
+      "gate_cycles": 98923,
+      "checked_cycles": 98915,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "races": 0,
+      "macro_read_write_conflicts": 896
+    },
+    {
+      "ordinal": 0,
+      "operator": "p1",
+      "trace_sha256": "9f6077468cc59f04daabb6fff4e3ead6f2e29048de972820a3e73e3c501dd641",
+      "rtl_cycles": 104093,
+      "rtl_instructions": 8889,
+      "rtl_complete": true,
+      "gate_cycles": 107522,
+      "checked_cycles": 107514,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "races": 0,
+      "macro_read_write_conflicts": 792
+    },
+    {
+      "ordinal": 330,
+      "operator": "p2",
+      "trace_sha256": "4025dc35c0b1f008cffb4605109969cb3c732af218afc5283174d4d17c8057da",
+      "rtl_cycles": 112134,
+      "rtl_instructions": 9657,
+      "rtl_complete": true,
+      "gate_cycles": 115563,
+      "checked_cycles": 115555,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "races": 0,
+      "macro_read_write_conflicts": 792
+    }
+  ],
+  "scope": "Representative gate-level replay of P3/P1/P2 records; full 1000-record gate replay not run (~100s per record)."
+}
