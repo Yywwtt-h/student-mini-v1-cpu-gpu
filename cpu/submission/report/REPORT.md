@@ -55,11 +55,11 @@
 
 | 项目 | 结果 |
 |---|---:|
-| 实际 SPEF setup WNS / TNS | **+0.0284146 ns / 0 ns** |
-| 实际 SPEF hold WNS / TNS | **+0.1186369 ns / 0 ns** |
+| 实际 SPEF setup WNS / TNS | **+0.0290319 ns / 0 ns** |
+| 实际 SPEF hold WNS / TNS | **+0.1187213 ns / 0 ns** |
 | DRT DRC 违规 | **0** |
 | Antenna net/pin 违规 | **0 / 0** |
-| 面积/利用率（6_report） | 8,191,941 um^2 / 29% |
+| 面积/利用率（6_report） | 8,191,850 um^2 / 29% |
 
 关键修复过程（全部日志与脚本已保存）：
 
@@ -75,7 +75,7 @@
 - 开放问题与诚实性：`interactive/results/chat-sqrt5.txt` 记录 “根号5=？” 输出 token
   `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`，文本“我无法获知实时天气”，没有编造天气等事实。
 - 讲清原因：NanoChat 是 11,344 参数的冻结小模型，词表与训练内容有限且没有实时外部检索；其回答受训练分布和参数量限制，遇到实时事实应回答不知道或给出训练分布内的文本。详见 `cpu/assets/data/nano/model-card.json` 与 `design.md`。
-- 真实执行：RTL 侧有交互 11-token 记录；最终 A2 布线后网表已编译 Icarus SDF 仿真（`sim_final/`），完整 11-token 长跑进行中。SDF 标注审计：42,434 个时序标准单元全部标注，0 unannotated、0 zero-arc；15 个 SRAM 宏由 `macro_sim_model.v` 显式建模，52 个 `conb_1` 无时序弧，13 个 ROM bank 为行为模型。
+- 真实执行：RTL 侧有交互 11-token 记录；最终 A2 布线后网表已修复 2 KiB SRAM wrapper 的功能 ECO（读 bank select 与 read_enable 保持），并编译 Icarus SDF 仿真（`sim_final_fixed/`）：短跑确认首字节在 cycle 4532；同一最终网表（修正 SDRAM bank init 映射后）另用零延迟 Verilator 门级跑完整交互 chat，status=0、11 个冻结 token 全匹配（cycle 10,686,632）；Icarus SDF 完整 11-token 长跑仍在进行（约 40 cycles/s，需多天）。SDF 标注审计：42,423 个时序标准单元全部标注，0 unannotated、0 zero-arc；15 个 SRAM 宏由 `macro_sim_model.v` 显式建模（含 csb1 保持语义与 386 ps 读延迟），53 个 `conb_1` 无时序弧，13 个 ROM bank 为带逐位 clk-to-q 延迟的行为模型。
 
 ### A4 复现
 

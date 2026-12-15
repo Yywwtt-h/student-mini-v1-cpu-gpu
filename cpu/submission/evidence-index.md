@@ -54,9 +54,13 @@ here.
    see `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/`.
    Final SPEF/SDF/netlist/DEF/SDC are generated and preserved there
    (compressed) and on host in `/home/ywt/cpu-resignoff/a2/backup_final/`.
-2. Icarus SDF annotation is clean (42,434 timing instances annotated, 0
-   unannotated, 0 zero-arc); the full 11-token Icarus SDF run is executing in
-   `/home/ywt/cpu-resignoff/a2/sim_final/` and takes many hours at Icarus SDF
+2. Icarus SDF annotation is clean (42,423 timing instances annotated, 0
+   unannotated, 0 zero-arc); the fixed short SDF run reaches first console byte
+   at cycle 4532, and the full 11-token Icarus SDF run is executing in
+   `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` (long-running, many days at
+   ~40 cycles/s).  An auxiliary zero-delay Verilator gate-level run of the same
+   final netlist with corrected SDRAM init files completes the full chat with
+   the frozen 11 tokens (transcript in `results/final-2026-12-16/sim/`)
    speed.
 3. CPU 1000-case four-location matrix and D ablations/measurements remain the
    main correctness/data gaps.

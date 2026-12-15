@@ -97,12 +97,27 @@ work by path name and delete the CPU results tree. The guard enforces a
 
 ## 2026-12-16 handoff update
 
-CPU A2 routed closure is complete. Final raw state is preserved on host in
-`/home/ywt/cpu-resignoff/a2/backup_final/`; evidence and compressed final
-artifacts are copied to `results/final-2026-12-16/`. Final routed SPEF STA:
-setup WNS +0.0284146 ns / hold WNS +0.1186369 ns (TNS 0), DRC 0, antenna 0.
-Icarus SDF run was restarted in `/home/ywt/cpu-resignoff/a2/sim_final/`
-after removing ROM macro SDF entries; annotation audit reports 42,434/42,434
-timing standard cells annotated (0 unannotated, 0 zero-arc). It is a
-long-running job; see `STATUS.md` 2026-12-16 section for the full closure
-sequence and remaining CPU matrix/report gaps.
+CPU A2 routed closure is complete. Initial routed SPEF STA was setup
++0.0284146 ns / hold +0.1186369 ns (TNS 0), DRC 0, antenna 0.
+
+Later on 2026-12-16 a functional bug was found in the 2 KiB SRAM wrapper RTL
+(stale registered `sel_r` used in `csb1` gating and missing read-enable hold),
+which prevented the gate netlist from booting.  A physical ECO fixed the
+wrapper connectivity and added two `mux2_1` cells plus one tie-low cell,
+rerouted 11 nets (0 DRC, 0 antenna), and regenerated the final artifacts.
+Final raw state: `/home/ywt/cpu-resignoff/a2/backup_wrapperfix/`; compressed
+copies and logs: `results/final-2026-12-16/`.  Final routed SPEF OpenSTA:
+setup WNS +0.0290319 ns / hold WNS +0.1187213 ns (TNS 0), DRC 0, antenna 0.
+
+Icarus SDF build (`sim_final_fixed/`) now includes per-bit ROM macro clk-to-q
+delays extracted from the SDF and honors SRAM `csb1` hold behavior.  Annotation
+audit: 42,423 timing standard cells annotated, 0 unannotated, 0 zero-arc
+(68 modeled/constant exclusions: 15 SRAM + 53 `conb_1`; 13 ROM bank models
+outside the regex).  Short SDF run confirms first console byte at cycle 4532.
+The SDRAM init mapping was also corrected (`sim_mem_1..4.init` are the four
+SDRAM banks; `sim_mem.init` is the 17-byte builder string).  With that fix, an
+auxiliary zero-delay Verilator gate-level run of the same final netlist
+completes the full 11-token chat at cycle 10,686,632 (status=0; tokens match).
+The full Icarus SDF run remains long-running in `sim_final_fixed/`
+(~40 cycles/s; many days for ~10.7M cycles).  See `STATUS.md` for the full
+closure sequence and remaining CPU matrix/report gaps.

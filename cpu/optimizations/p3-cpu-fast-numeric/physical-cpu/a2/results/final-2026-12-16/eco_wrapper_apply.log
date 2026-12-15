@@ -1,0 +1,56 @@
+OpenROAD 90e29809c3d41f5ad289576e4c0c05b80c700bcd 
+Features included (+) or not (-): +GPU -GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+ECO_START setup=1.0000000433293989e+39 hold=1.0000000433293989e+39
+RETARGET IB _400a963766620000_p_odb__dbInst getName csb1 old=net652 new=_06542_
+RETARGET IB _c00a963766620000_p_odb__dbInst getName csb1 old=_06540_ new=_06542_
+RETARGET DC VexRiscv.dataCache_1.ways_0_data_merged.0.0.bank0 csb1 old=_06545_ new=net1425
+RETARGET DC VexRiscv.dataCache_1.ways_0_data_merged.0.0.bank1 csb1 old=net1130 new=net1425
+RETARGET SRAM bank0 csb1 old=net1769 new=eco_sram_csb1
+RETARGET SRAM bank1 csb1 old=_04150_ new=eco_sram_csb1
+RETARGET SRAM bank2 csb1 old=net1726 new=eco_sram_csb1
+RETARGET SRAM bank3 csb1 old=net2003 new=eco_sram_csb1
+CLEAN_DRIVER net652 <- wire653 (sky130_fd_sc_hd__buf_16)
+CLEAN_DRIVER _06538_ <- _51630_ (sky130_fd_sc_hd__nand2b_2)
+CLEAN_DRIVER _06540_ <- _51633_ (sky130_fd_sc_hd__nand2_1)
+CLEAN_DRIVER _06545_ <- _51640_ (sky130_fd_sc_hd__nand2b_1)
+CLEAN_DRIVER net1130 <- wire1131 (sky130_fd_sc_hd__buf_8)
+CLEAN_DRIVER _06547_ <- _51642_ (sky130_fd_sc_hd__nand2_1)
+CLEAN_DRIVER net1769 <- wire1770 (sky130_fd_sc_hd__buf_8)
+CLEAN_DRIVER _04148_ <- _29666_ (sky130_fd_sc_hd__inv_1)
+CLEAN_DRIVER _04150_ <- _52228_ (sky130_fd_sc_hd__inv_1)
+CLEAN_DRIVER net1726 <- wire1727 (sky130_fd_sc_hd__buf_4)
+CLEAN_DRIVER _04149_ <- _32778_ (sky130_fd_sc_hd__inv_1)
+CLEAN_DRIVER net2003 <- wire2004 (sky130_fd_sc_hd__buf_8)
+CLEAN_DRIVER _04151_ <- _32356_ (sky130_fd_sc_hd__inv_1)
+ADD_MUX eco_ib_sel_mux at 685400,3394560 D=VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.read_address\[9\] Q=VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.sel_r S=VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.read_enable X=eco_ib_sel_d
+ADD_MUX eco_dc_sel_mux at 2183620,3827040 D=VexRiscv.dataCache_1.dataReadCmd_payload\[9\] Q=VexRiscv.dataCache_1.ways_0_data_merged.0.0.sel_r S=VexRiscv.dataCache_1._zz_ways_0_dataReadRspMem X=eco_dc_sel_d
+ADD_TIE eco_sram_csb1_tie at 1598960,2932160 LO=eco_sram_csb1
+[INFO DPL-0006] Core area: 28671318.07 um^2
+[INFO DPL-0007] Movable instances area: 515924.81 um^2
+[INFO DPL-0008] Fixed instances area within core: 7675924.75 um^2
+[INFO DPL-0009] Utilization: 28.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 170938 cells
+[INFO DPL-0393]   height 154 row(s): 15 cells
+[INFO DPL-0393]   height 184 row(s): 13 cells
+[INFO DPL-0500] Runtime: 1.44s
+Placement Analysis
+---------------------------------
+total displacement          2.7 u
+average displacement        0.0 u
+max displacement            2.7 u
+original HPWL         5033710.6 u
+legalized HPWL        5033708.9 u
+delta HPWL                    0 %
+
+DPL_MOVED=1
+MODIFIED_NETS=11
+ECO_WRAPPER_DONE

@@ -1,7 +1,7 @@
-SDF WARNING: tb_sdf.sv:117: $sdf_annotate currently only uses the first two argument.
-WARNING: sdram_model.v:688: $readmemh(mem.init): Not enough words in the file for the requested range [0:4194303].
-WARNING: sdram_model.v:708: $readmemh(mem_1.init): Not enough words in the file for the requested range [0:4194303].
-WARNING: sdram_model.v:728: $readmemh(mem_2.init): Not enough words in the file for the requested range [0:4194303].
-WARNING: sdram_model.v:748: $readmemh(mem_3.init): Not enough words in the file for the requested range [0:4194303].
-WARNING: tb_sdf.sv:97: $readmemh(question.hex): Not enough words in the file for the requested range [0:255].
-QUESTION_LEN=12
+Started 2026-12-16 in /home/ywt/cpu-resignoff/a2/sim_final_fixed/
+command: /opt/iverilog/bin/vvp sim.vvp +sdf=6_final_icarus.sdf
+background PID (WSL): 414
+SDRAM init banks: mem.init=sim_mem_1.init, mem_1.init=sim_mem_2.init,
+  mem_2.init=sim_mem_3.init, mem_3.init=sim_mem_4.init
+short SDF sanity run (cycle 5000): A2_FIRST_CONSOLE_BYTE at cycle 4532
+full run is long-running (~40 cycles/s; ~10.7M cycles for boot + inference)

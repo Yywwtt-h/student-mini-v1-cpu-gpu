@@ -27,7 +27,11 @@ optimized CPU P3 design (`p3-fast-numeric`).  It does not reuse the baseline
    with a registered two-bit select; Yosys maps the CPU to 15 physical macros.
    The ORFS `sky130_sram_1rw1r_128x256_8` macro was tried first but its ~2000
    tiny met3 `vdd`/`gnd` abutment pins make `pdngen` allocate without bound, so
-   it is not used.
+   it is not used.  The 32x1024/32x2048 wrappers gate the read-bank select with
+   `read_enable` and enable all read banks together (the earlier wrapper used
+   the old registered select in `csb1` and could advance the output mux while
+   `read_enable` was low; fixed by the 2026-12-16 functional ECO recorded in
+   `results/final-2026-12-16/README.md`).
 3. **ROM banks.**  The baseline delivered 25 separate 512-word hard blocks.  A2
    routes thirteen 1024-word mask-ROM bank macros (500 x 500 um, signal pins on
    the met2 boundary, power stripes on met5) and instantiates them in the flat

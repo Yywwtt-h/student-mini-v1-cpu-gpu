@@ -1,11 +1,11 @@
 {
-  "netlist_instances": 42501,
-  "sdf_cells": 42434,
-  "timing_instances": 42434,
-  "annotated": 42434,
+  "netlist_instances": 42491,
+  "sdf_cells": 42423,
+  "timing_instances": 42423,
+  "annotated": 42423,
   "unannotated": 0,
   "zero_arc": 0,
-  "excluded_modeled_or_constant": 67,
+  "excluded_modeled_or_constant": 68,
   "excluded_examples": [
     {
       "instance": "VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank0",

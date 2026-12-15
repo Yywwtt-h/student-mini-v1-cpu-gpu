@@ -1,3 +1,3 @@
-models: 200 missing: []
-wrote /home/ywt/cpu-resignoff/a2/sim_final/6_final_icarus.sdf
-compiled; run: cd /home/ywt/cpu-resignoff/a2/sim_final && /opt/iverilog/bin/vvp -i sim.vvp +sdf=6_final_icarus.sdf
+models: 201 missing: []
+wrote /home/ywt/cpu-resignoff/a2/sim_final_fixed/6_final_icarus.sdf
+compiled; run: cd /home/ywt/cpu-resignoff/a2/sim_final_fixed && /opt/iverilog/bin/vvp -i sim.vvp +sdf=6_final_icarus.sdf

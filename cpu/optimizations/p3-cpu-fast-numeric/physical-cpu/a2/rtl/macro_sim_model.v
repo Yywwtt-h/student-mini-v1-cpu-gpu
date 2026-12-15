@@ -7,9 +7,10 @@
 // scripts/adapt_sdf_for_icarus.py.  The routed SDF still carries the macro
 // arcs; OpenSTA is the timing signoff.
 //
-// Reads are unconditional (the CPU wrapper holds the previous word when its
-// read enable is low).  Same-address read/write is indeterminate, as declared
-// by the CPU memory contract.
+// Read data updates only when the read port is selected (csb1 low); while
+// disabled the macro holds its last output word.  The CPU wrappers deassert
+// read_enable and gate the read-bank select on the same condition.  Same-
+// address read/write is indeterminate, as declared by the CPU memory contract.
 `timescale 1ps/1ps
 module sky130_sram_2kbyte_1rw1r_32x512_8 (
     input  wire        clk0,
@@ -40,7 +41,7 @@ module sky130_sram_2kbyte_1rw1r_32x512_8 (
             if (wmask0[2]) mem[addr0][23:16] <= din0[23:16];
             if (wmask0[3]) mem[addr0][31:24] <= din0[31:24];
         end
-        dout0 <= #373 mem[addr0];
-        dout1 <= #386 mem[addr1];
+        if (!csb0) dout0 <= #373 mem[addr0];
+        if (!csb1) dout1 <= #386 mem[addr1];
     end
 endmodule

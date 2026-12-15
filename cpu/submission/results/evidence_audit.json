@@ -632,8 +632,8 @@
       "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/STATUS.md",
       "exists": true,
       "is_dir": false,
-      "size": 23453,
-      "sha256": "b889dc8e79114f7f9eb83904119140346c11d134cc73bc34a47a981cf77e5fd7"
+      "size": 27208,
+      "sha256": "0799d254ba98eb1d48eccbbdc8477a5003ecb2ac2e672567ef60b97a568fed9b"
     },
     {
       "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/sim/icarus-sdf-boot-prefix.log",
@@ -660,8 +660,8 @@
       "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/scripts/build_sdf_sim.py",
       "exists": true,
       "is_dir": false,
-      "size": 2967,
-      "sha256": "78db6432764f298c2f82bf086982e6482f9aec77b4d6b449b508e13735452f6d"
+      "size": 5939,
+      "sha256": "b8b62e2b6dd6b1d9b3391bba2f639aa5c05954dae7bce181048bf9f9fa05581d"
     }
   ]
 }

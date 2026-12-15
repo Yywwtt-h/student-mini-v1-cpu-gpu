@@ -16,18 +16,20 @@ module student_mini_cpu_sram_32x1024 (
   reg  sel_r;
   wire [31:0] q0, q1;
 
-  always @(posedge clk) sel_r <= read_address[9];
+  // Keep the registered word-lane select stable while read_enable is low,
+  // and let the macro read port hold its last valid output when disabled.
+  always @(posedge clk) if (read_enable) sel_r <= read_address[9];
 
   sky130_sram_2kbyte_1rw1r_32x512_8 bank0 (
     .clk0(clk), .csb0(~(write & ~sel_w)), .web0(~write), .wmask0(write_enable),
     .addr0(write_address[8:0]), .din0(write_data), .dout0(),
-    .clk1(clk), .csb1(~(read_enable & ~sel_r)), .addr1(read_address[8:0]), .dout1(q0)
+    .clk1(clk), .csb1(~read_enable), .addr1(read_address[8:0]), .dout1(q0)
   );
 
   sky130_sram_2kbyte_1rw1r_32x512_8 bank1 (
     .clk0(clk), .csb0(~(write & sel_w)), .web0(~write), .wmask0(write_enable),
     .addr0(write_address[8:0]), .din0(write_data), .dout0(),
-    .clk1(clk), .csb1(~(read_enable & sel_r)), .addr1(read_address[8:0]), .dout1(q1)
+    .clk1(clk), .csb1(~read_enable), .addr1(read_address[8:0]), .dout1(q1)
   );
 
   assign read_data = sel_r ? q1 : q0;

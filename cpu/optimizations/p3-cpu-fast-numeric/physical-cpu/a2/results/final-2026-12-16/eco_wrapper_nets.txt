@@ -1,0 +1,11 @@
+VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.read_address\[9\]
+VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.read_enable
+VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.sel_r
+VexRiscv.dataCache_1._zz_ways_0_dataReadRspMem
+VexRiscv.dataCache_1.dataReadCmd_payload\[9\]
+VexRiscv.dataCache_1.ways_0_data_merged.0.0.sel_r
+_06542_
+eco_dc_sel_d
+eco_ib_sel_d
+eco_sram_csb1
+net1425

@@ -51,13 +51,19 @@ The generated `results/evidence_audit.json` records the current evidence state:
 
 ## Current progress (2026-12-16)
 
-- CPU A2 routed closure is complete: setup WNS +0.0284 ns / hold WNS
-  +0.1186 ns (TNS 0), DRC 0, antenna 0, with final SPEF/SDF/netlist/DEF/SDC
-  preserved in
+- CPU A2 routed closure plus the SRAM-wrapper functional ECO are complete:
+  setup WNS +0.0290319 ns / hold WNS +0.1187213 ns (TNS 0), DRC 0, antenna 0,
+  with final SPEF/SDF/netlist/DEF/SDC preserved in
   `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/`.
-- Icarus SDF annotation is clean: 42,434 timing cells annotated, 0
-  unannotated, 0 zero-arc; the full 11-token Icarus SDF run is executing on
-  host in `/home/ywt/cpu-resignoff/a2/sim_final/` (long-running).
+- Icarus SDF annotation is clean: 42,423 timing cells annotated, 0
+  unannotated, 0 zero-arc; the fixed short SDF run reaches first console byte
+  at cycle 4532, and the full 11-token Icarus SDF run is executing on host in
+  `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` (long-running; many days at
+  ~40 cycles/s).
+- Auxiliary zero-delay Verilator gate-level run of the same final netlist and
+  corrected SDRAM init files completes the full 11-token chat (status=0,
+  tokens `[67,69,84,97,90,56,71,51,82,8,4]`, cycle 10,686,632); transcript in
+  `results/final-2026-12-16/sim/verilator-gate-chat-console.txt`.
 - Submission self-check: `python3 cpu/submission/scripts/verify_submission.py`
   (also generates `results/submission_verification.json`).
 - A1/A2 baseline evidence summary: `results/a1_a2_evidence.json`.
@@ -68,7 +74,8 @@ The generated `results/evidence_audit.json` records the current evidence state:
 1. CPU A2 full four-location matrix: baseline RTL records exist; baseline
    routed netlist, optimized RTL full 1000-case matrix, and optimized routed
    netlist runs still need to be produced with the same golden comparison.
-2. Icarus SDF full 11-token chat run completion and timing-violation count.
+2. Icarus SDF full 11-token chat run completion and timing-violation count
+   (running in `sim_final_fixed/`; ~40 cycles/s at Icarus SDF).
    GDS merge is still blocked on host by missing KLayout/ROM-bank GDS; routed
    DEF/netlist/SPEF/SDF/SDC and OpenROAD DRC/antenna evidence exist.
 3. CPU D1/D3/D4/D5: extend the single-question P3 result to the full

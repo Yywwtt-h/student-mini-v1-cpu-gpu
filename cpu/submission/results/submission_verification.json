@@ -29,12 +29,12 @@
     {
       "name": "raced_setup_wns>=0",
       "ok": true,
-      "detail": "0.028414604806666313"
+      "detail": "0.029031888825815883"
     },
     {
       "name": "raced_hold_wns>=0",
       "ok": true,
-      "detail": "0.1186368814544899"
+      "detail": "0.11872125840674776"
     },
     {
       "name": "raced_setup_tns==0",
@@ -44,12 +44,12 @@
     {
       "name": "drt_last_0_violations",
       "ok": true,
-      "detail": "eco3_route.log"
+      "detail": "eco_wrapper_route.log + empty eco_wrapper_drc.rpt"
     },
     {
       "name": "route_antenna_0",
       "ok": true,
-      "detail": "eco3_route.log"
+      "detail": "eco_wrapper_route.log"
     },
     {
       "name": "final_antenna_0",
@@ -62,7 +62,7 @@
       "detail": {
         "unannotated": 0,
         "zero_arc": 0,
-        "timing_instances": 42434
+        "timing_instances": 42423
       }
     },
     {
@@ -79,7 +79,7 @@
     }
   ],
   "notes": [
-    "Full 11-token Icarus SDF chat completion is monitored separately;",
+    "Full 11-token Icarus SDF chat completion is monitored separately (the same fixed netlist completes all 11 tokens in the auxiliary zero-delay Verilator gate-level run);",
     "full 1000-case optimized RTL/netlist four-location matrix is still open."
   ]
 }

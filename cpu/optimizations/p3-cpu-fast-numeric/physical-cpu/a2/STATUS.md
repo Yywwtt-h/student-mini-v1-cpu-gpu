@@ -441,3 +441,58 @@ Remaining physical caveat: GDS merge still errors because the host has no
 KLayout and no ROM-bank `6_final.gds`; routed DEF/netlist/SPEF/SDF/SDC and
 OpenROAD DRC/antenna evidence are present. The earlier clean-route GDS
 attempt in the repository history is not a final A2 GDS.
+
+## 2026-12-16 (later): SRAM-wrapper functional ECO and fixed Icarus SDF boot
+
+The first final-netlist Icarus run produced no serial output despite the CPU
+executing (ROM data/address bus toggled).  Comparing against the known-good
+synthesized baseline showed first divergence at cycle 628.  Root cause was in
+the 2 KiB SRAM wrapper RTL (`student_mini_cpu_sram_32x1024_2k.sv` /
+`..._2048_2k.sv`):
+
+* the per-bank read `csb1` was gated with the *previous* registered `sel_r`
+  while the macro read port saw the current `read_address[8:0]`, so reads
+  crossing address bit 9 selected the wrong bank;
+* the old wrapper's `read_live`/`held_data` hold behavior was dropped, so
+  `read_data` (and the bank-select mux) could change while `read_enable` was
+  low.  Forcing the old baseline's `read_live` to 1 reproduced the exact new
+  trace failure (including no console), confirming the hold path was required.
+
+Physical ECO (`scripts/host/eco_wrapper_fix_apply.tcl`, log
+`eco_wrapper_apply.log`):
+* IBus cache data bank0/bank1 `csb1` -> shared `~read_enable` net `_06542_`;
+  D-cache data bank0/bank1 `csb1` -> `net1425`; `sram.0.0` bank0..3 `csb1` ->
+  new local tie-low `conb_1` cell/net (`eco_sram_csb1_tie` / `eco_sram_csb1`);
+* inserted `mux2_1` cells `eco_ib_sel_mux` and `eco_dc_sel_mux` before the two
+  `sel_r` DFFs so `sel_r` holds when `read_enable` is low;
+* deleted the 13 dead old `csb1` driver gates/nets, legalized placement,
+  rerouted the 11 affected nets (`eco_wrapper_route.log`): 0 DRC, 0 antenna;
+* regenerated final netlist/SDF/SPEF/DEF/SDC.  Routed SPEF OpenSTA:
+  **setup WNS +0.0290319 ns (TNS 0, 0 violations), hold WNS +0.1187213 ns
+  (TNS 0), DRC 0, antenna 0**, area unchanged at 8,191,850 um^2 (29%).
+  Final raw state preserved at `/home/ywt/cpu-resignoff/a2/backup_wrapperfix/`.
+
+The wrapper RTL files in `rtl/` (and the host `_2k.sv` copies) were updated to
+the same corrected behavior, and `rtl/macro_sim_model.v` now honors `csb1` and
+holds the read word while disabled.  `scripts/build_sdf_sim.py` now extracts
+per-bit routed ROM macro `sys_clk -> data[*]` delays from the final SDF and
+applies them explicitly in the 13 behavioral ROM bank models.
+
+Icarus SDF verification on the fixed netlist (`sim_final_fixed/`):
+* annotation audit: 42,423 timing standard-cell instances annotated, 0
+  unannotated, 0 zero-arc; 68 excluded modeled/constant instances (15 SRAM
+  macros, 53 `conb_1` tie cells; 13 ROM banks are behavioral models outside the
+  sky130-cell regex);
+* short SDF run reaches `A2_FIRST_CONSOLE_BYTE at cycle 4532`, matching the
+  known-good baseline;
+* SDRAM init mapping fixed: `sim_mem.init` in chat-work is the 17-byte builder
+  string, while the four SDRAM banks are `sim_mem_1..4.init`; the earlier
+  off-by-one copy made the gate firmware return status=-1 after READY.
+  With the corrected mapping, an auxiliary zero-delay Verilator gate-level run
+  of the same final netlist completes the full chat at cycle 10,686,632 with
+  all 11 frozen tokens and status=0 (`sim/verilator-gate-chat-console.txt`);
+  instruction/ibus/dbus counts match RTL (cycles differ by 20).
+* full 11-token Icarus SDF run restarted in `sim_final_fixed/` with corrected
+  SDRAM init files (`sim.pid`, `sim.log`, `console.out`); throughput ~40
+  cycles/s means the ~10.7M-cycle run takes many days and remains
+  long-running.

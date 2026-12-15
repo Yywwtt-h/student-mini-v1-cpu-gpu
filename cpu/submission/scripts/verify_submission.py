@@ -26,7 +26,7 @@ def main():
         checks.append(check(f"artifact:{name}", p.is_file() and p.stat().st_size > 0,
                             str(p.relative_to(ROOT))))
 
-    sta = (FINAL / "eco3_sta.log").read_text(encoding="utf-8", errors="replace")
+    sta = (FINAL / "eco_wrapper_sta.log").read_text(encoding="utf-8", errors="replace")
     m_set = re.search(r"WORST_SETUP=([-0-9.eE]+)", sta)
     m_hold = re.search(r"WORST_HOLD=([-0-9.eE]+)", sta)
     m_tns = re.search(r"TNS_SETUP=([-0-9.eE]+)", sta)
@@ -37,10 +37,13 @@ def main():
     checks.append(check("raced_setup_tns==0", m_tns and float(m_tns.group(1)) == 0,
                         m_tns.group(1) if m_tns else "missing"))
 
-    route = (FINAL / "eco3_route.log").read_text(encoding="utf-8", errors="replace")
+    route = (FINAL / "eco_wrapper_route.log").read_text(encoding="utf-8", errors="replace")
+    drc_rpt = FINAL / "eco_wrapper_drc.rpt"
     checks.append(check("drt_last_0_violations",
-                        "Number of violations = 0." in route, "eco3_route.log"))
-    checks.append(check("route_antenna_0", "ANT_RC=0" in route, "eco3_route.log"))
+                        "Number of violations = 0." in route
+                        and drc_rpt.is_file() and drc_rpt.stat().st_size == 0,
+                        "eco_wrapper_route.log + empty eco_wrapper_drc.rpt"))
+    checks.append(check("route_antenna_0", "ANT_RC=0" in route, "eco_wrapper_route.log"))
 
     ant = (FINAL / "final_check_antenna.log").read_text(encoding="utf-8", errors="replace")
     checks.append(check("final_antenna_0", "CHECK_ANTENNAS_RC=0" in ant,
@@ -66,7 +69,9 @@ def main():
         "all_pass": all(c["ok"] for c in checks),
         "checks": checks,
         "notes": [
-            "Full 11-token Icarus SDF chat completion is monitored separately;",
+            "Full 11-token Icarus SDF chat completion is monitored separately "
+            "(the same fixed netlist completes all 11 tokens in the auxiliary "
+            "zero-delay Verilator gate-level run);",
             "full 1000-case optimized RTL/netlist four-location matrix is still open.",
         ],
     }
