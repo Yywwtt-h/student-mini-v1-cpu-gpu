@@ -290,3 +290,92 @@ pin `top:1800-2200`:
 So timing and routing are now demonstrated on the same floorplan up to global
 routing; detailed routing and post-route timing remain open, blocked by
 GPU co-residency memory and DRT convergence, not by the timing repair itself.
+
+## 2026-12-15: clean detailed route completed; post-route timing still open
+
+### Root causes fixed on the host flow
+
+1. **Cells trapped in macro pin-escape canyons.**  At x783/die 5600x5200 the
+   SRAM inter-macro 100 um slits and the 40 um ROM slits + 110 um ROM
+   inter-row corridor were filled with standard cells; >90% of DRT violations
+   were met1/met2/met3 shorts concentrated at two SRAM gap mouths
+   (x~1587 and x~2370).  `macro-placement-routing.tcl` now creates hard ODB
+   placement blockages over narrow slits and `tapcell30b.tcl` removes well
+   taps that fall inside those blockages.  `config_routing.mk` records this.
+2. **SRAM pins shorted by PDN macro-grid met4 straps.**  The shared macro
+   grid's vertical met4 VSS straps crossed SRAM top-edge `dout1[7]` /
+   `dout1[20]` met4 pins on row 1, producing 10 unfixable met4 shorts.
+   `pdn_rb.tcl` now splits the macro PDN into a ROM grid (with met4 straps,
+   needed by ROM met5 power pins) and an SRAM grid (no met4 straps; SRAM met4
+   power rings connect directly to the met5 grid; ring via counts unchanged).
+3. **Global route / detailed route convergence.**  With the placement
+   blockages and the local ORFS copy's `global_route.tcl` using
+   `-congestion_iterations 60`, strict GRT finishes in ~1.5-2 min with 0
+   overflow (no `-allow_congestion`).  DRT then converges to **0 DRC** in
+   ~6-10 min; with antenna repair enabled the full 5-loop antenna repair also
+   reaches **0 antenna violations** (log:
+   `results/host-2026-12-15/host-routing-clean-drc-antenna.log`).
+
+### Post-route timing state
+
+First clean route (before fixing post-route RC): SPEF STA gave setup
+-2.32 ns / hold +0.031 ns.  The placement-stage `estimate_parasitics
+-placement` (+0.044 ns) was far more optimistic than routed extraction,
+mostly because macro pins saw long/detoured wires.  Work continued:
+
+* **GRT incremental repair enabled** (`SKIP_INCREMENTAL_REPAIR=0`,
+  `SETUP_SLACK_MARGIN`/`HOLD_SLACK_MARGIN`): GRT repair reduces actual
+  post-route setup WNS from -2.32 to -0.644 ns (TNS -12.35, hold +0.027).
+* **Wide ROM channels + macro output pin buffers** (current repo config):
+  ROM pitch widened to 720 um (220 um gaps) and rows moved to y=1000/1780
+  (280 um gap), so scattered ROM boundary pins on all four edges have legal
+  sites; SRAM slit blockages reduced to 12.  `scripts/host/insert_macro_buffers.tcl`
+  inserts `buf_12` directly adjacent to every ROM/SRAM `data[]`/`dout1[]`
+  output pin (768 buffers; `data_mem_quad*` outputs deliberately skipped
+  because their DFI paths are short and an extra stage hurts).  Average
+  buffer displacement after DPL is 3.2 um (max 19 um).
+* With GRT incremental repair (margin 0.05/0.05), the routed design is
+  **0 DRC** (antenna repair skipped in this run) with actual SPEF STA:
+  **setup WNS -0.298 ns, TNS -4.41 ns, hold WNS +0.036 ns**, 43 violating
+  endpoints (dominated by `sram.0.0.bank0/dout1[*]` -> iBus MISO registers
+  and cache bank0 outputs, plus ROM address and a few logic paths).  This is
+  the best preserved state: `/home/ywt/cpu-resignoff/a2/backup_iter1/`
+  (`5_1_grt.odb`, `4_cts.odb`, `6_final.{v,sdf,spef,sdc}`); logs in
+  `results/host-2026-12-15/` (`pinbuf_*.log`, `final_path_analysis3.log`).
+
+### Experiments that did not close timing
+
+* **PLACE_DENSITY=0.30** (`density030_grt.log`): repair timing stalled with
+  1236 endpoints / huge TNS; aborted.
+* **SPEF-driven repair_design + repair_timing** (`spefeco1.log`): 319 extra
+  buffers/428 nets; actual routed timing regressed to setup -0.688 ns,
+  TNS -29 ns (hold -0.132 in that route).
+* **SPEF-driven repair_timing only** (`se2.log`): 235 resizes, predicted
+  -0.110 ns, actual routed timing -0.426 ns / TNS -3.74 ns (endpoint shifts
+  included DFI and ROM bank06 address paths).
+* **CTS macro-clustering experiment** (`-macro_clustering_size 2
+  -macro_clustering_max_diameter 900`): CTS completes but placement-stage
+  timing did not improve; not adopted.  (`-macro_clustering_size 1` fails
+  TritonCTS with zero macro clusters.)
+* **Serial `wire*` buffer bypass** (`bypass_chains.log`): the place-stage
+  `repair_design` inserted long serial `wire*` buffer chains (e.g. 10
+  `buf_6` in series on `sram.0.0.bank0` output nets) whose hold slack is
+  ~+9 ns; bypassing 106 alternating buffers with ODB rewiring routed cleanly
+  (0 DRC) but SPEF STA regressed (WNS -0.815, TNS -34.7, hold -0.0094).
+  Needs analysis before reuse.
+
+### Current tree / handoff state at pause
+
+* Active results tree at pause contains the `bypass1` experiment; restore
+  `backup_iter1/` before continuing from the -0.298 ns state.
+* `finish` (`do-finish`) currently needs
+  `PWR_NETS_VOLTAGES=` and `GND_NETS_VOLTAGES=` empty because the prebuilt
+  PDN/ROM macro-grid produces PSM connectivity warnings/errors; SPEF, SDF,
+  routed netlist/def/sdc and STA reports are generated successfully with IR
+  drop skipped.
+* `results/host-2026-12-15/` holds the copied host logs and `README.md`;
+  `scripts/host/` has the new working scripts (`insert_macro_buffers.tcl`,
+  `bypass_chains.tcl`, `spef_rt_only.tcl`, `spef_eco.tcl`).
+* Open: close the remaining ~0.30 ns post-route setup violations with
+  routed SPEF (without perturbing the placement/routing wildly), restore
+  antenna-clean final route, then run the Icarus SDF 11-token verification.

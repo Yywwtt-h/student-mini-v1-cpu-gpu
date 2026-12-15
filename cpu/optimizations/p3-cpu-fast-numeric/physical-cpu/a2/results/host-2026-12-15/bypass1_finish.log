@@ -1,0 +1,121 @@
+/home/ywt/cpu-resignoff/orfs-flow/flow/scripts/flow.sh 6_1_fill density_fill
+Running density_fill.tcl, stage 6_1_fill
+read_liberty /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_liberty /home/ywt/cpu-resignoff/a2/top/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_00/q00/student_mini_cpu_rom_bank_00_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_01/q01/student_mini_cpu_rom_bank_01_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_02/q02/student_mini_cpu_rom_bank_02_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_03/q03/student_mini_cpu_rom_bank_03_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_04/q04/student_mini_cpu_rom_bank_04_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_05/q05/student_mini_cpu_rom_bank_05_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_06/q06/student_mini_cpu_rom_bank_06_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_07/q07/student_mini_cpu_rom_bank_07_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_08/q08/student_mini_cpu_rom_bank_08_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_09/q09/student_mini_cpu_rom_bank_09_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_10/q10/student_mini_cpu_rom_bank_10_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_11/q11/student_mini_cpu_rom_bank_11_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_12/q12/student_mini_cpu_rom_bank_12_typ.lib
+read_db /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/5_route.odb
+read_sdc /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/5_route.sdc
+source /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/setRC.tcl
+exec cp /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/5_route.odb /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/6_1_fill.odb
+Elapsed time: 0:04.66[h:]min:sec. CPU time: user 3.42 sys 1.22 (99%). Peak memory: 1823328KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+6_1_fill                  .odb            4           1780 692efc8f084930c3b359
+cp /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/5_route.sdc /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/6_1_fill.sdc
+/home/ywt/cpu-resignoff/orfs-flow/flow/scripts/flow.sh 6_report final_report
+Running final_report.tcl, stage 6_report
+read_liberty /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_liberty /home/ywt/cpu-resignoff/a2/top/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_00/q00/student_mini_cpu_rom_bank_00_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_01/q01/student_mini_cpu_rom_bank_01_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_02/q02/student_mini_cpu_rom_bank_02_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_03/q03/student_mini_cpu_rom_bank_03_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_04/q04/student_mini_cpu_rom_bank_04_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_05/q05/student_mini_cpu_rom_bank_05_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_06/q06/student_mini_cpu_rom_bank_06_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_07/q07/student_mini_cpu_rom_bank_07_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_08/q08/student_mini_cpu_rom_bank_08_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_09/q09/student_mini_cpu_rom_bank_09_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_10/q10/student_mini_cpu_rom_bank_10_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_11/q11/student_mini_cpu_rom_bank_11_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_12/q12/student_mini_cpu_rom_bank_12_typ.lib
+read_db /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/6_1_fill.odb
+read_sdc /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/6_1_fill.sdc
+source /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/setRC.tcl
+write_db /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/6_final.odb
+write_sdc -no_timestamp /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/6_final.sdc
+Deleted 0 routing obstructions
+Warning: master sky130_ef_sc_hd__decap_12 has signal pins but no liberty cell
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0435] Reading extraction model file /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation cpu_student_mini_physical_top_asic (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 225370 rc segments
+[INFO RCX-0439] Coupling Cap extraction cpu_student_mini_physical_top_asic ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0442] 7% of 943860 wires extracted
+[INFO RCX-0442] 14% of 943860 wires extracted
+[INFO RCX-0442] 24% of 943860 wires extracted
+[INFO RCX-0442] 32% of 943860 wires extracted
+[INFO RCX-0442] 42% of 943860 wires extracted
+[INFO RCX-0442] 50% of 943860 wires extracted
+[INFO RCX-0442] 61% of 943860 wires extracted
+[INFO RCX-0442] 68% of 943860 wires extracted
+[INFO RCX-0442] 80% of 943860 wires extracted
+[INFO RCX-0442] 86% of 943860 wires extracted
+[INFO RCX-0442] 94% of 943860 wires extracted
+[INFO RCX-0442] 99% of 943860 wires extracted
+[INFO RCX-0045] Extract 44562 nets, 269644 rsegs, 269644 caps, 426925 ccs
+[INFO RCX-0443] 44562 nets finished
+IR drop analysis for power nets is skipped because PWR_NETS_VOLTAGES is undefined
+IR drop analysis for ground nets is skipped because GND_NETS_VOLTAGES is undefined
+Cell type report:                         Count          Area
+  Macro                                      28    7518077.11
+  Fill cell                             2137388   19839348.76
+  Tap cell                               126157     157847.64
+  Buffer                                   2159       9959.55
+  Clock buffer                             1804      35390.19
+  Timing Repair Buffer                     6742      97113.14
+  Inverter                                  663       2603.75
+  Clock inverter                            382       3714.81
+  Sequential cell                          7177     186311.19
+  Multi-Input combinational cell          23552     173558.96
+  Total                                 2306052   28023925.09
+Report metrics stage 6, finish...
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 8184576 um^2 29% utilization.
+source /home/ywt/cpu-resignoff/a2/top/sdf.tcl
+A2_SDF_WRITTEN /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/6_final.sdf
+Elapsed time: 1:06.76[h:]min:sec. CPU time: user 70.26 sys 8.95 (118%). Peak memory: 3030644KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+6_report                                 66           2959                  N/A
+/home/ywt/cpu-resignoff/a2/work/logs/sky130hd/cpu_student_mini_physical_top_asic/a2host
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+1_1_yosys_canonicalize    .rtlil          0            102 33d854c80f8701daa0cd
+1_2_yosys                 .v             35            224 0b14991520d2ca1d8375
+1_2_yosys                 .sdc                             4856a50682e1af3b2273
+1_synth                   .odb            0            213 f4afc45dfe264bf8b4be
+1_synth                   .sdc                             c1170148ca84c66f8769
+2_1_floorplan             .odb           12            250 9d82dfb93dd247e87744
+2_1_floorplan             .sdc                             c1170148ca84c66f8769
+2_2_floorplan_macro       .odb            0            157 1ad8d736cd468e2bb9b8
+2_3_floorplan_tapcell     .odb            3            239 75f48fd30b28d5f292df
+2_4_floorplan_pdn         .odb           10            597 ca24470209af7dc63a84
+3_1_place_gp_skip_io      .odb           18            462 faac28f9ab48efd4e9cb
+3_2_place_iop             .odb            0            316 658ecb89bf996b812b2c
+3_3_place_gp              .odb           28            526 4d06ff2a28a076a86480
+3_4_place_resized         .odb           17            455 cc17c52b6d90cd8b7554
+3_5_place_dp              .odb           26           1602 b5c22e0405646fee6147
+4_1_cts                   .odb           43           1674 ed4bde951d01b25e042e
+5_1_grt                   .odb          125           2372 e4fac586c84591dee964
+5_1_grt                   .sdc                             d23937823279e6185245
+5_2_route                 .odb          437           4804 4a226998e6553f085dd6
+5_3_fillcell              .odb           12           3404 692efc8f084930c3b359
+6_1_fill                  .odb            4           1780 692efc8f084930c3b359
+6_1_fill                  .sdc                             d23937823279e6185245
+6_report                                 66           2959                  N/A
+Total                                   836           4804                     

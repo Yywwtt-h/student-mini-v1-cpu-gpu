@@ -1,0 +1,431 @@
+OpenROAD 90e29809c3d41f5ad289576e4c0c05b80c700bcd 
+Features included (+) or not (-): +GPU -GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+SE_START setup=-0.29818015567325645 hold=0.035818682367293096
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 132 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 132 out of 132 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.298 |       -0.4 |       -4.4 |    132 | VexRiscv.iBusWishbone_DAT_MISO_regNext\[8\]$_SDFF_PP1_/D
+      10* |       0 |       2 |        0 |      0 |     7 |    +0.0% |   -0.204 |       -0.4 |       -4.0 |    132 | VexRiscv.iBusWishbone_DAT_MISO_regNext\[11\]$_SDFF_PP1_/D
+      20* |       0 |       5 |        0 |      0 |    14 |    +0.0% |   -0.151 |       -0.4 |       -3.4 |    132 | VexRiscv.iBusWishbone_DAT_MISO_regNext\[21\]$_SDFF_PP1_/D
+      30* |       0 |       6 |        0 |      0 |    23 |    +0.0% |   -0.133 |       -0.4 |       -2.8 |    132 | VexRiscv.iBusWishbone_DAT_MISO_regNext\[30\]$_SDFF_PP1_/D
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+      40* |       0 |      11 |        0 |      0 |    28 |    +0.0% |   -0.111 |       -0.4 |       -2.4 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4604/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4604/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29093_/X
+      42* |       0 |      11 |        0 |      0 |    28 |    +0.0% |   -0.111 |       -0.4 |       -2.4 |    132 | u_rom.bank_06/address[5]
+      50* |       0 |      17 |        0 |      0 |    29 |    +0.0% |   -0.111 |       -0.4 |       -2.3 |    132 | u_rom.bank_06/address[5]
+      56* |       0 |      23 |        0 |      0 |    29 |    +0.0% |   -0.111 |       -0.4 |       -2.3 |    132 | u_rom.bank_06/address[5]
+      59* |       0 |      24 |        0 |      0 |    30 |    +0.0% |   -0.111 |       -0.4 |       -2.2 |    132 | u_rom.bank_06/address[5]
+      60* |       0 |      24 |        0 |      0 |    30 |    +0.0% |   -0.111 |       -0.4 |       -2.2 |    132 | u_rom.bank_06/address[5]
+      70* |       0 |      30 |        0 |      0 |    34 |    +0.0% |   -0.111 |       -0.4 |       -2.2 |    132 | u_rom.bank_06/address[5]
+      70* |       0 |      30 |        0 |      0 |    34 |    +0.0% |   -0.111 |       -0.4 |       -2.2 |    132 | u_rom.bank_06/address[5]
+      76* |       0 |      33 |        0 |      0 |    36 |    +0.0% |   -0.111 |       -0.4 |       -2.0 |    132 | u_rom.bank_06/address[5]
+      80* |       0 |      34 |        0 |      0 |    38 |    +0.0% |   -0.111 |       -0.4 |       -2.0 |    132 | u_rom.bank_06/address[5]
+      83* |       0 |      37 |        0 |      0 |    38 |    +0.0% |   -0.111 |       -0.4 |       -2.0 |    132 | u_rom.bank_06/address[5]
+      87* |       0 |      37 |        0 |      0 |    41 |    +0.0% |   -0.111 |       -0.4 |       -1.9 |    132 | u_rom.bank_06/address[5]
+      90* |       0 |      37 |        0 |      0 |    43 |    +0.0% |   -0.111 |       -0.4 |       -1.9 |    132 | u_rom.bank_06/address[5]
+      98* |       0 |      43 |        0 |      0 |    45 |    +0.0% |   -0.111 |       -0.4 |       -1.9 |    132 | u_rom.bank_06/address[5]
+     100* |       0 |      43 |        0 |      0 |    46 |    +0.0% |   -0.111 |       -0.4 |       -1.9 |    132 | u_rom.bank_06/address[5]
+     110* |       0 |      51 |        0 |      0 |    48 |    +0.0% |   -0.111 |       -0.4 |       -1.8 |    132 | u_rom.bank_06/address[5]
+     111* |       0 |      52 |        0 |      0 |    48 |    +0.0% |   -0.111 |       -0.4 |       -1.8 |    132 | u_rom.bank_06/address[5]
+     120* |       0 |      57 |        0 |      0 |    51 |    +0.0% |   -0.111 |       -0.4 |       -1.7 |    132 | u_rom.bank_06/address[5]
+     124* |       0 |      61 |        0 |      0 |    51 |    +0.0% |   -0.111 |       -0.4 |       -1.7 |    132 | u_rom.bank_06/address[5]
+     130* |       0 |      66 |        0 |      0 |    51 |    +0.0% |   -0.111 |       -0.4 |       -1.7 |    132 | u_rom.bank_06/address[5]
+     133* |       0 |      68 |        0 |      0 |    52 |    +0.0% |   -0.111 |       -0.4 |       -1.7 |    132 | u_rom.bank_06/address[5]
+     136* |       0 |      68 |        0 |      0 |    54 |    +0.0% |   -0.111 |       -0.4 |       -1.7 |    132 | u_rom.bank_06/address[5]
+     140* |       0 |      70 |        0 |      0 |    55 |    +0.0% |   -0.111 |       -0.4 |       -1.6 |    132 | u_rom.bank_06/address[5]
+     150* |       0 |      80 |        0 |      0 |    55 |    +0.0% |   -0.111 |       -0.4 |       -1.6 |    132 | u_rom.bank_06/address[5]
+     151* |       0 |      80 |        0 |      0 |    56 |    +0.0% |   -0.111 |       -0.4 |       -1.6 |    132 | u_rom.bank_06/address[5]
+     159* |       0 |      87 |        0 |      0 |    56 |    +0.0% |   -0.111 |       -0.4 |       -1.6 |    132 | u_rom.bank_06/address[5]
+     160* |       0 |      87 |        0 |      0 |    56 |    +0.0% |   -0.111 |       -0.4 |       -1.6 |    132 | u_rom.bank_06/address[5]
+     168* |       0 |      94 |        0 |      0 |    57 |    +0.0% |   -0.111 |       -0.4 |       -1.6 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+     170* |       0 |      95 |        0 |      0 |    57 |    +0.0% |   -0.111 |       -0.3 |       -1.5 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32033_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1757/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32033_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1757/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire2007/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1754/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32033_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1757/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire2007/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1754/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32033_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1757/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire2007/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1754/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32032_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32033_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1757/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire2007/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1754/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire2008/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32032_/Y
+     174* |       0 |      97 |        0 |      1 |    57 |    +0.0% |   -0.111 |       -0.3 |       -1.5 |    132 | u_rom.bank_06/address[5]
+     180* |       0 |     101 |        0 |      1 |    58 |    +0.0% |   -0.111 |       -0.3 |       -1.4 |    132 | u_rom.bank_06/address[5]
+     189* |       0 |     110 |        0 |      1 |    58 |    +0.0% |   -0.111 |       -0.3 |       -1.4 |    132 | u_rom.bank_06/address[5]
+     190* |       0 |     110 |        0 |      1 |    58 |    +0.0% |   -0.111 |       -0.3 |       -1.4 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4604/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4604/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29093_/X
+     192* |       0 |     110 |        0 |      1 |    58 |    +0.0% |   -0.111 |       -0.3 |       -1.4 |    132 | u_rom.bank_06/address[5]
+     194* |       0 |     111 |        0 |      1 |    58 |    +0.0% |   -0.111 |       -0.1 |       -1.2 |    132 | u_rom.bank_06/address[5]
+     200* |       0 |     112 |        0 |      1 |    62 |    +0.0% |   -0.111 |       -0.1 |       -1.1 |    132 | u_rom.bank_06/address[5]
+     200* |       0 |     112 |        0 |      1 |    62 |    +0.0% |   -0.111 |       -0.1 |       -1.1 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver _35640_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver _35640_/Y
+     208* |       0 |     117 |        0 |      1 |    64 |    +0.0% |   -0.111 |       -0.1 |       -0.5 |    132 | u_rom.bank_06/address[5]
+     209* |       0 |     117 |        0 |      1 |    64 |    +0.0% |   -0.111 |       -0.1 |       -0.5 |    132 | u_rom.bank_06/address[5]
+     210* |       0 |     117 |        0 |      1 |    64 |    +0.0% |   -0.111 |       -0.1 |       -0.5 |    132 | u_rom.bank_06/address[5]
+     218* |       0 |     121 |        0 |      1 |    68 |    +0.0% |   -0.111 |       -0.1 |       -0.4 |    132 | u_rom.bank_06/address[5]
+     220* |       0 |     121 |        0 |      1 |    69 |    +0.0% |   -0.111 |       -0.1 |       -0.4 |    132 | u_rom.bank_06/address[5]
+     221* |       0 |     122 |        0 |      1 |    69 |    +0.0% |   -0.111 |       -0.1 |       -0.4 |    132 | u_rom.bank_06/address[5]
+     230* |       0 |     125 |        0 |      1 |    74 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     235* |       0 |     129 |        0 |      1 |    75 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     237* |       0 |     130 |        0 |      1 |    75 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     239* |       0 |     131 |        0 |      1 |    75 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     240* |       0 |     131 |        0 |      1 |    75 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     241* |       0 |     132 |        0 |      1 |    75 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver _35762_/Y
+     244* |       0 |     134 |        0 |      1 |    75 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     246* |       0 |     135 |        0 |      1 |    75 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     249* |       0 |     136 |        0 |      1 |    76 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     250* |       0 |     136 |        0 |      1 |    76 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     252* |       0 |     136 |        0 |      1 |    78 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     260* |       0 |     141 |        0 |      1 |    80 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     264* |       0 |     144 |        0 |      1 |    81 |    +0.0% |   -0.111 |       -0.1 |       -0.3 |    132 | u_rom.bank_06/address[5]
+     268* |       0 |     144 |        0 |      1 |    84 |    +0.0% |   -0.111 |       -0.1 |       -0.2 |    132 | u_rom.bank_06/address[5]
+     270* |       0 |     145 |        0 |      1 |    84 |    +0.0% |   -0.111 |       -0.1 |       -0.2 |    132 | u_rom.bank_06/address[5]
+     277* |       0 |     149 |        0 |      1 |    87 |    +0.0% |   -0.111 |       -0.1 |       -0.2 |    132 | u_rom.bank_06/address[5]
+     280* |       0 |     150 |        0 |      1 |    88 |    +0.0% |   -0.111 |       -0.1 |       -0.2 |    132 | u_rom.bank_06/address[5]
+     282* |       0 |     152 |        0 |      1 |    88 |    +0.0% |   -0.111 |       -0.1 |       -0.2 |    132 | u_rom.bank_06/address[5]
+     284* |       0 |     153 |        0 |      1 |    88 |    +0.0% |   -0.111 |       -0.1 |       -0.2 |    132 | u_rom.bank_06/address[5]
+     285* |       0 |     153 |        0 |      1 |    88 |    +0.0% |   -0.111 |       -0.1 |       -0.2 |    132 | u_rom.bank_06/address[5]
+     286* |       0 |     153 |        0 |      1 |    88 |    +0.0% |   -0.111 |       -0.1 |       -0.2 |    132 | u_rom.bank_06/address[5]
+     290* |       0 |     154 |        0 |      1 |    90 |    +0.0% |   -0.111 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     291* |       0 |     155 |        0 |      1 |    90 |    +0.0% |   -0.111 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     293* |       0 |     156 |        0 |      1 |    90 |    +0.0% |   -0.111 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver _39647_/Y
+     296* |       0 |     158 |        0 |      1 |    90 |    +0.0% |   -0.111 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     297* |       0 |     158 |        0 |      1 |    90 |    +0.0% |   -0.111 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     299* |       0 |     159 |        0 |      1 |    90 |    +0.0% |   -0.111 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     300* |       0 |     159 |        0 |      1 |    90 |    +0.0% |   -0.111 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29182_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4618/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4619/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4657/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29182_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4618/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4619/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4657/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1392/X
+     308* |       0 |     161 |        0 |      1 |    90 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     310* |       0 |     162 |        0 |      1 |    90 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     310* |       0 |     162 |        0 |      1 |    90 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     311* |       0 |     162 |        0 |      1 |    90 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     312* |       0 |     162 |        0 |      1 |    90 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     317* |       0 |     164 |        0 |      1 |    92 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     320* |       0 |     165 |        0 |      1 |    93 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     320* |       0 |     165 |        0 |      1 |    93 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     321* |       0 |     165 |        0 |      1 |    93 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     324* |       0 |     165 |        0 |      1 |    95 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     328* |       0 |     166 |        0 |      1 |    97 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     330* |       0 |     166 |        0 |      1 |    98 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     330* |       0 |     166 |        0 |      1 |    98 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     333* |       0 |     166 |        0 |      1 |   100 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     335* |       0 |     167 |        0 |      1 |   100 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     336* |       0 |     167 |        0 |      1 |   100 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     340* |       0 |     170 |        0 |      1 |   100 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     347* |       0 |     176 |        0 |      1 |   101 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     348* |       0 |     176 |        0 |      1 |   101 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     349* |       0 |     176 |        0 |      1 |   101 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     350* |       0 |     176 |        0 |      1 |   101 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     350* |       0 |     176 |        0 |      1 |   101 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     353* |       0 |     177 |        0 |      1 |   102 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     357* |       0 |     180 |        0 |      1 |   102 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     360* |       0 |     180 |        0 |      1 |   104 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     362* |       0 |     181 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     363* |       0 |     181 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     365* |       0 |     182 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     366* |       0 |     182 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     367* |       0 |     182 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     370* |       0 |     184 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     370* |       0 |     184 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     371* |       0 |     184 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     372* |       0 |     184 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     373* |       0 |     184 |        0 |      1 |   105 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     375* |       0 |     184 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     376* |       0 |     184 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     377* |       0 |     184 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     378* |       0 |     184 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     380* |       0 |     185 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     381* |       0 |     186 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     382* |       0 |     186 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     383* |       0 |     186 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     384* |       0 |     186 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     385* |       0 |     186 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     389* |       0 |     189 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     390* |       0 |     189 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     390* |       0 |     189 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     391* |       0 |     189 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     392* |       0 |     189 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     393* |       0 |     189 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     394* |       0 |     189 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     395* |       0 |     189 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     397* |       0 |     190 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     398* |       0 |     190 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     399* |       0 |     190 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     400* |       0 |     190 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     400* |       0 |     190 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     401* |       0 |     190 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     403* |       0 |     191 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     404* |       0 |     191 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     405* |       0 |     191 |        0 |      1 |   106 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     408* |       0 |     192 |        0 |      1 |   107 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     409* |       0 |     192 |        0 |      1 |   107 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     410* |       0 |     192 |        0 |      1 |   107 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     413* |       0 |     193 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     414* |       0 |     193 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     415* |       0 |     193 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     416* |       0 |     193 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     417* |       0 |     193 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     419* |       0 |     194 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     420* |       0 |     194 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     420* |       0 |     194 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     422* |       0 |     195 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     423* |       0 |     195 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     424* |       0 |     195 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     425* |       0 |     195 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     427* |       0 |     196 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     428* |       0 |     196 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     430* |       0 |     197 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     431* |       0 |     198 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     432* |       0 |     198 |        0 |      1 |   109 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     437* |       0 |     201 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     438* |       0 |     201 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     439* |       0 |     201 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     440* |       0 |     201 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     440* |       0 |     201 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     441* |       0 |     201 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1788/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1792/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1788/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1792/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1788/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1792/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1788/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1792/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1788/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1792/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29194_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1795/X
+     447* |       0 |     202 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     448* |       0 |     202 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     450* |       0 |     203 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     450* |       0 |     203 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     452* |       0 |     204 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     453* |       0 |     204 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     454* |       0 |     204 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     455* |       0 |     204 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     456* |       0 |     204 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     458* |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     459* |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     460* |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     460* |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     461* |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     462* |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     463* |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     463* |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |    132 | u_rom.bank_06/address[5]
+     464+ |       0 |     205 |        0 |      1 |   110 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     470+ |       0 |     208 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     474+ |       0 |     213 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     475+ |       0 |     213 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     477+ |       0 |     214 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     480+ |       0 |     216 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     487+ |       0 |     224 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     490+ |       0 |     226 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     497+ |       0 |     234 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     498+ |       0 |     234 |        0 |      1 |   112 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     499+ |       0 |     234 |        0 |      1 |   113 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     500+ |       0 |     234 |        0 |      1 |   113 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     500+ |       0 |     234 |        0 |      1 |   114 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     501+ |       0 |     235 |        0 |      1 |   114 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+     502+ |       0 |     235 |        0 |      1 |   115 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |     11 | u_rom.bank_06/address[5]
+    final |       0 |     235 |        0 |      1 |   115 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |      7 | u_rom.bank_06/address[5]
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 235 instances: 210 up, 25 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 115 instances.
+[INFO RSZ-0049] Cloned 1 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 4.39s
+[INFO RSZ-0046] Found 1 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |   0.036 |   0.000 | build_soc_cpu_traffic_dbus_snapshot[25]$_SDFFE_PP0P_/D
+    final |       0 |       1 |            0 |    +0.0% |   0.123 |   0.000 | storage_1[0][1]$_DFFE_PP_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 1 hold buffers.
+[INFO RSZ-0506] Runtime: 0.14s
+[INFO DPL-0006] Core area: 28671318.07 um^2
+[INFO DPL-0007] Movable instances area: 510668.52 um^2
+[INFO DPL-0008] Fixed instances area within core: 7675924.75 um^2
+[INFO DPL-0009] Utilization: 28.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 168744 cells
+[INFO DPL-0393]   height 154 row(s): 15 cells
+[INFO DPL-0393]   height 184 row(s): 13 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |         45 |        33 |        12
+        1 |          5 |         5 |         0
+        2 |          2 |         2 |         0
+        3 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 3.
+[INFO DPL-0500] Runtime: 1.51s
+Placement Analysis
+---------------------------------
+total displacement        315.6 u
+average displacement        0.0 u
+max displacement           91.3 u
+original HPWL         5023946.9 u
+legalized HPWL        5024217.1 u
+delta HPWL                    0 %
+
+SE_AFTER_RT1 setup=-0.11040813020784819 hold=0.12257728512493174
+[WARNING EST-0027] no estimated parasitics. Using wire load models.
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 2 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 2 out of 2 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |      25 |        0 |      0 |     0 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |      2 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4604/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1746/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29099_/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32507_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1751/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32506_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4603/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver rebuffer4604/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _29093_/X
+       3* |       0 |      25 |        0 |      0 |     0 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |      2 | u_rom.bank_06/address[5]
+[WARNING RSZ-0075] makeBufferedNet failed for driver _2776_\[9\]$_DFFE_PP_/Q
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32033_/Y
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1757/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire2007/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire1754/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver wire2008/X
+[WARNING RSZ-0075] makeBufferedNet failed for driver _32032_/Y
+       4* |       0 |      25 |        0 |      0 |     0 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |      2 | u_rom.bank_06/address[5]
+       4* |       0 |      25 |        0 |      0 |     0 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |      2 | u_rom.bank_06/address[5]
+       5+ |       0 |      25 |        0 |      0 |     0 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |      2 | u_rom.bank_06/address[5]
+       6+ |       0 |      25 |        0 |      0 |     0 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |      2 | u_rom.bank_06/address[5]
+    final |       0 |      25 |        0 |      0 |     0 |    +0.0% |   -0.110 |       -0.1 |       -0.1 |      2 | u_rom.bank_06/address[5]
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0051] Resized 25 instances: 0 up, 25 up match, 0 down, 0 VT
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 0.51s
+[INFO RSZ-0033] No hold violations found.
+[INFO RSZ-0506] Runtime: 0.07s
+[INFO DPL-0006] Core area: 28671318.07 um^2
+[INFO DPL-0007] Movable instances area: 510668.52 um^2
+[INFO DPL-0008] Fixed instances area within core: 7675924.75 um^2
+[INFO DPL-0009] Utilization: 28.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 168744 cells
+[INFO DPL-0393]   height 154 row(s): 15 cells
+[INFO DPL-0393]   height 184 row(s): 13 cells
+[INFO DPL-0500] Runtime: 0.85s
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL         5024217.1 u
+legalized HPWL        5024217.1 u
+delta HPWL                    0 %
+
+SE_AFTER_RT2 setup=-0.11040813020784819 hold=0.12257728512493174

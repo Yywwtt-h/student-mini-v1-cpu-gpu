@@ -1,0 +1,46 @@
+OpenROAD 90e29809c3d41f5ad289576e4c0c05b80c700bcd 
+Features included (+) or not (-): +GPU -GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+WORST_SETUP=-0.4263189921750369 WORST_HOLD=0.09994383381559573
+NVIOL_PATHS 43
+EP slack=-0.426319 endpoint=u_rom.bank_06/address[5] start=builder_grant$_SDFF_PP0_/Q
+EP slack=-0.259378 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[12] start=data_mem_quad0.0.0.bank0/dout1[12]
+EP slack=-0.252001 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[7]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[7]
+EP slack=-0.221145 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[6]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[6]
+EP slack=-0.199083 endpoint=u_rom.bank_07/address[4] start=builder_grant$_SDFF_PP0_/Q
+EP slack=-0.159745 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[10]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[10]
+EP slack=-0.153175 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[3]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[3]
+EP slack=-0.129375 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[8]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[8]
+EP slack=-0.126663 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[21]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[21]
+EP slack=-0.126492 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[0] start=data_mem_quad0.0.0.bank0/dout1[0]
+EP slack=-0.110969 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[12]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[12]
+EP slack=-0.107873 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[15]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[15]
+EP slack=-0.102403 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[9]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[9]
+EP slack=-0.097186 endpoint=_5505_[30]$_DFF_P_/D start=VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank0/dout1[21]
+EP slack=-0.093011 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[16]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[16]
+EP slack=-0.089911 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[29]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[29]
+EP slack=-0.084803 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[4]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[4]
+EP slack=-0.081976 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[33] start=data_mem_quad1.0.0.bank0/dout1[1]
+EP slack=-0.078884 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[17]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[17]
+EP slack=-0.074072 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[35] start=data_mem_quad1.0.0.bank0/dout1[3]
+EP slack=-0.073817 endpoint=u_rom.bank_06/address[1] start=builder_grant$_SDFF_PP0_/Q
+EP slack=-0.071879 endpoint=_5505_[0]$_DFF_P_/D start=VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank0/dout1[21]
+EP slack=-0.068933 endpoint=u_rom.bank_02/address[4] start=builder_grant$_SDFF_PP0_/Q
+EP slack=-0.067869 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[63] start=data_mem_quad1.0.0.bank0/dout1[31]
+EP slack=-0.065055 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[18]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[18]
+EP slack=-0.041399 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[25] start=data_mem_quad0.0.0.bank0/dout1[25]
+EP slack=-0.035890 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[31]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[31]
+EP slack=-0.035271 endpoint=_5505_[28]$_DFF_P_/D start=VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank0/dout1[23]
+EP slack=-0.034441 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[18] start=data_mem_quad0.0.0.bank0/dout1[18]
+EP slack=-0.033284 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[1]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[1]
+EP slack=-0.032514 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[20]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[20]
+EP slack=-0.031918 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[22]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[22]
+EP slack=-0.031402 endpoint=VexRiscv.iBusWishbone_DAT_MISO_regNext[5]$_SDFF_PP1_/D start=sram.0.0.bank0/dout1[5]
+EP slack=-0.028392 endpoint=_5505_[1]$_DFF_P_/D start=VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank0/dout1[21]
+EP slack=-0.025381 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[26] start=data_mem_quad0.0.0.bank0/dout1[26]
+EP slack=-0.024907 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[15] start=data_mem_quad0.0.0.bank0/dout1[15]
+EP slack=-0.023857 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[19] start=data_mem_quad0.0.0.bank0/dout1[19]
+EP slack=-0.010289 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[23] start=data_mem_quad0.0.0.bank0/dout1[23]
+EP slack=-0.009051 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[10] start=data_mem_quad0.0.0.bank0/dout1[10]
+EP slack=-0.008434 endpoint=build_soc_coursesimsoc_dfi_p0_wrdata[30] start=data_mem_quad0.0.0.bank0/dout1[30]

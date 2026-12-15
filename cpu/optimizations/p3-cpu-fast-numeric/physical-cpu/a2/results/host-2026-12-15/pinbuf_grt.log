@@ -1,0 +1,888 @@
+/home/ywt/cpu-resignoff/orfs-flow/flow/scripts/flow.sh 5_1_grt global_route
+Running global_route.tcl, stage 5_1_grt
+read_liberty /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_liberty /home/ywt/cpu-resignoff/a2/top/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_00/q00/student_mini_cpu_rom_bank_00_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_01/q01/student_mini_cpu_rom_bank_01_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_02/q02/student_mini_cpu_rom_bank_02_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_03/q03/student_mini_cpu_rom_bank_03_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_04/q04/student_mini_cpu_rom_bank_04_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_05/q05/student_mini_cpu_rom_bank_05_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_06/q06/student_mini_cpu_rom_bank_06_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_07/q07/student_mini_cpu_rom_bank_07_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_08/q08/student_mini_cpu_rom_bank_08_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_09/q09/student_mini_cpu_rom_bank_09_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_10/q10/student_mini_cpu_rom_bank_10_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_11/q11/student_mini_cpu_rom_bank_11_typ.lib
+read_liberty /home/ywt/cpu-resignoff/a2/work/results/sky130hd/student_mini_cpu_rom_bank_12/q12/student_mini_cpu_rom_bank_12_typ.lib
+read_db /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/4_cts.odb
+read_sdc /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/4_cts.sdc
+source /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/setRC.tcl
+pin_access
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer mcon
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via2
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via3
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+[WARNING DRT-0349] LEF58_ENCLOSURE with no CUTCLASS is not supported. Skipping for layer via4
+
+Units:                1000
+Number of layers:     13
+Number of macros:     455
+Number of vias:       30
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   cpu_student_mini_physical_top_asic
+Die area:                 ( 0 0 ) ( 5600000 5200000 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     168218
+Number of terminals:      323
+Number of snets:          2
+Number of nets:           44010
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 100000 instances.
+[INFO DRT-0164] Number of unique instances = 368.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 100000 insts.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 1899255.
+[INFO DRT-0033] mcon shape region query size = 1126710.
+[INFO DRT-0033] met1 shape region query size = 737171.
+[INFO DRT-0033] via shape region query size = 1421842.
+[INFO DRT-0033] met2 shape region query size = 853726.
+[INFO DRT-0033] via2 shape region query size = 1137476.
+[INFO DRT-0033] met3 shape region query size = 854230.
+[INFO DRT-0033] via3 shape region query size = 1137480.
+[INFO DRT-0033] met4 shape region query size = 355719.
+[INFO DRT-0033] via4 shape region query size = 65672.
+[INFO DRT-0033] met5 shape region query size = 67894.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 1000 pins.
+[INFO DRT-0076]   Complete 2000 pins.
+[INFO DRT-0076]   Complete 3000 pins.
+[INFO DRT-0078]   Complete 3790 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0079]   Complete 300 unique inst patterns.
+[INFO DRT-0081]   Complete 352 unique inst patterns.
+[INFO DRT-0082]   Complete 10000 groups.
+[INFO DRT-0082]   Complete 20000 groups.
+[INFO DRT-0082]   Complete 30000 groups.
+[INFO DRT-0082]   Complete 40000 groups.
+[INFO DRT-0084]   Complete 42033 groups.
+#scanned instances     = 168218
+#unique  instances     = 368
+#stdCellGenAp          = 12090
+#stdCellValidPlanarAp  = 195
+#stdCellValidViaAp     = 8259
+#stdCellPinNoAp        = 8
+#stdCellPinCnt         = 136824
+#instTermValidViaApCnt = 0
+#macroGenAp            = 1803
+#macroValidPlanarAp    = 1803
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:01:37, elapsed time = 00:00:15, memory = 1018.28 (MB), peak = 1068.79 (MB)
+Took 17 seconds: pin_access
+global_route -congestion_report_file /home/ywt/cpu-resignoff/a2/work/reports/sky130hd/cpu_student_mini_physical_top_asic/a2host/congestion.rpt -congestion_iterations 60 -congestion_report_iter_step 5 -verbose
+[INFO GRT-0020] Min routing layer: met1
+[INFO GRT-0021] Max routing layer: met5
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0088] Layer li1     Track-Pitch = 0.4600  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met1    Track-Pitch = 0.3400  line-2-Via Pitch: 0.3400
+[INFO GRT-0088] Layer met2    Track-Pitch = 0.4600  line-2-Via Pitch: 0.3500
+[INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
+[INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
+[INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
+[INFO GRT-0003] Macros: 28
+[INFO GRT-0004] Blockages: 146135
+[INFO GRT-0019] Found 1257 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 51
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+li1        Vertical            0             0          0.00%
+met1       Horizontal    7365809       5677347          22.92%
+met2       Vertical      5827498       4476448          23.18%
+met3       Horizontal    4360805       3422183          21.52%
+met4       Vertical      2886469       2094612          27.43%
+met5       Horizontal     634787        453847          28.50%
+---------------------------------------------------------------
+
+[INFO GRT-0101] Running extra iterations to remove congestion.
+[INFO GRT-0102] Start extra iteration 1/60
+[INFO GRT-0102] Start extra iteration 2/60
+[INFO GRT-0102] Start extra iteration 3/60
+[INFO GRT-0102] Start extra iteration 4/60
+[INFO GRT-0102] Start extra iteration 5/60
+[INFO GRT-0102] Start extra iteration 6/60
+[INFO GRT-0102] Start extra iteration 7/60
+[INFO GRT-0102] Start extra iteration 8/60
+[INFO GRT-0102] Start extra iteration 9/60
+[INFO GRT-0102] Start extra iteration 10/60
+[INFO GRT-0102] Start extra iteration 11/60
+[INFO GRT-0102] Start extra iteration 12/60
+[INFO GRT-0102] Start extra iteration 13/60
+[INFO GRT-0102] Start extra iteration 14/60
+[INFO GRT-0102] Start extra iteration 15/60
+[INFO GRT-0102] Start extra iteration 16/60
+[INFO GRT-0102] Start extra iteration 17/60
+[INFO GRT-0102] Start extra iteration 18/60
+[INFO GRT-0102] Start extra iteration 19/60
+[INFO GRT-0102] Start extra iteration 20/60
+[INFO GRT-0102] Start extra iteration 21/60
+[INFO GRT-0102] Start extra iteration 22/60
+[INFO GRT-0102] Start extra iteration 23/60
+[INFO GRT-0197] Via related to pin nodes: 250408
+[INFO GRT-0198] Via related Steiner nodes: 9482
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 336151
+[INFO GRT-0112] Final usage 3D: 1857434
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Congestion
+---------------------------------------------------------------------------------------
+li1                  0             0            0.00%             0 /  0 /  0
+met1           5677347        441714            7.78%             0 /  0 /  0
+met2           4476448        302440            6.76%             0 /  0 /  0
+met3           3422183         70589            2.06%             0 /  0 /  0
+met4           2094612         32651            1.56%             0 /  0 /  0
+met5            453847          1587            0.35%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total         16124437        848981            5.27%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 6741914 um
+[INFO GRT-0014] Routed nets: 43829
+[INFO GRT-0303] Global routing runtime = 00:00:56
+Took 56 seconds: global_route -congestion_report_file /home/ywt/cpu-resignoff/a2/work/reports/sky130hd/cpu_student_mini_physical_top_asic/a2host/congestion.rpt -congestion_iterations 60 -congestion_report_iter_step 5 -verbose
+estimate_parasitics -global_routing
+Perform buffer insertion and gate resizing...
+repair_design -verbose
+Iteration |   Area    | Resized | Buffers | Nets repaired | Remaining
+---------------------------------------------------------------------
+        0 |     +0.0% |       0 |       0 |             0 |     45472
+     1000 |     +0.0% |       0 |      49 |            55 |     44472
+     2000 |     +0.0% |       0 |      58 |            66 |     43472
+     3000 |     +0.0% |       0 |      58 |            66 |     42472
+     4000 |     +0.0% |       1 |      70 |            81 |     41472
+[WARNING RSZ-0104] Net _27883_ only has one pin. Check if it is intended to be dangling.
+     5000 |     +0.0% |       1 |     101 |           112 |     40472
+     6000 |     +0.0% |       2 |     101 |           113 |     39472
+[WARNING RSZ-0104] Net _27884_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27882_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27881_ only has one pin. Check if it is intended to be dangling.
+     7000 |     +0.0% |       2 |     129 |           142 |     38472
+     8000 |     +0.0% |       2 |     140 |           154 |     37472
+[WARNING RSZ-0104] Net _27706_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27705_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27704_ only has one pin. Check if it is intended to be dangling.
+     9000 |     +0.0% |      19 |     165 |           180 |     36472
+[WARNING RSZ-0104] Net _27703_ only has one pin. Check if it is intended to be dangling.
+    10000 |     +0.0% |      20 |     183 |           198 |     35472
+    11000 |     +0.0% |      21 |     203 |           223 |     34472
+[WARNING RSZ-0104] Net _27879_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27846_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27844_ only has one pin. Check if it is intended to be dangling.
+    12000 |     +0.0% |      21 |     205 |           225 |     33472
+[WARNING RSZ-0104] Net _27877_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27848_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27847_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27845_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27836_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27833_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27829_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27827_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27824_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27822_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27821_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27819_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv._zz__zz_IBusCachedPlugin_jump_pcLoad_payload_1\[3\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27501_ only has one pin. Check if it is intended to be dangling.
+    13000 |     +0.0% |      21 |     230 |           251 |     32472
+    14000 |     +0.0% |      21 |     230 |           251 |     31472
+[WARNING RSZ-0104] Net _27851_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27843_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27842_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27841_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27840_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27839_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27838_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27837_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27835_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27834_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27832_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27831_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27830_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27828_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27826_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27825_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27823_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27820_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27818_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv._zz__zz_IBusCachedPlugin_jump_pcLoad_payload_1\[2\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27500_ only has one pin. Check if it is intended to be dangling.
+    15000 |     +0.0% |      21 |     266 |           287 |     30472
+    16000 |     +0.0% |      21 |     266 |           287 |     29472
+[WARNING RSZ-0104] Net _27885_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27506_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv._0296_\[1\] only has one pin. Check if it is intended to be dangling.
+    17000 |     +0.0% |      26 |     289 |           311 |     28472
+    18000 |     +0.0% |      29 |     292 |           315 |     27472
+[WARNING RSZ-0104] Net _0982_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27880_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27860_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27558_ only has one pin. Check if it is intended to be dangling.
+    19000 |     +0.0% |      29 |     296 |           319 |     26472
+    20000 |     +0.0% |      44 |     314 |           338 |     25472
+    21000 |     +0.0% |      44 |     317 |           341 |     24472
+[WARNING RSZ-0104] Net _27878_ only has one pin. Check if it is intended to be dangling.
+    22000 |     +0.0% |      44 |     317 |           341 |     23472
+    23000 |     +0.0% |      44 |     317 |           341 |     22472
+    24000 |     +0.1% |      47 |     322 |           347 |     21472
+[WARNING RSZ-0104] Net _27867_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27866_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27861_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27725_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27694_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27692_ only has one pin. Check if it is intended to be dangling.
+    25000 |     +0.1% |      47 |     322 |           348 |     20472
+    26000 |     +0.1% |      47 |     323 |           349 |     19472
+    27000 |     +0.1% |      47 |     346 |           381 |     18472
+[WARNING RSZ-0104] Net _27724_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1._053_\[7\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache._010_\[7\] only has one pin. Check if it is intended to be dangling.
+    28000 |     +0.1% |      48 |     346 |           382 |     17472
+    29000 |     +0.1% |      50 |     376 |           423 |     16472
+[WARNING RSZ-0104] Net _27890_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27889_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27887_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27886_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27876_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27875_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27865_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27864_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27863_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0117_\[1\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27859_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27858_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27857_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _0112_\[1\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27811_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27810_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27766_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27765_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27763_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27762_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27760_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27759_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27757_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27756_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27751_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27750_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27749_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27748_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27747_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27745_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27744_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27742_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27741_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27740_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27736_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27735_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27722_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27721_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27720_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27718_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27717_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27715_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27714_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27713_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27712_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27711_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27709_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27708_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27707_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27693_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27650_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27648_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27646_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27645_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27644_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27643_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27637_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27636_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27635_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27634_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27631_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27630_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27571_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27570_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27569_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27538_ only has one pin. Check if it is intended to be dangling.
+    30000 |     +0.1% |      50 |     381 |           428 |     15472
+    31000 |     +0.1% |      54 |     398 |           446 |     14472
+[WARNING RSZ-0104] Net _27891_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27888_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27809_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27804_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27782_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27767_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27764_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27761_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27758_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27752_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27746_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27743_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27723_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27719_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27716_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27710_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27695_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27632_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27572_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27539_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27512_ only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _27507_ only has one pin. Check if it is intended to be dangling.
+    32000 |     +0.1% |      54 |     398 |           446 |     13472
+    33000 |     +0.1% |      54 |     398 |           446 |     12472
+    34000 |     +0.1% |      54 |     398 |           446 |     11472
+    35000 |     +0.1% |      56 |     399 |           448 |     10472
+    36000 |     +0.1% |      70 |     419 |           470 |      9472
+    37000 |     +0.1% |      77 |     426 |           477 |      8472
+    38000 |     +0.1% |      77 |     426 |           477 |      7472
+    39000 |     +0.1% |     111 |     459 |           514 |      6472
+    40000 |     +0.1% |     111 |     459 |           514 |      5472
+    41000 |     +0.1% |     111 |     463 |           518 |      4472
+[WARNING RSZ-0104] Net _1964_\[31\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[30\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[29\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[28\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[27\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[26\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[25\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[24\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[23\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net _1964_\[22\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[31\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[30\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[29\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[28\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[27\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[26\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[25\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[24\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[23\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.dataCache_1.ways_0_tags.0.0.q0\[22\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[31\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[30\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[29\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[28\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[27\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[26\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[25\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[24\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[23\] only has one pin. Check if it is intended to be dangling.
+[WARNING RSZ-0104] Net VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.q0\[22\] only has one pin. Check if it is intended to be dangling.
+    42000 |     +0.1% |     111 |     463 |           518 |      3472
+    43000 |     +0.1% |     111 |     463 |           518 |      2472
+    44000 |     +0.1% |     111 |     476 |           529 |      1472
+    45000 |     +0.1% |     111 |     477 |           530 |       472
+    final |     +0.1% |     111 |     478 |           531 |         0
+---------------------------------------------------------------------
+[INFO RSZ-0034] Found 511 slew violations.
+[INFO RSZ-0036] Found 37 capacitance violations.
+[INFO RSZ-0039] Resized 111 instances.
+[INFO RSZ-0038] Inserted 478 buffers in 531 nets.
+[INFO RSZ-0504] Runtime: 24.63s
+Took 24 seconds: repair_design -verbose
+global_route -start_incremental
+detailed_placement
+[INFO DPL-0006] Core area: 28671318.07 um^2
+[INFO DPL-0007] Movable instances area: 508008.47 um^2
+[INFO DPL-0008] Fixed instances area within core: 7675924.75 um^2
+[INFO DPL-0009] Utilization: 28.5%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 168668 cells
+[INFO DPL-0393]   height 154 row(s): 15 cells
+[INFO DPL-0393]   height 184 row(s): 13 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |       1635 |       385 |      1025
+        1 |        698 |       234 |       440
+        2 |        220 |       104 |       116
+        3 |         73 |        41 |        32
+        4 |         56 |        22 |        34
+        5 |          6 |         6 |         0
+        6 |         53 |         9 |        44
+        7 |         23 |         3 |        20
+        8 |          1 |         1 |         0
+        9 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 9.
+[INFO DPL-0500] Runtime: 1.80s
+Placement Analysis
+---------------------------------
+total displacement      22967.3 u
+average displacement        0.1 u
+max displacement          205.9 u
+original HPWL         5016746.4 u
+legalized HPWL        5020083.6 u
+delta HPWL                    0 %
+
+global_route -end_incremental -congestion_report_file /home/ywt/cpu-resignoff/a2/work/reports/sky130hd/cpu_student_mini_physical_top_asic/a2host/congestion_post_repair_design.rpt
+Repair setup and hold violations...
+estimate_parasitics -global_routing
+repair_timing -setup_margin 0.05 -hold_margin 0.05 -repair_tns 100 -verbose
+[INFO RSZ-0100] Repair move sequence: UnbufferMove SizeUpMove SwapPinsMove BufferMove CloneMove SplitLoadMove 
+[INFO RSZ-0094] Found 215 endpoints with setup violations.
+[INFO RSZ-0099] Repairing 215 out of 215 (100.00%) violating endpoints...
+   Iter   | Removed | Resized | Inserted | Cloned |  Pin  |   Area   |    WNS   |   StTNS    |   EnTNS    |  Viol  |  Worst  
+          | Buffers |  Gates  | Buffers  |  Gates | Swaps |          |          |            |            | Endpts | St/EnPt 
+------------------------------------------------------------------------------------------------------------------------------
+       0* |       0 |       0 |        0 |      0 |     0 |    +0.0% |   -0.753 |       -8.1 |      -39.6 |    215 | VexRiscv.IBusCachedPlugin_fetchPc_inc$_SDFFE_PP0P_/D
+      10* |       0 |       4 |        2 |      0 |     4 |    +0.0% |   -0.558 |       -5.2 |      -23.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+      18* |       1 |       5 |        5 |      0 |     8 |    +0.0% |   -0.428 |       -4.7 |      -21.9 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+      20* |       1 |       6 |        5 |      0 |     8 |    +0.0% |   -0.428 |       -4.6 |      -21.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+      20* |       1 |       6 |        5 |      0 |     8 |    +0.0% |   -0.428 |       -4.6 |      -21.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+      22* |       2 |       6 |        5 |      0 |     8 |    +0.0% |   -0.396 |       -4.6 |      -21.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      25* |       3 |       6 |        6 |      0 |     8 |    +0.0% |   -0.396 |       -4.6 |      -21.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      26* |       3 |       6 |        6 |      0 |     8 |    +0.0% |   -0.396 |       -4.6 |      -21.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      30* |       3 |       7 |        7 |      0 |     9 |    +0.0% |   -0.396 |       -4.6 |      -21.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      33* |       4 |       8 |        8 |      0 |     9 |    +0.0% |   -0.396 |       -4.6 |      -21.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      38* |       5 |      10 |        9 |      0 |     9 |    +0.0% |   -0.396 |       -4.6 |      -20.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      40* |       5 |      11 |        9 |      0 |     9 |    +0.0% |   -0.396 |       -4.6 |      -20.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      44* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      45* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      46* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      47* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      48* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      49* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      50* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      50* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      51* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      52* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      53* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      54* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      55* |       6 |      11 |       10 |      0 |    11 |    +0.0% |   -0.396 |       -4.6 |      -20.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[65]
+      60* |       6 |      13 |       11 |      0 |    12 |    +0.0% |   -0.395 |       -4.6 |      -20.2 |    215 | _5505_\[30\]$_DFF_P_/D
+      62* |       6 |      15 |       11 |      0 |    12 |    +0.0% |   -0.395 |       -4.6 |      -19.9 |    215 | _5505_\[30\]$_DFF_P_/D
+      63* |       6 |      15 |       11 |      0 |    12 |    +0.0% |   -0.395 |       -4.6 |      -19.9 |    215 | _5505_\[30\]$_DFF_P_/D
+      70* |       7 |      18 |       11 |      0 |    14 |    +0.0% |   -0.359 |       -4.6 |      -17.2 |    215 | _5504_\[0\]$_DFF_P_/D
+      80* |       7 |      26 |       14 |      0 |    15 |    +0.0% |   -0.358 |       -4.6 |      -17.0 |    215 | _5504_\[0\]$_DFF_P_/D
+      85* |       7 |      31 |       14 |      0 |    15 |    +0.0% |   -0.358 |       -4.6 |      -17.0 |    215 | _5504_\[0\]$_DFF_P_/D
+      86* |       7 |      31 |       14 |      0 |    15 |    +0.0% |   -0.358 |       -4.6 |      -17.0 |    215 | _5504_\[0\]$_DFF_P_/D
+      90* |       7 |      32 |       14 |      0 |    17 |    +0.0% |   -0.358 |       -4.6 |      -16.7 |    215 | _5504_\[0\]$_DFF_P_/D
+      93* |       8 |      32 |       16 |      0 |    17 |    +0.0% |   -0.358 |       -4.6 |      -16.6 |    215 | _5504_\[0\]$_DFF_P_/D
+      94* |       8 |      32 |       16 |      0 |    17 |    +0.0% |   -0.358 |       -4.6 |      -16.6 |    215 | _5504_\[0\]$_DFF_P_/D
+      98* |       9 |      32 |       17 |      0 |    18 |    +0.0% |   -0.358 |       -4.6 |      -16.4 |    215 | _5504_\[0\]$_DFF_P_/D
+     100* |       9 |      33 |       17 |      0 |    18 |    +0.0% |   -0.358 |       -4.6 |      -16.3 |    215 | _5504_\[0\]$_DFF_P_/D
+     103* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     104* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     105* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     106* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     107* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     108* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     109* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     110* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     110* |      10 |      33 |       18 |      0 |    19 |    +0.0% |   -0.358 |       -4.6 |      -16.1 |    215 | _5504_\[0\]$_DFF_P_/D
+     115* |      11 |      33 |       20 |      0 |    20 |    +0.0% |   -0.358 |       -4.6 |      -15.8 |    215 | _5504_\[0\]$_DFF_P_/D
+     116* |      11 |      33 |       20 |      0 |    20 |    +0.0% |   -0.358 |       -4.6 |      -15.8 |    215 | _5504_\[0\]$_DFF_P_/D
+     117* |      11 |      33 |       20 |      0 |    20 |    +0.0% |   -0.358 |       -4.6 |      -15.8 |    215 | _5504_\[0\]$_DFF_P_/D
+     118* |      11 |      33 |       20 |      0 |    20 |    +0.0% |   -0.358 |       -4.6 |      -15.8 |    215 | _5504_\[0\]$_DFF_P_/D
+     120* |      11 |      34 |       20 |      0 |    20 |    +0.0% |   -0.331 |       -4.6 |      -15.7 |    215 | _5504_\[30\]$_DFF_P_/D
+     130* |      11 |      44 |       20 |      0 |    20 |    +0.0% |   -0.331 |       -4.6 |      -15.1 |    215 | u_rom.bank_01/address[3]
+     140* |      11 |      53 |       20 |      0 |    21 |    +0.0% |   -0.331 |       -4.6 |      -14.7 |    215 | _5504_\[30\]$_DFF_P_/D
+     150* |      11 |      63 |       20 |      0 |    21 |    +0.0% |   -0.331 |       -4.6 |      -14.4 |    215 | _5504_\[30\]$_DFF_P_/D
+     158* |      11 |      71 |       20 |      0 |    21 |    +0.0% |   -0.331 |       -4.6 |      -14.3 |    215 | u_rom.bank_01/address[3]
+     160* |      11 |      72 |       20 |      0 |    21 |    +0.0% |   -0.331 |       -4.6 |      -14.1 |    215 | u_rom.bank_01/address[3]
+     166* |      12 |      73 |       23 |      0 |    22 |    +0.0% |   -0.331 |       -4.6 |      -14.0 |    215 | u_rom.bank_01/address[3]
+     170* |      12 |      76 |       23 |      0 |    22 |    +0.0% |   -0.331 |       -4.6 |      -13.8 |    215 | u_rom.bank_01/address[3]
+     171* |      13 |      76 |       23 |      0 |    22 |    +0.0% |   -0.331 |       -4.6 |      -13.8 |    215 | u_rom.bank_01/address[3]
+     180* |      13 |      82 |       23 |      0 |    24 |    +0.0% |   -0.331 |       -4.6 |      -13.0 |    215 | u_rom.bank_01/address[3]
+     190* |      13 |      91 |       24 |      0 |    24 |    +0.0% |   -0.331 |       -4.6 |      -12.9 |    215 | u_rom.bank_01/address[3]
+     200* |      14 |     100 |       24 |      0 |    24 |    +0.0% |   -0.331 |       -4.6 |      -11.8 |    215 | u_rom.bank_01/address[3]
+     205* |      14 |     105 |       24 |      0 |    24 |    +0.0% |   -0.331 |       -4.6 |       -9.7 |    215 | u_rom.bank_01/address[3]
+     210* |      14 |     106 |       27 |      0 |    24 |    +0.0% |   -0.329 |       -4.5 |       -9.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     215* |      14 |     107 |       33 |      0 |    24 |    +0.0% |   -0.329 |       -4.3 |       -9.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     220* |      14 |     110 |       33 |      1 |    24 |    +0.0% |   -0.329 |       -4.3 |      -10.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     224* |      14 |     113 |       33 |      1 |    25 |    +0.0% |   -0.329 |       -4.3 |       -8.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     228* |      14 |     114 |       34 |      1 |    26 |    +0.0% |   -0.329 |       -4.3 |       -8.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     230* |      14 |     115 |       34 |      1 |    26 |    +0.0% |   -0.435 |       -4.5 |       -8.5 |    215 | VexRiscv.execute_to_memory_MUL_HH\[30\]$_DFFE_PN_/D
+     239* |      15 |     120 |       39 |      1 |    26 |    +0.0% |   -0.329 |       -3.2 |       -8.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     240* |      15 |     120 |       39 |      1 |    26 |    +0.0% |   -0.329 |       -3.2 |       -8.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     241* |      15 |     121 |       39 |      1 |    26 |    +0.0% |   -0.329 |       -3.2 |       -7.9 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     249* |      16 |     125 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -3.2 |       -7.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     250* |      16 |     125 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -3.2 |       -7.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     251* |      16 |     126 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -3.2 |       -7.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     257* |      16 |     131 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -1.0 |       -7.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     258* |      16 |     131 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -1.0 |       -7.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     260* |      16 |     132 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -1.0 |       -7.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     261* |      16 |     133 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -1.0 |       -7.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     270* |      16 |     141 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -1.0 |       -7.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     272* |      16 |     143 |       40 |      1 |    27 |    +0.0% |   -0.329 |       -1.0 |       -7.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     278* |      16 |     147 |       40 |      1 |    28 |    +0.0% |   -0.329 |       -1.0 |       -6.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     279* |      16 |     147 |       40 |      1 |    28 |    +0.0% |   -0.329 |       -1.0 |       -6.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     280* |      16 |     147 |       40 |      1 |    28 |    +0.0% |   -0.329 |       -1.0 |       -6.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     282* |      16 |     149 |       40 |      1 |    28 |    +0.0% |   -0.329 |       -1.0 |       -6.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     286* |      16 |     152 |       40 |      1 |    28 |    +0.0% |   -0.329 |       -1.0 |       -6.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     290* |      16 |     155 |       40 |      1 |    28 |    +0.0% |   -0.329 |       -1.0 |       -5.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     297* |      16 |     161 |       40 |      1 |    29 |    +0.0% |   -0.329 |       -1.0 |       -5.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     300* |      16 |     163 |       40 |      1 |    29 |    +0.0% |   -0.329 |       -1.0 |       -5.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     301* |      16 |     164 |       40 |      1 |    29 |    +0.0% |   -0.329 |       -1.0 |       -5.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     307* |      16 |     168 |       40 |      1 |    30 |    +0.0% |   -0.329 |       -1.0 |       -5.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     309* |      16 |     169 |       40 |      1 |    30 |    +0.0% |   -0.329 |       -1.0 |       -5.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     310* |      16 |     169 |       40 |      1 |    30 |    +0.0% |   -0.329 |       -1.0 |       -5.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     311* |      16 |     170 |       40 |      1 |    30 |    +0.0% |   -0.329 |       -1.0 |       -5.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     315* |      16 |     173 |       40 |      1 |    30 |    +0.0% |   -0.329 |       -1.0 |       -5.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     320* |      17 |     175 |       41 |      1 |    30 |    +0.0% |   -0.329 |       -1.0 |       -5.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     324* |      17 |     177 |       42 |      1 |    31 |    +0.0% |   -0.329 |       -1.0 |       -5.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     327* |      17 |     179 |       42 |      1 |    31 |    +0.0% |   -0.329 |       -1.0 |       -5.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     330* |      17 |     181 |       42 |      1 |    31 |    +0.0% |   -0.329 |       -1.0 |       -5.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     330* |      17 |     181 |       42 |      1 |    31 |    +0.0% |   -0.329 |       -1.0 |       -5.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     331* |      17 |     181 |       42 |      1 |    31 |    +0.0% |   -0.329 |       -1.0 |       -5.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     335* |      17 |     183 |       42 |      1 |    32 |    +0.0% |   -0.329 |       -1.0 |       -5.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     340* |      17 |     185 |       42 |      1 |    34 |    +0.0% |   -0.329 |       -1.0 |       -5.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     346* |      19 |     186 |       42 |      1 |    37 |    +0.0% |   -0.329 |       -1.0 |       -4.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     348* |      19 |     187 |       42 |      1 |    37 |    +0.0% |   -0.329 |       -1.0 |       -4.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     350* |      19 |     188 |       42 |      1 |    37 |    +0.0% |   -0.329 |       -1.0 |       -4.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     350* |      19 |     188 |       42 |      1 |    37 |    +0.0% |   -0.329 |       -1.0 |       -4.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     352* |      19 |     189 |       42 |      1 |    37 |    +0.0% |   -0.329 |       -1.0 |       -4.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     354* |      19 |     190 |       42 |      1 |    37 |    +0.0% |   -0.329 |       -1.0 |       -4.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     356* |      19 |     191 |       42 |      1 |    37 |    +0.0% |   -0.329 |       -1.0 |       -4.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     360* |      19 |     193 |       42 |      1 |    38 |    +0.0% |   -0.329 |       -1.0 |       -4.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     360* |      19 |     193 |       42 |      1 |    38 |    +0.0% |   -0.329 |       -1.0 |       -4.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     365* |      19 |     196 |       42 |      1 |    39 |    +0.0% |   -0.329 |       -1.0 |       -4.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     366* |      19 |     196 |       42 |      1 |    39 |    +0.0% |   -0.329 |       -1.0 |       -4.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     368* |      19 |     197 |       42 |      1 |    39 |    +0.0% |   -0.329 |       -1.0 |       -4.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     369* |      19 |     197 |       42 |      1 |    39 |    +0.0% |   -0.329 |       -1.0 |       -4.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     370* |      19 |     197 |       42 |      1 |    39 |    +0.0% |   -0.329 |       -1.0 |       -4.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     371* |      19 |     198 |       42 |      1 |    39 |    +0.0% |   -0.329 |       -1.0 |       -4.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     373* |      19 |     199 |       42 |      1 |    39 |    +0.0% |   -0.329 |       -0.7 |       -3.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     375* |      19 |     200 |       42 |      1 |    39 |    +0.0% |   -0.329 |       -0.7 |       -3.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     380* |      19 |     203 |       42 |      1 |    40 |    +0.0% |   -0.329 |       -0.7 |       -3.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     386* |      19 |     207 |       42 |      1 |    42 |    +0.0% |   -0.329 |       -0.7 |       -3.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     390* |      19 |     209 |       42 |      1 |    43 |    +0.0% |   -0.329 |       -0.7 |       -3.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     393* |      19 |     211 |       44 |      1 |    43 |    +0.0% |   -0.329 |       -0.7 |       -3.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     395* |      19 |     212 |       44 |      1 |    43 |    +0.0% |   -0.329 |       -0.7 |       -3.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     400* |      19 |     214 |       44 |      1 |    45 |    +0.0% |   -0.329 |       -0.7 |       -3.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     404* |      21 |     214 |       44 |      1 |    47 |    +0.0% |   -0.329 |       -0.7 |       -3.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     410* |      21 |     218 |       44 |      1 |    48 |    +0.0% |   -0.329 |       -0.7 |       -3.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     410* |      21 |     218 |       44 |      1 |    48 |    +0.0% |   -0.329 |       -0.7 |       -3.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     414* |      21 |     221 |       44 |      1 |    48 |    +0.0% |   -0.329 |       -0.7 |       -3.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     416* |      21 |     222 |       44 |      1 |    48 |    +0.0% |   -0.329 |       -0.7 |       -3.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     417* |      21 |     222 |       44 |      1 |    48 |    +0.0% |   -0.329 |       -0.7 |       -3.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     420* |      21 |     224 |       44 |      1 |    48 |    +0.0% |   -0.329 |       -0.7 |       -3.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     423* |      21 |     227 |       44 |      1 |    48 |    +0.0% |   -0.329 |       -0.7 |       -3.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     424* |      21 |     227 |       44 |      1 |    48 |    +0.0% |   -0.329 |       -0.7 |       -3.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     428* |      21 |     228 |       44 |      1 |    50 |    +0.0% |   -0.329 |       -0.7 |       -2.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     429* |      21 |     228 |       44 |      1 |    50 |    +0.0% |   -0.329 |       -0.7 |       -2.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     430* |      21 |     228 |       44 |      1 |    50 |    +0.0% |   -0.329 |       -0.7 |       -2.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     431* |      21 |     229 |       44 |      1 |    50 |    +0.0% |   -0.329 |       -0.5 |       -2.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     432* |      21 |     229 |       44 |      1 |    50 |    +0.0% |   -0.329 |       -0.5 |       -2.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     433* |      21 |     229 |       44 |      1 |    50 |    +0.0% |   -0.329 |       -0.5 |       -2.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     436* |      21 |     230 |       44 |      1 |    51 |    +0.0% |   -0.329 |       -0.5 |       -2.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     440* |      21 |     233 |       44 |      1 |    51 |    +0.0% |   -0.329 |       -0.5 |       -2.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     442* |      21 |     233 |       45 |      1 |    52 |    +0.0% |   -0.329 |       -0.5 |       -2.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     443* |      21 |     233 |       45 |      1 |    52 |    +0.0% |   -0.329 |       -0.5 |       -2.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     444* |      21 |     233 |       45 |      1 |    52 |    +0.0% |   -0.329 |       -0.5 |       -2.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     445* |      21 |     233 |       45 |      1 |    52 |    +0.0% |   -0.329 |       -0.5 |       -2.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     446* |      21 |     233 |       45 |      1 |    52 |    +0.0% |   -0.329 |       -0.5 |       -2.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     447* |      21 |     233 |       45 |      1 |    52 |    +0.0% |   -0.329 |       -0.5 |       -2.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     448* |      21 |     233 |       45 |      1 |    52 |    +0.0% |   -0.329 |       -0.5 |       -2.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     450* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     450* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     451* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     452* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     453* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     454* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     455* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     456* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     457* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     458* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     459* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     460* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     460* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     461* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     462* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     463* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     464* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     465* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     466* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     467* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     468* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     469* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     470* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     470* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     471* |      21 |     233 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.4 |       -2.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     474* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     475* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     476* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     477* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     478* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     479* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     480* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     480* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     481* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     482* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     483* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     484* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     485* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     486* |      22 |     234 |       46 |      1 |    52 |    +0.0% |   -0.329 |       -0.2 |       -2.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     490* |      22 |     235 |       46 |      1 |    54 |    +0.0% |   -0.329 |       -0.2 |       -2.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     493* |      22 |     238 |       46 |      1 |    54 |    +0.0% |   -0.329 |       -0.2 |       -2.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     495* |      22 |     239 |       46 |      1 |    54 |    +0.0% |   -0.329 |       -0.2 |       -1.9 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     496* |      22 |     239 |       46 |      1 |    54 |    +0.0% |   -0.329 |       -0.2 |       -1.9 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     500* |      22 |     241 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.2 |       -1.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     500* |      22 |     241 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.2 |       -1.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     502* |      22 |     242 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.2 |       -1.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     504* |      22 |     243 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     505* |      22 |     243 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     506* |      22 |     243 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     508* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     509* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     510* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     510* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     511* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     512* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     513* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     514* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     515* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     516* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     517* |      22 |     244 |       46 |      1 |    55 |    +0.0% |   -0.329 |       -0.1 |       -1.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     520* |      22 |     244 |       46 |      1 |    57 |    +0.0% |   -0.329 |       -0.1 |       -1.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     523* |      22 |     247 |       46 |      1 |    57 |    +0.0% |   -0.329 |       -0.1 |       -1.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     530* |      22 |     249 |       46 |      1 |    61 |    +0.0% |   -0.329 |       -0.1 |       -1.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     531* |      22 |     250 |       46 |      1 |    61 |    +0.0% |   -0.329 |       -0.1 |       -1.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     532* |      22 |     250 |       46 |      1 |    61 |    +0.0% |   -0.329 |       -0.1 |       -1.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     540* |      22 |     251 |       46 |      1 |    67 |    +0.0% |   -0.329 |       -0.1 |       -1.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     542* |      24 |     251 |       46 |      1 |    67 |    +0.0% |   -0.329 |       -0.1 |       -1.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     548* |      24 |     254 |       46 |      1 |    69 |    +0.0% |   -0.329 |       -0.1 |       -1.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     549* |      24 |     254 |       46 |      1 |    69 |    +0.0% |   -0.329 |       -0.1 |       -1.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     550* |      24 |     254 |       46 |      1 |    69 |    +0.0% |   -0.329 |       -0.1 |       -1.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     559* |      25 |     257 |       46 |      1 |    74 |    +0.0% |   -0.329 |       -0.1 |       -1.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     560* |      25 |     257 |       46 |      1 |    74 |    +0.0% |   -0.329 |       -0.1 |       -1.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     560* |      25 |     257 |       46 |      1 |    74 |    +0.0% |   -0.329 |       -0.1 |       -1.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     561* |      25 |     257 |       46 |      1 |    74 |    +0.0% |   -0.329 |       -0.1 |       -1.3 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     565* |      25 |     258 |       46 |      1 |    76 |    +0.0% |   -0.329 |       -0.1 |       -1.2 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     570* |      25 |     259 |       46 |      1 |    79 |    +0.0% |   -0.329 |       -0.1 |       -1.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     570* |      25 |     259 |       46 |      1 |    79 |    +0.0% |   -0.329 |       -0.1 |       -1.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     574* |      25 |     260 |       46 |      1 |    81 |    +0.0% |   -0.329 |       -0.1 |       -1.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     580* |      25 |     261 |       46 |      1 |    85 |    +0.0% |   -0.329 |       -0.1 |       -1.1 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     584* |      27 |     263 |       46 |      1 |    85 |    +0.0% |   -0.329 |       -0.1 |       -1.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     586* |      27 |     264 |       46 |      1 |    85 |    +0.0% |   -0.329 |       -0.1 |       -0.9 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     590* |      27 |     264 |       46 |      1 |    88 |    +0.0% |   -0.329 |       -0.1 |       -1.0 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     597* |      29 |     266 |       46 |      1 |    91 |    +0.0% |   -0.329 |       -0.1 |       -0.9 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     599* |      29 |     266 |       46 |      1 |    91 |    +0.0% |   -0.329 |       -0.1 |       -0.9 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     600* |      29 |     266 |       46 |      1 |    91 |    +0.0% |   -0.329 |       -0.1 |       -0.9 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     601* |      30 |     266 |       46 |      1 |    91 |    +0.0% |   -0.329 |       -0.1 |       -0.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     603* |      30 |     267 |       46 |      1 |    91 |    +0.0% |   -0.329 |       -0.1 |       -0.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     604* |      30 |     267 |       46 |      1 |    91 |    +0.0% |   -0.329 |       -0.1 |       -0.8 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     607* |      30 |     267 |       47 |      1 |    92 |    +0.0% |   -0.329 |       -0.1 |       -0.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     610* |      30 |     268 |       47 |      1 |    93 |    +0.0% |   -0.329 |       -0.1 |       -0.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     613* |      30 |     270 |       47 |      1 |    94 |    +0.0% |   -0.329 |       -0.1 |       -0.7 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     616* |      30 |     272 |       47 |      1 |    94 |    +0.0% |   -0.329 |        0.0 |       -0.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     620* |      30 |     273 |       47 |      1 |    96 |    +0.0% |   -0.329 |        0.0 |       -0.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     622* |      30 |     275 |       47 |      1 |    96 |    +0.0% |   -0.329 |        0.0 |       -0.6 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     628* |      30 |     278 |       47 |      1 |    98 |    +0.0% |   -0.329 |        0.0 |       -0.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     629* |      30 |     278 |       47 |      1 |    98 |    +0.0% |   -0.329 |        0.0 |       -0.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     630* |      30 |     278 |       47 |      1 |    98 |    +0.0% |   -0.329 |        0.0 |       -0.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     633* |      30 |     279 |       48 |      1 |    99 |    +0.0% |   -0.329 |        0.0 |       -0.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     640* |      30 |     282 |       48 |      1 |   102 |    +0.0% |   -0.329 |        0.0 |       -0.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     641* |      30 |     283 |       48 |      1 |   102 |    +0.0% |   -0.329 |        0.0 |       -0.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     650* |      31 |     284 |       48 |      1 |   108 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     651* |      32 |     284 |       48 |      1 |   108 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     657* |      32 |     287 |       49 |      1 |   109 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     660* |      32 |     287 |       49 |      1 |   111 |    +0.0% |   -0.329 |        0.0 |       -0.5 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     666* |      34 |     287 |       49 |      1 |   115 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     669* |      34 |     287 |       51 |      1 |   116 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     670* |      34 |     287 |       51 |      1 |   116 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     672* |      34 |     288 |       51 |      1 |   117 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     674* |      34 |     288 |       51 |      1 |   118 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     676* |      34 |     289 |       51 |      1 |   118 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     677* |      34 |     289 |       51 |      1 |   118 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     680* |      34 |     289 |       51 |      1 |   120 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     682* |      34 |     291 |       51 |      1 |   120 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     685* |      34 |     293 |       51 |      1 |   120 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     688* |      34 |     294 |       51 |      1 |   121 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     690* |      34 |     294 |       51 |      1 |   122 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     693* |      34 |     296 |       52 |      1 |   122 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     694* |      34 |     296 |       52 |      1 |   122 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     695* |      34 |     296 |       52 |      1 |   122 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     700* |      34 |     298 |       52 |      1 |   124 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     703* |      34 |     301 |       52 |      1 |   124 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     707* |      34 |     302 |       53 |      1 |   125 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     710* |      34 |     302 |       54 |      1 |   126 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     711* |      34 |     303 |       54 |      1 |   126 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     714* |      34 |     304 |       54 |      1 |   127 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     715* |      34 |     304 |       54 |      1 |   127 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     720* |      34 |     305 |       55 |      1 |   129 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     721* |      34 |     306 |       55 |      1 |   129 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     725* |      34 |     308 |       55 |      1 |   130 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     726* |      34 |     308 |       55 |      1 |   130 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     730* |      34 |     309 |       55 |      1 |   132 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     731* |      34 |     310 |       55 |      1 |   132 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     733* |      34 |     310 |       55 |      1 |   133 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     737* |      34 |     311 |       55 |      1 |   135 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     740* |      34 |     312 |       55 |      1 |   136 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     740* |      34 |     312 |       55 |      1 |   136 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     744* |      34 |     313 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     746* |      34 |     314 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     748* |      34 |     315 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     749* |      34 |     315 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     749* |      34 |     315 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |    215 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     750+ |      34 |     315 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     750+ |      34 |     315 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     751+ |      34 |     315 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     752+ |      34 |     316 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     753+ |      34 |     317 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     755+ |      34 |     319 |       55 |      1 |   138 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     756+ |      34 |     319 |       55 |      1 |   139 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     757+ |      34 |     319 |       55 |      1 |   140 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     758+ |      34 |     320 |       55 |      1 |   140 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     759+ |      34 |     320 |       55 |      1 |   140 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     760+ |      34 |     320 |       55 |      1 |   140 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+     760+ |      34 |     321 |       55 |      1 |   140 |    +0.0% |   -0.329 |        0.0 |       -0.4 |     10 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+    final |      34 |     321 |       55 |      1 |   140 |    +0.0% |   -0.329 |        0.0 |       -0.4 |      3 | build_soc_coursesimsoc_dfi_p0_wrdata[45]
+------------------------------------------------------------------------------------------------------------------------------
+[INFO RSZ-0059] Removed 34 buffers.
+[INFO RSZ-0040] Inserted 55 buffers.
+[INFO RSZ-0051] Resized 321 instances: 321 up, 0 up match, 0 down, 0 VT
+[INFO RSZ-0043] Swapped pins on 140 instances.
+[INFO RSZ-0049] Cloned 1 instances.
+[WARNING RSZ-0062] Unable to repair all setup violations.
+[INFO RSZ-0505] Runtime: 68.49s
+[INFO RSZ-0046] Found 167 endpoints with hold violations.
+Iteration | Resized | Buffers | Cloned Gates |   Area   |   WNS   |   TNS   | Endpoint
+--------------------------------------------------------------------------------------
+        0 |       0 |       0 |            0 |    +0.0% |  -0.474 |  -9.138 | _1863_[0]$_DFF_P_/D
+       10 |       0 |       9 |            0 |    +0.0% |  -0.323 |  -5.520 | _1862_[2]$_DFF_P_/D
+       20 |       0 |      19 |            0 |    +0.0% |  -0.102 |  -2.825 | storage_6[1][87]$_DFFE_PP_/D
+       30 |       0 |      21 |            0 |    +0.0% |  -0.081 |  -2.248 | _1863_[7]$_DFF_P_/D
+       40 |       0 |      27 |            0 |    +0.0% |  -0.062 |  -1.805 | _1857_[3]$_DFF_P_/D
+       50 |       0 |      33 |            0 |    +0.0% |  -0.045 |  -0.750 | _1859_[2]$_DFF_P_/D
+       60 |       0 |      36 |            0 |    +0.0% |  -0.040 |  -0.178 | _1859_[4]$_DFF_P_/D
+       70 |       0 |      37 |            0 |    +0.0% |  -0.026 |  -0.138 | storage_6[1][75]$_DFFE_PP_/D
+       80 |       0 |      38 |            0 |    +0.0% |  -0.020 |  -0.060 | storage_6[2][83]$_DFFE_PP_/D
+       90 |       0 |      39 |            0 |    +0.0% |   0.001 |   0.000 | storage_1[12][2]$_DFFE_PP_/D
+      100 |       0 |      40 |            0 |    +0.0% |   0.007 |   0.000 | storage_6[1][73]$_DFFE_PP_/D
+      110 |       0 |      42 |            0 |    +0.0% |   0.016 |   0.000 | storage_6[1][16]$_DFFE_PP_/D
+      120 |       0 |      44 |            0 |    +0.0% |   0.027 |   0.000 | storage_6[2][80]$_DFFE_PP_/D
+      130 |       0 |      44 |            0 |    +0.0% |   0.027 |   0.000 | storage_6[2][80]$_DFFE_PP_/D
+      140 |       0 |      46 |            0 |    +0.0% |   0.034 |   0.000 | _1858_[6]$_DFF_P_/D
+      150 |       0 |      50 |            0 |    +0.0% |   0.046 |   0.000 | storage_6[2][79]$_DFFE_PP_/D
+      160 |       0 |      52 |            0 |    +0.0% |   0.052 |   0.000 | storage_6[1][121]$_DFFE_PP_/D
+    final |       0 |      52 |            0 |    +0.0% |   0.052 |   0.000 | storage_6[1][121]$_DFFE_PP_/D
+--------------------------------------------------------------------------------------
+[INFO RSZ-0032] Inserted 52 hold buffers.
+[INFO RSZ-0506] Runtime: 19.38s
+Took 87 seconds: repair_timing -setup_margin 0.05 -hold_margin 0.05 -repair_tns 100 -verbose
+global_route -start_incremental
+detailed_placement
+[INFO DPL-0006] Core area: 28671318.07 um^2
+[INFO DPL-0007] Movable instances area: 509807.70 um^2
+[INFO DPL-0008] Fixed instances area within core: 7675924.75 um^2
+[INFO DPL-0009] Utilization: 28.6%
+[INFO DPL-0005] Diamond search max displacement: +/- 500 sites horizontally, +/- 100 rows vertically.
+[INFO DPL-1102] Legalizing using negotiation legalizer.
+[INFO DPL-1103] Negotiation base search window: +/-20 sites horizontally, +/-5 rows vertically 
+	Automatic search window extension enabled.
+	Search window extendable up to the max displacement cap of +/-500 sites, +/-100 rows near walls.
+[INFO DPL-1104] NegotiationLegalizer DRC penalty: 5.
+[INFO DPL-0392] Negotiation cell height distribution (3 unique row-count(s)):
+[INFO DPL-0393]   height 1 row(s): 168742 cells
+[INFO DPL-0393]   height 154 row(s): 15 cells
+[INFO DPL-0393]   height 184 row(s): 13 cells
+          |      Total |  Illegal |  Illegal
+Iteration | Violations |    Cells |    Sites
+---------------------------------------------
+        0 |        553 |       109 |       394
+        1 |        357 |        95 |       253
+        2 |        202 |        86 |       116
+        3 |        139 |        67 |        72
+        4 |         91 |        53 |        38
+        5 |         90 |        53 |        37
+        6 |         47 |        35 |        12
+        7 |         28 |        27 |         1
+        8 |         48 |        24 |        24
+        9 |         31 |        14 |        17
+       10 |          1 |         1 |         0
+       12 |          0 |         0 |         0
+Negotiation phase 1 converged at iteration 12.
+[INFO DPL-0500] Runtime: 2.19s
+Placement Analysis
+---------------------------------
+total displacement       1675.4 u
+average displacement        0.0 u
+max displacement           23.6 u
+original HPWL         5021810.3 u
+legalized HPWL        5022476.3 u
+delta HPWL                    0 %
+
+check_placement -verbose
+global_route -end_incremental -congestion_report_file /home/ywt/cpu-resignoff/a2/work/reports/sky130hd/cpu_student_mini_physical_top_asic/a2host/congestion_post_repair_timing.rpt
+estimate_parasitics -global_routing
+global_route -start_incremental
+global_route -end_incremental -congestion_report_file /home/ywt/cpu-resignoff/a2/work/reports/sky130hd/cpu_student_mini_physical_top_asic/a2host/congestion_post_recover_power.rpt
+Estimate parasitics...
+estimate_parasitics -global_routing
+Report metrics stage 5, global route...
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 8185732 um^2 29% utilization.
+[INFO FLW-0007] clock core_clock period 10.000000
+[INFO FLW-0008] Clock core_clock period 9.813
+[INFO FLW-0009] Clock core_clock slack -0.329
+write_sdc -no_timestamp /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/updated_clks.sdc
+[INFO FLW-0011] Path endpoint path count 14367
+write_db /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/5_1_grt.odb
+write_sdc -no_timestamp /home/ywt/cpu-resignoff/a2/work/results/sky130hd/cpu_student_mini_physical_top_asic/a2host/5_1_grt.sdc
+Elapsed time: 3:32.36[h:]min:sec. CPU time: user 400.51 sys 20.42 (198%). Peak memory: 3618704KB.
+Log                       Ext     Elapsed/s Peak Memory/MB sha1sum result [0:20)
+5_1_grt                   .odb          212           3533 be4a1851df1053c40411
+5_1_grt                   .sdc                             d23937823279e6185245

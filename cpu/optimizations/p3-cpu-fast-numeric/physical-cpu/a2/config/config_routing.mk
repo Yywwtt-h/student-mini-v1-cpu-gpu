@@ -77,16 +77,28 @@ export TNS_END_PERCENT = 100
 export SKIP_LAST_GASP = 0
 export SKIP_GATE_CLONING = 0
 export CELL_PAD_IN_SITES_DETAIL_PLACEMENT = 2
-# Routing-oriented variant.  Requires the local ORFS copy's three
-# `global_route -end_incremental` calls to also carry `-allow_congestion`
-# (see STATUS.md); GLOBAL_ROUTE_ARGS only covers the initial route.
-export GLOBAL_ROUTE_ARGS = -allow_congestion
+# Routing variant.  The local ORFS copy's global_route.tcl raises the initial
+# congestion iteration cap from 30 to 60 (`-congestion_iterations 60`); with
+# that patch strict global routing finishes with 0 overflow without needing
+# GLOBAL_ROUTE_ARGS=-allow_congestion.
 export SKIP_INCREMENTAL_REPAIR = 1
 export SKIP_ANTENNA_REPAIR = 1
 export RECOVER_POWER = 0
 export TAPCELL_TCL = /a2/top/tapcell30b.tcl
-# Timing on this routing placement (tapcell30b, clock pin top:1800-2200):
-#   post-CTS after 3-pass repair: setup +0.00107 ns, hold +0.00669 ns
-#   GRT completes with -allow_congestion -> 5_1_grt.odb
-#   detailed route: DRT violations oscillated 10k-18k; stopped when the
-#   co-resident GPU route left only ~1 GiB free RAM.
+# Routing floorplan after 2026-12-15 work (see STATUS.md):
+#   * macro-placement-routing.tcl places all four data_mem_quad macros in the
+#     top SRAM row, widens the ROM channels (220 um x gaps, 280 um row gap),
+#     and creates hard placement blockages for the 12 narrow SRAM slits
+#     (100 um gaps); standard logic is never trapped in pin-escape canyons;
+#   * tapcell30b.tcl removes well taps inside those blockages;
+#   * pdn_rb.tcl gives ROM banks met4 macro-grid straps, while SRAM macros
+#     connect their met4 power rings directly to met5 and get no met4 macro
+#     straps (which otherwise short SRAM top-edge data pins to VSS);
+#   * GRT incremental repair (SKIP_INCREMENTAL_REPAIR=0) is required for real
+#     routed timing; with wide ROM layout + pin buffers near macro outputs
+#     (insert_macro_buffers.tcl) the strict routed result is 0 DRC (antenna
+#     repair skipped in that run) with WNS -0.298 ns, hold +0.036 ns, TNS -4.41;
+#   * the first clean 0-DRC + 0-antenna route was obtained on the earlier
+#     layout (results/host-2026-12-15/host-routing-clean-drc-antenna.log);
+#   * see results/host-2026-12-15/ and STATUS.md for the latest experiments
+#     (SPEF-driven repair, buffer-chain bypass) and open timing closure work.
