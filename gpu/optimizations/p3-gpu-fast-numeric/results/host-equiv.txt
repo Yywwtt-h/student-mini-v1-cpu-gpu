@@ -1,0 +1,9 @@
+Command (WSL):
+gpu/optimizations/p3-gpu-fast-numeric/tools/run_fast_equiv.sh \
+  /home/ywt/gpu-resignoff/sources \
+  /home/ywt/gpu-resignoff/p3-gpu-orig/student_mini_scalar.c \
+  /home/ywt/gpu-resignoff/sources/software/student_mini_scalar.c \
+  /home/ywt/gpu-resignoff/sources/build/student-mini/input-images/32e74b59856919a902622148505d6a3ed35c675224b550139181b5824fb1b921/inputs.bin 5000
+
+Result:
+FAST_EQUIV records=1000 p3_records=330 random_scale_variants=5000 tests=1651000 failed=0 PASS

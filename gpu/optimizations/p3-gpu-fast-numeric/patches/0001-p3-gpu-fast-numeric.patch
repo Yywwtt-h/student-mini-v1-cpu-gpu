@@ -1,0 +1,174 @@
+diff --git a/software/student_mini_scalar.c b/software/student_mini_scalar.c
+index 208c8ef..284a41c 100644
+--- a/software/student_mini_scalar.c
++++ b/software/student_mini_scalar.c
+@@ -46,6 +46,127 @@ static int32_t dot(const int8_t *a,const int8_t *b,unsigned n) {
+     for(unsigned j=0;j<n;++j)sum+=(int32_t)a[j]*b[j];
+     return sum;
+ }
++#if defined(__HIP_DEVICE_COMPILE__) || defined(__CUDA_ARCH__)
++/* GPU P3 fast-numeric path.  The device build runs P3 on the mapped Vortex
++ * core with the generic B0 helpers noinline/optnone; decode the three P3
++ * scales once, keep exact RNE/shift semantics, and use packed 32-bit tensor
++ * loads plus hoisted x rows.  Host/CPU code keeps the original loop below. */
++typedef struct { int32_t valid, exponent; uint32_t sig; } p3_fast_scale_t;
++static p3_fast_scale_t p3_decode_scale(float scale) {
++    p3_fast_scale_t s;
++    uint32_t bits = gpu_float_bits(scale);
++    if ((bits & 0x7f800000u) == 0x7f800000u || !(bits & 0x7fffffffu) ||
++        scale < 0x1p-16f || scale > 0x1p16f) {
++        s.valid = 0; s.exponent = 127; s.sig = 0x800000u; return s;
++    }
++    s.valid = 1; s.exponent = (int32_t)((bits >> 23) & 0xffu);
++    s.sig = 0x800000u | (bits & 0x7fffffu);
++    return s;
++}
++typedef struct { uint32_t w0, w1, w2, w3; } p3_vec16_t;
++static p3_vec16_t p3_load_vec16(const int8_t *ptr) {
++    p3_vec16_t v;
++    v.w0 = *(const uint32_t *)(const void *)(ptr + 0);
++    v.w1 = *(const uint32_t *)(const void *)(ptr + 4);
++    v.w2 = *(const uint32_t *)(const void *)(ptr + 8);
++    v.w3 = *(const uint32_t *)(const void *)(ptr + 12);
++    return v;
++}
++static int32_t p3_mac4(uint32_t a, uint32_t b) {
++    int32_t sum = 0;
++    sum += (int32_t)(int8_t)(a) * (int32_t)(int8_t)(b);
++    sum += (int32_t)(int8_t)(a >> 8) * (int32_t)(int8_t)(b >> 8);
++    sum += (int32_t)(int8_t)(a >> 16) * (int32_t)(int8_t)(b >> 16);
++    sum += (int32_t)(int8_t)(a >> 24) * (int32_t)(int8_t)(b >> 24);
++    return sum;
++}
++static int32_t p3_dot16v(p3_vec16_t a, const int8_t *b) {
++    return p3_mac4(a.w0, *(const uint32_t *)(const void *)(b + 0))
++         + p3_mac4(a.w1, *(const uint32_t *)(const void *)(b + 4))
++         + p3_mac4(a.w2, *(const uint32_t *)(const void *)(b + 8))
++         + p3_mac4(a.w3, *(const uint32_t *)(const void *)(b + 12));
++}
++static int16_t p3_scale_to_q5_11(int32_t value, p3_fast_scale_t s) {
++    if (!s.valid) return 0;
++    uint32_t mag = gpu_signed_magnitude_i32(value);
++    uint64_t scaled;
++    if (s.sig == 0x800000u) {
++        /* Power-of-two scale: float(2^(e-127)); Q5.11 net shift e-116. */
++        int shift = s.exponent - 116;
++        if (shift >= 0) {
++            scaled = (uint64_t)mag << shift;
++        } else {
++            unsigned r = (unsigned)(-shift);
++            uint32_t q = mag >> r;
++            uint32_t rem = mag & ((1u << r) - 1u);
++            uint32_t half = 1u << (r - 1u);
++            if (rem > half || (rem == half && (q & 1u))) ++q;
++            scaled = q;
++        }
++    } else {
++        uint64_t product = (uint64_t)mag * (uint64_t)s.sig;
++        int shift = s.exponent - 139;
++        if (shift >= 0) {
++            scaled = product << shift;
++        } else {
++            unsigned r = (unsigned)(-shift);
++            uint64_t q = product >> r;
++            uint64_t rem = product & ((UINT64_C(1) << r) - 1u);
++            uint64_t half = UINT64_C(1) << (r - 1u);
++            if (rem > half || (rem == half && (q & 1u))) ++q;
++            scaled = q;
++        }
++    }
++    if (value < 0) return scaled >= 32768u ? INT16_MIN : (int16_t)-(int32_t)scaled;
++    return scaled >= 32767u ? INT16_MAX : (int16_t)scaled;
++}
++static int8_t p3_q22_requantize_int8(int64_t value_q22, p3_fast_scale_t s) {
++    if (!s.valid) return 0;
++    if (value_q22 < -INT64_C(140737488355328) ||
++        value_q22 > INT64_C(140737488355327)) return 0;
++    uint64_t magnitude = gpu_signed_magnitude_i64(value_q22);
++    int shift = 128 - s.exponent;
++    uint64_t numerator;
++    if (shift >= 0) {
++        if (magnitude > (UINT64_MAX >> shift)) return value_q22 < 0 ? INT8_MIN : INT8_MAX;
++        numerator = magnitude << shift;
++    } else {
++        numerator = magnitude >> (unsigned)(-shift);
++    }
++    uint64_t d = (uint64_t)s.sig;
++    if (numerator >= (d << 7)) return value_q22 < 0 ? INT8_MIN : INT8_MAX;
++    /* numerator < 128*d < 2^31: power-of-two significand uses an exact
++     * shift+RNE; other scales use one RV32M 32-bit divide instead of a
++     * 64-bit software division/rounding helper. */
++    uint32_t q;
++    if (d == 0x800000u) {
++        uint32_t n32 = (uint32_t)numerator;
++        q = n32 >> 23;
++        uint32_t rem = n32 & 0x7fffffu;
++        if (rem > 0x400000u || (rem == 0x400000u && (q & 1u))) ++q;
++    } else {
++        uint32_t n32 = (uint32_t)numerator;
++        uint32_t d32 = (uint32_t)d;
++        q = n32 / d32;
++        uint32_t rem = n32 - q * d32;
++        if (2u * rem > d32 || (2u * rem == d32 && (q & 1u))) ++q;
++    }
++    if (value_q22 < 0) return q >= 128u ? INT8_MIN : (int8_t)-(int32_t)q;
++    return q >= 127u ? INT8_MAX : (int8_t)q;
++}
++static int16_t p3_silu_q11(int32_t value_q5_11) {
++    if (value_q5_11 > 32767) value_q5_11 = 32767;
++    if (value_q5_11 < -32768) value_q5_11 = -32768;
++    uint32_t magnitude = gpu_signed_magnitude_i32(value_q5_11);
++    uint32_t quotient = magnitude >> 5;
++    uint32_t remainder = magnitude & 31u;
++    if (remainder > 16u || (remainder == 16u && (quotient & 1u))) ++quotient;
++    int32_t index = value_q5_11 < 0 ? -(int32_t)quotient : (int32_t)quotient;
++    if (index > 1024) index = 1024;
++    if (index < -1024) index = -1024;
++    return gpu_silu_lut_device[index + 1024];
++}
++#endif
+ void student_mini_execute(const uint8_t *p,student_mini_result *r) {
+     memset(r,0,sizeof(*r));
+     unsigned op=word(p,1),rows=word(p,4),n=word(p,5),k=word(p,6),splits=word(p,7);
+@@ -101,6 +222,33 @@ void student_mini_execute(const uint8_t *p,student_mini_result *r) {
+             }
+         }
+     } else {
++#if defined(__HIP_DEVICE_COMPILE__) || defined(__CUDA_ARCH__)
++        float input_scale=real(p,16);
++        p3_fast_scale_t gate_scale=p3_decode_scale(input_scale*real(p,17));
++        p3_fast_scale_t up_scale=p3_decode_scale(input_scale*real(p,18));
++        p3_fast_scale_t mid_scale=p3_decode_scale(real(p,19));
++        float down_scale=real(p,20);
++        for(unsigned row=0;row<rows;++row) {
++            unsigned expert=word(p,14+row);
++            const int8_t *gate_base=gate+expert*256;
++            const int8_t *up_base=up+expert*256;
++            const int8_t *down_base=down+expert*256;
++            p3_vec16_t xrow=p3_load_vec16(x+row*16);
++            union { uint32_t words[4]; int8_t bytes[16]; } mid;
++            for(unsigned j=0;j<16;++j) {
++                int16_t g=p3_scale_to_q5_11(p3_dot16v(xrow,gate_base+j*16),gate_scale);
++                int16_t u=p3_scale_to_q5_11(p3_dot16v(xrow,up_base+j*16),up_scale);
++                int16_t silu=p3_silu_q11(g);
++                mid.bytes[j]=p3_q22_requantize_int8((int64_t)silu*u,mid_scale);
++            }
++            p3_vec16_t midv={mid.words[0],mid.words[1],mid.words[2],mid.words[3]};
++            float route=real(p,23+row),scale=(real(p,19)*down_scale)*route;
++            for(unsigned j=0;j<16;++j) {
++                int32_t acc=p3_dot16v(midv,down_base+j*16);
++                r->output[r->count++]=route==0.0f?0:course_bf16_rne_bits((float)acc*scale);
++            }
++        }
++#else
+         for(unsigned row=0;row<rows;++row) {
+             unsigned expert=word(p,14+row);int8_t intermediate[16];
+             for(unsigned j=0;j<16;++j) {
+@@ -115,6 +263,7 @@ void student_mini_execute(const uint8_t *p,student_mini_result *r) {
+                 r->output[r->count++]=route==0.0f?0:course_bf16_rne_bits((float)acc*scale);
+             }
+         }
++#endif
+     }
+     if(word(p,25)==1)r->primitive=(int32_t)rne((int32_t)word(p,26),word(p,27));
+     if(word(p,25)==2){int32_t z=(int32_t)word(p,28);r->primitive=z<-128?-128:z>127?127:z;}
