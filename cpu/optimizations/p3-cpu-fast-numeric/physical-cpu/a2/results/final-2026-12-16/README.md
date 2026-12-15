@@ -56,9 +56,10 @@ directory (`6_final.v.gz`, `6_final.sdf.gz`, `6_final.spef.gz`,
 ## Icarus SDF verification
 
 `scripts/build_sdf_sim.py` was updated to include the 13 behavioral ROM bank
-models required by the regenerated A2 netlist.  The final raw netlist/SDF
-compiled in `/home/ywt/cpu-resignoff/a2/sim_final/` with Icarus 14
-(`-g2012 -gspecify`).
+models required by the regenerated A2 netlist, and `adapt_sdf_for_icarus.py`
+now also drops the ROM macro CELL entries (their behavioral models have no
+specify paths).  The final raw netlist/SDF compiled in
+`/home/ywt/cpu-resignoff/a2/sim_final/` with Icarus 14 (`-g2012 -gspecify`).
 
 Annotation audit (`verify_sdf_sim.py`, console empty check):
 

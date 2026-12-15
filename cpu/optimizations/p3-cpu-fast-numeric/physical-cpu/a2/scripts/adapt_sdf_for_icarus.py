@@ -105,7 +105,8 @@ def drop_macro_cells(text):
             i += 1
         body = text[start:i + 1]
         out.append(text[pos:start])
-        if 'CELLTYPE "sky130_sram_2kbyte_1rw1r_32x512_8"' not in body:
+        if ('CELLTYPE "sky130_sram_2kbyte_1rw1r_32x512_8"' not in body
+                and 'CELLTYPE "student_mini_cpu_rom_bank_' not in body):
             out.append(body)
         pos = i + 1
 

@@ -1,0 +1,148 @@
+#!/usr/bin/env python3
+"""Build a compact A1/A2 CPU evidence table from the existing baseline assets."""
+from __future__ import annotations
+
+import collections
+import hashlib
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+CPU = ROOT / "cpu"
+
+
+def sha256(path: Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def load_jsonl(path: Path):
+    with path.open(encoding="utf-8") as f:
+        return [json.loads(line) for line in f if line.strip()]
+
+
+def category(case_id: str) -> str:
+    digits = "".join(ch for ch in case_id if ch.isdigit())
+    n = int(digits[-2:]) if len(digits) >= 2 else int(digits or 0)
+    if 1 <= n <= 12:
+        return "01-12_basic"
+    if 13 <= n <= 24:
+        return "13-24_boundary"
+    if 25 <= n <= 30:
+        return "25-30_layout_illegal"
+    if n >= 31:
+        return "31+_protocol"
+    return "unclassified"
+
+
+def main() -> None:
+    spec_path = ROOT / "release" / "SPEC.json"
+    rec_path = CPU / "assets" / "data" / "records" / "cpu.jsonl"
+    golden_path = CPU / "assets" / "data" / "golden" / "vectors.jsonl"
+    nano_path = CPU / "assets" / "data" / "nano" / "sessions.json"
+    card_path = CPU / "assets" / "data" / "nano" / "model-card.json"
+
+    spec = json.loads(spec_path.read_text(encoding="utf-8"))
+    records = load_jsonl(rec_path)
+    goldens = load_jsonl(golden_path)
+    golden_by_key = {
+        (g["case"]["id"], g["seed"], g["case"]["operator"]): g
+        for g in goldens
+    }
+
+    by_cat = collections.Counter()
+    cat_pass = collections.Counter()
+    scenario_counts = collections.Counter()
+    rounding = collections.Counter()
+    ranges = collections.Counter()
+    op_counts = collections.Counter()
+    missing_golden = []
+    mismatch_golden = []
+    mismatch_status = []
+
+    for r in records:
+        case = r["case"]
+        cid = case["id"]
+        op = case["operator"]
+        seed = r["seed"]
+        cat = category(cid)
+        by_cat[cat] += 1
+        op_counts[op] += 1
+        passed = r.get("status") == "PASS" and r.get("comparison", {}).get("status") == "PASS"
+        if passed:
+            cat_pass[cat] += 1
+        scenario_counts[case.get("scenario", "?")] += 1
+        if cat == "13-24_boundary":
+            rounding[case.get("scenario", "?")] += 1
+        if any(tok in case.get("scenario", "") for tok in ("max", "min", "clamp", "scale", "int8", "saturate")):
+            ranges[case.get("scenario", "?")] += 1
+        g = golden_by_key.get((cid, seed, op))
+        if g is None:
+            missing_golden.append((cid, seed, op))
+        else:
+            gb = g.get("golden", {}).get("output_bits")
+            ab = r.get("comparison", {}).get("actual_bits")
+            if gb != ab:
+                mismatch_golden.append((cid, seed, op))
+        if r.get("status") != "PASS":
+            mismatch_status.append((cid, seed, op, r.get("status")))
+
+    nano = json.loads(nano_path.read_text(encoding="utf-8"))["cpu"]["sessions"]
+    out = {
+        "spec": {
+            "release_id": spec.get("release_id"),
+            "implementation_started_at": spec.get("implementation_started_at"),
+            "deadline_seconds": spec.get("deadline_seconds"),
+            "hardware_cpu": spec.get("hardware", {}).get("cpu"),
+            "hardware_attention": spec.get("hardware", {}).get("attention"),
+            "hardware_moe": spec.get("hardware", {}).get("moe"),
+            "numeric": spec.get("numeric"),
+            "sha256": sha256(spec_path),
+        },
+        "assets_sha256": {
+            "cpu_records": sha256(rec_path),
+            "golden_vectors": sha256(golden_path),
+            "nano_sessions": sha256(nano_path),
+            "nano_model_card": sha256(card_path),
+        },
+        "baseline_cpu_records": {
+            "rows": len(records),
+            "golden_rows": len(goldens),
+            "by_category": dict(sorted(by_cat.items())),
+            "pass_by_category": dict(sorted(cat_pass.items())),
+            "by_operator": dict(sorted(op_counts.items())),
+            "scenario_counts": dict(sorted(scenario_counts.items())),
+            "boundary_13_24_scenarios": dict(sorted(rounding.items())),
+            "range_like_scenarios": dict(sorted(ranges.items())),
+            "comparison_missing_golden": len(missing_golden),
+            "comparison_bit_mismatch": len(mismatch_golden),
+            "failed_status": len(mismatch_status),
+            "all_1000_pass": len(records) == 1000 and not mismatch_golden and not mismatch_status,
+        },
+        "nanochat_frozen_rtl": {
+            "sessions": len(nano),
+            "pass": sum(1 for s in nano if s.get("status") == "PASS"),
+            "token_match": sum(1 for s in nano if s.get("tokens") == s.get("expected_tokens")),
+            "backend": sorted({s.get("backend") for s in nano}),
+        },
+        "four_location_status": {
+            "pre_optimization_rtl": "present (cpu.jsonl, backend vexriscv-rtl/cpu-protocol-run)",
+            "pre_optimization_routed_netlist": "not present as a full 1000-case CPU matrix",
+            "post_optimization_rtl": "only 12/12 NanoChat preflight + single P3 Q&A; full 1000-case matrix not present",
+            "post_optimization_routed_netlist": "not present as a full 1000-case CPU matrix; final A2 netlist/SDF available at results/final-2026-12-16",
+        },
+    }
+    out_dir = CPU / "submission" / "results"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "a1_a2_evidence.json").write_text(
+        json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
+    print(json.dumps({k: v for k, v in out.items() if k != "spec"}, ensure_ascii=False, indent=2)[:4000])
+
+
+if __name__ == "__main__":
+    main()

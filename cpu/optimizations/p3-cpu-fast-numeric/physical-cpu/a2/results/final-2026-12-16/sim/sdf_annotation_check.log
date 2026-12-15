@@ -1,10 +1,12 @@
 {
   "netlist_instances": 42501,
-  "sdf_cells": 42447,
+  "sdf_cells": 42434,
+  "timing_instances": 42434,
   "annotated": 42434,
-  "unannotated": 67,
+  "unannotated": 0,
   "zero_arc": 0,
-  "unannotated_examples": [
+  "excluded_modeled_or_constant": 67,
+  "excluded_examples": [
     {
       "instance": "VexRiscv.IBusCachedPlugin_cache.banks_0.0.0.bank0",
       "cell": "sky130_sram_2kbyte_1rw1r_32x512_8"
@@ -59,7 +61,3 @@
     },
     {
       "instance": "VexRiscv.IBusCachedPlugin_cache.ways_0_tags.0.0.bank0_4",
-      "cell": "sky130_fd_sc_hd__conb_1"
-    },
-    {
-      "in

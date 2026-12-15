@@ -1,12 +1,27 @@
 # CPU reproduction entry points
 
-This directory will hold the CPU-only one-command reproduction scripts and
-version lock file. Existing scripts currently live at their original locations:
+Run under WSL/Linux from the repository root:
 
-- CPU baseline/optimization evidence: `cpu/assets/data/`, `cpu/optimizations/p3-cpu-fast-numeric/`.
-- A2 physical flow config/scripts: `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/config/` and `scripts/`.
-- A2 host evidence: `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/host-2026-12-15/`.
+```bash
+bash cpu/submission/repro/run_cpu_audit.sh
+```
 
-The wrapper entry point will be added after the final CPU A2 netlist/SDF is
-closed so that it calls the exact signed-off artifacts rather than temporary
-experimental files.
+This regenerates and checks the CPU evidence summaries currently in the
+working package:
+
+- `results/evidence_audit.json`
+- `results/cpu_power_summary.json`
+- `results/a1_a2_evidence.json`
+- `results/submission_verification.json`
+
+It verifies the frozen CPU 1000-case baseline records, existing NanoChat
+evidence, final A2 physical signoff numbers/logs, model/SDF annotation counts
+and archived final A2 artifacts. It does **not** pretend to run the still-open
+full 1000-case four-location optimized matrix or the long Icarus SDF 11-token
+chat run; those are noted explicitly in the verification output.
+
+Final A2 physical flow configs/scripts are under
+`cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/config/` and
+`.../scripts/`; final artifacts and logs are in
+`.../a2/results/final-2026-12-16/` (compressed artifacts) and on host in
+`/home/ywt/cpu-resignoff/a2/backup_final/` (raw artifacts).

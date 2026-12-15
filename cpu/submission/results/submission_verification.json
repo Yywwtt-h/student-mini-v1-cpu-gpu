@@ -1,0 +1,85 @@
+{
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "artifact:6_final.v.gz",
+      "ok": true,
+      "detail": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/6_final.v.gz"
+    },
+    {
+      "name": "artifact:6_final.sdf.gz",
+      "ok": true,
+      "detail": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/6_final.sdf.gz"
+    },
+    {
+      "name": "artifact:6_final.spef.gz",
+      "ok": true,
+      "detail": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/6_final.spef.gz"
+    },
+    {
+      "name": "artifact:6_final.def.gz",
+      "ok": true,
+      "detail": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/6_final.def.gz"
+    },
+    {
+      "name": "artifact:6_final.sdc",
+      "ok": true,
+      "detail": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/6_final.sdc"
+    },
+    {
+      "name": "raced_setup_wns>=0",
+      "ok": true,
+      "detail": "0.028414604806666313"
+    },
+    {
+      "name": "raced_hold_wns>=0",
+      "ok": true,
+      "detail": "0.1186368814544899"
+    },
+    {
+      "name": "raced_setup_tns==0",
+      "ok": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "drt_last_0_violations",
+      "ok": true,
+      "detail": "eco3_route.log"
+    },
+    {
+      "name": "route_antenna_0",
+      "ok": true,
+      "detail": "eco3_route.log"
+    },
+    {
+      "name": "final_antenna_0",
+      "ok": true,
+      "detail": "final_check_antenna.log"
+    },
+    {
+      "name": "sdf_unannotated_timing==0",
+      "ok": true,
+      "detail": {
+        "unannotated": 0,
+        "zero_arc": 0,
+        "timing_instances": 42434
+      }
+    },
+    {
+      "name": "sdf_zero_arc==0",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "baseline_cpu_1000_pass",
+      "ok": true,
+      "detail": {
+        "rows": 1000
+      }
+    }
+  ],
+  "notes": [
+    "Full 11-token Icarus SDF chat completion is monitored separately;",
+    "full 1000-case optimized RTL/netlist four-location matrix is still open."
+  ]
+}

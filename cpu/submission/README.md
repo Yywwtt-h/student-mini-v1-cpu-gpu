@@ -49,17 +49,30 @@ The generated `results/evidence_audit.json` records the current evidence state:
 - CPU A2 implementation status and host logs are under
   `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/`.
 
+## Current progress (2026-12-16)
+
+- CPU A2 routed closure is complete: setup WNS +0.0284 ns / hold WNS
+  +0.1186 ns (TNS 0), DRC 0, antenna 0, with final SPEF/SDF/netlist/DEF/SDC
+  preserved in
+  `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/`.
+- Icarus SDF annotation is clean: 42,434 timing cells annotated, 0
+  unannotated, 0 zero-arc; the full 11-token Icarus SDF run is executing on
+  host in `/home/ywt/cpu-resignoff/a2/sim_final/` (long-running).
+- Submission self-check: `python3 cpu/submission/scripts/verify_submission.py`
+  (also generates `results/submission_verification.json`).
+- A1/A2 baseline evidence summary: `results/a1_a2_evidence.json`.
+- CPU power summary: `results/cpu_power_summary.json`.
+
 ## Known gaps to close
 
 1. CPU A2 full four-location matrix: baseline RTL records exist; baseline
    routed netlist, optimized RTL full 1000-case matrix, and optimized routed
    netlist runs still need to be produced with the same golden comparison.
-2. CPU A2 physical sign-off: final routed design currently has post-route
-   setup violations in the best preserved state; timing closure, antenna
-   closure, final SPEF/SDF/netlist and Icarus SDF full 11-token verification
-   remain open.
+2. Icarus SDF full 11-token chat run completion and timing-violation count.
+   GDS merge is still blocked on host by missing KLayout/ROM-bank GDS; routed
+   DEF/netlist/SPEF/SDF/SDC and OpenROAD DRC/antenna evidence exist.
 3. CPU D1/D3/D4/D5: extend the single-question P3 result to the full
    1000-case CPU matrix, add per-change ablations, report all three NanoChat
    times, and report area/power/traffic/slowdown costs.
-4. Report B/C: write the model-vs-tool comparison, hand calculations,
-   prediction/measurement pairs, trade-off data and understanding sections.
+4. Report B/C: finish hand calculations, prediction/measurement pairs,
+   trade-off data and understanding sections (working draft in `report/`).

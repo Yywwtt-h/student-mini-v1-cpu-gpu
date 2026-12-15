@@ -422,14 +422,20 @@ Icarus SDF verification for the final netlist/SDF:
   timing-cell annotation separately from modeled macros / constant cells.
 * Final compiled work dir: `/home/ywt/cpu-resignoff/a2/sim_final/`
   (`sim.vvp`, `6_final_icarus.sdf`, `compile.log`).
+* `adapt_sdf_for_icarus.py` was also updated to drop the 13 behavioral ROM
+  macro CELL entries (like the SRAM macros); Icarus no longer reports ROM
+  `Unable to match ModPath` SDF errors. After the update the simulator SDF has
+  42,434 CELL entries, matching the 42,434 netlist timing standard cells.
 * Annotation audit: 42,434 timing standard-cell instances, 42,434 annotated,
   **0 unannotated, 0 zero-arc**; excluded 67 modeled/constant instances
   (15 SRAM macros explicitly modeled with liberty delay; 52 `conb_1` tie
-  cells have no timing arcs; 13 ROM banks are behavioral).
-* Full 11-token Icarus SDF chat run was started in `sim_final/` (PID/log:
-  `sim.pid`, `sim.log`, `console.out`). Because Icarus SDF throughput is
-  ~30-50 cycles/s, the full ~9.66M-cycle inference is a long-running job;
-  token/violation verification will be recorded when it completes.
+  cells have no timing arcs; 13 ROM banks are behavioral models).
+* Full 11-token Icarus SDF chat run was restarted with line-buffered output in
+  `sim_final/` (PID/log: `sim.pid`, `sim.log`, `console.out`); `sim.log`
+  records `QUESTION_LEN=12` and no SDF annotation errors. Because Icarus SDF
+  throughput is far below RTL, the full ~9.66M-cycle inference is a
+  long-running job; token/violation verification will be recorded when it
+  completes.
 
 Remaining physical caveat: GDS merge still errors because the host has no
 KLayout and no ROM-bank `6_final.gds`; routed DEF/netlist/SPEF/SDF/SDC and

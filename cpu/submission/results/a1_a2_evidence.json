@@ -1,0 +1,207 @@
+{
+  "spec": {
+    "release_id": "student-mini-v1",
+    "implementation_started_at": "2026-10-07T19:06:42+08:00",
+    "deadline_seconds": 3600,
+    "hardware_cpu": {
+      "core": "VexRiscv",
+      "isa": "RV32IM",
+      "source_profile": "VexRiscv_Full_4k",
+      "cache_profile_kib": 4,
+      "require_generated_i_d_cache_sizes": true
+    },
+    "hardware_attention": {
+      "heads": 1,
+      "nope_dim": 8,
+      "rope_dim": 4,
+      "index_dim": 8,
+      "value_dim": 8,
+      "topk_capacity": 4,
+      "splits": [
+        1,
+        2,
+        4
+      ],
+      "page_sizes": [
+        1,
+        4
+      ],
+      "p2_partition": "contiguous-ceil-chunk; merge nonempty splits by ascending split ID"
+    },
+    "hardware_moe": {
+      "max_hidden": 16,
+      "max_intermediate": 16,
+      "routed_experts": 2,
+      "active_experts": 1,
+      "nano_shared_experts": 1
+    },
+    "numeric": {
+      "input": "int8",
+      "input_range": [
+        -128,
+        127
+      ],
+      "random_range": [
+        -8,
+        7
+      ],
+      "accumulator": "int32",
+      "wide_intermediates": "preserve-existing-contract",
+      "semantic_input": "bf16",
+      "semantic_range": [
+        -16,
+        16
+      ],
+      "score_delta": "signed-q5.11[-16,0]",
+      "exp_output": "q1.15",
+      "scale": "finite-positive-fp32",
+      "scale_range": [
+        1.52587890625e-05,
+        65536
+      ],
+      "route_weight_range": [
+        0,
+        1
+      ],
+      "requantization": "rne-then-saturate-int8",
+      "output": "bf16-rne",
+      "hardware_tolerance": "bit-exact",
+      "semantic_tolerance": {
+        "rtol": 0.02,
+        "atol": 0.01
+      },
+      "separate_semantic_quantization_error": true
+    },
+    "sha256": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20"
+  },
+  "assets_sha256": {
+    "cpu_records": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6",
+    "golden_vectors": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "nano_sessions": "0f6fc73bc6c851eaf6cc42ffcb53682e2ea477afacc7b2dfe36432440114a526",
+    "nano_model_card": "d251f735103c46f06b4e224463c2669fe921bcec32f54bada9247d00b451806a"
+  },
+  "baseline_cpu_records": {
+    "rows": 1000,
+    "golden_rows": 1000,
+    "by_category": {
+      "01-12_basic": 360,
+      "13-24_boundary": 360,
+      "25-30_layout_illegal": 180,
+      "31+_protocol": 100
+    },
+    "pass_by_category": {
+      "01-12_basic": 360,
+      "13-24_boundary": 360,
+      "25-30_layout_illegal": 180,
+      "31+_protocol": 100
+    },
+    "by_operator": {
+      "p1": 330,
+      "p2": 340,
+      "p3": 330
+    },
+    "scenario_counts": {
+      "all-zero": 30,
+      "alternating": 30,
+      "arrival-order": 10,
+      "backpressure": 30,
+      "bad-expert": 10,
+      "bad-hidden": 10,
+      "bad-length": 20,
+      "bad-split": 10,
+      "balanced": 10,
+      "cancellation": 10,
+      "causal": 10,
+      "dma-error": 30,
+      "exp-clamp": 10,
+      "four-splits": 10,
+      "full-page": 20,
+      "inactive-expert-poison": 10,
+      "int8-max": 30,
+      "int8-min": 30,
+      "late-maximum": 20,
+      "minimum": 30,
+      "noncausal": 10,
+      "poison-padding": 20,
+      "random-maximum": 10,
+      "reset-recovery": 30,
+      "response-hold": 30,
+      "rne-negative-even": 30,
+      "rne-negative-odd": 30,
+      "rne-positive-even": 30,
+      "rne-positive-odd": 30,
+      "route-half": 10,
+      "route-one": 10,
+      "route-tie": 10,
+      "route-zero": 10,
+      "row-permutation": 10,
+      "saturate-max": 30,
+      "saturate-min": 30,
+      "scale-max": 30,
+      "scale-min": 30,
+      "scale-nan": 30,
+      "scale-negative": 30,
+      "scale-negative-inf": 30,
+      "scale-positive-inf": 30,
+      "scale-zero": 30,
+      "score-tie": 10,
+      "shuffled-pages": 20,
+      "single-hot": 10,
+      "tail-page": 10,
+      "topk-exceeds-length": 10,
+      "two-query-maximum": 10,
+      "two-splits": 10,
+      "unequal-splits": 10
+    },
+    "boundary_13_24_scenarios": {
+      "all-zero": 30,
+      "alternating": 30,
+      "int8-max": 30,
+      "int8-min": 30,
+      "rne-negative-even": 30,
+      "rne-negative-odd": 30,
+      "rne-positive-even": 30,
+      "rne-positive-odd": 30,
+      "saturate-max": 30,
+      "saturate-min": 30,
+      "scale-max": 30,
+      "scale-min": 30
+    },
+    "range_like_scenarios": {
+      "exp-clamp": 10,
+      "int8-max": 30,
+      "int8-min": 30,
+      "late-maximum": 20,
+      "minimum": 30,
+      "random-maximum": 10,
+      "saturate-max": 30,
+      "saturate-min": 30,
+      "scale-max": 30,
+      "scale-min": 30,
+      "scale-nan": 30,
+      "scale-negative": 30,
+      "scale-negative-inf": 30,
+      "scale-positive-inf": 30,
+      "scale-zero": 30,
+      "two-query-maximum": 10
+    },
+    "comparison_missing_golden": 0,
+    "comparison_bit_mismatch": 0,
+    "failed_status": 0,
+    "all_1000_pass": true
+  },
+  "nanochat_frozen_rtl": {
+    "sessions": 12,
+    "pass": 12,
+    "token_match": 12,
+    "backend": [
+      "vexriscv-rtl"
+    ]
+  },
+  "four_location_status": {
+    "pre_optimization_rtl": "present (cpu.jsonl, backend vexriscv-rtl/cpu-protocol-run)",
+    "pre_optimization_routed_netlist": "not present as a full 1000-case CPU matrix",
+    "post_optimization_rtl": "only 12/12 NanoChat preflight + single P3 Q&A; full 1000-case matrix not present",
+    "post_optimization_routed_netlist": "not present as a full 1000-case CPU matrix; final A2 netlist/SDF available at results/final-2026-12-16"
+  }
+}

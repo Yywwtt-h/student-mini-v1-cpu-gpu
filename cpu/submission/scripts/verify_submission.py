@@ -1,0 +1,80 @@
+#!/usr/bin/env python3
+"""One-command CPU evidence sanity check for the course submission."""
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+A2 = ROOT / "cpu" / "optimizations" / "p3-cpu-fast-numeric" / "physical-cpu" / "a2"
+FINAL = A2 / "results" / "final-2026-12-16"
+
+
+def check(name, ok, detail):
+    return {"name": name, "ok": bool(ok), "detail": detail}
+
+
+def main():
+    checks = []
+    artifacts = [
+        "6_final.v.gz", "6_final.sdf.gz", "6_final.spef.gz",
+        "6_final.def.gz", "6_final.sdc",
+    ]
+    for name in artifacts:
+        p = FINAL / name
+        checks.append(check(f"artifact:{name}", p.is_file() and p.stat().st_size > 0,
+                            str(p.relative_to(ROOT))))
+
+    sta = (FINAL / "eco3_sta.log").read_text(encoding="utf-8", errors="replace")
+    m_set = re.search(r"WORST_SETUP=([-0-9.eE]+)", sta)
+    m_hold = re.search(r"WORST_HOLD=([-0-9.eE]+)", sta)
+    m_tns = re.search(r"TNS_SETUP=([-0-9.eE]+)", sta)
+    checks.append(check("raced_setup_wns>=0", m_set and float(m_set.group(1)) >= 0,
+                        m_set.group(1) if m_set else "missing"))
+    checks.append(check("raced_hold_wns>=0", m_hold and float(m_hold.group(1)) >= 0,
+                        m_hold.group(1) if m_hold else "missing"))
+    checks.append(check("raced_setup_tns==0", m_tns and float(m_tns.group(1)) == 0,
+                        m_tns.group(1) if m_tns else "missing"))
+
+    route = (FINAL / "eco3_route.log").read_text(encoding="utf-8", errors="replace")
+    checks.append(check("drt_last_0_violations",
+                        "Number of violations = 0." in route, "eco3_route.log"))
+    checks.append(check("route_antenna_0", "ANT_RC=0" in route, "eco3_route.log"))
+
+    ant = (FINAL / "final_check_antenna.log").read_text(encoding="utf-8", errors="replace")
+    checks.append(check("final_antenna_0", "CHECK_ANTENNAS_RC=0" in ant,
+                        "final_check_antenna.log"))
+
+    ann_path = FINAL / "sim" / "sdf_annotation_check.json"
+    ann = json.loads(ann_path.read_text(encoding="utf-8"))
+    checks.append(check("sdf_unannotated_timing==0", ann.get("unannotated") == 0,
+                        {"unannotated": ann.get("unannotated"),
+                         "zero_arc": ann.get("zero_arc"),
+                         "timing_instances": ann.get("timing_instances")}))
+    checks.append(check("sdf_zero_arc==0", ann.get("zero_arc") == 0,
+                        ann.get("zero_arc")))
+
+    audit_path = ROOT / "cpu" / "submission" / "results" / "a1_a2_evidence.json"
+    audit = json.loads(audit_path.read_text(encoding="utf-8"))
+    base = audit["baseline_cpu_records"]
+    checks.append(check("baseline_cpu_1000_pass",
+                        base.get("all_1000_pass") is True and base.get("rows") == 1000,
+                        {"rows": base.get("rows")}))
+
+    out = {
+        "all_pass": all(c["ok"] for c in checks),
+        "checks": checks,
+        "notes": [
+            "Full 11-token Icarus SDF chat completion is monitored separately;",
+            "full 1000-case optimized RTL/netlist four-location matrix is still open.",
+        ],
+    }
+    out_path = ROOT / "cpu" / "submission" / "results" / "submission_verification.json"
+    out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps(out, indent=2))
+    return 0 if out["all_pass"] else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
