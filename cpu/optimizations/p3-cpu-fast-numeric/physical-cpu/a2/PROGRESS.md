@@ -94,3 +94,15 @@ The GPU flow runs in `/home/ywt/src/orfs-clean-aabf2a` with its own work dirs.
 Do not start CPU compute while it is active; its controller scripts stop CPU
 work by path name and delete the CPU results tree. The guard enforces a
 30-minute idle window before starting anything.
+
+## 2026-12-16 handoff update
+
+CPU A2 routed closure is complete. Final raw state is preserved on host in
+`/home/ywt/cpu-resignoff/a2/backup_final/`; evidence and compressed final
+artifacts are copied to `results/final-2026-12-16/`. Final routed SPEF STA:
+setup WNS +0.0284146 ns / hold WNS +0.1186369 ns (TNS 0), DRC 0, antenna 0.
+Icarus SDF run was restarted in `/home/ywt/cpu-resignoff/a2/sim_final/`
+after removing ROM macro SDF entries; annotation audit reports 42,434/42,434
+timing standard cells annotated (0 unannotated, 0 zero-arc). It is a
+long-running job; see `STATUS.md` 2026-12-16 section for the full closure
+sequence and remaining CPU matrix/report gaps.
