@@ -1,19 +1,39 @@
 GPU P3 fast-numeric RTL evidence (final patch)
 
-Baseline work:
-  /home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/e27a1d10c1419412bd4f7fc7907821a90148e81f976d580ef1fb7b9f8968ef73
+Baseline:
+  Frozen release records: gpu/assets/data/records/gpu.jsonl (1000 records)
+  SHA-256: bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee
+Reconstructed release RTL boundary (icache latency 3 + timing cuts):
+  /home/ywt/gpu-resignoff/gate-replay/boundary-icache-timing
+  project-banked.v SHA-256:
+  bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03
+Baseline replay with original scalar source on this boundary:
+  ordinal 0:   104,582 cycles / 8,891 instructions (frozen exact)
+  ordinal 330: 112,569 cycles / 9,659 instructions (frozen exact)
+  ordinal 660: 211,720 cycles / 18,856 instructions (frozen exact)
+  ordinal 670: 393,003 cycles / 35,822 instructions (frozen exact)
+
 Optimized work (final clean numeric-only patch):
-  /home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/3a915f44912c4547117f8a1e9cc4a225951856e92885dcb8f52bef2907915d43
-Final scalar.c sha256: 6fe2d7341981341417511cd918cd1bbcaafd32ecfa4c92159133c463e4e17021
-Patch sha256: b57f8717d6d3e0da90cd73da81cd16c929e3ee23a89d533b0a322618c678d025
+  /home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/ed777c333197466558c93706ee77e6ed814a4836dc914e092a188f2b77fa5473
+Final scalar.c sha256: 9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9
+Patch sha256: b6d538d5f5151d72396896b97925866c0d5538422d67ebd3f6f70cd48a80b096
 
 Final runs (via official run_student_mini_gpu_platform_rtl.run_one / run):
 - P3 ordinals 660..989, classes 0/4/7: 990/990 runs complete, 0 incomplete.
-  Shards a/b/c/d startup_crash_retries 2/0/3/0 (official runner retried
-  pre-output startup crashes; all retried records completed).
 - P1/P2 ordinals 0..659 and 990..999, class 0: 670/670 runs complete,
-  0 failures.
-- Collector (tools/collect_p3_metrics.py --operator all):
+  0 failures. (Additional P2 class 4/7 records exist for 110 ordinals.)
+- One transient hung run (ordinal 837 class 7) was killed and rerun to
+  completion; transient startup-crash retries were handled by the official
+  runner. All final required records are complete.
+- Collector (tools/collect_p3_metrics.py --operator all --baseline-records):
   records_measured=1000, mismatches=[], class_drift=[].
+  P3 330: geomean 1.97605x (1.01559x..2.68479x),
+    mean cycles 298,378 -> 125,772, mean instructions 27,002.8 -> 10,892.7.
+  P3 valid 250: geomean 2.4440x (2.2028x..2.6848x),
+    mean cycles 385,029 -> 157,336, instructions 35,075.3 -> 13,810.4.
+  P1 330: geomean 1.00680x; P2 340: geomean 1.00628x.
+  All 1000: geomean 1.25750x, total cycles 179,371,840 -> 122,073,270.
+  P3 traffic: dcache requests 1,145,696 -> 893,448 (-22.02%);
+    DMA bytes 8,610,624 -> 8,165,184 (-5.17%).
 - Host equivalence (tools/run_fast_equiv.sh, 50000 variants):
   tests=16501000, failed=0, PASS.

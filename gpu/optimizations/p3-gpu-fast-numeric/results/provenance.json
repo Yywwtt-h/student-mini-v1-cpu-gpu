@@ -1,24 +1,28 @@
 {
   "schema_version": 1,
   "baseline": {
-    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/e27a1d10c1419412bd4f7fc7907821a90148e81f976d580ef1fb7b9f8968ef73",
-    "status": "GPU_PLATFORM_RTL_BUILD_STAGE_PASS",
-    "input_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/input-images/32e74b59856919a902622148505d6a3ed35c675224b550139181b5824fb1b921",
-    "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-fault/02503bfb5fbabc8793e366cb220672b56a29da07a303202956a9ed833b2e5bcd",
-    "build_json_sha256": "e10ae6358878cbb5b4f65f60ab9cd6e6390819fb8cbc6845cba59039c7900c9e",
-    "run_command_sha256": "188f91e7ca259f031cc7a3913fcfd76d9e1040b11929d46e206eb4dbf9649ba9"
+    "mode": "frozen release gpu.jsonl (1000 records, classes 0/4/7 counters)",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "matched_boundary_baseline_cycles": {
+      "ordinal0": 104582,
+      "ordinal330": 112569,
+      "ordinal660": 211720,
+      "ordinal670": 393003,
+      "note": "reconstructed icache-pipeline+timing boundary reproduces frozen baseline cycles and instructions exactly on sampled ordinals; verified with original scalar source"
+    }
   },
   "optimized": {
-    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/2fa05385cd11e2b85100b7e749990271620acc34ffaae28e01055c301fa6a191",
+    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/ed777c333197466558c93706ee77e6ed814a4836dc914e092a188f2b77fa5473",
     "status": "GPU_PLATFORM_RTL_BUILD_STAGE_PASS",
     "input_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/input-images/1793f3ee12e907a2d9a9b0b22dd8eb5b831d3840222bcfae0bf47092f148dd7e",
     "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-fault/d3ab48446b2f9bfb2e4189919328a48d7efa2b721ef3f57ab16097f495f5b33a",
-    "boundary": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-timing-boundary/ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884/boundary",
-    "build_json_sha256": "c43cbe9246cf85c57e7b1326aef10b1d6c06b0a9de9adc175ee3cde96f4ac8fc",
-    "run_command_sha256": "2591e53a56862942026bc922a63f6eb016dfa0458f3e13d5468480c895fd5f74",
+    "boundary": "/home/ywt/gpu-resignoff/gate-replay/boundary-icache-timing",
+    "reconstructed_boundary_project_sha256": "bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03",
+    "build_json_sha256": "1e4e6367445b9cc4d552ae9a97bad4c98d29d55c2a6337cdae377639538ab33b",
+    "run_command_sha256": "8aa73eed178004cabce9b247a73dca074ef3a11ecc5cb80a3363a3e5b8c6f4ef",
     "source_scalar_sha256": "9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9",
     "patch_sha256": "b6d538d5f5151d72396896b97925866c0d5538422d67ebd3f6f70cd48a80b096"
   },
-  "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
   "inputs_bin_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6"
 }

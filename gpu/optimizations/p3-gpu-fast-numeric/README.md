@@ -34,51 +34,67 @@ The patch adds a device-only P3 fast path that:
 4. keeps the original compact byte `dot()` loop (an ablation of packed
    32-bit loads/hoisted x was ~10% slower; see Results).
 
-Host/CPU code and P1/P2 branches stay on the original scalar source.
+Host/CPU code and P1/P2 source branches stay on the original scalar source.
+The rebuilt kernel's code layout shifts slightly, which accounts for the small
+(~0.6%) P1/P2 cycle/instruction differences seen below; there is no P1/P2
+algorithmic change.
 
 ## Results
 
-### Measured GPU RTL replay (all 1000 records, baseline `e27a…` → optimized `2fa0…`)
+### Measured GPU RTL replay (all 1000 records, final work `ed777…` on the reconstructed release boundary)
 
-Baseline `e27a…` is the same-toolchain mapped-core RTL replay documented as
-1000/1000 PASS (`0.92×` frozen release cycles), so baseline and optimized are
-compared under identical toolchain, clock and input conditions. Frozen release
-P3 mean cycles are 298,378.2; the optimized replay mean is 115,893.5.
+Baseline cycles/instructions are the frozen release records in
+`gpu/assets/data/records/gpu.jsonl`. With the original scalar source on the
+reconstructed release boundary (icache latency 3 + timing cuts;
+`project-banked.v` SHA-256 `bf9002…fa03`), the baseline RTL replay reproduces
+those frozen values exactly on sampled ordinals 0, 330, 660 and 670
+(104,582 / 112,569 / 211,720 / 393,003 cycles; P3 instruction counts
+18,856 / 35,822 match too). The optimized kernel was fully replayed on the
+same boundary (`ed777c33…`, final scalar SHA-256 `9c63f93d…bce9`, patch
+SHA-256 `b6d538d5…b096`).
 
 | Operator | Records | Geomean speedup | Min / max speedup | Mean cycles baseline → optimized | Mean instructions baseline → optimized |
 |---|---:|---:|---:|---:|---:|
-| p1 | 330 (class 0) | **1.00620×** (+0.62%) | 1.00198× / 1.01616× | 102,385 → 101,962 | 9,542.3 → 9,539.8 |
-| p2 | 340 (class 0) | **1.00570×** (+0.57%) | 1.00149× / 1.01592× | 118,338 → 117,929 | 11,211.7 → 11,206.8 |
-| p3 | 330 (classes 0/4/7) | **1.96986×** (+96.99%) | 1.01452× / 2.66869× | 273,794 → 115,893 | 27,002.8 → 10,892.7 |
-| **all 1000** | **1,000** | **1.25571×** (+25.57%) | 1.00149× / 2.66869× | 164,374 → 111,988 | 15,871.9 → 10,553.1 |
+| p1 | 330 (class 0) | **1.00680×** (+0.68%) | 1.00212× / 1.01726× | 111,886 → 111,374 | 9,542.3 → 9,539.8 |
+| p2 | 340 (class 0) | **1.00628×** (+0.63%) | 1.00160× / 1.01703× | 129,367 → 128,868 | 11,211.7 → 11,206.8 |
+| p3 | 330 (classes 0/4/7) | **1.97605×** (+97.60%) | 1.01559× / 2.68479× | 298,378 → 125,772 | 27,002.8 → 10,892.7 |
+| **all 1000** | **1,000** | **1.25750×** (+25.75%) | 1.00160× / 2.68479× | 179,372 → 122,073 | 15,871.9 → 10,553.1 |
 
-- **P3 valid records (250 = 25 cases × 10 seeds):** geomean **2.4348×**
-  (min 2.1920×, max 2.6687×); mean cycles 353,154 → 144,855; mean
-  instructions 35,075 → 13,810 (**2.5375×** fewer).
+- **P3 valid records (250 = 25 cases × 10 seeds):** geomean **2.4440×**
+  (min 2.2028×, max 2.6848×); mean cycles 385,029 → 157,336; mean
+  instructions 35,075.3 → 13,810.4 (**2.5375×** geomean instruction-speedup).
 - **P3 error records (80: 20 BAD_DESCRIPTOR, 50 NUMERIC_ERROR, 10 BUS_ERROR):**
-  geomean 1.01592×; unchanged validation/status outputs, cycles dominated by
-  fixed kernel startup (25,793 → 25,389).
+  geomean 1.01702×; unchanged validation/status outputs, cycles dominated by
+  fixed kernel startup (27,595 → 27,134).
 - **Correctness:** `records_measured=1000`, `mismatches=[]`,
   `class_drift=[]`; every optimized output is bit-identical to baseline/golden,
   and P3 counter classes 0/4/7 agree on output, instructions and cycles.
-  P3 runs: 990/990 complete; transient startup-crash retries were handled by
-  the official runner and every retried record completed (no failures).
-- **Memory traffic (P3, measured via classes 4/7):** D-cache accepted 8-byte
-  requests 1,145,696 → 893,448 (**−22.02%**, cache bytes 9.17M → 7.15M);
-  external accepted 64-byte blocks (DMA bytes) 9,551,232 → 9,055,872
-  (**−5.19%**). P1/P2 traffic counters were not re-measured (`没有测`); their
-  cycle/instruction counts above are from class 0.
-- **Costs:** no problem slowed down; the worst ratio is 1.00149× (P2), i.e.
-  every one of the 1,000 records is at least 0.149% faster. Hardware RTL/
+  Required runs: P3 990/990 (classes 0/4/7) and P1/P2 670/670 (class 0),
+  all complete; transient startup crashes were retried by the official runner
+  and one hung P3 class-7 run (ordinal 837) was killed and rerun to completion,
+  with no final failures.
+- **Memory traffic (P3, all 330 records via classes 4/7):** D-cache accepted
+  8-byte requests 1,145,696 → 893,448 (**−22.02%**, cache bytes 9.17M → 7.15M);
+  external accepted 64-byte blocks (DMA bytes) 8,610,624 → 8,165,184
+  (**−5.17%**). P2 had class 4/7 traffic records for only 110/340 ordinals:
+  D-cache 123,090 → 123,000 and DMA 2,021,632 → 1,942,272 on that subset;
+  P1 traffic was not measured (`没有测`). P1/P2 cycle/instruction counts above
+  are from class 0.
+- **Costs:** no problem slowed down; the worst ratio is 1.00160× (P2), i.e.
+  every one of the 1,000 records is at least 0.160% faster. Hardware RTL/
   netlist and clock are unchanged (software device-kernel change only); logic
   area is unchanged. **Power and energy were not re-measured (`没有测`)**; the
   frozen physical power report still describes the same hardware netlist but
   the optimized kernel's dynamic power/energy is not measured here. Physical
   signoff was not re-run for this software-only change. A gate-level netlist
   replay of the optimized kernel is not completed for all 1000 records in this
-  step.
+  step (representative P1/P2/P3 replays below).
 
-### Ablation (sampled P3 records, class 0)
+### Ablation (sampled P3 records, class 0, earlier `ae31…` boundary)
+
+All ablation variants below were built and run on the same earlier `ae31…`
+mapped boundary so relative effects are directly comparable; main final
+numbers above use the reconstructed release boundary.
 
 Feature toggles on the final source (each sample output matched baseline):
 
@@ -168,9 +184,10 @@ gpu/optimizations/p3-gpu-fast-numeric/
   results/ablations.json
   results/gate-replay.json
   results/rtl-run-summary.txt
-  tools/collect_p3_metrics.py / collect_ablation_metrics.py / collect_native_metrics.py
+  tools/collect_p3_metrics.py / collect_ablation_metrics.py / collect_gate_replay.py
   tools/test_fast_equiv.c / fast_compat.h / run_fast_equiv.sh
   tools/reproduce_gpu_p3.sh
-  tools/native_prepare_gpu.py / native_run_gpu_rtl.py / native_test_equiv.py
+  tools/gate_replay_setup.py / gate_replay_compile.sh / gate_replay_run.py / gate_replay_representative.sh
+  tools/native_prepare_gpu.py / native_run_gpu_rtl.py / native_test_equiv.py / native_collect_metrics.py
   tools/native_run_equiv.sh / native_run_matrix.sh / native_run_trunc.sh
 ```

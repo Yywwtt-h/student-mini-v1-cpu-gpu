@@ -76,21 +76,30 @@ defined(__CUDA_ARCH__)`:
   valid scale variants (including non-power-of-two mantissas) = 16,501,000
   comparisons, 0 failures (`results/host-equiv.txt`).
 - Full RTL replay: all 1,000 frozen records were replayed on the optimized
-  build (P3 with counter classes 0/4/7 and 10 seeds × 33 cases; P1/P2 class 0);
-  every output matches the baseline/golden and the three P3 counter classes
-  agree on output, instructions and cycles (`results/metrics.json`).
+  build (`ed777c33…`) on the reconstructed release boundary (icache latency 3
+  + timing cuts; P3 with counter classes 0/4/7 and 10 seeds × 33 cases; P1/P2
+  class 0); baseline frozen cycles/instructions were confirmed by replaying
+  the original scalar source on that boundary at sampled ordinals 0, 330, 660
+  and 670 (exact matches). Every optimized output matches the baseline/golden,
+  and the three P3 counter classes agree on output, instructions and cycles
+  (`results/metrics.json`, `mismatches=[]`, `class_drift=[]`).
 
 ## Ablation (sampled P3 records, class 0 cycles; outputs all match baseline)
 
+These feature ablations were built and run on the same earlier `ae31…` mapped
+boundary; the final 1000-record results above use the reconstructed release
+boundary, so absolute cycles differ slightly while the relative feature effects
+are directly comparable.
+
 | Variant | Ordinal 660 cycles | Ordinal 670 cycles | Ordinal 660 instr | Ordinal 670 instr |
 |---|---:|---:|---:|---:|
-| Baseline (`e27a…`) | 194,453 | 360,474 | 18,856 | 35,822 |
+| Baseline (original GPU helpers, `ae31…`) | 194,453 | 360,474 | 18,856 | 35,822 |
 | Fast numeric, Q5.11 power-of-two shift off | 95,621 | 163,456 | 8,845 | 15,831 |
 | Fast numeric, Q22 power-of-two shift off | 88,236 | 148,887 | 7,980 | 14,095 |
 | Fast numeric, both power-of-two shifts off | 95,554 | 163,350 | 8,750 | 15,636 |
-| **Final patch** | **88,191** | **148,753** | **8,036** | **14,211** |
+| **Final patch (`ae31…`)** | **88,191** | **148,753** | **8,036** | **14,211** |
 
-Alternative design ablations (also output-identical):
+Alternative design ablations (also output-identical, same boundary):
 
 | Variant | Ordinal 660 cycles | Ordinal 670 cycles |
 |---|---:|---:|
@@ -108,9 +117,11 @@ cycles by ~10% and were dropped.
 
 The optimization removes most of the executed instructions and the long
 dependency chains / function-call overhead of the optnone helpers and generic
-rounding loops on valid P3 records. On ordinal 670, instructions fall from
-35,822 to 14,211 (2.52× fewer) and cycles from 360,474 to 148,753 (2.42×
-faster). It does not change clock, inputs, golden, or hardware netlist; the
-GPU physical implementation corresponds to the same mapped Vortex RTL.
+rounding loops on valid P3 records. On the ablation-boundary ordinal 670
+sample, instructions fall from 35,822 to 14,211 (2.52× fewer) and cycles from
+360,474 to 148,753 (2.42× faster); on the reconstructed release boundary the
+full replay gives 393,003 → 161,603 cycles and far fewer instructions for that
+record. It does not change clock, inputs, golden, or hardware netlist; the GPU
+physical implementation corresponds to the same mapped Vortex RTL.
 Invalid/bad-descriptor/bad-scale records are dominated by fixed kernel startup
 and remain essentially unchanged; valid P3 records are the workload target.

@@ -8,7 +8,10 @@ set -euo pipefail
 SRC=${1:-/home/ywt/gpu-resignoff/sources}
 REPO=${REPO:-/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu}
 PATCH="$REPO/gpu/optimizations/p3-gpu-fast-numeric/patches/0001-p3-gpu-fast-numeric.patch"
-BOUNDARY="$SRC/build/student-mini/gpu-timing-boundary/ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884/boundary"
+BOUNDARY=${BOUNDARY:-/home/ywt/gpu-resignoff/gate-replay/boundary-icache-timing}
+if [ ! -d "$BOUNDARY" ]; then
+  BOUNDARY="$SRC/build/student-mini/gpu-timing-boundary/ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884/boundary"
+fi
 VECTORS="$SRC/data/golden/vectors.jsonl"
 
 cd "$SRC"

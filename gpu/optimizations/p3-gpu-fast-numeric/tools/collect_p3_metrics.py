@@ -70,7 +70,8 @@ def main():
                 instructions=obs.get('instructions'),
                 device_fault=obs.get('device_fault', 0),
                 dcache_requests=obs.get('dcache_requests'),
-                memory=[obs.get('memory_requests'), obs.get('memory_reads'), obs.get('memory_writes')],
+                memory=[obs.get('memory_requests'), obs.get('memory_reads'), obs.get('memory_writes')]
+                if obs.get('memory_requests') is not None else None,
             )
 
     ops = None if args.operator == 'all' else set(args.operator.split(','))
@@ -144,7 +145,7 @@ def main():
             optimized_dcache_requests=odc,
             baseline_cache_bytes=(bdc * 8) if bdc is not None else None,
             optimized_cache_bytes=(odc * 8) if odc is not None else None,
-            baseline_dma_bytes=(bmem[0] * 64) if bmem else None,
+            baseline_dma_bytes=(bmem[0] * 64) if bmem and bmem[0] is not None else None,
             optimized_dma_bytes=(omem[0] * 64) if omem else None,
             classes_tested=sorted(run_classes),
             match_baseline=match_baseline,
