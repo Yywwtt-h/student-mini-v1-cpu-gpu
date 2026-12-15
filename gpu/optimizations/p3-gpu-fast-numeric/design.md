@@ -52,12 +52,13 @@ defined(__CUDA_ARCH__)`:
    - for any remaining scale use one 32-bit RV32M `divu` (the numerator is
      `< 128*significand < 2^31`) instead of a 64-bit software division.
 4. **Inline SiLU Q11→Q6 rounding** with the same clamp/RNE/LUT rules.
-5. **Packed tensor loads + hoisted x row.** All 16-byte P3 tensors are
-   16-byte aligned; four 32-bit loads replace 16 byte loads per dot16. The x
-   row is loaded once per row (four words) and reused by all 32 gate/up dots;
-   the 16 intermediates are packed in a 4-word union and reused by all 16 down
-   dots. The four byte products per word are accumulated with the same
-   integer arithmetic (no overflow at 16 terms).
+5. **Keep the original compact `dot()` byte loop.** An ablation that replaced
+   it with four-word packed loads and explicit sign-extension (hoisting the x
+   row into registers) made sampled valid P3 records about 10% slower than the
+   fast-numeric path despite fewer loads, because the shift/sign-extension
+   instruction count and register pressure outweighed the load savings. The
+   final patch therefore keeps the original dot loop and makes only the
+   numeric-path change.
 6. **Validation unchanged.** Status/error checks (including bus-fault status-6
    and invalid-scale status-4) remain before the P3 fast path. Invalid records
    are expected to be unaffected.
@@ -74,19 +75,35 @@ defined(__CUDA_ARCH__)`:
   an exact 23-bit shift+RNE. Sign and saturation comparisons match the baseline.
 - SiLU: same clamp bounds, same Q11→Q6 tie-to-even rule, same ±1024 clamp and
   same `gpu_silu_lut_device` table.
-- Dot products: integer addition/multiplication modulo 2^32; all partial sums
-  stay within ±262144, so reassociation across four bytes is exact.
-- Host equivalence test: 1,000 frozen records + 330 P3 records × 5,000 random
-  valid scale variants (including non-power-of-two mantissas) = 1,651,000
+- Dot products: the original `dot()` byte loop is unchanged, so its arithmetic
+  order and results are identical.
+- Host equivalence test: 1,000 frozen records + 330 P3 records × 50,000 random
+  valid scale variants (including non-power-of-two mantissas) = 16,501,000
   comparisons, 0 failures (`results/host-equiv.txt`).
-- Full RTL replay on all 330 P3 records × counter classes 0/4/7 is tracked in
-  `results/` (see `README.md`).
+- Full RTL replay: all 1,000 frozen records were replayed on the optimized
+  build (P3 with counter classes 0/4/7 and 10 seeds × 33 cases; P1/P2 class 0);
+  every output matches the baseline/golden and the three P3 counter classes
+  agree on output, instructions and cycles (`results/metrics.json`).
 
-## Why P3 speeds up on the server-side mapped core
+## Ablation (sampled valid P3 records, class 0 cycles)
 
-The optimization cuts executed instructions by roughly half and removes the
-long dependency chains / function-call overhead of the optnone helpers and the
-generic rounding loops. It does not change clock, inputs, golden, or hardware
-netlist; the GPU physical implementation corresponds to the same mapped Vortex
-RTL. `P3_MIN`/invalid records are dominated by fixed kernel startup and remain
-essentially unchanged; valid P3 records are the workload target.
+| Variant | Ordinal 660 cycles | Ordinal 670 cycles | Outcome |
+|---|---:|---:|---|
+| Baseline (`e27a…`) | 194,453 | 360,474 | 1.000× |
+| Dot-only: packed loads/hoisted x, original numeric helpers | 199,208 | 369,587 | ~0.976× (slower) |
+| Fast numeric only (final patch) | 89,507 | 149,262 | 2.17× / 2.42× |
+| Fast numeric + packed loads/hoisted x | 97,828 | 165,679 | 1.99× / 2.18× |
+
+The numeric conversion/rounding change accounts for the entire speedup; the
+packed-load/hoisting idea was dropped after this ablation.
+
+## Why P3 speeds up on the mapped core
+
+The optimization removes most of the executed instructions and the long
+dependency chains / function-call overhead of the optnone helpers and generic
+rounding loops on valid P3 records. On ordinal 670, instructions fall from
+35,822 to 14,292 (2.51× fewer) and cycles from 360,474 to 149,262 (2.42×
+faster). It does not change clock, inputs, golden, or hardware netlist; the
+GPU physical implementation corresponds to the same mapped Vortex RTL.
+Invalid/bad-descriptor/bad-scale records are dominated by fixed kernel startup
+and remain essentially unchanged; valid P3 records are the workload target.

@@ -1,0 +1,19 @@
+GPU P3 fast-numeric RTL evidence (final patch)
+
+Baseline work:
+  /home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/e27a1d10c1419412bd4f7fc7907821a90148e81f976d580ef1fb7b9f8968ef73
+Optimized work (final clean numeric-only patch):
+  /home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/3a915f44912c4547117f8a1e9cc4a225951856e92885dcb8f52bef2907915d43
+Final scalar.c sha256: 6fe2d7341981341417511cd918cd1bbcaafd32ecfa4c92159133c463e4e17021
+Patch sha256: b57f8717d6d3e0da90cd73da81cd16c929e3ee23a89d533b0a322618c678d025
+
+Final runs (via official run_student_mini_gpu_platform_rtl.run_one / run):
+- P3 ordinals 660..989, classes 0/4/7: 990/990 runs complete, 0 incomplete.
+  Shards a/b/c/d startup_crash_retries 2/0/3/0 (official runner retried
+  pre-output startup crashes; all retried records completed).
+- P1/P2 ordinals 0..659 and 990..999, class 0: 670/670 runs complete,
+  0 failures.
+- Collector (tools/collect_p3_metrics.py --operator all):
+  records_measured=1000, mismatches=[], class_drift=[].
+- Host equivalence (tools/run_fast_equiv.sh, 50000 variants):
+  tests=16501000, failed=0, PASS.

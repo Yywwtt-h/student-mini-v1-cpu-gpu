@@ -13,6 +13,7 @@
 | `tools/` | GPU 重签核脚本：平面/分区/块/顶层/STA/证据、OpenRAM、OpenROAD 补丁、检查脚本 |
 | `config/` | GPU 主机侧 SDC 等配置 |
 | `evidence/backup-progress/` | 2026-12-09 18:20 的恢复快照（43 文件，含 RTL recheck、分区、块配置、宏环） |
+| `optimizations/p3-gpu-fast-numeric/` | GPU P3 fast-numeric 优化：patch、设计/正确性说明、host 等价测试、RTL 前后对比证据 |
 | `scripts/` | 进入 WSL、状态、9000 die 恢复、停止 GPU 的入口 |
 | `work/` | 新 GPU 运行/临时结果（git 忽略） |
 | `logs/` | GPU 运行日志（git 忽略） |
@@ -28,6 +29,7 @@
   - 9000 die 的 `macro-ring-9000.tcl` 和 `config.mk` 已就绪，但 `3_3_place_gp.odb` 尚未生成；
   - 9000 的 split、partition、块准备、四块 P&R、顶层、全芯片 STA 均未开始。
 - **所有 GPU 计算已停止**；WSL 内无 OpenROAD/ORFS/Yosys/Verilator 进程。
+- **GPU P3 优化（软件/kernel 路径，不改硬件网表）**：见 `optimizations/p3-gpu-fast-numeric/`；对 mapped-core RTL 的 330 条 P3 记录（10 seed × 33 case）做逐位正确性与周期对比。
 
 ## WSL 工作根
 

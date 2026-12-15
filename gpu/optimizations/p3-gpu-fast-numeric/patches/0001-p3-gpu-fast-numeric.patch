@@ -1,16 +1,16 @@
 diff --git a/software/student_mini_scalar.c b/software/student_mini_scalar.c
-index 208c8ef..284a41c 100644
+index 208c8ef..9a7d809 100644
 --- a/software/student_mini_scalar.c
 +++ b/software/student_mini_scalar.c
-@@ -46,6 +46,127 @@ static int32_t dot(const int8_t *a,const int8_t *b,unsigned n) {
+@@ -46,6 +46,104 @@ static int32_t dot(const int8_t *a,const int8_t *b,unsigned n) {
      for(unsigned j=0;j<n;++j)sum+=(int32_t)a[j]*b[j];
      return sum;
  }
 +#if defined(__HIP_DEVICE_COMPILE__) || defined(__CUDA_ARCH__)
 +/* GPU P3 fast-numeric path.  The device build runs P3 on the mapped Vortex
 + * core with the generic B0 helpers noinline/optnone; decode the three P3
-+ * scales once, keep exact RNE/shift semantics, and use packed 32-bit tensor
-+ * loads plus hoisted x rows.  Host/CPU code keeps the original loop below. */
++ * scales once and keep exact RNE/shift semantics.  Host/CPU code keeps the
++ * original loop below. */
 +typedef struct { int32_t valid, exponent; uint32_t sig; } p3_fast_scale_t;
 +static p3_fast_scale_t p3_decode_scale(float scale) {
 +    p3_fast_scale_t s;
@@ -22,29 +22,6 @@ index 208c8ef..284a41c 100644
 +    s.valid = 1; s.exponent = (int32_t)((bits >> 23) & 0xffu);
 +    s.sig = 0x800000u | (bits & 0x7fffffu);
 +    return s;
-+}
-+typedef struct { uint32_t w0, w1, w2, w3; } p3_vec16_t;
-+static p3_vec16_t p3_load_vec16(const int8_t *ptr) {
-+    p3_vec16_t v;
-+    v.w0 = *(const uint32_t *)(const void *)(ptr + 0);
-+    v.w1 = *(const uint32_t *)(const void *)(ptr + 4);
-+    v.w2 = *(const uint32_t *)(const void *)(ptr + 8);
-+    v.w3 = *(const uint32_t *)(const void *)(ptr + 12);
-+    return v;
-+}
-+static int32_t p3_mac4(uint32_t a, uint32_t b) {
-+    int32_t sum = 0;
-+    sum += (int32_t)(int8_t)(a) * (int32_t)(int8_t)(b);
-+    sum += (int32_t)(int8_t)(a >> 8) * (int32_t)(int8_t)(b >> 8);
-+    sum += (int32_t)(int8_t)(a >> 16) * (int32_t)(int8_t)(b >> 16);
-+    sum += (int32_t)(int8_t)(a >> 24) * (int32_t)(int8_t)(b >> 24);
-+    return sum;
-+}
-+static int32_t p3_dot16v(p3_vec16_t a, const int8_t *b) {
-+    return p3_mac4(a.w0, *(const uint32_t *)(const void *)(b + 0))
-+         + p3_mac4(a.w1, *(const uint32_t *)(const void *)(b + 4))
-+         + p3_mac4(a.w2, *(const uint32_t *)(const void *)(b + 8))
-+         + p3_mac4(a.w3, *(const uint32_t *)(const void *)(b + 12));
 +}
 +static int16_t p3_scale_to_q5_11(int32_t value, p3_fast_scale_t s) {
 +    if (!s.valid) return 0;
@@ -130,7 +107,7 @@ index 208c8ef..284a41c 100644
  void student_mini_execute(const uint8_t *p,student_mini_result *r) {
      memset(r,0,sizeof(*r));
      unsigned op=word(p,1),rows=word(p,4),n=word(p,5),k=word(p,6),splits=word(p,7);
-@@ -101,6 +222,33 @@ void student_mini_execute(const uint8_t *p,student_mini_result *r) {
+@@ -101,6 +199,31 @@ void student_mini_execute(const uint8_t *p,student_mini_result *r) {
              }
          }
      } else {
@@ -145,18 +122,16 @@ index 208c8ef..284a41c 100644
 +            const int8_t *gate_base=gate+expert*256;
 +            const int8_t *up_base=up+expert*256;
 +            const int8_t *down_base=down+expert*256;
-+            p3_vec16_t xrow=p3_load_vec16(x+row*16);
-+            union { uint32_t words[4]; int8_t bytes[16]; } mid;
++            int8_t intermediate[16];
 +            for(unsigned j=0;j<16;++j) {
-+                int16_t g=p3_scale_to_q5_11(p3_dot16v(xrow,gate_base+j*16),gate_scale);
-+                int16_t u=p3_scale_to_q5_11(p3_dot16v(xrow,up_base+j*16),up_scale);
++                int16_t g=p3_scale_to_q5_11(dot(x+row*16,gate_base+j*16,16),gate_scale);
++                int16_t u=p3_scale_to_q5_11(dot(x+row*16,up_base+j*16,16),up_scale);
 +                int16_t silu=p3_silu_q11(g);
-+                mid.bytes[j]=p3_q22_requantize_int8((int64_t)silu*u,mid_scale);
++                intermediate[j]=p3_q22_requantize_int8((int64_t)silu*u,mid_scale);
 +            }
-+            p3_vec16_t midv={mid.words[0],mid.words[1],mid.words[2],mid.words[3]};
 +            float route=real(p,23+row),scale=(real(p,19)*down_scale)*route;
 +            for(unsigned j=0;j<16;++j) {
-+                int32_t acc=p3_dot16v(midv,down_base+j*16);
++                int32_t acc=dot(intermediate,down_base+j*16,16);
 +                r->output[r->count++]=route==0.0f?0:course_bf16_rne_bits((float)acc*scale);
 +            }
 +        }
@@ -164,7 +139,7 @@ index 208c8ef..284a41c 100644
          for(unsigned row=0;row<rows;++row) {
              unsigned expert=word(p,14+row);int8_t intermediate[16];
              for(unsigned j=0;j<16;++j) {
-@@ -115,6 +263,7 @@ void student_mini_execute(const uint8_t *p,student_mini_result *r) {
+@@ -115,6 +238,7 @@ void student_mini_execute(const uint8_t *p,student_mini_result *r) {
                  r->output[r->count++]=route==0.0f?0:course_bf16_rne_bits((float)acc*scale);
              }
          }

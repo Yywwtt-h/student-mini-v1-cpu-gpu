@@ -52,11 +52,12 @@ def main():
             row = json.loads(line)
             frozen[row['ordinal']] = row['observation']['cycles']
 
+    ops = None if args.operator == 'all' else set(args.operator.split(','))
     rows = []
     mismatches = []
     class_drift = []
     for ordinal, vec in enumerate(vectors):
-        if vec['case']['operator'] != args.operator:
+        if ops is not None and vec['case']['operator'] not in ops:
             continue
         base = load_record(args.baseline_work, ordinal, 0)
         if base is None:
@@ -71,8 +72,9 @@ def main():
             mismatches.append(dict(ordinal=ordinal, reason='missing optimized record'))
             continue
         opt = run_classes.get(0) or next(iter(run_classes.values()))
+        expected_fault = 1 if vec['golden']['expected_status'] == 'BUS_ERROR' else 0
         for cls, rec in run_classes.items():
-            if not rec.get('complete') or rec.get('device_fault') != 0:
+            if not rec.get('complete') or rec.get('device_fault') != expected_fault:
                 mismatches.append(dict(ordinal=ordinal, counter_class=cls, reason='incomplete/fault'))
             if rec.get('output') != opt.get('output'):
                 class_drift.append(dict(ordinal=ordinal, counter_class=cls, reason='output'))
@@ -86,8 +88,15 @@ def main():
             mismatches.append(dict(ordinal=ordinal, reason='optimized output != golden'))
         bc, oc = base.get('cycles'), opt.get('cycles')
         bi, oi = base.get('instructions'), opt.get('instructions')
+        base4 = load_record(args.baseline_work, ordinal, 4) or {}
+        opt4 = run_classes.get(4) or {}
+        base7 = load_record(args.baseline_work, ordinal, 7) or {}
+        opt7 = run_classes.get(7) or {}
+        bdc, odc = base4.get('dcache_requests'), opt4.get('dcache_requests')
+        bmem, omem = base7.get('memory'), opt7.get('memory')
         rows.append(dict(
             ordinal=ordinal,
+            operator=vec['case']['operator'],
             case_id=vec['case']['id'],
             scenario=vec['case']['scenario'],
             expected_status=vec['golden']['expected_status'],
@@ -99,8 +108,12 @@ def main():
             instruction_speedup=(bi / oi) if bi and oi else None,
             frozen_cycles=frozen.get(ordinal),
             optimized_over_frozen=(oc / frozen[ordinal]) if frozen.get(ordinal) and oc else None,
-            baseline_dcache_requests=(base.get('dcache_requests')),
-            optimized_dcache_requests=(opt.get('dcache_requests')),
+            baseline_dcache_requests=bdc,
+            optimized_dcache_requests=odc,
+            baseline_cache_bytes=(bdc * 8) if bdc is not None else None,
+            optimized_cache_bytes=(odc * 8) if odc is not None else None,
+            baseline_dma_bytes=(bmem[0] * 64) if bmem else None,
+            optimized_dma_bytes=(omem[0] * 64) if omem else None,
             classes_tested=sorted(run_classes),
             match_baseline=match_baseline,
             match_golden=match_golden,
@@ -119,6 +132,7 @@ def main():
     for case_id, rs in per_case.items():
         case_rows.append(dict(
             case_id=case_id,
+            operator=rs[0]['operator'],
             scenario=rs[0]['scenario'],
             expected_status=rs[0]['expected_status'],
             records=len(rs),
@@ -128,9 +142,30 @@ def main():
             baseline_instructions_mean=statistics.fmean(r['baseline_instructions'] for r in rs),
             optimized_instructions_mean=statistics.fmean(r['optimized_instructions'] for r in rs),
         ))
+    per_operator = {}
+    for op in sorted(set(r['operator'] for r in rows)):
+        op_rows = [r for r in rows if r['operator'] == op]
+        pair_dcache = [r for r in op_rows if r['baseline_dcache_requests'] is not None and r['optimized_dcache_requests'] is not None]
+        pair_dma = [r for r in op_rows if r['baseline_dma_bytes'] is not None and r['optimized_dma_bytes'] is not None]
+        per_operator[op] = dict(
+            records=len(op_rows),
+            speedup_geomean=geomean([r['speedup'] for r in op_rows if r['speedup']]),
+            speedup_min=min(r['speedup'] for r in op_rows if r['speedup']),
+            speedup_max=max(r['speedup'] for r in op_rows if r['speedup']),
+            baseline_cycles_mean=statistics.fmean(r['baseline_cycles'] for r in op_rows),
+            optimized_cycles_mean=statistics.fmean(r['optimized_cycles'] for r in op_rows),
+            baseline_instructions_mean=statistics.fmean(r['baseline_instructions'] for r in op_rows),
+            optimized_instructions_mean=statistics.fmean(r['optimized_instructions'] for r in op_rows),
+            traffic_records=len(pair_dcache),
+            baseline_dcache_requests_total=sum(r['baseline_dcache_requests'] for r in pair_dcache),
+            optimized_dcache_requests_total=sum(r['optimized_dcache_requests'] for r in pair_dcache),
+            baseline_dma_bytes_total=sum(r['baseline_dma_bytes'] for r in pair_dma),
+            optimized_dma_bytes_total=sum(r['optimized_dma_bytes'] for r in pair_dma),
+        )
     summary = dict(
         operator=args.operator,
-        records_expected=len([v for v in vectors if v['case']['operator'] == args.operator]),
+        operators=per_operator,
+        records_expected=len([v for v in vectors if ops is None or v['case']['operator'] in ops]),
         records_measured=len(rows),
         mismatches=mismatches,
         class_drift=class_drift,
@@ -143,6 +178,14 @@ def main():
         optimized_cycles_mean=statistics.fmean(r['optimized_cycles'] for r in rows) if rows else None,
         baseline_instructions_mean=statistics.fmean(r['baseline_instructions'] for r in rows) if rows else None,
         optimized_instructions_mean=statistics.fmean(r['optimized_instructions'] for r in rows) if rows else None,
+        instruction_speedup_geomean=geomean([r['instruction_speedup'] for r in rows if r['instruction_speedup']]),
+        baseline_cycles_total=sum(r['baseline_cycles'] for r in rows) if rows else None,
+        optimized_cycles_total=sum(r['optimized_cycles'] for r in rows) if rows else None,
+        common_dcache_records=sum(1 for r in rows if r['baseline_dcache_requests'] is not None and r['optimized_dcache_requests'] is not None),
+        baseline_dcache_requests_total=sum(r['baseline_dcache_requests'] for r in rows if r['baseline_dcache_requests'] is not None and r['optimized_dcache_requests'] is not None),
+        optimized_dcache_requests_total=sum(r['optimized_dcache_requests'] for r in rows if r['baseline_dcache_requests'] is not None and r['optimized_dcache_requests'] is not None),
+        baseline_dma_bytes_total=sum(r['baseline_dma_bytes'] for r in rows if r['baseline_dma_bytes'] is not None and r['optimized_dma_bytes'] is not None),
+        optimized_dma_bytes_total=sum(r['optimized_dma_bytes'] for r in rows if r['baseline_dma_bytes'] is not None and r['optimized_dma_bytes'] is not None),
     )
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
