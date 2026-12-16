@@ -1,13 +1,14 @@
-# GPU 状态（重构后快照）
+# GPU 状态（更新至 2026-12-16）
 
-时间：2026-12-09 18:30 +08:00（目录重构完成时）
-来源：`PROGRESS-RESIGNOFF.md`、`evidence/backup-progress/`、`/home/ywt/gpu-resignoff/`。
+时间：2026-12-16（顶层重签核尝试后）
+来源：`PROGRESS-RESIGNOFF.md`、`evidence/GPU-RESIGNOFF-REPORT.md`、`evidence/top-route-attempts.md`、`/home/ywt/gpu-resignoff/`。
 
 ## 结论
 
 - **冻结 GPU 基线：PASS**（发布门 `gpu-records`、`gpu-physical`、`gpu-power`、`gpu-nano` 均为 true）。
-- **GPU-only 100 MHz 重签核：未完成**；9000 die 方案尚未产生 `3_3_place_gp.odb`。
-- **所有计算已停止**，等待恢复。
+- **GPU-only 100 MHz 重签核：未完成（HOLD）**。9000 die 四块已完成（DRC 0/0/1/0，天线 1/2/1/5，block setup WNS 负值），顶层 assembly + GRT 已跑通，但顶层 DRT 因重建 partition 的顶层网表/通道拥塞不收敛（GRT overflow 穿越 block met1–met4，DRT 首个迭代 10% 即 70 万–160 万 violation）。
+- **全芯片 STA**：仅有 block 真实 SPEF + 顶层理想线回退值：setup −19.099 ns，hold +0.254 ns；无顶层详细布线 SPEF。
+- **所有 GPU 计算已停止**（WSL 只剩 CPU 侧 `vvp`），等待恢复/重做 partition 或顶层通道方案。
 
 ## 已完成（可复用）
 

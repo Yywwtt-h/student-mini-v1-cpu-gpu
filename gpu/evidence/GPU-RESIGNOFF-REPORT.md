@@ -1,13 +1,13 @@
 # GPU-only 物理重签核报告（9000 die，100 MHz）
 
-2026-12-14
+2026-12-14（2026-12-16 更新：顶层 GRT 已跑通，DRT 因顶层通道拥塞不收敛）
 
 ## 1. 结论摘要
 
 - **块级 DRC 可以归零**：LR、LL、UR 均为 **0**，UL 为 **1**（32×256 宏的 met2 穿透热点，换 seed/重布均未消除）。
 - **天线**：LR 2、LL 1、UL 1、UR 5（共 9 条，均为稀疏 GP 放置下 met1/met3 side-area 长线；`edfxtp` 无更大驱动、已带二极管的网络被 repair 拒绝再加）。四条都没有达到 0。
 - **全芯片 STA（10 ns）**：setup **−19.099 ns**、TNS −12644；hold **+0.254 ns**。此结果使用四块**真实布线 SPEF**，但顶层因布线未完成而**未标注顶层寄生**（理想线），所以真实值只会更差。
-- **顶层布线被 OpenROAD 崩溃阻塞**：FastRoute 在 `saveGuides` 的 `dbGuide::create` 空层指针 Signal 11；CUGR 在 `GridGraph::rangeSearchRows` 断言失败。块级用同一二进制可正常布线。
+- **顶层布线状态（2026-12-16 更新）**：OpenROAD 的 `saveGuides`/`estimate_parasitics` 空层崩溃已通过本地补丁消除，chip pin 越界/半边出 die 问题已修正，top GRT 可以完成并生成 `5_1_grt.odb`/`route.guide`；但 top **详细布线不收敛**（705k–1.6M violation at 10%），原因是重建顶层有 19,285 nets / 25,116 block pins（冻结 top 为 9,217 nets / 15,860 signal pins），100 µm 通道容量不足，GRT overflow 穿过 block 内部 met1–met4，DRT 触发宏 OBS 海量 violation。详见 `top-route-attempts.md` / `top-route-attempts.json`。
 - **没有达到 100 MHz**。冻结基线的 +0.090 ns 依赖其 **resized 网表 + chip-context useful-skew ECO**，本次 GP-only 重建没有复现这两者。
 
 ## 2. 环境
@@ -49,11 +49,15 @@ FastRoute 的 `addVerticalAdjustments` / `addHorizontalAdjustments` 对一个宽
 - 其后 −12.45/−12.33/−12.31 ns 为跨块路径（UL issue → LL 乘法器流水）。
 - 顶层寄生未标注是**乐观**处理；真实 WNS 会更差。
 
-## 6. 顶层布线阻塞
+## 6. 顶层布线阻塞（2026-12-16 更新）
 
-- FastRoute：`Signal 11`，栈 `grt::GlobalRouter::saveGuides → odb::dbGuide::create`，`layer->getName()` 空指针（某个 via guide 的层索引越界）。
-- CUGR：`stl_vector operator[] Assertion '__n < size()'`，栈 `grt::GridGraph::rangeSearchRows`。
-- 两者都是 OpenROAD 在该顶层数据库上的崩溃，不是网表/约束错误；同一二进制对四个块正常。因此顶层 `6_final.odb/.spef` 未生成。
+- 之前的 `saveGuides` / `estimate_parasitics` 空层崩溃已通过本地 OpenROAD 守卫补丁消除（`openroad-guide-crash-fix.md`），GRT 已可完成。
+- chip pin 越界已修：175 个额外芯片引脚 y 原在 die 外（9001–9238 µm），移到左边空闲轨道 5763–5999.64 µm；左右边界引脚中心移到 x=0.5 / 8999.5，避免 pin 图形一半在 die 外触发 `DRT-0218`。
+- 顶层 GRT 在开启 `extendObstructions` met5 保护（`student_mini_top_met5_guard`）和跳过增量 repair/GRT 天线修复后可以完成（5 次迭代约 82 s，30 次约 4823 s），但详细布线仍不收敛：
+  - 重建顶层为 19,285 nets / 25,116 block pins / 29,681 instances（其中 24,427 tap cell、5,231 signal cell）；冻结 top 仅 9,217 nets / 15,860 signal pins / 20,215 stdcells。
+  - 最终 30 次迭代 `route.guide` 仍有 5,964 个 net 以 met1–met4 深入 block 内部（63,903 个 guide rect：met4 40,712、met3 11,409、met2 6,751、met1 5,031）；这是 `-allow_congestion` 对 100 µm 通道容量不足的 overflow，因为 met5 只能水平走线，无法承担通道内长竖向穿越。
+  - DRT 首次迭代 10% 分别为 705,088 violations（5 次迭代 run）与 1,603,064 violations（30 次迭代 run，已中止），无法在可接受时间内收敛。
+- 因此仍没有顶层 `6_final.v/.spef/.sdc`；完整尝试记录与工作区/日志路径见 `top-route-attempts.md`、`top-route-attempts.json`、`top-route-fixes/`。
 
 ## 7. 与冻结基线对比
 
@@ -97,6 +101,7 @@ bash gpu/tools/gpu_fullchip_sta_est.sh
 ## 10. 证据索引
 
 - 宏视图：`obs-fragmentation-fix.md`、`macro-shift-fix.md`、`block-view-fix.md`
+- 顶层 GRT/DRT 尝试：`top-route-attempts.md`、`top-route-attempts.json`、`top-route-fixes/`（最终 hook、config、io 补丁脚本、OpenROAD met5 补丁、尝试记录）
 - 块：`lr-9000-final/`、`ll-9000-final/`、`ul-9000-final/`、`ur-9000-final/`（各含 6_final.v/spef/sdc、LEF/lib、5_2_route.odb、accept.json、antenna.json）
 - 全芯片：`fullchip-sta/`（fullchip.rpt、worst-path.txt、sta-est.log、top.v、top-make.log）
 - 机器可读汇总：`gpu-physical-signoff.json`

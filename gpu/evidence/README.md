@@ -10,4 +10,4 @@
 
 `MANIFEST.json` 的 `rel` 已重写为 `gpu/evidence/backup-progress/...`，文件 SHA 未变。
 
-这不是新的物理 PASS；7400 块 DRC 未收敛，9000 方案尚未开始。当前状态见 `gpu/STATUS.md`，完整历史见 `gpu/PROGRESS-RESIGNOFF.md`。
+这不是新的物理 PASS；7400 块 DRC 未收敛。9000 四块已完成但仍有 DRC/天线残余，顶层 GRT 可跑通而 DRT 因通道拥塞不收敛；最新状态见 `top-route-attempts.md`、`GPU-RESIGNOFF-REPORT.md`、`gpu/STATUS.md`，完整历史见 `gpu/PROGRESS-RESIGNOFF.md`。

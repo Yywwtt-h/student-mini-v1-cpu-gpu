@@ -31,3 +31,13 @@ UL and UR full flows, then top assembly (`gpu_top_prepare.sh` with the four `acc
 top-level route, full-chip STA (`run_student_mini_gpu_fullchip_sta.py`), and the block-context
 useful-skew ECO if full-chip WNS < 0. Final report must keep block-budget WNS separate from the
 full-chip sign-off number and must not claim DRC/antenna zero where the accept record overrides it.
+
+## 2026-12-16 update
+
+Top assembly and top GRT were completed after fixing OpenROAD null-layer guards, top chip-pin
+placement (175 y-outside-die pins and half-outside-die x centers), top GRT incremental-repair
+placement violations, and met4→met5 macro OBS propagation. Top detailed route still does not
+converge: the rebuilt top has 19,285 nets / 25,116 block pins versus the frozen top's 9,217 nets /
+15,860 signal pins, so GRT overflow crosses blocks on met1–met4 and DRT reports 705k–1.6M
+violations at 10% of its first iteration. Full-chip post-route SPEF and 100 MHz closure remain
+HOLD. Details in `top-route-attempts.md`, `top-route-attempts.json`, and `top-route-fixes/`.

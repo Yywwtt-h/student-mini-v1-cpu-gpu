@@ -1,0 +1,182 @@
+{
+  "top_pre_grt_hook": {
+    "path": "/home/ywt/gpu-resignoff/sources/integration/student-mini/top_pre_grt_full_layers.tcl",
+    "sha256": "4ca390ee88ed712988f57180dca35e2b0d9efb4c4d7a7c60e2cc2635ee2337e8",
+    "size": 2793
+  },
+  "top_config": {
+    "path": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-top-v1/config.mk",
+    "sha256": "614c0ff6d41e551114ffe6a7ff5f63d7bf973ebc68d59456820e0cd62d99e3b6",
+    "size": 2642
+  },
+  "top_io": {
+    "path": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-top-v1/io.tcl",
+    "sha256": "dad9cc417413934783a17d516fe1d82e2d1242803d0ff7f7e7ae602bb1e59195",
+    "size": 241303
+  },
+  "openroad_bin": {
+    "path": "/home/ywt/tools/openroad-install/bin/openroad",
+    "sha256": "229104a203b638e726f7834558fe4dc819b68e42545891fff5cc2151ea79a740",
+    "size": 141916224
+  },
+  "global_router_src": {
+    "path": "/home/ywt/src/orfs-clean-aabf2a/tools/OpenROAD/src/grt/src/GlobalRouter.cpp",
+    "sha256": "0978149fc30110d12b3c7ab0f051adbd20d9eeb58fb7c4a83e15d1f886cddc30",
+    "size": 234915
+  },
+  "frozen_top": {
+    "die_area": 54760000.0,
+    "stdcell_count": 20215.0,
+    "stage_seconds": {
+      "1_2_yosys": 0.04,
+      "2_1_floorplan": 1.57,
+      "2_2_floorplan_macro": 0.93,
+      "2_3_floorplan_tapcell": 0.94,
+      "2_4_floorplan_pdn": 1.84,
+      "3_3_place_gp": 5.03,
+      "3_4_place_resized": 2.46,
+      "3_5_place_dp": 5.49,
+      "4_1_cts": 7.98,
+      "5_1_grt": 34.47,
+      "5_2_route": 161.59,
+      "5_3_fillcell": 3.52,
+      "6_report": 15.92
+    },
+    "route_metrics": {
+      "clock_period_ns": 10,
+      "drc": 0,
+      "antenna_nets": 0,
+      "antenna_pins": 0,
+      "budget_setup_ws_ns": -0.0414961,
+      "budget_hold_ws_ns": 0.48474,
+      "timing_signoff": "full-chip STA"
+    },
+    "macro_audit": {
+      "macros": 4,
+      "supply_pins_connected": 8,
+      "supply_pins_bad": 0,
+      "connected_signal_pins": 15860,
+      "pins_reached_by_route": 15823,
+      "pins_without_access": 0,
+      "unrouted_pins": 0,
+      "floating_output_pins": 37,
+      "power_grid": {
+        "VDD": "PASS",
+        "VSS": "PASS"
+      }
+    }
+  },
+  "attempt_pin_outside_die": {
+    "variant": "student-mini-gpu-final-8293a1af5e76ce30",
+    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/8293a1af5e76ce301e49ac7f9f35b2e018659b120d19615375a14c9b26b55eaa",
+    "work_completion": true,
+    "completion": {
+      "status": "HOLD",
+      "reason": "RuntimeError: ORFS flow failed before antenna repair; see make.log",
+      "elapsed_seconds": 1222.375230013,
+      "detailed_route": null,
+      "route_drc_errors": null,
+      "make_exit_code": 2
+    },
+    "drt_log": "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-8293a1af5e76ce30/5_2_route.log",
+    "drt_numbers": [
+      "ERROR DRT-1231] Pin PIN/mem_rsp_data_i[164] does not have access point",
+      "Error: detail_route.tcl, 83 DRT-1231"
+    ],
+    "drt_tail": "[INFO DRT-0267] cpu time = 00:00:18, elapsed time = 00:00:10, memory = 1998.96 (MB), peak = 1998.49 (MB)\n[INFO DRT-0187] Start routing data preparation.\n[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2231.67 (MB), peak = 2231.24 (MB)\n[INFO DRT-0194] Start detail routing.\n[INFO DRT-0195] Start 0th optimization iteration.\n[ERROR DRT-1231] Pin PIN/mem_rsp_data_i[164] does not have access point\nError: detail_route.tcl, 83 DRT-1231\nElapsed time: 5:45.60[h:]min:sec. CPU time: user 666.02 sys 1.70 (193%). Peak memory: 2656952KB.",
+    "grt_seconds": [
+      "14"
+    ],
+    "grt_finished_congestion": true
+  },
+  "attempt_pin_edge_center": {
+    "variant": "student-mini-gpu-final-812c3c1c64063ec9",
+    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/812c3c1c64063ec9c4787a09be997b1e7d026ad539a6cf208b11371a353bf7df",
+    "work_completion": true,
+    "completion": {
+      "status": "HOLD",
+      "reason": "RuntimeError: ORFS flow failed before antenna repair; see make.log",
+      "elapsed_seconds": 1421.512268843002,
+      "detailed_route": null,
+      "route_drc_errors": null,
+      "make_exit_code": 2
+    },
+    "drt_log": "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-812c3c1c64063ec9/5_2_route.log",
+    "drt_numbers": [
+      "ERROR DRT-0218] Guide is not connected to design for net mem_rsp_data_i[209]",
+      "Error: detail_route.tcl, 83 DRT-0218"
+    ],
+    "drt_tail": "[INFO DRT-0028]   Complete met3.\n[INFO DRT-0028]   Complete via3.\n[INFO DRT-0028]   Complete met4.\n[INFO DRT-0028]   Complete via4.\n[INFO DRT-0028]   Complete met5.\n[ERROR DRT-0218] Guide is not connected to design for net mem_rsp_data_i[209]\nError: detail_route.tcl, 83 DRT-0218\nElapsed time: 1:01.86[h:]min:sec. CPU time: user 107.57 sys 2.06 (177%). Peak memory: 1929584KB.",
+    "grt_seconds": [
+      "16"
+    ],
+    "grt_finished_congestion": true
+  },
+  "attempt_dddb_repair_design": {
+    "variant": "student-mini-gpu-final-dddb6c68d87857cb",
+    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/dddb6c68d87857cb6fe16752d63231227385b984d2b44f8bfa2e92b39ebf1c3a",
+    "work_completion": true,
+    "completion": {
+      "status": "HOLD",
+      "reason": "TimeoutError: ORFS-route exceeded 21600 s",
+      "elapsed_seconds": 21602.036037664,
+      "detailed_route": null,
+      "route_drc_errors": null,
+      "make_exit_code": null
+    },
+    "drt_log": "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-dddb6c68d87857cb/5_2_route.log",
+    "drt_numbers": [
+      "Completing 10% with 1432984 violations",
+      "Completing 20% with 2117008 violations",
+      "Completing 30% with 3890738 violations",
+      "Completing 40% with 4514708 violations",
+      "Completing 50% with 4526409 violations",
+      "Completing 60% with 7232430 violations",
+      "Completing 70% with 8406049 violations",
+      "Completing 80% with 11283520 violations",
+      "Completing 90% with 12191330 violations",
+      "Completing 100% with 12202580 violations"
+    ],
+    "drt_tail": "    Completing 20% with 11600600 violations.\n    elapsed time = 00:29:46, memory = 7830.91 (MB).\n    Completing 30% with 11014376 violations.\n    elapsed time = 00:42:12, memory = 7845.71 (MB).\n    Completing 40% with 10722592 violations.\n    elapsed time = 00:53:56, memory = 7785.50 (MB).\n    Completing 50% with 10722218 violations.\n    elapsed time = 00:54:20, memory = 7785.53 (MB).",
+    "grt_seconds": [
+      "16"
+    ],
+    "grt_finished_congestion": true
+  },
+  "attempt_c0a_skip_incremental": {
+    "variant": "student-mini-gpu-final-c0a31e7610e2dc57",
+    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/c0a31e7610e2dc574fb349a21b529a3c6695f854da16f3e6234f33748ace28b5",
+    "work_completion": true,
+    "completion": {
+      "status": "HOLD",
+      "reason": "RuntimeError: ORFS flow failed before antenna repair; see make.log",
+      "elapsed_seconds": 1261.5714109399996,
+      "detailed_route": null,
+      "route_drc_errors": null,
+      "make_exit_code": -15
+    },
+    "drt_log": "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-c0a31e7610e2dc57/5_2_route.log",
+    "drt_numbers": [
+      "Completing 10% with 705088 violations"
+    ],
+    "drt_tail": "[INFO DRT-0182] Complete track assignment.\n[INFO DRT-0267] cpu time = 00:00:16, elapsed time = 00:00:09, memory = 1976.54 (MB), peak = 1976.06 (MB)\n[INFO DRT-0187] Start routing data preparation.\n[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2187.52 (MB), peak = 2187.06 (MB)\n[INFO DRT-0194] Start detail routing.\n[INFO DRT-0195] Start 0th optimization iteration.\n    Completing 10% with 705088 violations.\n    elapsed time = 00:10:20, memory = 2797.13 (MB).",
+    "grt_seconds": [
+      "82"
+    ],
+    "grt_finished_congestion": true
+  },
+  "attempt_74c6_met5_guard_30iter": {
+    "variant": "student-mini-gpu-final-74c69142e327a9a4",
+    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/74c69142e327a9a4263e9f241fe53fc39c890253c932f42b200cb97f42463e1a",
+    "work_completion": false,
+    "drt_log": "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-74c69142e327a9a4/5_2_route.log",
+    "drt_numbers": [
+      "Completing 10% with 1603064 violations"
+    ],
+    "drt_tail": "[INFO DRT-0182] Complete track assignment.\n[INFO DRT-0267] cpu time = 00:00:59, elapsed time = 00:00:34, memory = 2264.54 (MB), peak = 2360.95 (MB)\n[INFO DRT-0187] Start routing data preparation.\n[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 2480.65 (MB), peak = 2480.09 (MB)\n[INFO DRT-0194] Start detail routing.\n[INFO DRT-0195] Start 0th optimization iteration.\n    Completing 10% with 1603064 violations.\n    elapsed time = 00:15:42, memory = 3316.60 (MB).",
+    "grt_seconds": [
+      "4823"
+    ],
+    "grt_finished_congestion": true
+  }
+}

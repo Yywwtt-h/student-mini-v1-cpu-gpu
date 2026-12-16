@@ -3,7 +3,7 @@
   "design": "vortex_physical_top (9000 die, four hardened quadrants)",
   "clock_period_ns": 10,
   "status": "HOLD",
-  "reason": "100 MHz not met by the GP-only reconstruction; top-level route blocked by an OpenROAD global-route crash",
+  "reason": "100 MHz not met by the GP-only reconstruction; top-level GRT completes after fixes but detailed route does not converge because the rebuilt top netlist exhausts the 100 um quadrant-channel capacity",
   "blocks": {
     "q0_LL": {"drc": 0, "antenna_nets": 1, "setup_ws_ns": -7.785, "hold_ws_ns": 0.291, "accept": "gpu/evidence/ll-9000-final/accept.json"},
     "q1_LR": {"drc": 0, "antenna_nets": 2, "setup_ws_ns": -9.216, "hold_ws_ns": 0.283, "accept": "gpu/evidence/lr-9000-final/accept.json"},
@@ -22,10 +22,17 @@
     "evidence": "gpu/evidence/fullchip-sta/fullchip.rpt"
   },
   "top_route": {
-    "status": "blocked",
-    "fastroute": "Signal 11 in odb::dbGuide::create during grt saveGuides (null routing layer for a via guide)",
-    "cugr": "assertion __n < size() in grt::GridGraph::rangeSearchRows during CUGR init",
-    "note": "both are OpenROAD crashes on this top database; the blocks route normally with the same binary"
+    "status": "grt_pass_drt_nonconvergent",
+    "fixed": [
+      "OpenROAD null-layer guards in GlobalRouter::saveGuides and MakeWireParasitics",
+      "top chip pins: 175 extra pins moved from y>die to 5763..5999.64 um; left/right edge pin centers moved to x=0.5/8999.5 um",
+      "top GRT: skip incremental repair/check_placement/GRT antenna repair, cap iterations 30",
+      "OpenROAD student_mini_top_met5_guard: do not propagate block met4 OBS to met5"
+    ],
+    "grt": "5_1_grt.odb produced; 30-iteration run took 4823 s, still reports congestion warnings",
+    "drt": "non-convergent: 705,088 violations at 10% (5-iter run) and 1,603,064 violations at 10% (30-iter + met5 guard run); stopped; guides still cross block met1-met4 on 5964 nets",
+    "root_cause": "rebuilt partition top has 19,285 nets / 25,116 block pins vs frozen top 9,217 nets / 15,860 signal pins; 100 um channels exhausted and met5 is horizontal-only",
+    "evidence": "gpu/evidence/top-route-attempts.md, top-route-attempts.json, top-route-fixes/"
   },
   "frozen_baseline": {
     "setup_wns_ns": 0.090,
@@ -40,5 +47,5 @@
     "OBS fragmented into <=1 um strips (FastRoute only blocks the first/last gcell column of a wide obstruction)",
     "macros shifted inward 200 um (LL) / (+200,-200) (UL,UR) to open die-edge bus channels"
   ],
-  "conclusion": "The rebuilt physical flow can reach block DRC 0 (3 of 4 blocks; UL 1 residual macro-via short) with the three macro-view fixes, and 1-5 residual antenna nets per block. It does not close 100 MHz: the GP-only flat netlist (not the frozen resized netlist) has real chip-level setup WNS -19.099 ns, dominated by SRAM half-cycle read paths with large clock insertion latency. The frozen +0.090 ns relied on its resized netlist plus a chip-context useful-skew ECO, neither of which this reconstruction reproduced; the top-level route additionally hits an OpenROAD global-route crash. Block-budget WNS, block DRC/antenna and the full-chip STA are reported separately and no value is claimed as zero when it is not."
+  "conclusion": "The rebuilt physical flow can reach block DRC 0 (3 of 4 blocks; UL 1 residual macro-via short) with the three macro-view fixes, and 1-5 residual antenna nets per block. It does not close 100 MHz: the GP-only flat netlist (not the frozen resized netlist) has chip-level setup WNS -19.099 ns with real block SPEFs and ideal top wires, dominated by SRAM half-cycle read paths with large clock insertion latency. The frozen +0.090 ns relied on its resized netlist plus a chip-context useful-skew ECO, neither of which this reconstruction reproduced. Top GRT now completes after OpenROAD/pin/obstruction fixes, but top detailed route does not converge because the rebuilt top netlist has ~2x the frozen top nets/pins and overflows the 100 um channels through block interiors on met1-met4. Block-budget WNS, block DRC/antenna and the full-chip STA are reported separately and no value is claimed as zero when it is not."
 }
