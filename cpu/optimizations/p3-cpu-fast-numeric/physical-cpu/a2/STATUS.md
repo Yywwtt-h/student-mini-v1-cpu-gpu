@@ -494,5 +494,18 @@ Icarus SDF verification on the fixed netlist (`sim_final_fixed/`):
   instruction/ibus/dbus counts match RTL (cycles differ by 20).
 * full 11-token Icarus SDF run restarted in `sim_final_fixed/` with corrected
   SDRAM init files (`sim.pid`, `sim.log`, `console.out`); throughput ~40
-  cycles/s means the ~10.7M-cycle run takes many days and remains
-  long-running.
+  cycles/s means the ~10.7M-cycle run takes many days.
+
+### 2026-12-17 pause
+
+Stopped all CPU work and the Icarus SDF run at user request.  The SDF run
+reached `A2_CYCLE 11100000` (~36 h CPU wall time) and its console snapshot
+reached `STUDENT_CHAT_READY` / `student-mini>`, but it never sent the question:
+`tb_sdf.sv`'s `ready_sr`/`done_sr` registers are one byte wider than the actual
+marker strings (`STUDENT_CHAT_READY` is 18 chars and `STUDENT_CHAT_DONE` is 17
+chars), so `ready_seen` never asserts.  The fixed `tb_verilator2.sv` has the
+same fix (144-bit / 136-bit shift registers) and the same final netlist
+completes all 11 tokens in the auxiliary Verilator run.  Before resuming the
+long Icarus SDF run, apply the same testbench width fix to `rtl/tb_sdf.sv` and
+rebuild.  Pause snapshots are in
+`results/final-2026-12-16/sim/icarus-sdf-pause-*`.

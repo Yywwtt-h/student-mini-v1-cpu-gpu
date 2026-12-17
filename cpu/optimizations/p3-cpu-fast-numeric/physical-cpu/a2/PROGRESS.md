@@ -119,5 +119,10 @@ SDRAM banks; `sim_mem.init` is the 17-byte builder string).  With that fix, an
 auxiliary zero-delay Verilator gate-level run of the same final netlist
 completes the full 11-token chat at cycle 10,686,632 (status=0; tokens match).
 The full Icarus SDF run remains long-running in `sim_final_fixed/`
-(~40 cycles/s; many days for ~10.7M cycles).  See `STATUS.md` for the full
-closure sequence and remaining CPU matrix/report gaps.
+(~40 cycles/s; many days for ~10.7M cycles).  It was stopped at user request on
+2026-12-17 at `A2_CYCLE 11100000`; console snapshot reached
+`STUDENT_CHAT_READY` / `student-mini>` but never sent the question because
+`rtl/tb_sdf.sv`'s ready/done shift-register widths are one byte too large.
+Apply the same width fix used in `tb_verilator2.sv` before the next long run.
+See `STATUS.md` for the full closure sequence and remaining CPU matrix/report
+gaps.

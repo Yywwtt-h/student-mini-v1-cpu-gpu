@@ -104,10 +104,16 @@ the timing-signoff simulation remains Icarus SDF.
 
 The full 11-token Icarus SDF chat run was restarted in
 `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` with the corrected SDRAM init
-files (`sim.pid`, `sim.log`, `console.out`).  Icarus SDF throughput is about
-40 cycles/s for the ~10.7M-cycle boot+inference (many days), so completion
-remains a long-running job; token output and timing-violation verification will
-be finalized when it reaches `STUDENT_CHAT_DONE`.
+files.  On 2026-12-17 it was stopped at user request after reaching
+`A2_CYCLE 11100000` (~36 h CPU wall time); the console snapshot reached
+`STUDENT_CHAT_READY` and `student-mini>` (`sim/icarus-sdf-pause-console.txt`,
+`sim/icarus-sdf-pause-sim.log`).  It did not send the question because
+`tb_sdf.sv`'s `ready_sr`/`done_sr` registers are one byte wider than the marker
+strings, so `ready_seen` never asserts; the corrected `tb_verilator2.sv` fixes
+that marker-width bug and completes the 11-token exchange in the auxiliary
+Verilator run.  The same testbench fix must be applied before the next Icarus
+SDF full run; final Icarus SDF token/timing-violation completion is still
+pending.
 
 ## Reproduced host scripts
 

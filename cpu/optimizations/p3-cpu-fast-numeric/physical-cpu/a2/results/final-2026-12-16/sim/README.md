@@ -48,7 +48,16 @@ python3 cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/scripts/build_sdf_
   - command in `/home/ywt/cpu-resignoff/a2/sim_final_fixed/`:
     `/opt/iverilog/bin/vvp sim.vvp +sdf=6_final_icarus.sdf`
   - started 2026-12-16 with line-buffered stdout (`sim.log`), console bytes
-    in `console.out`, PID in `sim.pid`.
-  - throughput is ~40 cycles/s on the host (the full boot+inference is
-    ~10.7M cycles, many days), so final token/timing-violation verification is
-    still pending completion.
+    in `console.out`.
+  - stopped on 2026-12-17 at user request after reaching `A2_CYCLE 11100000`
+    (~36 h CPU wall time); snapshot saved as `icarus-sdf-pause-sim.log`,
+    `icarus-sdf-pause-console.txt`.  The captured console reached
+    `STUDENT_CHAT_READY` / `student-mini>` but not the question echo or tokens.
+  - Root cause of the prompt stall was found in `tb_sdf.sv` (not the netlist):
+    its `ready_sr`/`done_sr` shift register widths are one byte too wide
+    (19/18 bytes vs the actual 18/17-character marker strings), so
+    `ready_seen` is never set and the testbench never drives the question into
+    `serial_sink_data`.  The fixed Verilator testbench (`tb_verilator2.sv`)
+    corrects these widths and completes the full 11-token exchange.  Before the
+    next Icarus SDF full run, apply the same testbench width fix and re-run;
+    final Icarus SDF token/timing-violation verification is still pending.

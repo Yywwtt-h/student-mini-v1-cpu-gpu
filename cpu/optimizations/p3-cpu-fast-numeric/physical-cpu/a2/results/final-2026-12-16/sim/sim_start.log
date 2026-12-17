@@ -1,7 +1,11 @@
 Started 2026-12-16 in /home/ywt/cpu-resignoff/a2/sim_final_fixed/
 command: /opt/iverilog/bin/vvp sim.vvp +sdf=6_final_icarus.sdf
-background PID (WSL): 414
 SDRAM init banks: mem.init=sim_mem_1.init, mem_1.init=sim_mem_2.init,
   mem_2.init=sim_mem_3.init, mem_3.init=sim_mem_4.init
 short SDF sanity run (cycle 5000): A2_FIRST_CONSOLE_BYTE at cycle 4532
-full run is long-running (~40 cycles/s; ~10.7M cycles for boot + inference)
+
+Stopped 2026-12-17 at user request: reached A2_CYCLE 11100000, console snapshot
+ended at STUDENT_CHAT_READY / student-mini>.  The question was not sent because
+tb_sdf.sv's ready_sr/done_sr registers are one byte wider than the actual
+18/17-character marker strings; apply the tb_verilator2.sv width fix before
+resuming the full Icarus SDF run.
