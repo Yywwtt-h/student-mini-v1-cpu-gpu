@@ -32,5 +32,9 @@
   },
   "original_native_source_sha256": "3d45d0a4587ebcc0489f97835dd874781648d9c4561bbe0e044ad8e197cbd1e6",
   "patched_native_source_sha256": "8e94364938b76c89732430c2a513f723e0decbcb5defebda1b2bff02f4f84f3d",
-  "native_patch_sha256": "283cb0f47d31a7ed799255cc3737ffd42294a699141a29362139700b0fad2ca7"
+  "native_patch_sha256": "283cb0f47d31a7ed799255cc3737ffd42294a699141a29362139700b0fad2ca7",
+  "seed_semantics": {
+    "seed": 0,
+    "note": "Deterministic greedy/argmax decoding; runtime uses no RNG. Input identity is bound by selected image image_sha256 in native-metrics.json."
+  }
 }

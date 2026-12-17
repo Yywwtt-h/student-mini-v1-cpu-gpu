@@ -1,0 +1,44 @@
+#!/bin/bash
+# Copy compact raw GPU logs/summaries into the repository so every report
+# claim can be checked without the WSL scratch tree.
+set -euo pipefail
+REPO=${REPO:-/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu}
+RAW=$REPO/gpu/evidence/raw
+ROOT=${ROOT:-/home/ywt/gpu-resignoff}
+TOP_STA=/home/ywt/gpu-resignoff/sources/build/student-mini/top-real-v3/sta-real.log
+TOP_V3=/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738
+LOGS=/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600
+
+mkdir -p "$RAW/fullchip-sta-v3" "$RAW/top-v3" "$RAW/nano" "$RAW/gate-replay"
+gzip -c "$TOP_STA" > "$RAW/fullchip-sta-v3/sta-real.log.gz"
+cp "$TOP_V3/completion.json" "$RAW/top-v3/completion.json"
+cp "$TOP_V3/audit.log" "$RAW/top-v3/audit.log"
+cp "$TOP_V3/audit-pins.log" "$RAW/top-v3/audit-pins.log"
+gzip -c "$TOP_V3/antenna7.log" > "$RAW/top-v3/antenna7.log.gz"
+gzip -c "$TOP_V3/make-finish.log" > "$RAW/top-v3/make-finish.log.gz"
+gzip -c "$LOGS/5_2_route.log" > "$RAW/top-v3/5_2_route.log.gz"
+cp "$LOGS/5_2_route.json" "$RAW/top-v3/5_2_route.json"
+cp "$LOGS/6_report.json" "$RAW/top-v3/6_report.json"
+gzip -c "$LOGS/6_report.log" > "$RAW/top-v3/6_report.log.gz"
+
+BASE=$ROOT/native-gpu-rtl/786fc3c74c3e5e03aff1ab10c9b1c79b0d23da9319aca07b4f572d665e984bbb/runs
+OPT=$ROOT/native-gpu-rtl/42f411c03683810e6d12142c029bd498e98754acd0f846c4569412e823822bf9/runs
+for tag in 2f4 0a7 823 bc1; do
+  gzip -c "$BASE/base-$tag/transcript.log" > "$RAW/nano/base-$tag.transcript.log.gz"
+  gzip -c "$OPT/opt-$tag/transcript.log" > "$RAW/nano/opt-$tag.transcript.log.gz"
+done
+gzip -c "$ROOT/native-trunc-base-rtl/9f4df5a0c67a9f915b4c5fe117da0b63c312b2e9a90a57cd07c689b696028e97/runs/first-base/transcript.log" \
+  > "$RAW/nano/first-base.transcript.log.gz"
+gzip -c "$ROOT/native-trunc-opt-rtl/72070ea7f14baddec0625f1ea13ace9b5439a10b2f9eb93f68ba3ffcf8453339/runs/first-opt/transcript.log" \
+  > "$RAW/nano/first-opt.transcript.log.gz"
+
+if [ -f "$ROOT/gate-replay/replay-p1-0000.log" ]; then
+  cp "$ROOT/gate-replay/replay-p1-0000.log" "$RAW/gate-replay/replay-p1-0000.log"
+fi
+if [ -f "$ROOT/gate-replay/replay-p2-0330.log" ]; then
+  cp "$ROOT/gate-replay/replay-p2-0330.log" "$RAW/gate-replay/replay-p2-0330.log"
+fi
+
+# Hashes make the copied raw logs self-checking.
+( cd "$RAW" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum ) > "$RAW/SHA256SUMS"
+echo "copied raw evidence: $(wc -l < "$RAW/SHA256SUMS") files"

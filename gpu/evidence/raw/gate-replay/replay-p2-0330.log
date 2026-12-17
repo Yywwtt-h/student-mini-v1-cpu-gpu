@@ -1,0 +1,5 @@
+begin 8 cmd /home/ywt/gpu-resignoff/gate-replay/gatesim /home/ywt/gpu-resignoff/gate-replay/program/program.txt /home/ywt/gpu-resignoff/gate-replay/program/saifmap.txt /home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/f231087e2bb7fadca28b607d015e23c5d09dd23ad297c85a658b36b26658726f/runs/0330-c0/port-trace.txt /home/ywt/gpu-resignoff/gate-replay/replay-p2-0330 --begin 8 --qualify /home/ywt/gpu-resignoff/gate-replay/replay-p2-0330/qualify.txt --check-from 8 --mismatch-log 20
+exit 0 seconds 464.52
+cycles=115563 checked=115555 mismatched=0 races=0 windows=1
+
+{'cycles': 115563, 'end_cycle': 115563, 'stopped_after_last_window': False, 'checked_cycles': 115555, 'mismatched_cycles': 0, 'first_mismatch_cycle': -1, 'first_mismatch_bits': '', 'races': 0, 'macro_read_write_conflicts': 792, 'nets': 695257, 'elements': 566226, 'flops': 126183, 'macros': 37, 'saif_instances': 419920, 'saif_pins': 1482773, 'windows_seen': 1}

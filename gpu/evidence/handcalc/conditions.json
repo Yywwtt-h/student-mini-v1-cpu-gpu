@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "platform": "gpu",
+  "process": {
+    "pdk": "sky130hd",
+    "corner": "tt",
+    "voltage_v": 1.8,
+    "temperature_c": 25,
+    "stdcell_liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "stdcell_liberty_sha256": "ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9",
+    "source": "gpu/assets/power/completion.json corner field; gpu/assets/data/summary/physical.json; gpu/evidence/top-route-v3.json"
+  },
+  "clock": {
+    "core_clock_period_ns": 10.0,
+    "core_clock_frequency_hz": 100000000,
+    "io_clock_period_ns": 10.0,
+    "io_clock_latency_ns": 4.5,
+    "io_input_output_delay_ns": 0.5,
+    "source": "gpu/evidence/fullchip-sta-v3/fullchip.rpt; gpu/evidence/GPU-RESIGNOFF-REPORT.md; gpu/assets/physical/top/6_final.sdc; gpu/config/gpu_constraint.sdc; gpu/evidence/top-route-v3.json"
+  },
+  "activity": {
+    "source": "gpu/assets/power/p1-seed01/window.saif.gz from the routed gate-level replay",
+    "window_ps": 1080030000,
+    "window_seconds": 0.00108003,
+    "checked_cycles": 108003,
+    "total_toggles": 6838599456,
+    "reported_annotation_percent_seed01_top": 99.77865356583706,
+    "reported_min_annotation_percent_all_power_records": 97.53359177529566,
+    "per_net_TC_used_by_handcalc": "gpu/evidence/handcalc/power-abcvf.json",
+    "reported_top_power_breakdown_w": {
+      "internal": 0.0002295636804774404,
+      "switching": 0.0005983626469969749,
+      "leakage": 8.358506109473751e-10,
+      "total": 0.0008279271423816681
+    },
+    "reported_fullchip_p1_seed01_dynamic_mw": 1263.1804078118876,
+    "reported_fullchip_p1_seed01_total_mw": 1263.6343011099848,
+    "source_breakdown": "gpu/assets/power/p1-seed01/power.rpt.gz and gpu/assets/power/completion.json"
+  },
+  "rtl_replay": {
+    "clock_period_ns": 10.0,
+    "boundary": "reconstructed release mapped-core boundary (icache latency 3 + timing cuts)",
+    "op": "P3",
+    "boundary_project_banked_sha256": "bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "source": "gpu/optimizations/p3-gpu-fast-numeric/results/provenance.json and metrics.json"
+  },
+  "nano": {
+    "model": "NanoChat 11,344 int8 parameters, 1 layer, hidden 16, vocab 256, context 32, max generated 12",
+    "frozen_backend": "simx",
+    "gpu_rtl_questions": 4,
+    "gpu_rtl_boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "host_equivalence_sessions": 1212,
+    "source": "gpu/assets/data/nano/model-card.json; gpu/assets/data/nano/sessions.json; gpu/optimizations/p3-gpu-fast-numeric/NANO.md"
+  },
+  "physical_v3": {
+    "top_die_um": 10000.0,
+    "top_channel_um": 843.88,
+    "top_route_drc": 0,
+    "top_route_antenna_nets": 0,
+    "top_route_antenna_pins": 0,
+    "block_drc": [0, 0, 1, 0],
+    "block_antenna_nets": [2, 1, 1, 5],
+    "block_antenna_pins": [1, 1, 1, 5],
+    "fullchip_setup_wns_ns": -19.302,
+    "fullchip_hold_wns_ns": -1.511,
+    "status": "HOLD for 100 MHz full-chip timing and residual block DRC/antenna",
+    "source": "gpu/evidence/GPU-RESIGNOFF-REPORT.md; gpu/evidence/top-route-v3.json; gpu/evidence/gpu-physical-signoff.json"
+  },
+  "tool_versions": {
+    "orfs": "aabf2a39",
+    "openroad": "90e29809c3",
+    "opensta": "3.1.0",
+    "yosys": "0.69",
+    "verilator": "5.050",
+    "vortex": "b8c5a24",
+    "openram": "1.2.50",
+    "source": "gpu/evidence/GPU-RESIGNOFF-REPORT.md section 2"
+  }
+}

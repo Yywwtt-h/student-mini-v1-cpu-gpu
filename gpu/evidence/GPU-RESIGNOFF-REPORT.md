@@ -2,6 +2,8 @@
 
 2026-12-14（2026-12-16 顶层 GRT 修复；2026-12-17 **v3 宽通道+PDN 对齐：顶层 DRC 0、天线 0、PDN PASS、真实顶层 SPEF**）
 
+> 评分用综合报告（优化/正确性/手算对照/条件/图/证据索引）见 [`GPU-FINAL-REPORT.md`](GPU-FINAL-REPORT.md)。本文件是物理重签核的详细记录。
+
 ## 1. 结论摘要
 
 - **块级 DRC**：LR、LL、UR 为 **0**，UL 为 **1**（32×256 宏的 met2 穿透热点，换 seed/重布均未消除）。
@@ -45,7 +47,7 @@ FastRoute 的 `addVerticalAdjustments` / `addHorizontalAdjustments` 对一个宽
 ### 5.1 v3 最终真实顶层 SPEF + 四块真实 SPEF（2026-12-17，当前签核视图）
 
 - setup **−19.302 ns**，TNS **−16,805.186 ns**；hold **−1.511 ns**，TNS **−82.407 ns**。
-- 顶层 `6_final.spef`（OpenRCX，786,999 wires/22,217 nets，含 1298 个 antenna cell 的最终 DRC0/天线0 数据库）与四块 `6_final.spef` 均为真实布线寄生；报告见 `fullchip-sta-v3/fullchip.rpt`。
+- 顶层 `6_final.spef`（OpenRCX，786,999 wires/22,221 nets，含 1298 个 antenna cell 的最终 DRC0/天线0 数据库；`fullchip-sta-v3/6_report.json` 的 `finish__design__nets=22221` 与 `top-route-v3.json` 一致）与四块 `6_final.spef` 均为真实布线寄生；报告见 `fullchip-sta-v3/fullchip.rpt`。
 - 加宽顶层通道后真实顶层 RC 也导致 hold 违例（此前顶层理想线回退值为 +0.254 ns）。
 
 ### 5.2 早期回退（仅块真实 SPEF，顶层理想线）

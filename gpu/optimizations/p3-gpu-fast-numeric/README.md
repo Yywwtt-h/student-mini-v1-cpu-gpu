@@ -4,6 +4,8 @@ This directory records a GPU-only P3 optimization for the mapped Vortex RTL
 replay of the 1000-record `student_mini` workload. It changes the device P3
 kernel path in `software/student_mini_scalar.c`; it does not change the CPU
 path, test inputs, golden vectors, clock, or the GPU hardware RTL/netlist.
+For the consolidated scoring report (test conditions, hand-calc vs STA/SPEF/power,
+figures, provenance/raw-log index), see `gpu/evidence/GPU-FINAL-REPORT.md`.
 
 ## Summary
 

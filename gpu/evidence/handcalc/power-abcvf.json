@@ -1,0 +1,570 @@
+{
+  "seed": "p1-seed01",
+  "corner": {
+    "process": "sky130hd tt",
+    "voltage_v": 1.8,
+    "temperature_c": 25,
+    "liberty": "sky130_fd_sc_hd__tt_025C_1v80.lib"
+  },
+  "frequency_hz": 100000000.0,
+  "voltage_v": 1.8,
+  "saif": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/gpu/assets/power/p1-seed01/window.saif.gz",
+  "window_ps": 1080030000,
+  "window_seconds": 0.00108003,
+  "method": "foreach SPEF net: 0.5 * (C_SPEF_D_NET_total + sum(C_in_load_liberty)) * V^2 * TC_saif / T_window; D_NET total includes coupling caps as stored by SPEF",
+  "modules": [
+    {
+      "module": "vortex_physical_top",
+      "scope": "vortex_physical_top",
+      "spef": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/gpu/assets/physical/top/6_final.spef.gz",
+      "nets": 9178,
+      "matched_nets": 236,
+      "pin_cap_matched_nets": 236,
+      "skipped_no_tc": 8942,
+      "skipped_no_cap": 0,
+      "total_spef_cap_pf": 138.793364,
+      "matched_spef_cap_pf": 6.779152,
+      "total_load_pin_cap_pf": 0.545864,
+      "wire_switching_energy_j": 4.0381697322994727e-07,
+      "wire_switching_power_w": 0.000373894218892019,
+      "load_pin_switching_energy_j": 4.886281835909997e-08,
+      "wire_plus_pin_switching_power_w": 0.0004191363124996965,
+      "top_nets": [
+        {
+          "net": "clk_i",
+          "cap_pf": 0.291995,
+          "tc": 216006,
+          "instance": "wire123",
+          "pin": "A",
+          "energy_j": 1.0217772859140001e-07,
+          "load_pin_cap_pf": 0.014517
+        },
+        {
+          "net": "net124",
+          "cap_pf": 0.211605,
+          "tc": 216006,
+          "instance": "wire124",
+          "pin": "X",
+          "energy_j": 7.404687840059999e-08,
+          "load_pin_cap_pf": 0.03634799999999999
+        },
+        {
+          "net": "clknet_1_1_2_clk_i",
+          "cap_pf": 0.198064,
+          "tc": 216006,
+          "instance": "clkbuf_1_1_2_clk_i",
+          "pin": "X",
+          "energy_j": 6.930848006208e-08,
+          "load_pin_cap_pf": 0.022191
+        },
+        {
+          "net": "net123",
+          "cap_pf": 0.115886,
+          "tc": 216006,
+          "instance": "wire123",
+          "pin": "X",
+          "energy_j": 4.055195553192001e-08,
+          "load_pin_cap_pf": 0.007397
+        },
+        {
+          "net": "clknet_0_clk_i",
+          "cap_pf": 0.0697925,
+          "tc": 216006,
+          "instance": "clkbuf_0_clk_i",
+          "pin": "X",
+          "energy_j": 2.4422469983099998e-08,
+          "load_pin_cap_pf": 0.014794
+        },
+        {
+          "net": "clknet_1_0_2_clk_i",
+          "cap_pf": 0.0664887,
+          "tc": 216006,
+          "instance": "clkbuf_1_0_2_clk_i",
+          "pin": "X",
+          "energy_j": 2.3266372174163997e-08,
+          "load_pin_cap_pf": 0.013639
+        },
+        {
+          "net": "clknet_1_1_1_clk_i",
+          "cap_pf": 0.0488526,
+          "tc": 216006,
+          "instance": "clkbuf_1_1_1_clk_i",
+          "pin": "X",
+          "energy_j": 1.7094976639272e-08,
+          "load_pin_cap_pf": 0.007397
+        },
+        {
+          "net": "clknet_1_1_0_clk_i",
+          "cap_pf": 0.047801,
+          "tc": 216006,
+          "instance": "clkbuf_1_1_0_clk_i",
+          "pin": "X",
+          "energy_j": 1.6726990545720003e-08,
+          "load_pin_cap_pf": 0.008275
+        },
+        {
+          "net": "clknet_1_0_0_clk_i",
+          "cap_pf": 0.0461341,
+          "tc": 216006,
+          "instance": "clkbuf_1_0_0_clk_i",
+          "pin": "X",
+          "energy_j": 1.6143692695452e-08,
+          "load_pin_cap_pf": 0.007397
+        },
+        {
+          "net": "clknet_1_0_1_clk_i",
+          "cap_pf": 0.0383072,
+          "tc": 216006,
+          "instance": "clkbuf_1_0_1_clk_i",
+          "pin": "X",
+          "energy_j": 1.3404827769983999e-08,
+          "load_pin_cap_pf": 0.007397
+        }
+      ]
+    },
+    {
+      "module": "vortex_physical_top_q0",
+      "scope": "vortex_physical_top/vortex_physical_top_q0_inst",
+      "spef": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/gpu/assets/physical/vortex_physical_top_q0/6_final.spef.gz",
+      "nets": 150240,
+      "matched_nets": 147841,
+      "pin_cap_matched_nets": 147841,
+      "skipped_no_tc": 2399,
+      "skipped_no_cap": 0,
+      "total_spef_cap_pf": 3384.052765,
+      "matched_spef_cap_pf": 3357.015501,
+      "total_load_pin_cap_pf": 1023.333948,
+      "wire_switching_energy_j": 4.7126788369545775e-05,
+      "wire_switching_power_w": 0.04363470308190122,
+      "load_pin_switching_energy_j": 5.2084846453201427e-05,
+      "wire_plus_pin_switching_power_w": 0.09186007316717794,
+      "top_nets": [
+        {
+          "net": "clknet_leaf_3_clk_i",
+          "cap_pf": 0.264432,
+          "tc": 216006,
+          "instance": "clkbuf_leaf_3_clk_i",
+          "pin": "X",
+          "energy_j": 9.253261571904e-08,
+          "load_pin_cap_pf": 0.027559999999999998
+        },
+        {
+          "net": "clknet_3_4_0_clk_i",
+          "cap_pf": 0.263537,
+          "tc": 216006,
+          "instance": "clkbuf_3_4_0_clk_i",
+          "pin": "X",
+          "energy_j": 9.221942861964001e-08,
+          "load_pin_cap_pf": 0.007397
+        },
+        {
+          "net": "clknet_3_2_0_clk_i",
+          "cap_pf": 0.235491,
+          "tc": 216006,
+          "instance": "clkbuf_3_2_0_clk_i",
+          "pin": "X",
+          "energy_j": 8.240529969252e-08,
+          "load_pin_cap_pf": 0.008275
+        },
+        {
+          "net": "clknet_4_4_0_clk_i_regs",
+          "cap_pf": 0.233606,
+          "tc": 216006,
+          "instance": "clkbuf_4_4_0_clk_i_regs",
+          "pin": "X",
+          "energy_j": 8.174568217032002e-08,
+          "load_pin_cap_pf": 0.030466
+        },
+        {
+          "net": "clknet_3_1_0_clk_i",
+          "cap_pf": 0.206726,
+          "tc": 216006,
+          "instance": "clkbuf_3_1_0_clk_i",
+          "pin": "X",
+          "energy_j": 7.233957129672e-08,
+          "load_pin_cap_pf": 0.008275
+        },
+        {
+          "net": "clknet_4_0_0_clk_i_regs",
+          "cap_pf": 0.181095,
+          "tc": 216006,
+          "instance": "clkbuf_4_0_0_clk_i_regs",
+          "pin": "X",
+          "energy_j": 6.33705226434e-08,
+          "load_pin_cap_pf": 0.029588
+        },
+        {
+          "net": "net49523",
+          "cap_pf": 0.179972,
+          "tc": 216006,
+          "instance": "wire49706",
+          "pin": "X",
+          "energy_j": 6.297755156783999e-08,
+          "load_pin_cap_pf": 0.015672
+        },
+        {
+          "net": "clknet_6_9_0_clk_i_regs",
+          "cap_pf": 0.1783,
+          "tc": 216006,
+          "instance": "clkbuf_6_9_0_clk_i_regs",
+          "pin": "X",
+          "energy_j": 6.239246907599999e-08,
+          "load_pin_cap_pf": 0.059176
+        },
+        {
+          "net": "clknet_4_3_0_clk_i_regs",
+          "cap_pf": 0.17493,
+          "tc": 216006,
+          "instance": "clkbuf_4_3_0_clk_i_regs",
+          "pin": "X",
+          "energy_j": 6.121320591959999e-08,
+          "load_pin_cap_pf": 0.029588
+        },
+        {
+          "net": "clknet_leaf_2_clk_i",
+          "cap_pf": 0.174342,
+          "tc": 216006,
+          "instance": "clkbuf_leaf_2_clk_i",
+          "pin": "X",
+          "energy_j": 6.100744724424001e-08,
+          "load_pin_cap_pf": 0.027559999999999998
+        }
+      ]
+    },
+    {
+      "module": "vortex_physical_top_q1",
+      "scope": "vortex_physical_top/vortex_physical_top_q1_inst",
+      "spef": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/gpu/assets/physical/vortex_physical_top_q1/6_final.spef.gz",
+      "nets": 104830,
+      "matched_nets": 99784,
+      "pin_cap_matched_nets": 99784,
+      "skipped_no_tc": 5046,
+      "skipped_no_cap": 0,
+      "total_spef_cap_pf": 1423.947475,
+      "matched_spef_cap_pf": 1386.726623,
+      "total_load_pin_cap_pf": 681.577576,
+      "wire_switching_energy_j": 2.594573042708995e-05,
+      "wire_switching_power_w": 0.02402315715960663,
+      "load_pin_switching_energy_j": 3.179143857073618e-05,
+      "wire_plus_pin_switching_power_w": 0.05345885669641225,
+      "top_nets": [
+        {
+          "net": "clknet_1_0_0_clk_i",
+          "cap_pf": 0.354306,
+          "tc": 216006,
+          "instance": "clkbuf_1_0_0_clk_i",
+          "pin": "X",
+          "energy_j": 1.2398219937432002e-07,
+          "load_pin_cap_pf": 0.014794
+        },
+        {
+          "net": "clknet_leaf_1_clk_i",
+          "cap_pf": 0.256491,
+          "tc": 216006,
+          "instance": "clkbuf_leaf_1_clk_i",
+          "pin": "X",
+          "energy_j": 8.975382381252001e-08,
+          "load_pin_cap_pf": 0.027559999999999998
+        },
+        {
+          "net": "clknet_leaf_0_clk_i",
+          "cap_pf": 0.238953,
+          "tc": 216006,
+          "instance": "clkbuf_leaf_0_clk_i",
+          "pin": "X",
+          "energy_j": 8.361675638315999e-08,
+          "load_pin_cap_pf": 0.027559999999999998
+        },
+        {
+          "net": "clk_i",
+          "cap_pf": 0.226206,
+          "tc": 216006,
+          "instance": "wire38126",
+          "pin": "A",
+          "energy_j": 7.915620224232e-08,
+          "load_pin_cap_pf": 0.014517
+        },
+        {
+          "net": "clknet_leaf_3_clk_i",
+          "cap_pf": 0.219775,
+          "tc": 216006,
+          "instance": "clkbuf_leaf_3_clk_i",
+          "pin": "X",
+          "energy_j": 7.6905804213e-08,
+          "load_pin_cap_pf": 0.027559999999999998
+        },
+        {
+          "net": "clknet_1_1_0_clk_i",
+          "cap_pf": 0.185854,
+          "tc": 216006,
+          "instance": "clkbuf_1_1_0_clk_i",
+          "pin": "X",
+          "energy_j": 6.503583818088e-08,
+          "load_pin_cap_pf": 0.014794
+        },
+        {
+          "net": "clknet_leaf_2_clk_i",
+          "cap_pf": 0.178972,
+          "tc": 216006,
+          "instance": "clkbuf_leaf_2_clk_i",
+          "pin": "X",
+          "energy_j": 6.262762184784e-08,
+          "load_pin_cap_pf": 0.027559999999999998
+        },
+        {
+          "net": "clknet_8_10__leaf_clk_i_regs",
+          "cap_pf": 0.171372,
+          "tc": 216006,
+          "instance": "clkbuf_8_10__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 5.996815597584001e-08,
+          "load_pin_cap_pf": 0.17828899999999992
+        },
+        {
+          "net": "net38022",
+          "cap_pf": 0.16443,
+          "tc": 216006,
+          "instance": "wire38126",
+          "pin": "X",
+          "energy_j": 5.753894385959999e-08,
+          "load_pin_cap_pf": 0.013639
+        },
+        {
+          "net": "clknet_8_12__leaf_clk_i_regs",
+          "cap_pf": 0.163202,
+          "tc": 216006,
+          "instance": "clkbuf_8_12__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 5.710923016344001e-08,
+          "load_pin_cap_pf": 0.19232199999999988
+        }
+      ]
+    },
+    {
+      "module": "vortex_physical_top_q2",
+      "scope": "vortex_physical_top/vortex_physical_top_q2_inst",
+      "spef": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/gpu/assets/physical/vortex_physical_top_q2/6_final.spef.gz",
+      "nets": 98940,
+      "matched_nets": 98165,
+      "pin_cap_matched_nets": 98165,
+      "skipped_no_tc": 775,
+      "skipped_no_cap": 0,
+      "total_spef_cap_pf": 2206.801313,
+      "matched_spef_cap_pf": 2180.314498,
+      "total_load_pin_cap_pf": 711.571371,
+      "wire_switching_energy_j": 4.9825520558482914e-05,
+      "wire_switching_power_w": 0.04613345977286086,
+      "load_pin_switching_energy_j": 4.8433138485857366e-05,
+      "wire_plus_pin_switching_power_w": 0.09097771269718459,
+      "top_nets": [
+        {
+          "net": "clknet_12_2802__leaf_clk_i_regs",
+          "cap_pf": 0.596247,
+          "tc": 216006,
+          "instance": "clkbuf_12_2802__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 2.0864454576084e-07,
+          "load_pin_cap_pf": 0.014794
+        },
+        {
+          "net": "clknet_12_2560__leaf_clk_i_regs",
+          "cap_pf": 0.595643,
+          "tc": 216006,
+          "instance": "clkbuf_12_2560__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 2.0843318820996003e-07,
+          "load_pin_cap_pf": 0.013639
+        },
+        {
+          "net": "clknet_12_2732__leaf_clk_i_regs",
+          "cap_pf": 0.580882,
+          "tc": 216006,
+          "instance": "clkbuf_12_2732__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 2.0326787561304003e-07,
+          "load_pin_cap_pf": 0.007397
+        },
+        {
+          "net": "clknet_12_2730__leaf_clk_i_regs",
+          "cap_pf": 0.451898,
+          "tc": 216006,
+          "instance": "clkbuf_12_2730__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 1.5813254060856e-07,
+          "load_pin_cap_pf": 0.009187
+        },
+        {
+          "net": "clknet_leaf_6_clk_i",
+          "cap_pf": 0.43046,
+          "tc": 216006,
+          "instance": "clkbuf_leaf_6_clk_i",
+          "pin": "X",
+          "energy_j": 1.506307472712e-07,
+          "load_pin_cap_pf": 0.027559999999999998
+        },
+        {
+          "net": "clknet_12_2728__leaf_clk_i_regs",
+          "cap_pf": 0.390955,
+          "tc": 216006,
+          "instance": "clkbuf_12_2728__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 1.368067736826e-07,
+          "load_pin_cap_pf": 0.007397
+        },
+        {
+          "net": "clknet_leaf_7_clk_i",
+          "cap_pf": 0.371934,
+          "tc": 216006,
+          "instance": "clkbuf_leaf_7_clk_i",
+          "pin": "X",
+          "energy_j": 1.3015076047847998e-07,
+          "load_pin_cap_pf": 0.027559999999999998
+        },
+        {
+          "net": "clknet_12_2696__leaf_clk_i_regs",
+          "cap_pf": 0.320372,
+          "tc": 216006,
+          "instance": "clkbuf_12_2696__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 1.1210768425584001e-07,
+          "load_pin_cap_pf": 0.013639
+        },
+        {
+          "net": "clknet_12_2698__leaf_clk_i_regs",
+          "cap_pf": 0.317512,
+          "tc": 216006,
+          "instance": "clkbuf_12_2698__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 1.1110688525664001e-07,
+          "load_pin_cap_pf": 0.010065000000000001
+        },
+        {
+          "net": "clknet_12_2721__leaf_clk_i_regs",
+          "cap_pf": 0.315406,
+          "tc": 216006,
+          "instance": "clkbuf_12_2721__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 1.1036993326632003e-07,
+          "load_pin_cap_pf": 0.010065000000000001
+        }
+      ]
+    },
+    {
+      "module": "vortex_physical_top_q3",
+      "scope": "vortex_physical_top/vortex_physical_top_q3_inst",
+      "spef": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/gpu/assets/physical/vortex_physical_top_q3/6_final.spef.gz",
+      "nets": 83387,
+      "matched_nets": 77193,
+      "pin_cap_matched_nets": 77193,
+      "skipped_no_tc": 6194,
+      "skipped_no_cap": 0,
+      "total_spef_cap_pf": 722.051377,
+      "matched_spef_cap_pf": 692.364864,
+      "total_load_pin_cap_pf": 517.620233,
+      "wire_switching_energy_j": 1.6595151577665797e-05,
+      "wire_switching_power_w": 0.015365454272257063,
+      "load_pin_switching_energy_j": 2.3131395124163307e-05,
+      "wire_plus_pin_switching_power_w": 0.03678281779379193,
+      "top_nets": [
+        {
+          "net": "clknet_2_3_0_clk_i",
+          "cap_pf": 0.235515,
+          "tc": 216006,
+          "instance": "clkbuf_2_3_0_clk_i",
+          "pin": "X",
+          "energy_j": 8.24136980058e-08,
+          "load_pin_cap_pf": 0.013779999999999999
+        },
+        {
+          "net": "clknet_2_2_0_clk_i",
+          "cap_pf": 0.218028,
+          "tc": 216006,
+          "instance": "clkbuf_2_2_0_clk_i",
+          "pin": "X",
+          "energy_j": 7.629447699216e-08,
+          "load_pin_cap_pf": 0.013779999999999999
+        },
+        {
+          "net": "clknet_2_1_0_clk_i",
+          "cap_pf": 0.201641,
+          "tc": 216006,
+          "instance": "clkbuf_2_1_0_clk_i",
+          "pin": "X",
+          "energy_j": 7.056017867051999e-08,
+          "load_pin_cap_pf": 0.013779999999999999
+        },
+        {
+          "net": "clk_i",
+          "cap_pf": 0.18678,
+          "tc": 216006,
+          "instance": "wire16509",
+          "pin": "A",
+          "energy_j": 6.53598731016e-08,
+          "load_pin_cap_pf": 0.014517
+        },
+        {
+          "net": "clknet_8_77__leaf_clk_i_regs",
+          "cap_pf": 0.186154,
+          "tc": 216006,
+          "instance": "clkbuf_8_77__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 6.514081709688e-08,
+          "load_pin_cap_pf": 0.035463
+        },
+        {
+          "net": "net16453",
+          "cap_pf": 0.161329,
+          "tc": 216006,
+          "instance": "wire16509",
+          "pin": "X",
+          "energy_j": 5.645381179788001e-08,
+          "load_pin_cap_pf": 0.013639
+        },
+        {
+          "net": "clknet_8_85__leaf_clk_i_regs",
+          "cap_pf": 0.143342,
+          "tc": 216006,
+          "instance": "clkbuf_8_85__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 5.0159625924240004e-08,
+          "load_pin_cap_pf": 0.07397
+        },
+        {
+          "net": "clknet_8_76__leaf_clk_i_regs",
+          "cap_pf": 0.134855,
+          "tc": 216006,
+          "instance": "clkbuf_8_76__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 4.718977239060001e-08,
+          "load_pin_cap_pf": 0.035463
+        },
+        {
+          "net": "clknet_8_170__leaf_clk_i_regs",
+          "cap_pf": 0.106888,
+          "tc": 216006,
+          "instance": "clkbuf_8_170__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 3.740328791136e-08,
+          "load_pin_cap_pf": 0.15533699999999995
+        },
+        {
+          "net": "clknet_8_6__leaf_clk_i_regs",
+          "cap_pf": 0.103823,
+          "tc": 216006,
+          "instance": "clkbuf_8_6__f_clk_i_regs",
+          "pin": "X",
+          "energy_j": 3.633075331956e-08,
+          "load_pin_cap_pf": 0.133146
+        }
+      ]
+    }
+  ],
+  "sum_wire_switching_power_w": 0.12953066850551778,
+  "sum_wire_plus_pin_switching_power_w": 0.2734985966670664,
+  "report_total_dynamic_w": 1.2631804078118876,
+  "report_total_power_w": 1.2636343011099849,
+  "report_top_power_w": 0.0008279271633250262,
+  "report_blocks_power_w": 1.2628063739466597,
+  "report_top_switching_w": 0.0005983477458357811,
+  "report_top_internal_w": 0.0002295541053172201
+}

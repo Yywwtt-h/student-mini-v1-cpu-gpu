@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">Alpha*C*V^2*f estimate vs OpenROAD power report by module</text>
+<text x="30" y="55" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#4b5563">Hand estimate 273.5 mW (wire+load pin) vs report 1263.2 mW dynamic; missing cell internal power dominates</text>
+<rect x="108.5" y="374.7" width="49.3" height="0.3" fill="#2563eb" rx="2"/>
+<text x="133.12" y="369.7236458714891" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">0.42</text>
+<rect x="161.8" y="374.6" width="49.3" height="0.4" fill="#9ca3af" rx="2"/>
+<text x="186.39999999999998" y="369.60547444133834" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">0.60</text>
+<text x="167.0" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937">top</text>
+<rect x="262.5" y="314.4" width="49.3" height="60.6" fill="#2563eb" rx="2"/>
+<text x="287.12" y="309.432805729324" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">91.86</text>
+<rect x="315.8" y="105.0" width="49.3" height="270.0" fill="#9ca3af" rx="2"/>
+<text x="340.4" y="100.0145941519487" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">409.48</text>
+<text x="321.0" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937">q0</text>
+<rect x="416.5" y="339.8" width="49.3" height="35.2" fill="#2563eb" rx="2"/>
+<text x="441.12" y="334.7523363809302" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">53.46</text>
+<rect x="469.8" y="205.6" width="49.3" height="169.4" fill="#9ca3af" rx="2"/>
+<text x="494.4" y="200.57596168571197" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">256.96</text>
+<text x="475.0" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937">q1</text>
+<rect x="570.5" y="315.0" width="49.3" height="60.0" fill="#2563eb" rx="2"/>
+<text x="595.12" y="310.01458294939647" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">90.98</text>
+<rect x="623.8" y="102.3" width="49.3" height="272.7" fill="#9ca3af" rx="2"/>
+<text x="648.4" y="97.27272727272731" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">413.64</text>
+<text x="629.0" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937">q2</text>
+<rect x="724.5" y="350.7" width="49.3" height="24.3" fill="#2563eb" rx="2"/>
+<text x="749.12" y="345.74754739107385" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">36.78</text>
+<rect x="777.8" y="254.5" width="49.3" height="120.5" fill="#9ca3af" rx="2"/>
+<text x="802.4" y="249.51557540761735" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="middle" font-weight="normal" fill="#1f2937">182.73</text>
+<text x="783.0" y="403" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#1f2937">q3</text>
+<text x="850" y="89" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#2563eb">blue = alpha*C*V^2*f (wire+pin)</text>
+<text x="850" y="107" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#4b5563">gray = report (top: switching; blocks: dynamic total)</text>
+<line x1="90" y1="375" x2="860" y2="375" stroke="#111827"/>
+<text x="90" y="442" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#6b7280">Power in mW; seed p1-seed01, tt/1.8 V/25 C, 100 MHz SAIF window 1.08003 ms. Top report bar is switching-only (0.598 mW); block bars are total dynamic.</text>
+</svg>

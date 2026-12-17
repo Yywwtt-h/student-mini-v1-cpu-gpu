@@ -5,24 +5,48 @@
       "660": {
         "cycles": 194453,
         "instructions": 18856,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "670": {
         "cycles": 360474,
         "instructions": 35822,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-02",
+        "seed": 1,
+        "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "820": {
         "cycles": 360474,
         "instructions": 35822,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-17",
+        "seed": 1,
+        "input_sha256": "77990bff54a9b4e453fd42ea737fae8cc6b209a991514ea0d7a6beb1ae687ccd",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "840": {
         "cycles": 361051,
         "instructions": 35879,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-19",
+        "seed": 1,
+        "input_sha256": "bd786b65b714baf3af6498f86e3aaf66ec36edba283c5d2ed5b0f408fc1da65f",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       }
-    }
+    },
+    "boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "boundary_project_banked_sha256": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
   },
   "final_v3": {
     "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/2fa05385cd11e2b85100b7e749990271620acc34ffaae28e01055c301fa6a191",
@@ -30,24 +54,48 @@
       "660": {
         "cycles": 88191,
         "instructions": 8036,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "670": {
         "cycles": 148753,
         "instructions": 14211,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-02",
+        "seed": 1,
+        "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "820": {
         "cycles": 148753,
         "instructions": 14211,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-17",
+        "seed": 1,
+        "input_sha256": "77990bff54a9b4e453fd42ea737fae8cc6b209a991514ea0d7a6beb1ae687ccd",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "840": {
         "cycles": 149354,
         "instructions": 14268,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-19",
+        "seed": 1,
+        "input_sha256": "bd786b65b714baf3af6498f86e3aaf66ec36edba283c5d2ed5b0f408fc1da65f",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       }
-    }
+    },
+    "boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "boundary_project_banked_sha256": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
   },
   "no_q5_pow2": {
     "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/5d3b9a3f8a58cf32a12868b588c827c913233bbe8bb73dfae0614a08ac539040",
@@ -55,24 +103,48 @@
       "660": {
         "cycles": 95621,
         "instructions": 8845,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "670": {
         "cycles": 163456,
         "instructions": 15831,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-02",
+        "seed": 1,
+        "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "820": {
         "cycles": 163456,
         "instructions": 15831,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-17",
+        "seed": 1,
+        "input_sha256": "77990bff54a9b4e453fd42ea737fae8cc6b209a991514ea0d7a6beb1ae687ccd",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "840": {
         "cycles": 164057,
         "instructions": 15888,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-19",
+        "seed": 1,
+        "input_sha256": "bd786b65b714baf3af6498f86e3aaf66ec36edba283c5d2ed5b0f408fc1da65f",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       }
-    }
+    },
+    "boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "boundary_project_banked_sha256": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
   },
   "no_q22_pow2": {
     "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/eb3465efbc0e9522c6d776a9996941ea80c5a97ceb31aca4e77d38c4a8d8ac7e",
@@ -80,24 +152,48 @@
       "660": {
         "cycles": 88236,
         "instructions": 7980,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "670": {
         "cycles": 148887,
         "instructions": 14095,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-02",
+        "seed": 1,
+        "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "820": {
         "cycles": 148887,
         "instructions": 14095,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-17",
+        "seed": 1,
+        "input_sha256": "77990bff54a9b4e453fd42ea737fae8cc6b209a991514ea0d7a6beb1ae687ccd",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "840": {
         "cycles": 149488,
         "instructions": 14152,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-19",
+        "seed": 1,
+        "input_sha256": "bd786b65b714baf3af6498f86e3aaf66ec36edba283c5d2ed5b0f408fc1da65f",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       }
-    }
+    },
+    "boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "boundary_project_banked_sha256": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
   },
   "no_both_pow2": {
     "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/7ae5b03f99ff47e97b54e1bd91b3e1d457658ce77bdfd76a9ce8298b873ea185",
@@ -105,24 +201,48 @@
       "660": {
         "cycles": 95554,
         "instructions": 8750,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "670": {
         "cycles": 163350,
         "instructions": 15636,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-02",
+        "seed": 1,
+        "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "820": {
         "cycles": 163350,
         "instructions": 15636,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-17",
+        "seed": 1,
+        "input_sha256": "77990bff54a9b4e453fd42ea737fae8cc6b209a991514ea0d7a6beb1ae687ccd",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "840": {
         "cycles": 163951,
         "instructions": 15693,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-19",
+        "seed": 1,
+        "input_sha256": "bd786b65b714baf3af6498f86e3aaf66ec36edba283c5d2ed5b0f408fc1da65f",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       }
-    }
+    },
+    "boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "boundary_project_banked_sha256": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
   },
   "alt_dot_only": {
     "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/1cd2a471192c89961d1f9c0c9efa03fe67845e68ae8e572c679e71d37d9e63bc",
@@ -130,14 +250,28 @@
       "660": {
         "cycles": 199208,
         "instructions": 19537,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "670": {
         "cycles": 369587,
         "instructions": 37143,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-02",
+        "seed": 1,
+        "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       }
-    }
+    },
+    "boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "boundary_project_banked_sha256": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
   },
   "alt_fast_numeric_packed": {
     "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/65db139e957328fc3c683a34381b09e5f4242d9c7ec0942d8fa64459d3447969",
@@ -145,24 +279,48 @@
       "660": {
         "cycles": 97828,
         "instructions": 9113,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "670": {
         "cycles": 165679,
         "instructions": 16158,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-02",
+        "seed": 1,
+        "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "820": {
         "cycles": 165679,
         "instructions": 16158,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-17",
+        "seed": 1,
+        "input_sha256": "77990bff54a9b4e453fd42ea737fae8cc6b209a991514ea0d7a6beb1ae687ccd",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "840": {
         "cycles": 166256,
         "instructions": 16215,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-19",
+        "seed": 1,
+        "input_sha256": "bd786b65b714baf3af6498f86e3aaf66ec36edba283c5d2ed5b0f408fc1da65f",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       }
-    }
+    },
+    "boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "boundary_project_banked_sha256": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
   },
   "alt_fast_numeric_only": {
     "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/fb508931d4efc63d3e387767c20cab2d9b06fa72fa65013ca89ddc020b8d2748",
@@ -170,13 +328,27 @@
       "660": {
         "cycles": 89507,
         "instructions": 8177,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-01",
+        "seed": 1,
+        "input_sha256": "b1ea7dd2ee036e8a5654b439f6f27a5cb1fef28d4a2a045d0646a17e9fc1c315",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       },
       "670": {
         "cycles": 149262,
         "instructions": 14292,
-        "output_matches_baseline": true
+        "output_matches_baseline": true,
+        "operator": "p3",
+        "case_id": "P3-MINI-02",
+        "seed": 1,
+        "input_sha256": "38bb0492792d2f15e661a9306a1c1d7dc0663edba22b8b752c4215e51085b29c",
+        "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
       }
-    }
+    },
+    "boundary": "ae31e53cebd3abf7c3867547776bc7493fecbd1fc012e754fb97a31e79b12884",
+    "boundary_project_banked_sha256": "86356ddbbf2491e41676555b9480a95d036cbb9965eb4ebcfe8b51370a09fe57",
+    "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+    "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
   }
 }

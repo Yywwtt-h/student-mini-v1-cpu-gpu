@@ -1,0 +1,4839 @@
+{
+  "method": {
+    "model": "characterized logical effort from sky130 TT 1.8V 25C Liberty: delay = d0 + R*C_load; tau = R_inv1*C_in_inv1; g = R*C_in/tau; p = d0/tau; d_LE = tau*(g*h+p)",
+    "tau_ns": 0.010309347622585369,
+    "reference_slew_index": 0,
+    "reference_slew_ns": 0.01,
+    "liberty": "/home/ywt/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib",
+    "fields_report": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/gpu/evidence/handcalc/sta-fields/sta-fields.rpt",
+    "sta_netlist": "v3 top+q0..q3 routed netlist; fixed data path from q2 SRAM dout1[15] to capture flop D",
+    "path_data_ns": 20.0567
+  },
+  "macro": {
+    "fanout": 1,
+    "cap_pf": 0.4351,
+    "slew_ns": 0.2329,
+    "delay_ns": 2.724,
+    "time_ns": 17.0925,
+    "edge": "v",
+    "pin": "vortex_physical_top_q2_inst/core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.cache_data.g_data_slice[4].data_store.g_asic.sp_ram_asic.g_vortex_sp_32x256_w1.u_macro/dout1[15]",
+    "cell": "vortex_sp_32x256_w1",
+    "sta_wire_delay_out_ns": 0.0
+  },
+  "stages": [
+    {
+      "fanout": 1,
+      "cap_pf": 0.0177,
+      "slew_ns": 0.0744,
+      "delay_ns": 0.1974,
+      "time_ns": 17.29,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58992/X",
+      "cell": "sky130_fd_sc_hd__clkbuf_2",
+      "instance": "wire58992",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.1747,
+      "input_time_ns": 17.0925,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0015,
+      "net_name": "net58852",
+      "index": 0,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00218,
+      "g": 0.6690472431713996,
+      "p": 7.010720492922384,
+      "h": 5.533724770642201,
+      "slope_ns_per_pf": 3.1639635806359463,
+      "intercept_ns": 0.0722759546463199,
+      "d_le_ns": 0.11044449258059326,
+      "le_minus_sta_cell_ns": -0.08695550741940673,
+      "le_error_pct": -44.05040902705508,
+      "elmore": {
+        "net": "net58852",
+        "spef_cap_pf": 0.0156067,
+        "ground_cap_pf": 0.00988352,
+        "coupling_cap_pf": 0.00572320515,
+        "pin_load_cap_pf": 0.00218,
+        "effective_load_pf": 0.01206352,
+        "n_res": 4,
+        "n_caps": 34,
+        "worst_load": "wire58991:A",
+        "elmore_local_ns": 0.00090325364600641,
+        "elmore_half_ns": 0.0009863249181241403,
+        "elmore_drop_ns": 0.000773226493886,
+        "node_cap_sum_pf": 0.01560672515,
+        "reachable_nodes": 5,
+        "sta_wire_delay_ns": 0.0015,
+        "elmore_minus_sta_ns": -0.0005967463539935901,
+        "elmore_error_pct": -39.78309026623934
+      },
+      "ground_cap_pf": 0.00988352,
+      "coupling_cap_pf": 0.00572320515,
+      "pin_load_cap_pf": 0.00218,
+      "effective_load_pf": 0.01206352
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.024,
+      "slew_ns": 0.0958,
+      "delay_ns": 0.1719,
+      "time_ns": 17.4633,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58991/X",
+      "cell": "sky130_fd_sc_hd__clkbuf_2",
+      "instance": "wire58991",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0744,
+      "input_time_ns": 17.2914,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0027,
+      "net_name": "net58851",
+      "index": 1,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00218,
+      "g": 0.6690472431713996,
+      "p": 7.010720492922384,
+      "h": 6.108072293577981,
+      "slope_ns_per_pf": 3.1639635806359463,
+      "intercept_ns": 0.0722759546463199,
+      "d_le_ns": 0.1144060205071233,
+      "le_minus_sta_cell_ns": -0.0574939794928767,
+      "le_error_pct": -33.44617771546056,
+      "elmore": {
+        "net": "net58851",
+        "spef_cap_pf": 0.0223093,
+        "ground_cap_pf": 0.0115885976,
+        "coupling_cap_pf": 0.010720658399999998,
+        "pin_load_cap_pf": 0.001727,
+        "effective_load_pf": 0.0133155976,
+        "n_res": 5,
+        "n_caps": 37,
+        "worst_load": "wire58990:A",
+        "elmore_local_ns": 0.0022378708995887493,
+        "elmore_half_ns": 0.001784472262410667,
+        "elmore_drop_ns": 0.00113469395699884,
+        "node_cap_sum_pf": 0.022309256,
+        "reachable_nodes": 6,
+        "sta_wire_delay_ns": 0.0027,
+        "elmore_minus_sta_ns": -0.00046212910041125085,
+        "elmore_error_pct": -17.115892607824104
+      },
+      "ground_cap_pf": 0.0115885976,
+      "coupling_cap_pf": 0.010720658399999998,
+      "pin_load_cap_pf": 0.001727,
+      "effective_load_pf": 0.0133155976
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0264,
+      "slew_ns": 0.0728,
+      "delay_ns": 0.1873,
+      "time_ns": 17.6533,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58990/X",
+      "cell": "sky130_fd_sc_hd__buf_2",
+      "instance": "wire58990",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0959,
+      "input_time_ns": 17.466,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0029,
+      "net_name": "net58850",
+      "index": 2,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.001727,
+      "g": 0.4148949718065919,
+      "p": 8.175064035510328,
+      "h": 8.891510248986682,
+      "slope_ns_per_pf": 2.4767206086953744,
+      "intercept_ns": 0.08427957697897155,
+      "d_le_ns": 0.1223112025685815,
+      "le_minus_sta_cell_ns": -0.0649887974314185,
+      "le_error_pct": -34.69770284645942,
+      "elmore": {
+        "net": "net58850",
+        "spef_cap_pf": 0.0220118,
+        "ground_cap_pf": 0.0107356382,
+        "coupling_cap_pf": 0.011276126309999999,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.0153556382,
+        "n_res": 5,
+        "n_caps": 29,
+        "worst_load": "wire58989:A",
+        "elmore_local_ns": 0.001444333669536643,
+        "elmore_half_ns": 0.0014818498848214474,
+        "elmore_drop_ns": 0.0007962660624133401,
+        "node_cap_sum_pf": 0.02201176451,
+        "reachable_nodes": 6,
+        "sta_wire_delay_ns": 0.0029,
+        "elmore_minus_sta_ns": -0.0014556663304633568,
+        "elmore_error_pct": -50.19539070563299
+      },
+      "ground_cap_pf": 0.0107356382,
+      "coupling_cap_pf": 0.011276126309999999,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.0153556382
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0226,
+      "slew_ns": 0.0352,
+      "delay_ns": 0.1401,
+      "time_ns": 17.7962,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58989/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58989",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0729,
+      "input_time_ns": 17.6562,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0024,
+      "net_name": "net58849",
+      "index": 3,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 3.320159632034632,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09486795650118345,
+      "le_minus_sta_cell_ns": -0.04523204349881656,
+      "le_error_pct": -32.285541398156,
+      "elmore": {
+        "net": "net58849",
+        "spef_cap_pf": 0.0182682,
+        "ground_cap_pf": 0.0107191375,
+        "coupling_cap_pf": 0.007549078,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.015339137499999999,
+        "n_res": 5,
+        "n_caps": 22,
+        "worst_load": "wire58988:A",
+        "elmore_local_ns": 0.00092159914279915,
+        "elmore_half_ns": 0.0013032671746937001,
+        "elmore_drop_ns": 0.0008948544638107501,
+        "node_cap_sum_pf": 0.0182682155,
+        "reachable_nodes": 6,
+        "sta_wire_delay_ns": 0.0024,
+        "elmore_minus_sta_ns": -0.0014784008572008497,
+        "elmore_error_pct": -61.600035716702074
+      },
+      "ground_cap_pf": 0.0107191375,
+      "coupling_cap_pf": 0.007549078,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.015339137499999999
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0271,
+      "slew_ns": 0.0383,
+      "delay_ns": 0.127,
+      "time_ns": 17.9256,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58988/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58988",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0355,
+      "input_time_ns": 17.7987,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0011,
+      "net_name": "net58848",
+      "index": 4,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 2.8127316017316013,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09260558410682805,
+      "le_minus_sta_cell_ns": -0.03439441589317195,
+      "le_error_pct": -27.08221723871807,
+      "elmore": {
+        "net": "net58848",
+        "spef_cap_pf": 0.0248078,
+        "ground_cap_pf": 0.01059482,
+        "coupling_cap_pf": 0.0142129322,
+        "pin_load_cap_pf": 0.0024,
+        "effective_load_pf": 0.012994819999999999,
+        "n_res": 2,
+        "n_caps": 19,
+        "worst_load": "wire58987:A",
+        "elmore_local_ns": 0.0005063887092474599,
+        "elmore_half_ns": 0.0005997286498226099,
+        "elmore_drop_ns": 0.000256130303241,
+        "node_cap_sum_pf": 0.024807752199999998,
+        "reachable_nodes": 3,
+        "sta_wire_delay_ns": 0.0011,
+        "elmore_minus_sta_ns": -0.0005936112907525402,
+        "elmore_error_pct": -53.96466279568547
+      },
+      "ground_cap_pf": 0.01059482,
+      "coupling_cap_pf": 0.0142129322,
+      "pin_load_cap_pf": 0.0024,
+      "effective_load_pf": 0.012994819999999999
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0239,
+      "slew_ns": 0.0479,
+      "delay_ns": 0.153,
+      "time_ns": 18.0797,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58987/X",
+      "cell": "sky130_fd_sc_hd__buf_4",
+      "instance": "wire58987",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0384,
+      "input_time_ns": 17.9267,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0026,
+      "net_name": "net58847",
+      "index": 5,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.0024,
+      "g": 0.319096090484156,
+      "p": 9.247061255609092,
+      "h": 3.83123875,
+      "slope_ns_per_pf": 1.3706968840871332,
+      "intercept_ns": 0.09533116897141486,
+      "d_le_ns": 0.10793468981178019,
+      "le_minus_sta_cell_ns": -0.04506531018821981,
+      "le_error_pct": -29.454451103411643,
+      "elmore": {
+        "net": "net58847",
+        "spef_cap_pf": 0.019544,
+        "ground_cap_pf": 0.0045749729999999995,
+        "coupling_cap_pf": 0.01496899061,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.009194972999999999,
+        "n_res": 5,
+        "n_caps": 26,
+        "worst_load": "wire58986:A",
+        "elmore_local_ns": 0.000360488408371837,
+        "elmore_half_ns": 0.0011480755474292184,
+        "elmore_drop_ns": 0.0003603669139184,
+        "node_cap_sum_pf": 0.01954396361,
+        "reachable_nodes": 6,
+        "sta_wire_delay_ns": 0.0026,
+        "elmore_minus_sta_ns": -0.0022395115916281627,
+        "elmore_error_pct": -86.1350612164678
+      },
+      "ground_cap_pf": 0.0045749729999999995,
+      "coupling_cap_pf": 0.01496899061,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.009194972999999999
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0256,
+      "slew_ns": 0.0372,
+      "delay_ns": 0.1315,
+      "time_ns": 18.2138,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58986/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58986",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.048,
+      "input_time_ns": 18.0823,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0008,
+      "net_name": "net58846",
+      "index": 6,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 3.8774675324675325,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09735271874094897,
+      "le_minus_sta_cell_ns": -0.03414728125905103,
+      "le_error_pct": -25.967514265438048,
+      "elmore": {
+        "net": "net58846",
+        "spef_cap_pf": 0.0239093,
+        "ground_cap_pf": 0.0161869,
+        "coupling_cap_pf": 0.00772235736,
+        "pin_load_cap_pf": 0.001727,
+        "effective_load_pf": 0.0179139,
+        "n_res": 2,
+        "n_caps": 30,
+        "worst_load": "wire58985:A",
+        "elmore_local_ns": 0.0003894525119361001,
+        "elmore_half_ns": 0.000520741489460913,
+        "elmore_drop_ns": 0.00037007518065999996,
+        "node_cap_sum_pf": 0.023909257360000002,
+        "reachable_nodes": 3,
+        "sta_wire_delay_ns": 0.0008,
+        "elmore_minus_sta_ns": -0.00041054748806389993,
+        "elmore_error_pct": -51.318436007987486
+      },
+      "ground_cap_pf": 0.0161869,
+      "coupling_cap_pf": 0.00772235736,
+      "pin_load_cap_pf": 0.001727,
+      "effective_load_pf": 0.0179139
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.175,
+      "slew_ns": 0.3953,
+      "delay_ns": 0.3843,
+      "time_ns": 18.5988,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58985/X",
+      "cell": "sky130_fd_sc_hd__buf_2",
+      "instance": "wire58985",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0372,
+      "input_time_ns": 18.2146,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0502,
+      "net_name": "net58845",
+      "index": 7,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.001727,
+      "g": 0.4148949718065919,
+      "p": 8.175064035510328,
+      "h": 47.90713468442386,
+      "slope_ns_per_pf": 2.4767206086953744,
+      "intercept_ns": 0.08427957697897155,
+      "d_le_ns": 0.28919259606891373,
+      "le_minus_sta_cell_ns": -0.09510740393108624,
+      "le_error_pct": -24.748218561302693,
+      "elmore": {
+        "net": "net58845",
+        "spef_cap_pf": 0.173332,
+        "ground_cap_pf": 0.0810086216,
+        "coupling_cap_pf": 0.09232294186,
+        "pin_load_cap_pf": 0.001727,
+        "effective_load_pf": 0.0827356216,
+        "n_res": 12,
+        "n_caps": 117,
+        "worst_load": "wire58984:A",
+        "elmore_local_ns": 0.030931854077721328,
+        "elmore_half_ns": 0.03142922151187845,
+        "elmore_drop_ns": 0.0127976890670974,
+        "node_cap_sum_pf": 0.17333156346,
+        "reachable_nodes": 13,
+        "sta_wire_delay_ns": 0.0502,
+        "elmore_minus_sta_ns": -0.019268145922278674,
+        "elmore_error_pct": -38.38276080135194
+      },
+      "ground_cap_pf": 0.0810086216,
+      "coupling_cap_pf": 0.09232294186,
+      "pin_load_cap_pf": 0.001727,
+      "effective_load_pf": 0.0827356216
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0105,
+      "slew_ns": 0.0472,
+      "delay_ns": 0.2783,
+      "time_ns": 18.9273,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58984/X",
+      "cell": "sky130_fd_sc_hd__buf_2",
+      "instance": "wire58984",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.4054,
+      "input_time_ns": 18.649,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0006,
+      "net_name": "net58844",
+      "index": 8,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.001727,
+      "g": 0.4148949718065919,
+      "p": 8.175064035510328,
+      "h": 4.248508975101331,
+      "slope_ns_per_pf": 2.4767206086953744,
+      "intercept_ns": 0.08427957697897155,
+      "d_le_ns": 0.10245170951107603,
+      "le_minus_sta_cell_ns": -0.17584829048892398,
+      "le_error_pct": -63.186593779706776,
+      "elmore": {
+        "net": "net58844",
+        "spef_cap_pf": 0.00609908,
+        "ground_cap_pf": 0.002717175,
+        "coupling_cap_pf": 0.0033819061200000004,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.007337175,
+        "n_res": 2,
+        "n_caps": 20,
+        "worst_load": "wire58983:A",
+        "elmore_local_ns": 0.00015089524680570598,
+        "elmore_half_ns": 0.00017722969377639302,
+        "elmore_drop_ns": 8.1568951774e-05,
+        "node_cap_sum_pf": 0.0060990811200000005,
+        "reachable_nodes": 3,
+        "sta_wire_delay_ns": 0.0006,
+        "elmore_minus_sta_ns": -0.00044910475319429396,
+        "elmore_error_pct": -74.850792199049
+      },
+      "ground_cap_pf": 0.002717175,
+      "coupling_cap_pf": 0.0033819061200000004,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.007337175
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0102,
+      "slew_ns": 0.0256,
+      "delay_ns": 0.1161,
+      "time_ns": 19.044,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58983/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58983",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0473,
+      "input_time_ns": 18.9279,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0007,
+      "net_name": "net58843",
+      "index": 9,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 1.6169612554112553,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.08727423136329042,
+      "le_minus_sta_cell_ns": -0.028825768636709576,
+      "le_error_pct": -24.828396758578446,
+      "elmore": {
+        "net": "net58843",
+        "spef_cap_pf": 0.00581837,
+        "ground_cap_pf": 0.002850361,
+        "coupling_cap_pf": 0.00296802181,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.007470361,
+        "n_res": 3,
+        "n_caps": 21,
+        "worst_load": "wire58982:A",
+        "elmore_local_ns": 0.00014974261816853997,
+        "elmore_half_ns": 0.00022392899822516299,
+        "elmore_drop_ns": 0.000122553636672,
+        "node_cap_sum_pf": 0.00581838281,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0007,
+        "elmore_minus_sta_ns": -0.0005502573818314601,
+        "elmore_error_pct": -78.60819740449429
+      },
+      "ground_cap_pf": 0.002850361,
+      "coupling_cap_pf": 0.00296802181,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.007470361
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0041,
+      "slew_ns": 0.0205,
+      "delay_ns": 0.0992,
+      "time_ns": 19.1439,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58982/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58982",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0256,
+      "input_time_ns": 19.0447,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0002,
+      "net_name": "net58842",
+      "index": 10,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 0.7113471861471861,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.08323654296633815,
+      "le_minus_sta_cell_ns": -0.01596345703366185,
+      "le_error_pct": -16.09219459038493,
+      "elmore": {
+        "net": "net58842",
+        "spef_cap_pf": 0.00183192,
+        "ground_cap_pf": 0.000886424,
+        "coupling_cap_pf": 0.0009454962000000002,
+        "pin_load_cap_pf": 0.0024,
+        "effective_load_pf": 0.0032864239999999996,
+        "n_res": 1,
+        "n_caps": 9,
+        "worst_load": "wire58981:A",
+        "elmore_local_ns": 2.62523401825e-05,
+        "elmore_half_ns": 3.9321525920929993e-05,
+        "elmore_drop_ns": 1.90267809116e-05,
+        "node_cap_sum_pf": 0.0018319202,
+        "reachable_nodes": 2,
+        "sta_wire_delay_ns": 0.0002,
+        "elmore_minus_sta_ns": -0.0001737476598175,
+        "elmore_error_pct": -86.87382990875
+      },
+      "ground_cap_pf": 0.000886424,
+      "coupling_cap_pf": 0.0009454962000000002,
+      "pin_load_cap_pf": 0.0024,
+      "effective_load_pf": 0.0032864239999999996
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0037,
+      "slew_ns": 0.0248,
+      "delay_ns": 0.1158,
+      "time_ns": 19.2599,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58981/X",
+      "cell": "sky130_fd_sc_hd__buf_4",
+      "instance": "wire58981",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0205,
+      "input_time_ns": 19.144,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0001,
+      "net_name": "net58841",
+      "index": 11,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.0024,
+      "g": 0.319096090484156,
+      "p": 9.247061255609092,
+      "h": 1.4120575000000002,
+      "slope_ns_per_pf": 1.3706968840871332,
+      "intercept_ns": 0.09533116897141486,
+      "d_le_ns": 0.09997637572837935,
+      "le_minus_sta_cell_ns": -0.01582362427162065,
+      "le_error_pct": -13.66461508775531,
+      "elmore": {
+        "net": "net58841",
+        "spef_cap_pf": 0.00167595,
+        "ground_cap_pf": 0.001208938,
+        "coupling_cap_pf": 0.0004670093,
+        "pin_load_cap_pf": 0.00218,
+        "effective_load_pf": 0.003388938,
+        "n_res": 1,
+        "n_caps": 6,
+        "worst_load": "wire58980:A",
+        "elmore_local_ns": 2.0014512612099996e-05,
+        "elmore_half_ns": 2.7746061727784998e-05,
+        "elmore_drop_ns": 2.0014512612099996e-05,
+        "node_cap_sum_pf": 0.0016759472999999998,
+        "reachable_nodes": 2,
+        "sta_wire_delay_ns": 0.0001,
+        "elmore_minus_sta_ns": -7.99854873879e-05,
+        "elmore_error_pct": -79.9854873879
+      },
+      "ground_cap_pf": 0.001208938,
+      "coupling_cap_pf": 0.0004670093,
+      "pin_load_cap_pf": 0.00218,
+      "effective_load_pf": 0.003388938
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0323,
+      "slew_ns": 0.126,
+      "delay_ns": 0.1728,
+      "time_ns": 19.4328,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58980/X",
+      "cell": "sky130_fd_sc_hd__clkbuf_2",
+      "instance": "wire58980",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0248,
+      "input_time_ns": 19.26,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0027,
+      "net_name": "net58840",
+      "index": 12,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00218,
+      "g": 0.6690472431713996,
+      "p": 7.010720492922384,
+      "h": 7.448108256880734,
+      "slope_ns_per_pf": 3.1639635806359463,
+      "intercept_ns": 0.0722759546463199,
+      "d_le_ns": 0.12364883897362176,
+      "le_minus_sta_cell_ns": -0.049151161026378246,
+      "le_error_pct": -28.443958927302226,
+      "elmore": {
+        "net": "net58840",
+        "spef_cap_pf": 0.0302255,
+        "ground_cap_pf": 0.014056876,
+        "coupling_cap_pf": 0.016168620419999998,
+        "pin_load_cap_pf": 0.00218,
+        "effective_load_pf": 0.016236876,
+        "n_res": 3,
+        "n_caps": 38,
+        "worst_load": "wire58979:A",
+        "elmore_local_ns": 0.00100153129019603,
+        "elmore_half_ns": 0.0016961392421724693,
+        "elmore_drop_ns": 0.0009511168448340001,
+        "node_cap_sum_pf": 0.03022549642,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0027,
+        "elmore_minus_sta_ns": -0.0016984687098039702,
+        "elmore_error_pct": -62.906248511258156
+      },
+      "ground_cap_pf": 0.014056876,
+      "coupling_cap_pf": 0.016168620419999998,
+      "pin_load_cap_pf": 0.00218,
+      "effective_load_pf": 0.016236876
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0233,
+      "slew_ns": 0.0943,
+      "delay_ns": 0.1927,
+      "time_ns": 19.6281,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58979/X",
+      "cell": "sky130_fd_sc_hd__clkbuf_2",
+      "instance": "wire58979",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.1261,
+      "input_time_ns": 19.4354,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0035,
+      "net_name": "net58839",
+      "index": 13,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00218,
+      "g": 0.6690472431713996,
+      "p": 7.010720492922384,
+      "h": 4.857164678899082,
+      "slope_ns_per_pf": 3.1639635806359463,
+      "intercept_ns": 0.0722759546463199,
+      "d_le_ns": 0.10577795953154971,
+      "le_minus_sta_cell_ns": -0.0869220404684503,
+      "le_error_pct": -45.10744186219527,
+      "elmore": {
+        "net": "net58839",
+        "spef_cap_pf": 0.0210637,
+        "ground_cap_pf": 0.008188619,
+        "coupling_cap_pf": 0.01287508649,
+        "pin_load_cap_pf": 0.0024,
+        "effective_load_pf": 0.010588618999999999,
+        "n_res": 3,
+        "n_caps": 18,
+        "worst_load": "wire58978:A",
+        "elmore_local_ns": 0.0009146316201359999,
+        "elmore_half_ns": 0.001986273156119013,
+        "elmore_drop_ns": 0.0009146316201359999,
+        "node_cap_sum_pf": 0.02106370549,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0035,
+        "elmore_minus_sta_ns": -0.0025853683798640003,
+        "elmore_error_pct": -73.86766799611429
+      },
+      "ground_cap_pf": 0.008188619,
+      "coupling_cap_pf": 0.01287508649,
+      "pin_load_cap_pf": 0.0024,
+      "effective_load_pf": 0.010588618999999999
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0247,
+      "slew_ns": 0.0485,
+      "delay_ns": 0.1796,
+      "time_ns": 19.8112,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58978/X",
+      "cell": "sky130_fd_sc_hd__buf_4",
+      "instance": "wire58978",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0945,
+      "input_time_ns": 19.6316,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.001,
+      "net_name": "net58838",
+      "index": 14,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.0024,
+      "g": 0.319096090484156,
+      "p": 9.247061255609092,
+      "h": 6.828241666666668,
+      "slope_ns_per_pf": 1.3706968840871332,
+      "intercept_ns": 0.09533116897141486,
+      "d_le_ns": 0.1177938479545203,
+      "le_minus_sta_cell_ns": -0.061806152045479706,
+      "le_error_pct": -34.41322496964349,
+      "elmore": {
+        "net": "net58838",
+        "spef_cap_pf": 0.0203253,
+        "ground_cap_pf": 0.01176778,
+        "coupling_cap_pf": 0.008557496789999999,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.01638778,
+        "n_res": 2,
+        "n_caps": 12,
+        "worst_load": "wire58977:A",
+        "elmore_local_ns": 0.00029171062322072,
+        "elmore_half_ns": 0.000495859517624198,
+        "elmore_drop_ns": 0.000287089114436,
+        "node_cap_sum_pf": 0.02032527679,
+        "reachable_nodes": 3,
+        "sta_wire_delay_ns": 0.001,
+        "elmore_minus_sta_ns": -0.00070828937677928,
+        "elmore_error_pct": -70.82893767792801
+      },
+      "ground_cap_pf": 0.01176778,
+      "coupling_cap_pf": 0.008557496789999999,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.01638778
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0358,
+      "slew_ns": 0.0448,
+      "delay_ns": 0.1391,
+      "time_ns": 19.9513,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58977/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58977",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0485,
+      "input_time_ns": 19.8122,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0,
+      "net_name": "net58837",
+      "index": 15,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 5.720166363636364,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.10556840789840001,
+      "le_minus_sta_cell_ns": -0.03353159210159999,
+      "le_error_pct": -24.10610503350107,
+      "elmore": {
+        "net": "net58837",
+        "spef_cap_pf": 0.0361295,
+        "ground_cap_pf": 0.0233691686,
+        "coupling_cap_pf": 0.01276030074,
+        "pin_load_cap_pf": 0.003058,
+        "effective_load_pf": 0.026427168600000002,
+        "n_res": 4,
+        "n_caps": 27,
+        "worst_load": "wire58976:A",
+        "elmore_local_ns": 0.000707283847568211,
+        "elmore_half_ns": 0.0010702650213965628,
+        "elmore_drop_ns": 0.00066899278553654,
+        "node_cap_sum_pf": 0.03612946934,
+        "reachable_nodes": 5,
+        "sta_wire_delay_ns": 0.0,
+        "elmore_minus_sta_ns": 0.000707283847568211,
+        "elmore_error_pct": null
+      },
+      "ground_cap_pf": 0.0233691686,
+      "coupling_cap_pf": 0.01276030074,
+      "pin_load_cap_pf": 0.003058,
+      "effective_load_pf": 0.026427168600000002
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.026,
+      "slew_ns": 0.1037,
+      "delay_ns": 0.1634,
+      "time_ns": 20.1147,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58976/X",
+      "cell": "sky130_fd_sc_hd__clkbuf_2",
+      "instance": "wire58976",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0448,
+      "input_time_ns": 19.9513,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0035,
+      "net_name": "net58836",
+      "index": 16,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00218,
+      "g": 0.6690472431713996,
+      "p": 7.010720492922384,
+      "h": 2.807018348623853,
+      "slope_ns_per_pf": 3.1639635806359463,
+      "intercept_ns": 0.0722759546463199,
+      "d_le_ns": 0.09163719698530545,
+      "le_minus_sta_cell_ns": -0.07176280301469454,
+      "le_error_pct": -43.91848409712028,
+      "elmore": {
+        "net": "net58836",
+        "spef_cap_pf": 0.0243296,
+        "ground_cap_pf": 0.0043923,
+        "coupling_cap_pf": 0.0199372918,
+        "pin_load_cap_pf": 0.001727,
+        "effective_load_pf": 0.0061193,
+        "n_res": 3,
+        "n_caps": 15,
+        "worst_load": "wire58975:A",
+        "elmore_local_ns": 0.0015360791626038998,
+        "elmore_half_ns": 0.00179196082806061,
+        "elmore_drop_ns": 0.00037115771296889995,
+        "node_cap_sum_pf": 0.024329591799999998,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0035,
+        "elmore_minus_sta_ns": -0.0019639208373961005,
+        "elmore_error_pct": -56.11202392560287
+      },
+      "ground_cap_pf": 0.0043923,
+      "coupling_cap_pf": 0.0199372918,
+      "pin_load_cap_pf": 0.001727,
+      "effective_load_pf": 0.0061193
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0249,
+      "slew_ns": 0.0697,
+      "delay_ns": 0.1883,
+      "time_ns": 20.3065,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58975/X",
+      "cell": "sky130_fd_sc_hd__buf_2",
+      "instance": "wire58975",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.1039,
+      "input_time_ns": 20.1182,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0026,
+      "net_name": "net58835",
+      "index": 17,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.001727,
+      "g": 0.4148949718065919,
+      "p": 8.175064035510328,
+      "h": 7.825394904458599,
+      "slope_ns_per_pf": 2.4767206086953744,
+      "intercept_ns": 0.08427957697897155,
+      "d_le_ns": 0.117751111146199,
+      "le_minus_sta_cell_ns": -0.07054888885380099,
+      "le_error_pct": -37.466218191078596,
+      "elmore": {
+        "net": "net58835",
+        "spef_cap_pf": 0.0205644,
+        "ground_cap_pf": 0.008894457,
+        "coupling_cap_pf": 0.01166999136,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.013514457,
+        "n_res": 5,
+        "n_caps": 20,
+        "worst_load": "wire58974:A",
+        "elmore_local_ns": 0.0009335563288037201,
+        "elmore_half_ns": 0.0013924435212710102,
+        "elmore_drop_ns": 0.0008388309442448,
+        "node_cap_sum_pf": 0.02056444836,
+        "reachable_nodes": 6,
+        "sta_wire_delay_ns": 0.0026,
+        "elmore_minus_sta_ns": -0.0016664436711962796,
+        "elmore_error_pct": -64.09398735370306
+      },
+      "ground_cap_pf": 0.008894457,
+      "coupling_cap_pf": 0.01166999136,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.013514457
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0214,
+      "slew_ns": 0.0343,
+      "delay_ns": 0.1378,
+      "time_ns": 20.4469,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58974/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58974",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0699,
+      "input_time_ns": 20.3091,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.002,
+      "net_name": "net58834",
+      "index": 18,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 2.6133179653679655,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.0917164966322995,
+      "le_minus_sta_cell_ns": -0.04608350336770051,
+      "le_error_pct": -33.442310136212264,
+      "elmore": {
+        "net": "net58834",
+        "spef_cap_pf": 0.0170354,
+        "ground_cap_pf": 0.007453529,
+        "coupling_cap_pf": 0.009581919800000002,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.012073529,
+        "n_res": 4,
+        "n_caps": 24,
+        "worst_load": "wire58973:A",
+        "elmore_local_ns": 0.00061616573091759,
+        "elmore_half_ns": 0.0009663739150488199,
+        "elmore_drop_ns": 0.0005233135706299999,
+        "node_cap_sum_pf": 0.017035448800000002,
+        "reachable_nodes": 5,
+        "sta_wire_delay_ns": 0.002,
+        "elmore_minus_sta_ns": -0.00138383426908241,
+        "elmore_error_pct": -69.1917134541205
+      },
+      "ground_cap_pf": 0.007453529,
+      "coupling_cap_pf": 0.009581919800000002,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.012073529
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0277,
+      "slew_ns": 0.0392,
+      "delay_ns": 0.1257,
+      "time_ns": 20.5746,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58973/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58973",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0345,
+      "input_time_ns": 20.4489,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0037,
+      "net_name": "net58833",
+      "index": 19,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 1.3691790043290044,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.08616949198906831,
+      "le_minus_sta_cell_ns": -0.03953050801093169,
+      "le_error_pct": -31.448295951417414,
+      "elmore": {
+        "net": "net58833",
+        "spef_cap_pf": 0.0253764,
+        "ground_cap_pf": 0.003925607,
+        "coupling_cap_pf": 0.021450815200000004,
+        "pin_load_cap_pf": 0.0024,
+        "effective_load_pf": 0.0063256070000000005,
+        "n_res": 3,
+        "n_caps": 21,
+        "worst_load": "wire58972:A",
+        "elmore_local_ns": 0.00039225223264316997,
+        "elmore_half_ns": 0.00182623897863058,
+        "elmore_drop_ns": 0.0003285608051522001,
+        "node_cap_sum_pf": 0.0253764222,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0037,
+        "elmore_minus_sta_ns": -0.00330774776735683,
+        "elmore_error_pct": -89.39858830694135
+      },
+      "ground_cap_pf": 0.003925607,
+      "coupling_cap_pf": 0.021450815200000004,
+      "pin_load_cap_pf": 0.0024,
+      "effective_load_pf": 0.0063256070000000005
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0252,
+      "slew_ns": 0.0493,
+      "delay_ns": 0.1548,
+      "time_ns": 20.7331,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58972/X",
+      "cell": "sky130_fd_sc_hd__buf_4",
+      "instance": "wire58972",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0398,
+      "input_time_ns": 20.5783,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0032,
+      "net_name": "net58832",
+      "index": 20,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.0024,
+      "g": 0.319096090484156,
+      "p": 9.247061255609092,
+      "h": 4.053827916666667,
+      "slope_ns_per_pf": 1.3706968840871332,
+      "intercept_ns": 0.09533116897141486,
+      "d_le_ns": 0.1086669352770159,
+      "le_minus_sta_cell_ns": -0.04613306472298409,
+      "le_error_pct": -29.80172139727655,
+      "elmore": {
+        "net": "net58832",
+        "spef_cap_pf": 0.0208232,
+        "ground_cap_pf": 0.005109187,
+        "coupling_cap_pf": 0.015714053999999998,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.009729187,
+        "n_res": 4,
+        "n_caps": 34,
+        "worst_load": "wire58971:A",
+        "elmore_local_ns": 0.00050571771168215,
+        "elmore_half_ns": 0.0014539955901647851,
+        "elmore_drop_ns": 0.0004732592983729001,
+        "node_cap_sum_pf": 0.020823241,
+        "reachable_nodes": 5,
+        "sta_wire_delay_ns": 0.0032,
+        "elmore_minus_sta_ns": -0.00269428228831785,
+        "elmore_error_pct": -84.19632150993282
+      },
+      "ground_cap_pf": 0.005109187,
+      "coupling_cap_pf": 0.015714053999999998,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.009729187
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.029,
+      "slew_ns": 0.0401,
+      "delay_ns": 0.1335,
+      "time_ns": 20.8698,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58971/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58971",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0497,
+      "input_time_ns": 20.7363,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0039,
+      "net_name": "net58831",
+      "index": 21,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 3.7909173160173157,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09696683382973206,
+      "le_minus_sta_cell_ns": -0.036533166170267944,
+      "le_error_pct": -27.365667543271865,
+      "elmore": {
+        "net": "net58831",
+        "spef_cap_pf": 0.0246589,
+        "ground_cap_pf": 0.012894038,
+        "coupling_cap_pf": 0.011764900320000002,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.017514038,
+        "n_res": 6,
+        "n_caps": 55,
+        "worst_load": "wire58970:A",
+        "elmore_local_ns": 0.0017817284441720561,
+        "elmore_half_ns": 0.0022163619415186114,
+        "elmore_drop_ns": 0.0014247070011661998,
+        "node_cap_sum_pf": 0.02465893832,
+        "reachable_nodes": 7,
+        "sta_wire_delay_ns": 0.0039,
+        "elmore_minus_sta_ns": -0.0021182715558279437,
+        "elmore_error_pct": -54.31465527763959
+      },
+      "ground_cap_pf": 0.012894038,
+      "coupling_cap_pf": 0.011764900320000002,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.017514038
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0301,
+      "slew_ns": 0.0406,
+      "delay_ns": 0.1315,
+      "time_ns": 21.0052,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58970/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58970",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0408,
+      "input_time_ns": 20.8737,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0012,
+      "net_name": "net58830",
+      "index": 22,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 3.4957662337662336,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09565090009968133,
+      "le_minus_sta_cell_ns": -0.035849099900318676,
+      "le_error_pct": -27.261672927998994,
+      "elmore": {
+        "net": "net58830",
+        "spef_cap_pf": 0.0257538,
+        "ground_cap_pf": 0.01153044,
+        "coupling_cap_pf": 0.014223385459999998,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.01615044,
+        "n_res": 2,
+        "n_caps": 22,
+        "worst_load": "wire58969:A",
+        "elmore_local_ns": 0.0006667444866784598,
+        "elmore_half_ns": 0.0006248161348676062,
+        "elmore_drop_ns": 0.000279741157884,
+        "node_cap_sum_pf": 0.025753825459999997,
+        "reachable_nodes": 3,
+        "sta_wire_delay_ns": 0.0012,
+        "elmore_minus_sta_ns": -0.0005332555133215401,
+        "elmore_error_pct": -44.43795944346168
+      },
+      "ground_cap_pf": 0.01153044,
+      "coupling_cap_pf": 0.014223385459999998,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.01615044
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0246,
+      "slew_ns": 0.0367,
+      "delay_ns": 0.127,
+      "time_ns": 21.1334,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58969/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58969",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0406,
+      "input_time_ns": 21.0064,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0023,
+      "net_name": "net58829",
+      "index": 23,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 3.460384848484848,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09549315187815154,
+      "le_minus_sta_cell_ns": -0.031506848121848466,
+      "le_error_pct": -24.80854182822714,
+      "elmore": {
+        "net": "net58829",
+        "spef_cap_pf": 0.0202436,
+        "ground_cap_pf": 0.011366978,
+        "coupling_cap_pf": 0.008876588349999999,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.015986978,
+        "n_res": 4,
+        "n_caps": 23,
+        "worst_load": "wire58968:A",
+        "elmore_local_ns": 0.0011089309675610197,
+        "elmore_half_ns": 0.0012545927876843103,
+        "elmore_drop_ns": 0.0008381443331039999,
+        "node_cap_sum_pf": 0.02024356635,
+        "reachable_nodes": 5,
+        "sta_wire_delay_ns": 0.0023,
+        "elmore_minus_sta_ns": -0.0011910690324389802,
+        "elmore_error_pct": -51.785610106042625
+      },
+      "ground_cap_pf": 0.011366978,
+      "coupling_cap_pf": 0.008876588349999999,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.015986978
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.022,
+      "slew_ns": 0.0348,
+      "delay_ns": 0.1231,
+      "time_ns": 21.2588,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58968/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58968",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.037,
+      "input_time_ns": 21.1356,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0031,
+      "net_name": "net58828",
+      "index": 24,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 2.704068831168831,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.0921211101760746,
+      "le_minus_sta_cell_ns": -0.030978889823925396,
+      "le_error_pct": -25.16562942642193,
+      "elmore": {
+        "net": "net58828",
+        "spef_cap_pf": 0.0175824,
+        "ground_cap_pf": 0.007872798,
+        "coupling_cap_pf": 0.009709589,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.012492798,
+        "n_res": 3,
+        "n_caps": 14,
+        "worst_load": "wire58967:A",
+        "elmore_local_ns": 0.0008683215280920001,
+        "elmore_half_ns": 0.0015436043748891,
+        "elmore_drop_ns": 0.0008452839911400001,
+        "node_cap_sum_pf": 0.017582387,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0031,
+        "elmore_minus_sta_ns": -0.0022316784719079996,
+        "elmore_error_pct": -71.9896281260645
+      },
+      "ground_cap_pf": 0.007872798,
+      "coupling_cap_pf": 0.009709589,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.012492798
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0217,
+      "slew_ns": 0.0346,
+      "delay_ns": 0.1227,
+      "time_ns": 21.3846,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58967/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58967",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0353,
+      "input_time_ns": 21.2619,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0019,
+      "net_name": "net58827",
+      "index": 25,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 3.2437974025974023,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09452749482084023,
+      "le_minus_sta_cell_ns": -0.02817250517915977,
+      "le_error_pct": -22.960476918630622,
+      "elmore": {
+        "net": "net58827",
+        "spef_cap_pf": 0.0173651,
+        "ground_cap_pf": 0.010366344,
+        "coupling_cap_pf": 0.006998743879999999,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.014986343999999999,
+        "n_res": 3,
+        "n_caps": 32,
+        "worst_load": "wire58966:A",
+        "elmore_local_ns": 0.001058431571186457,
+        "elmore_half_ns": 0.000970311952929288,
+        "elmore_drop_ns": 0.0006502209124416,
+        "node_cap_sum_pf": 0.01736508788,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0019,
+        "elmore_minus_sta_ns": -0.0008415684288135431,
+        "elmore_error_pct": -44.29307520071279
+      },
+      "ground_cap_pf": 0.010366344,
+      "coupling_cap_pf": 0.006998743879999999,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.014986343999999999
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.023,
+      "slew_ns": 0.0354,
+      "delay_ns": 0.1233,
+      "time_ns": 21.5097,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58966/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58966",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0348,
+      "input_time_ns": 21.3864,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0018,
+      "net_name": "net58826",
+      "index": 26,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 2.075004978354978,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.08931642338326379,
+      "le_minus_sta_cell_ns": -0.03398357661673622,
+      "le_error_pct": -27.56170041908858,
+      "elmore": {
+        "net": "net58826",
+        "spef_cap_pf": 0.0185792,
+        "ground_cap_pf": 0.0049665230000000005,
+        "coupling_cap_pf": 0.013612707570000002,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.009586523,
+        "n_res": 3,
+        "n_caps": 24,
+        "worst_load": "wire58965:A",
+        "elmore_local_ns": 0.00098940762557998,
+        "elmore_half_ns": 0.0008208984630404747,
+        "elmore_drop_ns": 0.000298321308836,
+        "node_cap_sum_pf": 0.01857923057,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0018,
+        "elmore_minus_sta_ns": -0.0008105923744200199,
+        "elmore_error_pct": -45.032909690001105
+      },
+      "ground_cap_pf": 0.0049665230000000005,
+      "coupling_cap_pf": 0.013612707570000002,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.009586523
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0177,
+      "slew_ns": 0.0323,
+      "delay_ns": 0.1187,
+      "time_ns": 21.6302,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire58965/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire58965",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0356,
+      "input_time_ns": 21.5115,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0016,
+      "net_name": "net58825",
+      "index": 27,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 1.2671257575757577,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.08571448667911134,
+      "le_minus_sta_cell_ns": -0.03298551332088866,
+      "le_error_pct": -27.788974996536357,
+      "elmore": {
+        "net": "net58825",
+        "spef_cap_pf": 0.0160232,
+        "ground_cap_pf": 0.004127121,
+        "coupling_cap_pf": 0.0118960943,
+        "pin_load_cap_pf": 0.001727,
+        "effective_load_pf": 0.005854121,
+        "n_res": 3,
+        "n_caps": 22,
+        "worst_load": "wire50578:A",
+        "elmore_local_ns": 0.0013018663181216898,
+        "elmore_half_ns": 0.0008464949779096351,
+        "elmore_drop_ns": 0.0003019035848922,
+        "node_cap_sum_pf": 0.016023215299999997,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0016,
+        "elmore_minus_sta_ns": -0.00029813368187831023,
+        "elmore_error_pct": -18.633355117394387
+      },
+      "ground_cap_pf": 0.004127121,
+      "coupling_cap_pf": 0.0118960943,
+      "pin_load_cap_pf": 0.001727,
+      "effective_load_pf": 0.005854121
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0023,
+      "slew_ns": 0.0223,
+      "delay_ns": 0.1063,
+      "time_ns": 21.7382,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire50578/X",
+      "cell": "sky130_fd_sc_hd__buf_2",
+      "instance": "wire50578",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0324,
+      "input_time_ns": 21.6318,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0001,
+      "net_name": "net50438",
+      "index": 28,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.001727,
+      "g": 0.4148949718065919,
+      "p": 8.175064035510328,
+      "h": 1.1760833815865663,
+      "slope_ns_per_pf": 2.4767206086953744,
+      "intercept_ns": 0.08427957697897155,
+      "d_le_ns": 0.08931003430041029,
+      "le_minus_sta_cell_ns": -0.016989965699589715,
+      "le_error_pct": -15.983034524543474,
+      "elmore": {
+        "net": "net50438",
+        "spef_cap_pf": 0.000655317,
+        "ground_cap_pf": 0.000304096,
+        "coupling_cap_pf": 0.00035122008,
+        "pin_load_cap_pf": 0.001727,
+        "effective_load_pf": 0.002031096,
+        "n_res": 1,
+        "n_caps": 7,
+        "worst_load": "wire50577:A",
+        "elmore_local_ns": 8.97715951398e-06,
+        "elmore_half_ns": 1.0618938355144e-05,
+        "elmore_drop_ns": 4.9276628128e-06,
+        "node_cap_sum_pf": 0.00065531608,
+        "reachable_nodes": 2,
+        "sta_wire_delay_ns": 0.0001,
+        "elmore_minus_sta_ns": -9.102284048602001e-05,
+        "elmore_error_pct": -91.02284048602
+      },
+      "ground_cap_pf": 0.000304096,
+      "coupling_cap_pf": 0.00035122008,
+      "pin_load_cap_pf": 0.001727,
+      "effective_load_pf": 0.002031096
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0074,
+      "slew_ns": 0.0336,
+      "delay_ns": 0.1171,
+      "time_ns": 21.8553,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire50577/X",
+      "cell": "sky130_fd_sc_hd__buf_2",
+      "instance": "wire50577",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0223,
+      "input_time_ns": 21.7382,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0003,
+      "net_name": "net50437",
+      "index": 29,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.001727,
+      "g": 0.4148949718065919,
+      "p": 8.175064035510328,
+      "h": 4.126079907353793,
+      "slope_ns_per_pf": 2.4767206086953744,
+      "intercept_ns": 0.08427957697897155,
+      "d_le_ns": 0.10192804408917654,
+      "le_minus_sta_cell_ns": -0.01517195591082346,
+      "le_error_pct": -12.956409829909019,
+      "elmore": {
+        "net": "net50437",
+        "spef_cap_pf": 0.00306439,
+        "ground_cap_pf": 0.00250574,
+        "coupling_cap_pf": 0.0005586452599999999,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.00712574,
+        "n_res": 2,
+        "n_caps": 11,
+        "worst_load": "wire50576:A",
+        "elmore_local_ns": 8.189683625620399e-05,
+        "elmore_half_ns": 7.544118140036197e-05,
+        "elmore_drop_ns": 6.1688061338e-05,
+        "node_cap_sum_pf": 0.0030643852599999996,
+        "reachable_nodes": 3,
+        "sta_wire_delay_ns": 0.0003,
+        "elmore_minus_sta_ns": -0.00021810316374379598,
+        "elmore_error_pct": -72.70105458126534
+      },
+      "ground_cap_pf": 0.00250574,
+      "coupling_cap_pf": 0.0005586452599999999,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.00712574
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0136,
+      "slew_ns": 0.0283,
+      "delay_ns": 0.1137,
+      "time_ns": 21.9694,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire50576/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire50576",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0336,
+      "input_time_ns": 21.8557,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0012,
+      "net_name": "net50436",
+      "index": 30,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 2.8349711255411254,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09270473922188985,
+      "le_minus_sta_cell_ns": -0.020995260778110147,
+      "le_error_pct": -18.46548881100277,
+      "elmore": {
+        "net": "net50436",
+        "spef_cap_pf": 0.00920841,
+        "ground_cap_pf": 0.0084775666,
+        "coupling_cap_pf": 0.0007308471,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.013097566599999999,
+        "n_res": 3,
+        "n_caps": 9,
+        "worst_load": "wire50575:A",
+        "elmore_local_ns": 0.0006306632627247499,
+        "elmore_half_ns": 0.000610761130272375,
+        "elmore_drop_ns": 0.000569398668325,
+        "node_cap_sum_pf": 0.0092084137,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0012,
+        "elmore_minus_sta_ns": -0.00056933673727525,
+        "elmore_error_pct": -47.44472810627084
+      },
+      "ground_cap_pf": 0.0084775666,
+      "coupling_cap_pf": 0.0007308471,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.013097566599999999
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0157,
+      "slew_ns": 0.0304,
+      "delay_ns": 0.1135,
+      "time_ns": 22.0841,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire50575/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire50575",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0284,
+      "input_time_ns": 21.9706,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0016,
+      "net_name": "net50435",
+      "index": 31,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 2.389640670995671,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.090719229422347,
+      "le_minus_sta_cell_ns": -0.022780770577653,
+      "le_error_pct": -20.07116350454009,
+      "elmore": {
+        "net": "net50435",
+        "spef_cap_pf": 0.0113528,
+        "ground_cap_pf": 0.0064201399,
+        "coupling_cap_pf": 0.0049326799,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.011040139899999999,
+        "n_res": 3,
+        "n_caps": 9,
+        "worst_load": "wire50574:A",
+        "elmore_local_ns": 0.0010194606134939599,
+        "elmore_half_ns": 0.00072820947641918,
+        "elmore_drop_ns": 0.00043511441677999995,
+        "node_cap_sum_pf": 0.0113528198,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0016,
+        "elmore_minus_sta_ns": -0.0005805393865060402,
+        "elmore_error_pct": -36.28371165662751
+      },
+      "ground_cap_pf": 0.0064201399,
+      "coupling_cap_pf": 0.0049326799,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.011040139899999999
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0173,
+      "slew_ns": 0.032,
+      "delay_ns": 0.116,
+      "time_ns": 22.2017,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire50574/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire50574",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0306,
+      "input_time_ns": 22.0857,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0019,
+      "net_name": "net50434",
+      "index": 32,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 2.1947032467532472,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.0898500991794445,
+      "le_minus_sta_cell_ns": -0.026149900820555502,
+      "le_error_pct": -22.54301794875474,
+      "elmore": {
+        "net": "net50434",
+        "spef_cap_pf": 0.0128729,
+        "ground_cap_pf": 0.0055195290000000004,
+        "coupling_cap_pf": 0.0073533999999999995,
+        "pin_load_cap_pf": 0.00462,
+        "effective_load_pf": 0.010139529000000001,
+        "n_res": 3,
+        "n_caps": 8,
+        "worst_load": "wire50573:A",
+        "elmore_local_ns": 0.00108103575564,
+        "elmore_half_ns": 0.00081939077163,
+        "elmore_drop_ns": 0.00036807216993,
+        "node_cap_sum_pf": 0.012872929,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0019,
+        "elmore_minus_sta_ns": -0.00081896424436,
+        "elmore_error_pct": -43.10338128210526
+      },
+      "ground_cap_pf": 0.0055195290000000004,
+      "coupling_cap_pf": 0.0073533999999999995,
+      "pin_load_cap_pf": 0.00462,
+      "effective_load_pf": 0.010139529000000001
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0166,
+      "slew_ns": 0.0312,
+      "delay_ns": 0.1161,
+      "time_ns": 22.3196,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire50573/X",
+      "cell": "sky130_fd_sc_hd__buf_6",
+      "instance": "wire50573",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0321,
+      "input_time_ns": 22.2036,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0015,
+      "net_name": "net50433",
+      "index": 33,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.00462,
+      "g": 0.4324724583310899,
+      "p": 7.766252349789996,
+      "h": 2.664956168831169,
+      "slope_ns_per_pf": 0.9650452186426994,
+      "intercept_ns": 0.08006499519870552,
+      "d_le_ns": 0.09194672602254325,
+      "le_minus_sta_cell_ns": -0.024153273977456743,
+      "le_error_pct": -20.803853555087635,
+      "elmore": {
+        "net": "net50433",
+        "spef_cap_pf": 0.00853568,
+        "ground_cap_pf": 0.0038910975,
+        "coupling_cap_pf": 0.004644573999999999,
+        "pin_load_cap_pf": 0.008421,
+        "effective_load_pf": 0.0123120975,
+        "n_res": 3,
+        "n_caps": 9,
+        "worst_load": "_249081_:A1",
+        "elmore_local_ns": 0.0002498596547792,
+        "elmore_half_ns": 0.0004134689500373,
+        "elmore_drop_ns": 0.000202024950916,
+        "node_cap_sum_pf": 0.0085356715,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0015,
+        "elmore_minus_sta_ns": -0.0012501403452208001,
+        "elmore_error_pct": -83.34268968138667
+      },
+      "ground_cap_pf": 0.0038910975,
+      "coupling_cap_pf": 0.004644573999999999,
+      "pin_load_cap_pf": 0.008421,
+      "effective_load_pf": 0.0123120975
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.02,
+      "slew_ns": 0.3236,
+      "delay_ns": 0.36,
+      "time_ns": 22.6811,
+      "edge": "^",
+      "pin": "vortex_physical_top_q2_inst/_249081_/Y",
+      "cell": "sky130_fd_sc_hd__a221oi_4",
+      "instance": "_249081_",
+      "out_pin": "Y",
+      "input_pin": "A1",
+      "input_slew_ns": 0.0312,
+      "input_time_ns": 22.3211,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0025,
+      "net_name": "_080621_",
+      "index": 34,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.008421,
+      "g": 3.556222141757799,
+      "p": 11.589403954599536,
+      "h": 1.3235024581403634,
+      "slope_ns_per_pf": 4.353678931542122,
+      "intercept_ns": 0.1194791941065322,
+      "d_le_ns": 0.1680018783565963,
+      "le_minus_sta_cell_ns": -0.19199812164340369,
+      "le_error_pct": -53.33281156761214,
+      "elmore": {
+        "net": "_080621_",
+        "spef_cap_pf": 0.0174991,
+        "ground_cap_pf": 0.0087452142,
+        "coupling_cap_pf": 0.0087538637,
+        "pin_load_cap_pf": 0.0024,
+        "effective_load_pf": 0.0111452142,
+        "n_res": 5,
+        "n_caps": 15,
+        "worst_load": "place40628:A",
+        "elmore_local_ns": 0.00185459000188315,
+        "elmore_half_ns": 0.0014699724797353252,
+        "elmore_drop_ns": 0.000931829608425,
+        "node_cap_sum_pf": 0.0174990779,
+        "reachable_nodes": 6,
+        "sta_wire_delay_ns": 0.0025,
+        "elmore_minus_sta_ns": -0.00064540999811685,
+        "elmore_error_pct": -25.816399924674
+      },
+      "ground_cap_pf": 0.0087452142,
+      "coupling_cap_pf": 0.0087538637,
+      "pin_load_cap_pf": 0.0024,
+      "effective_load_pf": 0.0111452142
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.192,
+      "slew_ns": 0.5061,
+      "delay_ns": 0.4236,
+      "time_ns": 23.1071,
+      "edge": "^",
+      "pin": "vortex_physical_top_q2_inst/place40628/X",
+      "cell": "sky130_fd_sc_hd__buf_4",
+      "instance": "place40628",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.3236,
+      "input_time_ns": 22.6836,
+      "input_edge": "^",
+      "sta_wire_delay_out_ns": 0.1954,
+      "net_name": "net40488",
+      "index": 35,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.0024,
+      "g": 0.319096090484156,
+      "p": 9.247061255609092,
+      "h": 59.87701666666667,
+      "slope_ns_per_pf": 1.3706968840871332,
+      "intercept_ns": 0.09533116897141486,
+      "d_le_ns": 0.2923069453876549,
+      "le_minus_sta_cell_ns": -0.13129305461234508,
+      "le_error_pct": -30.994583241818958,
+      "elmore": {
+        "net": "net40488",
+        "spef_cap_pf": 0.189536,
+        "ground_cap_pf": 0.14138184,
+        "coupling_cap_pf": 0.04815424015,
+        "pin_load_cap_pf": 0.002323,
+        "effective_load_pf": 0.14370484,
+        "n_res": 10,
+        "n_caps": 27,
+        "worst_load": "_249082_:B1",
+        "elmore_local_ns": 0.20635087767083948,
+        "elmore_half_ns": 0.17153053767068607,
+        "elmore_drop_ns": 0.1360563598189037,
+        "node_cap_sum_pf": 0.18953608015,
+        "reachable_nodes": 11,
+        "sta_wire_delay_ns": 0.1954,
+        "elmore_minus_sta_ns": 0.010950877670839493,
+        "elmore_error_pct": 5.604338623766373
+      },
+      "ground_cap_pf": 0.14138184,
+      "coupling_cap_pf": 0.04815424015,
+      "pin_load_cap_pf": 0.002323,
+      "effective_load_pf": 0.14370484
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0027,
+      "slew_ns": 0.1216,
+      "delay_ns": 0.0809,
+      "time_ns": 23.3834,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/_249082_/Y",
+      "cell": "sky130_fd_sc_hd__a21oi_1",
+      "instance": "_249082_",
+      "out_pin": "Y",
+      "input_pin": "B1",
+      "input_slew_ns": 0.6341,
+      "input_time_ns": 23.3026,
+      "input_edge": "^",
+      "sta_wire_delay_out_ns": 0.0001,
+      "net_name": "_080622_",
+      "index": 36,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.002323,
+      "g": 1.953964644846167,
+      "p": 3.619929377175164,
+      "h": 1.1398433060697373,
+      "slope_ns_per_pf": 8.671588792923243,
+      "intercept_ns": 0.03731911031850771,
+      "d_le_ns": 0.060280228733382284,
+      "le_minus_sta_cell_ns": -0.020619771266617716,
+      "le_error_pct": -25.487974371591736,
+      "elmore": {
+        "net": "_080622_",
+        "spef_cap_pf": 0.000382339,
+        "ground_cap_pf": 0.000247856,
+        "coupling_cap_pf": 0.000134482,
+        "pin_load_cap_pf": 0.0024,
+        "effective_load_pf": 0.0026478559999999996,
+        "n_res": 1,
+        "n_caps": 4,
+        "worst_load": "place40097:A",
+        "elmore_local_ns": 5.696105789000001e-06,
+        "elmore_half_ns": 4.2139191501000005e-06,
+        "elmore_drop_ns": 2.7317325112e-06,
+        "node_cap_sum_pf": 0.0003823380000000001,
+        "reachable_nodes": 2,
+        "sta_wire_delay_ns": 0.0001,
+        "elmore_minus_sta_ns": -9.4303894211e-05,
+        "elmore_error_pct": -94.303894211
+      },
+      "ground_cap_pf": 0.000247856,
+      "coupling_cap_pf": 0.000134482,
+      "pin_load_cap_pf": 0.0024,
+      "effective_load_pf": 0.0026478559999999996
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0307,
+      "slew_ns": 0.0558,
+      "delay_ns": 0.1963,
+      "time_ns": 23.5798,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/place40097/X",
+      "cell": "sky130_fd_sc_hd__buf_4",
+      "instance": "place40097",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.1216,
+      "input_time_ns": 23.3835,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0051,
+      "net_name": "net39957",
+      "index": 37,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.0024,
+      "g": 0.319096090484156,
+      "p": 9.247061255609092,
+      "h": 12.328965041666667,
+      "slope_ns_per_pf": 1.3706968840871332,
+      "intercept_ns": 0.09533116897141486,
+      "d_le_ns": 0.13588942649133093,
+      "le_minus_sta_cell_ns": -0.060410573508669074,
+      "le_error_pct": -30.77461717201685,
+      "elmore": {
+        "net": "net39957",
+        "spef_cap_pf": 0.0177152,
+        "ground_cap_pf": 0.0159505161,
+        "coupling_cap_pf": 0.0017646682,
+        "pin_load_cap_pf": 0.013639,
+        "effective_load_pf": 0.029589516099999998,
+        "n_res": 3,
+        "n_caps": 11,
+        "worst_load": "wire48316:A",
+        "elmore_local_ns": 0.0021863344425575,
+        "elmore_half_ns": 0.0019997438654387498,
+        "elmore_drop_ns": 0.0018131532883200001,
+        "node_cap_sum_pf": 0.0177151843,
+        "reachable_nodes": 4,
+        "sta_wire_delay_ns": 0.0051,
+        "elmore_minus_sta_ns": -0.0029136655574425003,
+        "elmore_error_pct": -57.130697204754895
+      },
+      "ground_cap_pf": 0.0159505161,
+      "coupling_cap_pf": 0.0017646682,
+      "pin_load_cap_pf": 0.013639,
+      "effective_load_pf": 0.029589516099999998
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 1.3711,
+      "slew_ns": 0.1136,
+      "delay_ns": 0.2022,
+      "time_ns": 23.7871,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/wire48316/X",
+      "cell": "sky130_fd_sc_hd__buf_16",
+      "instance": "wire48316",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.0566,
+      "input_time_ns": 23.5849,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 4.4766,
+      "net_name": "net48176",
+      "index": 38,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.013639,
+      "g": 0.6564812585623103,
+      "p": 9.003551601288416,
+      "h": 23.391369785174867,
+      "slope_ns_per_pf": 0.4962162550209843,
+      "intercept_ns": 0.09282074329556741,
+      "d_le_ns": 0.25113104287293975,
+      "le_minus_sta_cell_ns": 0.048931042872939756,
+      "le_error_pct": 24.199328819455864,
+      "elmore": {
+        "net": "net48176",
+        "spef_cap_pf": 1.37011,
+        "ground_cap_pf": 0.3006148925,
+        "coupling_cap_pf": 1.06949962956,
+        "pin_load_cap_pf": 0.018420000000000002,
+        "effective_load_pf": 0.3190348925,
+        "n_res": 81,
+        "n_caps": 333,
+        "worst_load": "ANTENNA_3540:DIODE",
+        "elmore_local_ns": 3.966613918151852,
+        "elmore_half_ns": 3.710902963839137,
+        "elmore_drop_ns": 1.2689670938607605,
+        "node_cap_sum_pf": 1.37011452206,
+        "reachable_nodes": 82,
+        "sta_wire_delay_ns": 4.4766,
+        "elmore_minus_sta_ns": -0.5099860818481483,
+        "elmore_error_pct": -11.392263812897026
+      },
+      "ground_cap_pf": 0.3006148925,
+      "coupling_cap_pf": 1.06949962956,
+      "pin_load_cap_pf": 0.018420000000000002,
+      "effective_load_pf": 0.3190348925
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0089,
+      "slew_ns": 0.2197,
+      "delay_ns": 2.9973,
+      "time_ns": 31.2609,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/_249086_/X",
+      "cell": "sky130_fd_sc_hd__mux4_2",
+      "instance": "_249086_",
+      "out_pin": "X",
+      "input_pin": "A2",
+      "input_slew_ns": 8.9083,
+      "input_time_ns": 28.2637,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0002,
+      "net_name": "_080626_",
+      "index": 39,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.001738,
+      "g": 0.48044623524416563,
+      "p": 31.758791883896624,
+      "h": 5.387278135788263,
+      "slope_ns_per_pf": 2.849877590963481,
+      "intercept_ns": 0.3274124256044332,
+      "d_le_ns": 0.3540960842676809,
+      "le_minus_sta_cell_ns": -2.643203915732319,
+      "le_error_pct": -88.18616473934271,
+      "elmore": {
+        "net": "_080626_",
+        "spef_cap_pf": 0.000176089,
+        "ground_cap_pf": 0.0001760894,
+        "coupling_cap_pf": 0.0,
+        "pin_load_cap_pf": 0.009187,
+        "effective_load_pf": 0.0093630894,
+        "n_res": 1,
+        "n_caps": 2,
+        "worst_load": "place39582:A",
+        "elmore_local_ns": 1.82823939103e-06,
+        "elmore_half_ns": 1.82823939103e-06,
+        "elmore_drop_ns": 1.82823939103e-06,
+        "node_cap_sum_pf": 0.0001760894,
+        "reachable_nodes": 2,
+        "sta_wire_delay_ns": 0.0002,
+        "elmore_minus_sta_ns": -0.00019817176060897,
+        "elmore_error_pct": -99.085880304485
+      },
+      "ground_cap_pf": 0.0001760894,
+      "coupling_cap_pf": 0.0,
+      "pin_load_cap_pf": 0.009187,
+      "effective_load_pf": 0.0093630894
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 1.2743,
+      "slew_ns": 0.0989,
+      "delay_ns": 0.2735,
+      "time_ns": 31.5346,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/place39582/X",
+      "cell": "sky130_fd_sc_hd__buf_12",
+      "instance": "place39582",
+      "out_pin": "X",
+      "input_pin": "A",
+      "input_slew_ns": 0.2197,
+      "input_time_ns": 31.2611,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 4.0947,
+      "net_name": "net39442",
+      "index": 40,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.009187,
+      "g": 0.4799550556028033,
+      "p": 8.631771879195998,
+      "h": 52.726636529879165,
+      "slope_ns_per_pf": 0.5385896931998028,
+      "intercept_ns": 0.08898793690148851,
+      "d_le_ns": 0.3498805741297747,
+      "le_minus_sta_cell_ns": 0.07638057412977467,
+      "le_error_pct": 27.927083776882878,
+      "elmore": {
+        "net": "net39442",
+        "spef_cap_pf": 1.27762,
+        "ground_cap_pf": 0.4574916098,
+        "coupling_cap_pf": 0.8201331204700004,
+        "pin_load_cap_pf": 0.026908000000000005,
+        "effective_load_pf": 0.48439960979999996,
+        "n_res": 93,
+        "n_caps": 353,
+        "worst_load": "ANTENNA_3249:DIODE",
+        "elmore_local_ns": 5.310370955813572,
+        "elmore_half_ns": 4.017229786667735,
+        "elmore_drop_ns": 2.3782177327289986,
+        "node_cap_sum_pf": 1.27762473027,
+        "reachable_nodes": 94,
+        "sta_wire_delay_ns": 4.0947,
+        "elmore_minus_sta_ns": 1.2156709558135725,
+        "elmore_error_pct": 29.688889437897103
+      },
+      "ground_cap_pf": 0.4574916098,
+      "coupling_cap_pf": 0.8201331204700004,
+      "pin_load_cap_pf": 0.026908000000000005,
+      "effective_load_pf": 0.48439960979999996
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0024,
+      "slew_ns": 0.8823,
+      "delay_ns": 1.3184,
+      "time_ns": 36.9476,
+      "edge": "^",
+      "pin": "vortex_physical_top_q2_inst/_249087_/Y",
+      "cell": "sky130_fd_sc_hd__nand2_1",
+      "instance": "_249087_",
+      "out_pin": "Y",
+      "input_pin": "B",
+      "input_slew_ns": 8.1461,
+      "input_time_ns": 35.6292,
+      "input_edge": "v",
+      "sta_wire_delay_out_ns": 0.0001,
+      "net_name": "_080627_",
+      "index": 41,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.002324,
+      "g": 1.2577881968978422,
+      "p": 2.5425420068485973,
+      "h": 0.8714363166953528,
+      "slope_ns_per_pf": 5.579593699399616,
+      "intercept_ns": 0.026211949393628017,
+      "d_le_ns": 0.03751184298633871,
+      "le_minus_sta_cell_ns": -1.2808881570136612,
+      "le_error_pct": -97.15474491911871,
+      "elmore": {
+        "net": "_080627_",
+        "spef_cap_pf": 0.000683861,
+        "ground_cap_pf": 0.000367218,
+        "coupling_cap_pf": 0.00031664312,
+        "pin_load_cap_pf": 0.001658,
+        "effective_load_pf": 0.002025218,
+        "n_res": 1,
+        "n_caps": 5,
+        "worst_load": "_249088_:B1",
+        "elmore_local_ns": 1.6749841683536e-05,
+        "elmore_half_ns": 1.1448792554368e-05,
+        "elmore_drop_ns": 6.1477434252e-06,
+        "node_cap_sum_pf": 0.00068386112,
+        "reachable_nodes": 2,
+        "sta_wire_delay_ns": 0.0001,
+        "elmore_minus_sta_ns": -8.3250158316464e-05,
+        "elmore_error_pct": -83.250158316464
+      },
+      "ground_cap_pf": 0.000367218,
+      "coupling_cap_pf": 0.00031664312,
+      "pin_load_cap_pf": 0.001658,
+      "effective_load_pf": 0.002025218
+    },
+    {
+      "fanout": 1,
+      "cap_pf": 0.0029,
+      "slew_ns": 0.1759,
+      "delay_ns": 0.2015,
+      "time_ns": 37.1492,
+      "edge": "v",
+      "pin": "vortex_physical_top_q2_inst/_249088_/Y",
+      "cell": "sky130_fd_sc_hd__o21ai_0",
+      "instance": "_249088_",
+      "out_pin": "Y",
+      "input_pin": "B1",
+      "input_slew_ns": 0.8823,
+      "input_time_ns": 36.9477,
+      "input_edge": "^",
+      "sta_wire_delay_out_ns": 0.0001,
+      "net_name": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.data_in[16]",
+      "index": 42,
+      "tau_ns": 0.010309347622585369,
+      "cin_pf": 0.001658,
+      "g": 1.5355484889215658,
+      "p": 2.876080863397009,
+      "h": 1.3498781664656212,
+      "slope_ns_per_pf": 9.547951244649035,
+      "intercept_ns": 0.02965051741142523,
+      "d_le_ns": 0.05101976799617174,
+      "le_minus_sta_cell_ns": -0.15048023200382826,
+      "le_error_pct": -74.68001588279319,
+      "elmore": {
+        "net": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.data_in[16]",
+        "spef_cap_pf": 0.00114584,
+        "ground_cap_pf": 0.000434098,
+        "coupling_cap_pf": 0.0007117391999999999,
+        "pin_load_cap_pf": 0.001804,
+        "effective_load_pf": 0.002238098,
+        "n_res": 1,
+        "n_caps": 7,
+        "worst_load": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D",
+        "elmore_local_ns": 3.330578757908e-05,
+        "elmore_half_ns": 2.054451724484e-05,
+        "elmore_drop_ns": 7.783246910600001e-06,
+        "node_cap_sum_pf": 0.0011458371999999999,
+        "reachable_nodes": 2,
+        "sta_wire_delay_ns": 0.0001,
+        "elmore_minus_sta_ns": -6.669421242092e-05,
+        "elmore_error_pct": -66.69421242092
+      },
+      "ground_cap_pf": 0.000434098,
+      "coupling_cap_pf": 0.0007117391999999999,
+      "pin_load_cap_pf": 0.001804,
+      "effective_load_pf": 0.002238098
+    }
+  ],
+  "summary": {
+    "stages": 43,
+    "sum_sta_cell_delay_ns": 11.1723,
+    "sum_d_le_ns": 5.257151471167553,
+    "sum_sta_wire_delay_ns": 8.8852,
+    "sum_sta_total_ns": 20.0575,
+    "mean_abs_le_error_pct": 33.11918022471676,
+    "max_abs_le_error_pct": 97.15474491911871
+  },
+  "elmore": {
+    "_080621_": {
+      "net": "_080621_",
+      "spef_cap_pf": 0.0174991,
+      "n_res": 5,
+      "n_caps": 15,
+      "variants": {
+        "coupling_local": {
+          "driver": "_249081_:Y",
+          "loads": [
+            "place40628:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 9,
+          "node_cap_sum_pf": 0.0174990779,
+          "coupling_cap_pf": 0.0087538637,
+          "elmore_worst_load": "place40628:A",
+          "elmore_worst_delay_ns": 0.00185459000188315,
+          "load_delays_ns": {
+            "place40628:A": 0.00185459000188315
+          }
+        },
+        "coupling_half": {
+          "driver": "_249081_:Y",
+          "loads": [
+            "place40628:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 15,
+          "node_cap_sum_pf": 0.0174990779,
+          "coupling_cap_pf": 0.0087538637,
+          "elmore_worst_load": "place40628:A",
+          "elmore_worst_delay_ns": 0.0014699724797353252,
+          "load_delays_ns": {
+            "place40628:A": 0.0014699724797353252
+          }
+        },
+        "coupling_drop": {
+          "driver": "_249081_:Y",
+          "loads": [
+            "place40628:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 6,
+          "node_cap_sum_pf": 0.0087452142,
+          "coupling_cap_pf": 0.0087538637,
+          "elmore_worst_load": "place40628:A",
+          "elmore_worst_delay_ns": 0.000931829608425,
+          "load_delays_ns": {
+            "place40628:A": 0.000931829608425
+          }
+        }
+      }
+    },
+    "_080622_": {
+      "net": "_080622_",
+      "spef_cap_pf": 0.000382339,
+      "n_res": 1,
+      "n_caps": 4,
+      "variants": {
+        "coupling_local": {
+          "driver": "_249082_:Y",
+          "loads": [
+            "place40097:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.0003823380000000001,
+          "coupling_cap_pf": 0.000134482,
+          "elmore_worst_load": "place40097:A",
+          "elmore_worst_delay_ns": 5.696105789000001e-06,
+          "load_delays_ns": {
+            "place40097:A": 5.696105789000001e-06
+          }
+        },
+        "coupling_half": {
+          "driver": "_249082_:Y",
+          "loads": [
+            "place40097:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.000382338,
+          "coupling_cap_pf": 0.000134482,
+          "elmore_worst_load": "place40097:A",
+          "elmore_worst_delay_ns": 4.2139191501000005e-06,
+          "load_delays_ns": {
+            "place40097:A": 4.2139191501000005e-06
+          }
+        },
+        "coupling_drop": {
+          "driver": "_249082_:Y",
+          "loads": [
+            "place40097:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.000247856,
+          "coupling_cap_pf": 0.000134482,
+          "elmore_worst_load": "place40097:A",
+          "elmore_worst_delay_ns": 2.7317325112e-06,
+          "load_delays_ns": {
+            "place40097:A": 2.7317325112e-06
+          }
+        }
+      }
+    },
+    "_080626_": {
+      "net": "_080626_",
+      "spef_cap_pf": 0.000176089,
+      "n_res": 1,
+      "n_caps": 2,
+      "variants": {
+        "coupling_local": {
+          "driver": "_249086_:X",
+          "loads": [
+            "place39582:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.0001760894,
+          "coupling_cap_pf": 0.0,
+          "elmore_worst_load": "place39582:A",
+          "elmore_worst_delay_ns": 1.82823939103e-06,
+          "load_delays_ns": {
+            "place39582:A": 1.82823939103e-06
+          }
+        },
+        "coupling_half": {
+          "driver": "_249086_:X",
+          "loads": [
+            "place39582:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.0001760894,
+          "coupling_cap_pf": 0.0,
+          "elmore_worst_load": "place39582:A",
+          "elmore_worst_delay_ns": 1.82823939103e-06,
+          "load_delays_ns": {
+            "place39582:A": 1.82823939103e-06
+          }
+        },
+        "coupling_drop": {
+          "driver": "_249086_:X",
+          "loads": [
+            "place39582:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.0001760894,
+          "coupling_cap_pf": 0.0,
+          "elmore_worst_load": "place39582:A",
+          "elmore_worst_delay_ns": 1.82823939103e-06,
+          "load_delays_ns": {
+            "place39582:A": 1.82823939103e-06
+          }
+        }
+      }
+    },
+    "_080627_": {
+      "net": "_080627_",
+      "spef_cap_pf": 0.000683861,
+      "n_res": 1,
+      "n_caps": 5,
+      "variants": {
+        "coupling_local": {
+          "driver": "_249087_:Y",
+          "loads": [
+            "_249088_:B1"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.00068386112,
+          "coupling_cap_pf": 0.00031664312,
+          "elmore_worst_load": "_249088_:B1",
+          "elmore_worst_delay_ns": 1.6749841683536e-05,
+          "load_delays_ns": {
+            "_249088_:B1": 1.6749841683536e-05
+          }
+        },
+        "coupling_half": {
+          "driver": "_249087_:Y",
+          "loads": [
+            "_249088_:B1"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.00068386112,
+          "coupling_cap_pf": 0.00031664312,
+          "elmore_worst_load": "_249088_:B1",
+          "elmore_worst_delay_ns": 1.1448792554368e-05,
+          "load_delays_ns": {
+            "_249088_:B1": 1.1448792554368e-05
+          }
+        },
+        "coupling_drop": {
+          "driver": "_249087_:Y",
+          "loads": [
+            "_249088_:B1"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.000367218,
+          "coupling_cap_pf": 0.00031664312,
+          "elmore_worst_load": "_249088_:B1",
+          "elmore_worst_delay_ns": 6.1477434252e-06,
+          "load_delays_ns": {
+            "_249088_:B1": 6.1477434252e-06
+          }
+        }
+      }
+    },
+    "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.data_in[16]": {
+      "net": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.data_in[16]",
+      "spef_cap_pf": 0.00114584,
+      "n_res": 1,
+      "n_caps": 7,
+      "variants": {
+        "coupling_local": {
+          "driver": "_249088_:Y",
+          "loads": [
+            "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.0011458371999999999,
+          "coupling_cap_pf": 0.0007117391999999999,
+          "elmore_worst_load": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D",
+          "elmore_worst_delay_ns": 3.330578757908e-05,
+          "load_delays_ns": {
+            "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D": 3.330578757908e-05
+          }
+        },
+        "coupling_half": {
+          "driver": "_249088_:Y",
+          "loads": [
+            "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 7,
+          "node_cap_sum_pf": 0.0011458371999999999,
+          "coupling_cap_pf": 0.0007117391999999999,
+          "elmore_worst_load": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D",
+          "elmore_worst_delay_ns": 2.054451724484e-05,
+          "load_delays_ns": {
+            "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D": 2.054451724484e-05
+          }
+        },
+        "coupling_drop": {
+          "driver": "_249088_:Y",
+          "loads": [
+            "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.000434098,
+          "coupling_cap_pf": 0.0007117391999999999,
+          "elmore_worst_load": "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D",
+          "elmore_worst_delay_ns": 7.783246910600001e-06,
+          "load_delays_ns": {
+            "core.g_clusters[0].cluster.g_sockets[0].socket.icache.g_cache_wrap[0].cache_wrap.g_cache.cache.g_banks[0].bank.core_rsp_queue.genblk1.genblk1.g_eb2.stream_buffer.g_buffer.data_out_r[16]$_DFFE_PP_:D": 7.783246910600001e-06
+          }
+        }
+      }
+    },
+    "net39442": {
+      "net": "net39442",
+      "spef_cap_pf": 1.27762,
+      "n_res": 93,
+      "n_caps": 353,
+      "variants": {
+        "coupling_local": {
+          "driver": "place39582:X",
+          "loads": [
+            "ANTENNA_7079:DIODE",
+            "ANTENNA_3243:DIODE",
+            "ANTENNA_3245:DIODE",
+            "ANTENNA_3247:DIODE",
+            "ANTENNA_3249:DIODE",
+            "ANTENNA_3240:DIODE",
+            "ANTENNA_7080:DIODE",
+            "ANTENNA_7082:DIODE",
+            "ANTENNA_7083:DIODE",
+            "ANTENNA_7081:DIODE",
+            "ANTENNA_7086:DIODE",
+            "ANTENNA_7085:DIODE",
+            "ANTENNA_8285:DIODE",
+            "ANTENNA_8283:DIODE",
+            "ANTENNA_8281:DIODE",
+            "ANTENNA_7078:DIODE",
+            "ANTENNA_8282:DIODE",
+            "ANTENNA_8284:DIODE",
+            "ANTENNA_8286:DIODE",
+            "ANTENNA_7087:DIODE",
+            "ANTENNA_7084:DIODE",
+            "ANTENNA_3250:DIODE",
+            "ANTENNA_3248:DIODE",
+            "ANTENNA_3246:DIODE",
+            "ANTENNA_3244:DIODE",
+            "ANTENNA_3242:DIODE",
+            "ANTENNA_3241:DIODE",
+            "_249087_:B",
+            "ANTENNA_8280:DIODE"
+          ],
+          "reachable_nodes": 94,
+          "total_nodes": 156,
+          "node_cap_sum_pf": 1.27762473027,
+          "coupling_cap_pf": 0.8201331204700004,
+          "elmore_worst_load": "ANTENNA_3249:DIODE",
+          "elmore_worst_delay_ns": 5.310370955813572,
+          "load_delays_ns": {
+            "ANTENNA_7079:DIODE": 5.310356392980845,
+            "ANTENNA_3243:DIODE": 5.31036724516194,
+            "ANTENNA_3245:DIODE": 5.3103694171186016,
+            "ANTENNA_3247:DIODE": 5.310370171616731,
+            "ANTENNA_3249:DIODE": 5.310370955813572,
+            "ANTENNA_3240:DIODE": 5.310355129443348,
+            "ANTENNA_7080:DIODE": 5.310353635864301,
+            "ANTENNA_7082:DIODE": 5.310354391199517,
+            "ANTENNA_7083:DIODE": 5.3102990854571726,
+            "ANTENNA_7081:DIODE": 5.3102974699452465,
+            "ANTENNA_7086:DIODE": 5.3102970315777,
+            "ANTENNA_7085:DIODE": 5.310296350246506,
+            "ANTENNA_8285:DIODE": 5.310295425419633,
+            "ANTENNA_8283:DIODE": 5.31029426005923,
+            "ANTENNA_8281:DIODE": 5.310292854165297,
+            "ANTENNA_7078:DIODE": 5.310337445693881,
+            "ANTENNA_8282:DIODE": 5.310303164852349,
+            "ANTENNA_8284:DIODE": 5.310304246397678,
+            "ANTENNA_8286:DIODE": 5.310305097813418,
+            "ANTENNA_7087:DIODE": 5.310306111726915,
+            "ANTENNA_7084:DIODE": 5.3103074423881464,
+            "ANTENNA_3250:DIODE": 5.310088836912222,
+            "ANTENNA_3248:DIODE": 5.310110263352863,
+            "ANTENNA_3246:DIODE": 5.310130712361286,
+            "ANTENNA_3244:DIODE": 5.310150201856581,
+            "ANTENNA_3242:DIODE": 5.3101687225159315,
+            "ANTENNA_3241:DIODE": 5.3101862725683855,
+            "_249087_:B": 5.310231784694547,
+            "ANTENNA_8280:DIODE": 5.310276150444735
+          }
+        },
+        "coupling_half": {
+          "driver": "place39582:X",
+          "loads": [
+            "ANTENNA_7079:DIODE",
+            "ANTENNA_3243:DIODE",
+            "ANTENNA_3245:DIODE",
+            "ANTENNA_3247:DIODE",
+            "ANTENNA_3249:DIODE",
+            "ANTENNA_3240:DIODE",
+            "ANTENNA_7080:DIODE",
+            "ANTENNA_7082:DIODE",
+            "ANTENNA_7083:DIODE",
+            "ANTENNA_7081:DIODE",
+            "ANTENNA_7086:DIODE",
+            "ANTENNA_7085:DIODE",
+            "ANTENNA_8285:DIODE",
+            "ANTENNA_8283:DIODE",
+            "ANTENNA_8281:DIODE",
+            "ANTENNA_7078:DIODE",
+            "ANTENNA_8282:DIODE",
+            "ANTENNA_8284:DIODE",
+            "ANTENNA_8286:DIODE",
+            "ANTENNA_7087:DIODE",
+            "ANTENNA_7084:DIODE",
+            "ANTENNA_3250:DIODE",
+            "ANTENNA_3248:DIODE",
+            "ANTENNA_3246:DIODE",
+            "ANTENNA_3244:DIODE",
+            "ANTENNA_3242:DIODE",
+            "ANTENNA_3241:DIODE",
+            "_249087_:B",
+            "ANTENNA_8280:DIODE"
+          ],
+          "reachable_nodes": 94,
+          "total_nodes": 324,
+          "node_cap_sum_pf": 1.2776247302700001,
+          "coupling_cap_pf": 0.8201331204700004,
+          "elmore_worst_load": "ANTENNA_3249:DIODE",
+          "elmore_worst_delay_ns": 4.017229786667735,
+          "load_delays_ns": {
+            "ANTENNA_7079:DIODE": 4.017211060037597,
+            "ANTENNA_3243:DIODE": 4.017225072630357,
+            "ANTENNA_3245:DIODE": 4.017227784001484,
+            "ANTENNA_3247:DIODE": 4.017228748592212,
+            "ANTENNA_3249:DIODE": 4.017229786667735,
+            "ANTENNA_3240:DIODE": 4.0172092331162395,
+            "ANTENNA_7080:DIODE": 4.017207369617984,
+            "ANTENNA_7082:DIODE": 4.017208726424322,
+            "ANTENNA_7083:DIODE": 4.017126333340544,
+            "ANTENNA_7081:DIODE": 4.017125335643063,
+            "ANTENNA_7086:DIODE": 4.017125047282044,
+            "ANTENNA_7085:DIODE": 4.017124591865466,
+            "ANTENNA_8285:DIODE": 4.017123971152751,
+            "ANTENNA_8283:DIODE": 4.017123188106048,
+            "ANTENNA_8281:DIODE": 4.017122242725357,
+            "ANTENNA_7078:DIODE": 4.017186271271768,
+            "ANTENNA_8282:DIODE": 4.017141458518644,
+            "ANTENNA_8284:DIODE": 4.017142366970822,
+            "ANTENNA_8286:DIODE": 4.0171430808512705,
+            "ANTENNA_7087:DIODE": 4.017143904278419,
+            "ANTENNA_7084:DIODE": 4.017144942043622,
+            "ANTENNA_3250:DIODE": 4.0169280814649655,
+            "ANTENNA_3248:DIODE": 4.016949103547369,
+            "ANTENNA_3246:DIODE": 4.016969148197554,
+            "ANTENNA_3244:DIODE": 4.016988233334612,
+            "ANTENNA_3242:DIODE": 4.017006349635724,
+            "ANTENNA_3241:DIODE": 4.017023495329941,
+            "_249087_:B": 4.0170678814011795,
+            "ANTENNA_8280:DIODE": 4.017111024560846
+          }
+        },
+        "coupling_drop": {
+          "driver": "place39582:X",
+          "loads": [
+            "ANTENNA_7079:DIODE",
+            "ANTENNA_3243:DIODE",
+            "ANTENNA_3245:DIODE",
+            "ANTENNA_3247:DIODE",
+            "ANTENNA_3249:DIODE",
+            "ANTENNA_3240:DIODE",
+            "ANTENNA_7080:DIODE",
+            "ANTENNA_7082:DIODE",
+            "ANTENNA_7083:DIODE",
+            "ANTENNA_7081:DIODE",
+            "ANTENNA_7086:DIODE",
+            "ANTENNA_7085:DIODE",
+            "ANTENNA_8285:DIODE",
+            "ANTENNA_8283:DIODE",
+            "ANTENNA_8281:DIODE",
+            "ANTENNA_7078:DIODE",
+            "ANTENNA_8282:DIODE",
+            "ANTENNA_8284:DIODE",
+            "ANTENNA_8286:DIODE",
+            "ANTENNA_7087:DIODE",
+            "ANTENNA_7084:DIODE",
+            "ANTENNA_3250:DIODE",
+            "ANTENNA_3248:DIODE",
+            "ANTENNA_3246:DIODE",
+            "ANTENNA_3244:DIODE",
+            "ANTENNA_3242:DIODE",
+            "ANTENNA_3241:DIODE",
+            "_249087_:B",
+            "ANTENNA_8280:DIODE"
+          ],
+          "reachable_nodes": 94,
+          "total_nodes": 94,
+          "node_cap_sum_pf": 0.4574916098,
+          "coupling_cap_pf": 0.8201331204700004,
+          "elmore_worst_load": "ANTENNA_3249:DIODE",
+          "elmore_worst_delay_ns": 2.3782177327289986,
+          "load_delays_ns": {
+            "ANTENNA_7079:DIODE": 2.3782031698962705,
+            "ANTENNA_3243:DIODE": 2.378214022077366,
+            "ANTENNA_3245:DIODE": 2.378216194034028,
+            "ANTENNA_3247:DIODE": 2.378216948532158,
+            "ANTENNA_3249:DIODE": 2.3782177327289986,
+            "ANTENNA_3240:DIODE": 2.378201906358773,
+            "ANTENNA_7080:DIODE": 2.378200412779727,
+            "ANTENNA_7082:DIODE": 2.3782011681149426,
+            "ANTENNA_7083:DIODE": 2.3781333610482873,
+            "ANTENNA_7081:DIODE": 2.378132981165251,
+            "ANTENNA_7086:DIODE": 2.37813284281076,
+            "ANTENNA_7085:DIODE": 2.3781326133087983,
+            "ANTENNA_8285:DIODE": 2.3781322967102416,
+            "ANTENNA_8283:DIODE": 2.378131895977239,
+            "ANTENNA_8281:DIODE": 2.37813141110979,
+            "ANTENNA_7078:DIODE": 2.3781842226093075,
+            "ANTENNA_8282:DIODE": 2.378149726595082,
+            "ANTENNA_8284:DIODE": 2.3781504619541094,
+            "ANTENNA_8286:DIODE": 2.378151038299265,
+            "ANTENNA_7087:DIODE": 2.378151671240066,
+            "ANTENNA_7084:DIODE": 2.378152416109239,
+            "ANTENNA_3250:DIODE": 2.377986877470154,
+            "ANTENNA_3248:DIODE": 2.37800374438053,
+            "ANTENNA_3246:DIODE": 2.3780196338586888,
+            "ANTENNA_3244:DIODE": 2.3780345638237192,
+            "ANTENNA_3242:DIODE": 2.3780485249528045,
+            "ANTENNA_3241:DIODE": 2.378061515474994,
+            "_249087_:B": 2.378094330242681,
+            "ANTENNA_8280:DIODE": 2.37812567850133
+          }
+        }
+      }
+    },
+    "net39957": {
+      "net": "net39957",
+      "spef_cap_pf": 0.0177152,
+      "n_res": 3,
+      "n_caps": 11,
+      "variants": {
+        "coupling_local": {
+          "driver": "place40097:X",
+          "loads": [
+            "wire48316:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.0177151843,
+          "coupling_cap_pf": 0.0017646682,
+          "elmore_worst_load": "wire48316:A",
+          "elmore_worst_delay_ns": 0.0021863344425575,
+          "load_delays_ns": {
+            "wire48316:A": 0.0021863344425575
+          }
+        },
+        "coupling_half": {
+          "driver": "place40097:X",
+          "loads": [
+            "wire48316:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 11,
+          "node_cap_sum_pf": 0.0177151843,
+          "coupling_cap_pf": 0.0017646682,
+          "elmore_worst_load": "wire48316:A",
+          "elmore_worst_delay_ns": 0.0019997438654387498,
+          "load_delays_ns": {
+            "wire48316:A": 0.0019997438654387498
+          }
+        },
+        "coupling_drop": {
+          "driver": "place40097:X",
+          "loads": [
+            "wire48316:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.0159505161,
+          "coupling_cap_pf": 0.0017646682,
+          "elmore_worst_load": "wire48316:A",
+          "elmore_worst_delay_ns": 0.0018131532883200001,
+          "load_delays_ns": {
+            "wire48316:A": 0.0018131532883200001
+          }
+        }
+      }
+    },
+    "net40488": {
+      "net": "net40488",
+      "spef_cap_pf": 0.189536,
+      "n_res": 10,
+      "n_caps": 27,
+      "variants": {
+        "coupling_local": {
+          "driver": "place40628:X",
+          "loads": [
+            "_249082_:B1"
+          ],
+          "reachable_nodes": 11,
+          "total_nodes": 15,
+          "node_cap_sum_pf": 0.18953608015,
+          "coupling_cap_pf": 0.04815424015,
+          "elmore_worst_load": "_249082_:B1",
+          "elmore_worst_delay_ns": 0.20635087767083948,
+          "load_delays_ns": {
+            "_249082_:B1": 0.20635087767083948
+          }
+        },
+        "coupling_half": {
+          "driver": "place40628:X",
+          "loads": [
+            "_249082_:B1"
+          ],
+          "reachable_nodes": 11,
+          "total_nodes": 26,
+          "node_cap_sum_pf": 0.18953608014999998,
+          "coupling_cap_pf": 0.04815424015,
+          "elmore_worst_load": "_249082_:B1",
+          "elmore_worst_delay_ns": 0.17153053767068607,
+          "load_delays_ns": {
+            "_249082_:B1": 0.17153053767068607
+          }
+        },
+        "coupling_drop": {
+          "driver": "place40628:X",
+          "loads": [
+            "_249082_:B1"
+          ],
+          "reachable_nodes": 11,
+          "total_nodes": 11,
+          "node_cap_sum_pf": 0.14138184,
+          "coupling_cap_pf": 0.04815424015,
+          "elmore_worst_load": "_249082_:B1",
+          "elmore_worst_delay_ns": 0.1360563598189037,
+          "load_delays_ns": {
+            "_249082_:B1": 0.1360563598189037
+          }
+        }
+      }
+    },
+    "net48176": {
+      "net": "net48176",
+      "spef_cap_pf": 1.37011,
+      "n_res": 81,
+      "n_caps": 333,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire48316:X",
+          "loads": [
+            "ANTENNA_3540:DIODE",
+            "ANTENNA_7175:DIODE",
+            "ANTENNA_3538:DIODE",
+            "ANTENNA_7173:DIODE",
+            "ANTENNA_3536:DIODE",
+            "ANTENNA_7171:DIODE",
+            "ANTENNA_3534:DIODE",
+            "ANTENNA_7169:DIODE",
+            "ANTENNA_3532:DIODE",
+            "_249086_:A2",
+            "ANTENNA_7168:DIODE",
+            "ANTENNA_3531:DIODE",
+            "ANTENNA_7170:DIODE",
+            "ANTENNA_3533:DIODE",
+            "ANTENNA_7172:DIODE",
+            "ANTENNA_3535:DIODE",
+            "ANTENNA_7174:DIODE",
+            "ANTENNA_3537:DIODE",
+            "ANTENNA_3539:DIODE",
+            "ANTENNA_3541:DIODE"
+          ],
+          "reachable_nodes": 82,
+          "total_nodes": 154,
+          "node_cap_sum_pf": 1.37011452206,
+          "coupling_cap_pf": 1.06949962956,
+          "elmore_worst_load": "ANTENNA_3540:DIODE",
+          "elmore_worst_delay_ns": 3.966613918151852,
+          "load_delays_ns": {
+            "ANTENNA_3540:DIODE": 3.966613918151852,
+            "ANTENNA_7175:DIODE": 3.966612558020761,
+            "ANTENNA_3538:DIODE": 3.966613165159567,
+            "ANTENNA_7173:DIODE": 3.9666104068485177,
+            "ANTENNA_3536:DIODE": 3.9666109441131265,
+            "ANTENNA_7171:DIODE": 3.9666065806739583,
+            "ANTENNA_3534:DIODE": 3.9666072982331153,
+            "ANTENNA_7169:DIODE": 3.9665997288982835,
+            "ANTENNA_3532:DIODE": 3.9666000658833744,
+            "_249086_:A2": 3.966589577501478,
+            "ANTENNA_7168:DIODE": 3.9665830866597394,
+            "ANTENNA_3531:DIODE": 3.9665839701160883,
+            "ANTENNA_7170:DIODE": 3.96656596916697,
+            "ANTENNA_3533:DIODE": 3.966566549463089,
+            "ANTENNA_7172:DIODE": 3.9665524866570228,
+            "ANTENNA_3535:DIODE": 3.966553066953142,
+            "ANTENNA_7174:DIODE": 3.9665372366827882,
+            "ANTENNA_3537:DIODE": 3.9665378169789074,
+            "ANTENNA_3539:DIODE": 3.9665196964233953,
+            "ANTENNA_3541:DIODE": 3.9665013486548655
+          }
+        },
+        "coupling_half": {
+          "driver": "wire48316:X",
+          "loads": [
+            "ANTENNA_3540:DIODE",
+            "ANTENNA_7175:DIODE",
+            "ANTENNA_3538:DIODE",
+            "ANTENNA_7173:DIODE",
+            "ANTENNA_3536:DIODE",
+            "ANTENNA_7171:DIODE",
+            "ANTENNA_3534:DIODE",
+            "ANTENNA_7169:DIODE",
+            "ANTENNA_3532:DIODE",
+            "_249086_:A2",
+            "ANTENNA_7168:DIODE",
+            "ANTENNA_3531:DIODE",
+            "ANTENNA_7170:DIODE",
+            "ANTENNA_3533:DIODE",
+            "ANTENNA_7172:DIODE",
+            "ANTENNA_3535:DIODE",
+            "ANTENNA_7174:DIODE",
+            "ANTENNA_3537:DIODE",
+            "ANTENNA_3539:DIODE",
+            "ANTENNA_3541:DIODE"
+          ],
+          "reachable_nodes": 82,
+          "total_nodes": 308,
+          "node_cap_sum_pf": 1.37011452206,
+          "coupling_cap_pf": 1.06949962956,
+          "elmore_worst_load": "ANTENNA_3540:DIODE",
+          "elmore_worst_delay_ns": 3.710902963839137,
+          "load_delays_ns": {
+            "ANTENNA_3540:DIODE": 3.710902963839137,
+            "ANTENNA_7175:DIODE": 3.7109022323121916,
+            "ANTENNA_3538:DIODE": 3.7109028134951685,
+            "ANTENNA_7173:DIODE": 3.710900696673126,
+            "ANTENNA_3536:DIODE": 3.7109012854972625,
+            "ANTENNA_7171:DIODE": 3.710897773138894,
+            "ANTENNA_3534:DIODE": 3.7108983828176063,
+            "ANTENNA_7169:DIODE": 3.710892698643256,
+            "ANTENNA_3532:DIODE": 3.710893287466894,
+            "_249086_:A2": 3.7108850813879206,
+            "ANTENNA_7168:DIODE": 3.7108798387682858,
+            "ANTENNA_3531:DIODE": 3.7108804188265596,
+            "ANTENNA_7170:DIODE": 3.7108669526202736,
+            "ANTENNA_3533:DIODE": 3.7108675329163927,
+            "ANTENNA_7172:DIODE": 3.710856570927691,
+            "ANTENNA_3535:DIODE": 3.71085715122381,
+            "ANTENNA_7174:DIODE": 3.7108447476851865,
+            "ANTENNA_3537:DIODE": 3.7108453279813056,
+            "ANTENNA_3539:DIODE": 3.7108309721279777,
+            "ANTENNA_3541:DIODE": 3.710816735200467
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire48316:X",
+          "loads": [
+            "ANTENNA_3540:DIODE",
+            "ANTENNA_7175:DIODE",
+            "ANTENNA_3538:DIODE",
+            "ANTENNA_7173:DIODE",
+            "ANTENNA_3536:DIODE",
+            "ANTENNA_7171:DIODE",
+            "ANTENNA_3534:DIODE",
+            "ANTENNA_7169:DIODE",
+            "ANTENNA_3532:DIODE",
+            "_249086_:A2",
+            "ANTENNA_7168:DIODE",
+            "ANTENNA_3531:DIODE",
+            "ANTENNA_7170:DIODE",
+            "ANTENNA_3533:DIODE",
+            "ANTENNA_7172:DIODE",
+            "ANTENNA_3535:DIODE",
+            "ANTENNA_7174:DIODE",
+            "ANTENNA_3537:DIODE",
+            "ANTENNA_3539:DIODE",
+            "ANTENNA_3541:DIODE"
+          ],
+          "reachable_nodes": 82,
+          "total_nodes": 82,
+          "node_cap_sum_pf": 0.3006148925,
+          "coupling_cap_pf": 1.06949962956,
+          "elmore_worst_load": "ANTENNA_3538:DIODE",
+          "elmore_worst_delay_ns": 1.2689670938607605,
+          "load_delays_ns": {
+            "ANTENNA_3540:DIODE": 1.268966641556412,
+            "ANTENNA_7175:DIODE": 1.2689665386336124,
+            "ANTENNA_3538:DIODE": 1.2689670938607605,
+            "ANTENNA_7173:DIODE": 1.2689655719963746,
+            "ANTENNA_3536:DIODE": 1.2689661092609836,
+            "ANTENNA_7171:DIODE": 1.2689636337524872,
+            "ANTENNA_3534:DIODE": 1.268964135550755,
+            "ANTENNA_7169:DIODE": 1.2689601031393176,
+            "ANTENNA_3532:DIODE": 1.2689603370053533,
+            "_249086_:A2": 1.2689556311737111,
+            "ANTENNA_7168:DIODE": 1.2689517967511659,
+            "ANTENNA_3531:DIODE": 1.268952073411365,
+            "ANTENNA_7170:DIODE": 1.2689435088464203,
+            "ANTENNA_3533:DIODE": 1.2689440891425394,
+            "ANTENNA_7172:DIODE": 1.2689364766273936,
+            "ANTENNA_3535:DIODE": 1.2689370569235128,
+            "ANTENNA_7174:DIODE": 1.2689283287728095,
+            "ANTENNA_3537:DIODE": 1.2689289090689286,
+            "ANTENNA_3539:DIODE": 1.2689185665739762,
+            "ANTENNA_3541:DIODE": 1.2689086891436756
+          }
+        }
+      }
+    },
+    "net50433": {
+      "net": "net50433",
+      "spef_cap_pf": 0.00853568,
+      "n_res": 3,
+      "n_caps": 9,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire50573:X",
+          "loads": [
+            "_249081_:A1"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 8,
+          "node_cap_sum_pf": 0.0085356715,
+          "coupling_cap_pf": 0.004644573999999999,
+          "elmore_worst_load": "_249081_:A1",
+          "elmore_worst_delay_ns": 0.0002498596547792,
+          "load_delays_ns": {
+            "_249081_:A1": 0.0002498596547792
+          }
+        },
+        "coupling_half": {
+          "driver": "wire50573:X",
+          "loads": [
+            "_249081_:A1"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 9,
+          "node_cap_sum_pf": 0.0085356715,
+          "coupling_cap_pf": 0.004644573999999999,
+          "elmore_worst_load": "_249081_:A1",
+          "elmore_worst_delay_ns": 0.0004134689500373,
+          "load_delays_ns": {
+            "_249081_:A1": 0.0004134689500373
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire50573:X",
+          "loads": [
+            "_249081_:A1"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.0038910975,
+          "coupling_cap_pf": 0.004644573999999999,
+          "elmore_worst_load": "_249081_:A1",
+          "elmore_worst_delay_ns": 0.000202024950916,
+          "load_delays_ns": {
+            "_249081_:A1": 0.000202024950916
+          }
+        }
+      }
+    },
+    "net50434": {
+      "net": "net50434",
+      "spef_cap_pf": 0.0128729,
+      "n_res": 3,
+      "n_caps": 8,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire50574:X",
+          "loads": [
+            "wire50573:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.012872929,
+          "coupling_cap_pf": 0.0073533999999999995,
+          "elmore_worst_load": "wire50573:A",
+          "elmore_worst_delay_ns": 0.00108103575564,
+          "load_delays_ns": {
+            "wire50573:A": 0.00108103575564
+          }
+        },
+        "coupling_half": {
+          "driver": "wire50574:X",
+          "loads": [
+            "wire50573:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 8,
+          "node_cap_sum_pf": 0.012872929,
+          "coupling_cap_pf": 0.0073533999999999995,
+          "elmore_worst_load": "wire50573:A",
+          "elmore_worst_delay_ns": 0.00081939077163,
+          "load_delays_ns": {
+            "wire50573:A": 0.00081939077163
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire50574:X",
+          "loads": [
+            "wire50573:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.0055195290000000004,
+          "coupling_cap_pf": 0.0073533999999999995,
+          "elmore_worst_load": "wire50573:A",
+          "elmore_worst_delay_ns": 0.00036807216993,
+          "load_delays_ns": {
+            "wire50573:A": 0.00036807216993
+          }
+        }
+      }
+    },
+    "net50435": {
+      "net": "net50435",
+      "spef_cap_pf": 0.0113528,
+      "n_res": 3,
+      "n_caps": 9,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire50575:X",
+          "loads": [
+            "wire50574:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.0113528198,
+          "coupling_cap_pf": 0.0049326799,
+          "elmore_worst_load": "wire50574:A",
+          "elmore_worst_delay_ns": 0.0010194606134939599,
+          "load_delays_ns": {
+            "wire50574:A": 0.0010194606134939599
+          }
+        },
+        "coupling_half": {
+          "driver": "wire50575:X",
+          "loads": [
+            "wire50574:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 9,
+          "node_cap_sum_pf": 0.011352819799999999,
+          "coupling_cap_pf": 0.0049326799,
+          "elmore_worst_load": "wire50574:A",
+          "elmore_worst_delay_ns": 0.00072820947641918,
+          "load_delays_ns": {
+            "wire50574:A": 0.00072820947641918
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire50575:X",
+          "loads": [
+            "wire50574:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.0064201399,
+          "coupling_cap_pf": 0.0049326799,
+          "elmore_worst_load": "wire50574:A",
+          "elmore_worst_delay_ns": 0.00043511441677999995,
+          "load_delays_ns": {
+            "wire50574:A": 0.00043511441677999995
+          }
+        }
+      }
+    },
+    "net50436": {
+      "net": "net50436",
+      "spef_cap_pf": 0.00920841,
+      "n_res": 3,
+      "n_caps": 9,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire50576:X",
+          "loads": [
+            "wire50575:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.0092084137,
+          "coupling_cap_pf": 0.0007308471,
+          "elmore_worst_load": "wire50575:A",
+          "elmore_worst_delay_ns": 0.0006306632627247499,
+          "load_delays_ns": {
+            "wire50575:A": 0.0006306632627247499
+          }
+        },
+        "coupling_half": {
+          "driver": "wire50576:X",
+          "loads": [
+            "wire50575:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 9,
+          "node_cap_sum_pf": 0.0092084137,
+          "coupling_cap_pf": 0.0007308471,
+          "elmore_worst_load": "wire50575:A",
+          "elmore_worst_delay_ns": 0.000610761130272375,
+          "load_delays_ns": {
+            "wire50575:A": 0.000610761130272375
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire50576:X",
+          "loads": [
+            "wire50575:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.0084775666,
+          "coupling_cap_pf": 0.0007308471,
+          "elmore_worst_load": "wire50575:A",
+          "elmore_worst_delay_ns": 0.000569398668325,
+          "load_delays_ns": {
+            "wire50575:A": 0.000569398668325
+          }
+        }
+      }
+    },
+    "net50437": {
+      "net": "net50437",
+      "spef_cap_pf": 0.00306439,
+      "n_res": 2,
+      "n_caps": 11,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire50577:X",
+          "loads": [
+            "wire50576:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 7,
+          "node_cap_sum_pf": 0.0030643852599999996,
+          "coupling_cap_pf": 0.0005586452599999999,
+          "elmore_worst_load": "wire50576:A",
+          "elmore_worst_delay_ns": 8.189683625620399e-05,
+          "load_delays_ns": {
+            "wire50576:A": 8.189683625620399e-05
+          }
+        },
+        "coupling_half": {
+          "driver": "wire50577:X",
+          "loads": [
+            "wire50576:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 11,
+          "node_cap_sum_pf": 0.0030643852599999996,
+          "coupling_cap_pf": 0.0005586452599999999,
+          "elmore_worst_load": "wire50576:A",
+          "elmore_worst_delay_ns": 7.544118140036197e-05,
+          "load_delays_ns": {
+            "wire50576:A": 7.544118140036197e-05
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire50577:X",
+          "loads": [
+            "wire50576:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 3,
+          "node_cap_sum_pf": 0.00250574,
+          "coupling_cap_pf": 0.0005586452599999999,
+          "elmore_worst_load": "wire50576:A",
+          "elmore_worst_delay_ns": 6.1688061338e-05,
+          "load_delays_ns": {
+            "wire50576:A": 6.1688061338e-05
+          }
+        }
+      }
+    },
+    "net50438": {
+      "net": "net50438",
+      "spef_cap_pf": 0.000655317,
+      "n_res": 1,
+      "n_caps": 7,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire50578:X",
+          "loads": [
+            "wire50577:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.00065531608,
+          "coupling_cap_pf": 0.00035122008,
+          "elmore_worst_load": "wire50577:A",
+          "elmore_worst_delay_ns": 8.97715951398e-06,
+          "load_delays_ns": {
+            "wire50577:A": 8.97715951398e-06
+          }
+        },
+        "coupling_half": {
+          "driver": "wire50578:X",
+          "loads": [
+            "wire50577:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 7,
+          "node_cap_sum_pf": 0.00065531608,
+          "coupling_cap_pf": 0.00035122008,
+          "elmore_worst_load": "wire50577:A",
+          "elmore_worst_delay_ns": 1.0618938355144e-05,
+          "load_delays_ns": {
+            "wire50577:A": 1.0618938355144e-05
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire50578:X",
+          "loads": [
+            "wire50577:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.000304096,
+          "coupling_cap_pf": 0.00035122008,
+          "elmore_worst_load": "wire50577:A",
+          "elmore_worst_delay_ns": 4.9276628128e-06,
+          "load_delays_ns": {
+            "wire50577:A": 4.9276628128e-06
+          }
+        }
+      }
+    },
+    "net58825": {
+      "net": "net58825",
+      "spef_cap_pf": 0.0160232,
+      "n_res": 3,
+      "n_caps": 22,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58965:X",
+          "loads": [
+            "wire50578:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 14,
+          "node_cap_sum_pf": 0.016023215299999997,
+          "coupling_cap_pf": 0.0118960943,
+          "elmore_worst_load": "wire50578:A",
+          "elmore_worst_delay_ns": 0.0013018663181216898,
+          "load_delays_ns": {
+            "wire50578:A": 0.0013018663181216898
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58965:X",
+          "loads": [
+            "wire50578:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 22,
+          "node_cap_sum_pf": 0.0160232153,
+          "coupling_cap_pf": 0.0118960943,
+          "elmore_worst_load": "wire50578:A",
+          "elmore_worst_delay_ns": 0.0008464949779096351,
+          "load_delays_ns": {
+            "wire50578:A": 0.0008464949779096351
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58965:X",
+          "loads": [
+            "wire50578:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.004127121,
+          "coupling_cap_pf": 0.0118960943,
+          "elmore_worst_load": "wire50578:A",
+          "elmore_worst_delay_ns": 0.0003019035848922,
+          "load_delays_ns": {
+            "wire50578:A": 0.0003019035848922
+          }
+        }
+      }
+    },
+    "net58826": {
+      "net": "net58826",
+      "spef_cap_pf": 0.0185792,
+      "n_res": 3,
+      "n_caps": 24,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58966:X",
+          "loads": [
+            "wire58965:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 14,
+          "node_cap_sum_pf": 0.01857923057,
+          "coupling_cap_pf": 0.013612707570000002,
+          "elmore_worst_load": "wire58965:A",
+          "elmore_worst_delay_ns": 0.00098940762557998,
+          "load_delays_ns": {
+            "wire58965:A": 0.00098940762557998
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58966:X",
+          "loads": [
+            "wire58965:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 22,
+          "node_cap_sum_pf": 0.01857923057,
+          "coupling_cap_pf": 0.013612707570000002,
+          "elmore_worst_load": "wire58965:A",
+          "elmore_worst_delay_ns": 0.0008208984630404747,
+          "load_delays_ns": {
+            "wire58965:A": 0.0008208984630404747
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58966:X",
+          "loads": [
+            "wire58965:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.0049665230000000005,
+          "coupling_cap_pf": 0.013612707570000002,
+          "elmore_worst_load": "wire58965:A",
+          "elmore_worst_delay_ns": 0.000298321308836,
+          "load_delays_ns": {
+            "wire58965:A": 0.000298321308836
+          }
+        }
+      }
+    },
+    "net58827": {
+      "net": "net58827",
+      "spef_cap_pf": 0.0173651,
+      "n_res": 3,
+      "n_caps": 32,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58967:X",
+          "loads": [
+            "wire58966:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 20,
+          "node_cap_sum_pf": 0.01736508788,
+          "coupling_cap_pf": 0.006998743879999999,
+          "elmore_worst_load": "wire58966:A",
+          "elmore_worst_delay_ns": 0.001058431571186457,
+          "load_delays_ns": {
+            "wire58966:A": 0.001058431571186457
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58967:X",
+          "loads": [
+            "wire58966:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 31,
+          "node_cap_sum_pf": 0.01736508788,
+          "coupling_cap_pf": 0.006998743879999999,
+          "elmore_worst_load": "wire58966:A",
+          "elmore_worst_delay_ns": 0.000970311952929288,
+          "load_delays_ns": {
+            "wire58966:A": 0.000970311952929288
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58967:X",
+          "loads": [
+            "wire58966:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.010366344,
+          "coupling_cap_pf": 0.006998743879999999,
+          "elmore_worst_load": "wire58966:A",
+          "elmore_worst_delay_ns": 0.0006502209124416,
+          "load_delays_ns": {
+            "wire58966:A": 0.0006502209124416
+          }
+        }
+      }
+    },
+    "net58828": {
+      "net": "net58828",
+      "spef_cap_pf": 0.0175824,
+      "n_res": 3,
+      "n_caps": 14,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58968:X",
+          "loads": [
+            "wire58967:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 13,
+          "node_cap_sum_pf": 0.017582387,
+          "coupling_cap_pf": 0.009709589,
+          "elmore_worst_load": "wire58967:A",
+          "elmore_worst_delay_ns": 0.0008683215280920001,
+          "load_delays_ns": {
+            "wire58967:A": 0.0008683215280920001
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58968:X",
+          "loads": [
+            "wire58967:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 14,
+          "node_cap_sum_pf": 0.017582386999999998,
+          "coupling_cap_pf": 0.009709589,
+          "elmore_worst_load": "wire58967:A",
+          "elmore_worst_delay_ns": 0.0015436043748891,
+          "load_delays_ns": {
+            "wire58967:A": 0.0015436043748891
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58968:X",
+          "loads": [
+            "wire58967:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.007872798,
+          "coupling_cap_pf": 0.009709589,
+          "elmore_worst_load": "wire58967:A",
+          "elmore_worst_delay_ns": 0.0008452839911400001,
+          "load_delays_ns": {
+            "wire58967:A": 0.0008452839911400001
+          }
+        }
+      }
+    },
+    "net58829": {
+      "net": "net58829",
+      "spef_cap_pf": 0.0202436,
+      "n_res": 4,
+      "n_caps": 23,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58969:X",
+          "loads": [
+            "wire58968:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 16,
+          "node_cap_sum_pf": 0.02024356635,
+          "coupling_cap_pf": 0.008876588349999999,
+          "elmore_worst_load": "wire58968:A",
+          "elmore_worst_delay_ns": 0.0011089309675610197,
+          "load_delays_ns": {
+            "wire58968:A": 0.0011089309675610197
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58969:X",
+          "loads": [
+            "wire58968:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 22,
+          "node_cap_sum_pf": 0.02024356635,
+          "coupling_cap_pf": 0.008876588349999999,
+          "elmore_worst_load": "wire58968:A",
+          "elmore_worst_delay_ns": 0.0012545927876843103,
+          "load_delays_ns": {
+            "wire58968:A": 0.0012545927876843103
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58969:X",
+          "loads": [
+            "wire58968:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.011366978,
+          "coupling_cap_pf": 0.008876588349999999,
+          "elmore_worst_load": "wire58968:A",
+          "elmore_worst_delay_ns": 0.0008381443331039999,
+          "load_delays_ns": {
+            "wire58968:A": 0.0008381443331039999
+          }
+        }
+      }
+    },
+    "net58830": {
+      "net": "net58830",
+      "spef_cap_pf": 0.0257538,
+      "n_res": 2,
+      "n_caps": 22,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58970:X",
+          "loads": [
+            "wire58969:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 16,
+          "node_cap_sum_pf": 0.025753825459999997,
+          "coupling_cap_pf": 0.014223385459999998,
+          "elmore_worst_load": "wire58969:A",
+          "elmore_worst_delay_ns": 0.0006667444866784598,
+          "load_delays_ns": {
+            "wire58969:A": 0.0006667444866784598
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58970:X",
+          "loads": [
+            "wire58969:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 22,
+          "node_cap_sum_pf": 0.025753825460000004,
+          "coupling_cap_pf": 0.014223385459999998,
+          "elmore_worst_load": "wire58969:A",
+          "elmore_worst_delay_ns": 0.0006248161348676062,
+          "load_delays_ns": {
+            "wire58969:A": 0.0006248161348676062
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58970:X",
+          "loads": [
+            "wire58969:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 3,
+          "node_cap_sum_pf": 0.01153044,
+          "coupling_cap_pf": 0.014223385459999998,
+          "elmore_worst_load": "wire58969:A",
+          "elmore_worst_delay_ns": 0.000279741157884,
+          "load_delays_ns": {
+            "wire58969:A": 0.000279741157884
+          }
+        }
+      }
+    },
+    "net58831": {
+      "net": "net58831",
+      "spef_cap_pf": 0.0246589,
+      "n_res": 6,
+      "n_caps": 55,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58971:X",
+          "loads": [
+            "wire58970:A"
+          ],
+          "reachable_nodes": 7,
+          "total_nodes": 41,
+          "node_cap_sum_pf": 0.02465893832,
+          "coupling_cap_pf": 0.011764900320000002,
+          "elmore_worst_load": "wire58970:A",
+          "elmore_worst_delay_ns": 0.0017817284441720561,
+          "load_delays_ns": {
+            "wire58970:A": 0.0017817284441720561
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58971:X",
+          "loads": [
+            "wire58970:A"
+          ],
+          "reachable_nodes": 7,
+          "total_nodes": 48,
+          "node_cap_sum_pf": 0.02465893832,
+          "coupling_cap_pf": 0.011764900320000002,
+          "elmore_worst_load": "wire58970:A",
+          "elmore_worst_delay_ns": 0.0022163619415186114,
+          "load_delays_ns": {
+            "wire58970:A": 0.0022163619415186114
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58971:X",
+          "loads": [
+            "wire58970:A"
+          ],
+          "reachable_nodes": 7,
+          "total_nodes": 7,
+          "node_cap_sum_pf": 0.012894038,
+          "coupling_cap_pf": 0.011764900320000002,
+          "elmore_worst_load": "wire58970:A",
+          "elmore_worst_delay_ns": 0.0014247070011661998,
+          "load_delays_ns": {
+            "wire58970:A": 0.0014247070011661998
+          }
+        }
+      }
+    },
+    "net58832": {
+      "net": "net58832",
+      "spef_cap_pf": 0.0208232,
+      "n_res": 4,
+      "n_caps": 34,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58972:X",
+          "loads": [
+            "wire58971:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 31,
+          "node_cap_sum_pf": 0.020823241,
+          "coupling_cap_pf": 0.015714053999999998,
+          "elmore_worst_load": "wire58971:A",
+          "elmore_worst_delay_ns": 0.00050571771168215,
+          "load_delays_ns": {
+            "wire58971:A": 0.00050571771168215
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58972:X",
+          "loads": [
+            "wire58971:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 34,
+          "node_cap_sum_pf": 0.020823241,
+          "coupling_cap_pf": 0.015714053999999998,
+          "elmore_worst_load": "wire58971:A",
+          "elmore_worst_delay_ns": 0.0014539955901647851,
+          "load_delays_ns": {
+            "wire58971:A": 0.0014539955901647851
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58972:X",
+          "loads": [
+            "wire58971:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.005109187,
+          "coupling_cap_pf": 0.015714053999999998,
+          "elmore_worst_load": "wire58971:A",
+          "elmore_worst_delay_ns": 0.0004732592983729001,
+          "load_delays_ns": {
+            "wire58971:A": 0.0004732592983729001
+          }
+        }
+      }
+    },
+    "net58833": {
+      "net": "net58833",
+      "spef_cap_pf": 0.0253764,
+      "n_res": 3,
+      "n_caps": 21,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58973:X",
+          "loads": [
+            "wire58972:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 19,
+          "node_cap_sum_pf": 0.0253764222,
+          "coupling_cap_pf": 0.021450815200000004,
+          "elmore_worst_load": "wire58972:A",
+          "elmore_worst_delay_ns": 0.00039225223264316997,
+          "load_delays_ns": {
+            "wire58972:A": 0.00039225223264316997
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58973:X",
+          "loads": [
+            "wire58972:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 21,
+          "node_cap_sum_pf": 0.025376422200000002,
+          "coupling_cap_pf": 0.021450815200000004,
+          "elmore_worst_load": "wire58972:A",
+          "elmore_worst_delay_ns": 0.00182623897863058,
+          "load_delays_ns": {
+            "wire58972:A": 0.00182623897863058
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58973:X",
+          "loads": [
+            "wire58972:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.003925607,
+          "coupling_cap_pf": 0.021450815200000004,
+          "elmore_worst_load": "wire58972:A",
+          "elmore_worst_delay_ns": 0.0003285608051522001,
+          "load_delays_ns": {
+            "wire58972:A": 0.0003285608051522001
+          }
+        }
+      }
+    },
+    "net58834": {
+      "net": "net58834",
+      "spef_cap_pf": 0.0170354,
+      "n_res": 4,
+      "n_caps": 24,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58974:X",
+          "loads": [
+            "wire58973:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 12,
+          "node_cap_sum_pf": 0.017035448800000002,
+          "coupling_cap_pf": 0.009581919800000002,
+          "elmore_worst_load": "wire58973:A",
+          "elmore_worst_delay_ns": 0.00061616573091759,
+          "load_delays_ns": {
+            "wire58973:A": 0.00061616573091759
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58974:X",
+          "loads": [
+            "wire58973:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 21,
+          "node_cap_sum_pf": 0.0170354488,
+          "coupling_cap_pf": 0.009581919800000002,
+          "elmore_worst_load": "wire58973:A",
+          "elmore_worst_delay_ns": 0.0009663739150488199,
+          "load_delays_ns": {
+            "wire58973:A": 0.0009663739150488199
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58974:X",
+          "loads": [
+            "wire58973:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.007453529,
+          "coupling_cap_pf": 0.009581919800000002,
+          "elmore_worst_load": "wire58973:A",
+          "elmore_worst_delay_ns": 0.0005233135706299999,
+          "load_delays_ns": {
+            "wire58973:A": 0.0005233135706299999
+          }
+        }
+      }
+    },
+    "net58835": {
+      "net": "net58835",
+      "spef_cap_pf": 0.0205644,
+      "n_res": 5,
+      "n_caps": 20,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58975:X",
+          "loads": [
+            "wire58974:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 15,
+          "node_cap_sum_pf": 0.02056444836,
+          "coupling_cap_pf": 0.01166999136,
+          "elmore_worst_load": "wire58974:A",
+          "elmore_worst_delay_ns": 0.0009335563288037201,
+          "load_delays_ns": {
+            "wire58974:A": 0.0009335563288037201
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58975:X",
+          "loads": [
+            "wire58974:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 19,
+          "node_cap_sum_pf": 0.02056444836,
+          "coupling_cap_pf": 0.01166999136,
+          "elmore_worst_load": "wire58974:A",
+          "elmore_worst_delay_ns": 0.0013924435212710102,
+          "load_delays_ns": {
+            "wire58974:A": 0.0013924435212710102
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58975:X",
+          "loads": [
+            "wire58974:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 6,
+          "node_cap_sum_pf": 0.008894457,
+          "coupling_cap_pf": 0.01166999136,
+          "elmore_worst_load": "wire58974:A",
+          "elmore_worst_delay_ns": 0.0008388309442448,
+          "load_delays_ns": {
+            "wire58974:A": 0.0008388309442448
+          }
+        }
+      }
+    },
+    "net58836": {
+      "net": "net58836",
+      "spef_cap_pf": 0.0243296,
+      "n_res": 3,
+      "n_caps": 15,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58976:X",
+          "loads": [
+            "wire58975:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 14,
+          "node_cap_sum_pf": 0.024329591799999998,
+          "coupling_cap_pf": 0.0199372918,
+          "elmore_worst_load": "wire58975:A",
+          "elmore_worst_delay_ns": 0.0015360791626038998,
+          "load_delays_ns": {
+            "wire58975:A": 0.0015360791626038998
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58976:X",
+          "loads": [
+            "wire58975:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 15,
+          "node_cap_sum_pf": 0.0243295918,
+          "coupling_cap_pf": 0.0199372918,
+          "elmore_worst_load": "wire58975:A",
+          "elmore_worst_delay_ns": 0.00179196082806061,
+          "load_delays_ns": {
+            "wire58975:A": 0.00179196082806061
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58976:X",
+          "loads": [
+            "wire58975:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.0043923,
+          "coupling_cap_pf": 0.0199372918,
+          "elmore_worst_load": "wire58975:A",
+          "elmore_worst_delay_ns": 0.00037115771296889995,
+          "load_delays_ns": {
+            "wire58975:A": 0.00037115771296889995
+          }
+        }
+      }
+    },
+    "net58837": {
+      "net": "net58837",
+      "spef_cap_pf": 0.0361295,
+      "n_res": 4,
+      "n_caps": 27,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58977:X",
+          "loads": [
+            "wire58976:A",
+            "ANTENNA_5178:DIODE"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 22,
+          "node_cap_sum_pf": 0.03612946934,
+          "coupling_cap_pf": 0.01276030074,
+          "elmore_worst_load": "wire58976:A",
+          "elmore_worst_delay_ns": 0.000707283847568211,
+          "load_delays_ns": {
+            "wire58976:A": 0.000707283847568211,
+            "ANTENNA_5178:DIODE": 0.000705511287351711
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58977:X",
+          "loads": [
+            "wire58976:A",
+            "ANTENNA_5178:DIODE"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 27,
+          "node_cap_sum_pf": 0.03612946934,
+          "coupling_cap_pf": 0.01276030074,
+          "elmore_worst_load": "wire58976:A",
+          "elmore_worst_delay_ns": 0.0010702650213965628,
+          "load_delays_ns": {
+            "wire58976:A": 0.0010702650213965628,
+            "ANTENNA_5178:DIODE": 0.001067144899115063
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58977:X",
+          "loads": [
+            "wire58976:A",
+            "ANTENNA_5178:DIODE"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.0233691686,
+          "coupling_cap_pf": 0.01276030074,
+          "elmore_worst_load": "wire58976:A",
+          "elmore_worst_delay_ns": 0.00066899278553654,
+          "load_delays_ns": {
+            "wire58976:A": 0.00066899278553654,
+            "ANTENNA_5178:DIODE": 0.00066722022532004
+          }
+        }
+      }
+    },
+    "net58838": {
+      "net": "net58838",
+      "spef_cap_pf": 0.0203253,
+      "n_res": 2,
+      "n_caps": 12,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58978:X",
+          "loads": [
+            "wire58977:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 11,
+          "node_cap_sum_pf": 0.02032527679,
+          "coupling_cap_pf": 0.008557496789999999,
+          "elmore_worst_load": "wire58977:A",
+          "elmore_worst_delay_ns": 0.00029171062322072,
+          "load_delays_ns": {
+            "wire58977:A": 0.00029171062322072
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58978:X",
+          "loads": [
+            "wire58977:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 12,
+          "node_cap_sum_pf": 0.02032527679,
+          "coupling_cap_pf": 0.008557496789999999,
+          "elmore_worst_load": "wire58977:A",
+          "elmore_worst_delay_ns": 0.000495859517624198,
+          "load_delays_ns": {
+            "wire58977:A": 0.000495859517624198
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58978:X",
+          "loads": [
+            "wire58977:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 3,
+          "node_cap_sum_pf": 0.01176778,
+          "coupling_cap_pf": 0.008557496789999999,
+          "elmore_worst_load": "wire58977:A",
+          "elmore_worst_delay_ns": 0.000287089114436,
+          "load_delays_ns": {
+            "wire58977:A": 0.000287089114436
+          }
+        }
+      }
+    },
+    "net58839": {
+      "net": "net58839",
+      "spef_cap_pf": 0.0210637,
+      "n_res": 3,
+      "n_caps": 18,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58979:X",
+          "loads": [
+            "wire58978:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 18,
+          "node_cap_sum_pf": 0.02106370549,
+          "coupling_cap_pf": 0.01287508649,
+          "elmore_worst_load": "wire58978:A",
+          "elmore_worst_delay_ns": 0.0009146316201359999,
+          "load_delays_ns": {
+            "wire58978:A": 0.0009146316201359999
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58979:X",
+          "loads": [
+            "wire58978:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 18,
+          "node_cap_sum_pf": 0.02106370549,
+          "coupling_cap_pf": 0.01287508649,
+          "elmore_worst_load": "wire58978:A",
+          "elmore_worst_delay_ns": 0.001986273156119013,
+          "load_delays_ns": {
+            "wire58978:A": 0.001986273156119013
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58979:X",
+          "loads": [
+            "wire58978:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.008188619,
+          "coupling_cap_pf": 0.01287508649,
+          "elmore_worst_load": "wire58978:A",
+          "elmore_worst_delay_ns": 0.0009146316201359999,
+          "load_delays_ns": {
+            "wire58978:A": 0.0009146316201359999
+          }
+        }
+      }
+    },
+    "net58840": {
+      "net": "net58840",
+      "spef_cap_pf": 0.0302255,
+      "n_res": 3,
+      "n_caps": 38,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58980:X",
+          "loads": [
+            "wire58979:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 33,
+          "node_cap_sum_pf": 0.03022549642,
+          "coupling_cap_pf": 0.016168620419999998,
+          "elmore_worst_load": "wire58979:A",
+          "elmore_worst_delay_ns": 0.00100153129019603,
+          "load_delays_ns": {
+            "wire58979:A": 0.00100153129019603
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58980:X",
+          "loads": [
+            "wire58979:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 37,
+          "node_cap_sum_pf": 0.03022549642,
+          "coupling_cap_pf": 0.016168620419999998,
+          "elmore_worst_load": "wire58979:A",
+          "elmore_worst_delay_ns": 0.0016961392421724693,
+          "load_delays_ns": {
+            "wire58979:A": 0.0016961392421724693
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58980:X",
+          "loads": [
+            "wire58979:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.014056876,
+          "coupling_cap_pf": 0.016168620419999998,
+          "elmore_worst_load": "wire58979:A",
+          "elmore_worst_delay_ns": 0.0009511168448340001,
+          "load_delays_ns": {
+            "wire58979:A": 0.0009511168448340001
+          }
+        }
+      }
+    },
+    "net58841": {
+      "net": "net58841",
+      "spef_cap_pf": 0.00167595,
+      "n_res": 1,
+      "n_caps": 6,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58981:X",
+          "loads": [
+            "wire58980:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 6,
+          "node_cap_sum_pf": 0.0016759472999999998,
+          "coupling_cap_pf": 0.0004670093,
+          "elmore_worst_load": "wire58980:A",
+          "elmore_worst_delay_ns": 2.0014512612099996e-05,
+          "load_delays_ns": {
+            "wire58980:A": 2.0014512612099996e-05
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58981:X",
+          "loads": [
+            "wire58980:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 6,
+          "node_cap_sum_pf": 0.0016759472999999998,
+          "coupling_cap_pf": 0.0004670093,
+          "elmore_worst_load": "wire58980:A",
+          "elmore_worst_delay_ns": 2.7746061727784998e-05,
+          "load_delays_ns": {
+            "wire58980:A": 2.7746061727784998e-05
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58981:X",
+          "loads": [
+            "wire58980:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.001208938,
+          "coupling_cap_pf": 0.0004670093,
+          "elmore_worst_load": "wire58980:A",
+          "elmore_worst_delay_ns": 2.0014512612099996e-05,
+          "load_delays_ns": {
+            "wire58980:A": 2.0014512612099996e-05
+          }
+        }
+      }
+    },
+    "net58842": {
+      "net": "net58842",
+      "spef_cap_pf": 0.00183192,
+      "n_res": 1,
+      "n_caps": 9,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58982:X",
+          "loads": [
+            "wire58981:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 8,
+          "node_cap_sum_pf": 0.0018319202,
+          "coupling_cap_pf": 0.0009454962000000002,
+          "elmore_worst_load": "wire58981:A",
+          "elmore_worst_delay_ns": 2.62523401825e-05,
+          "load_delays_ns": {
+            "wire58981:A": 2.62523401825e-05
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58982:X",
+          "loads": [
+            "wire58981:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 9,
+          "node_cap_sum_pf": 0.0018319202,
+          "coupling_cap_pf": 0.0009454962000000002,
+          "elmore_worst_load": "wire58981:A",
+          "elmore_worst_delay_ns": 3.9321525920929993e-05,
+          "load_delays_ns": {
+            "wire58981:A": 3.9321525920929993e-05
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58982:X",
+          "loads": [
+            "wire58981:A"
+          ],
+          "reachable_nodes": 2,
+          "total_nodes": 2,
+          "node_cap_sum_pf": 0.000886424,
+          "coupling_cap_pf": 0.0009454962000000002,
+          "elmore_worst_load": "wire58981:A",
+          "elmore_worst_delay_ns": 1.90267809116e-05,
+          "load_delays_ns": {
+            "wire58981:A": 1.90267809116e-05
+          }
+        }
+      }
+    },
+    "net58843": {
+      "net": "net58843",
+      "spef_cap_pf": 0.00581837,
+      "n_res": 3,
+      "n_caps": 21,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58983:X",
+          "loads": [
+            "wire58982:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 18,
+          "node_cap_sum_pf": 0.00581838281,
+          "coupling_cap_pf": 0.00296802181,
+          "elmore_worst_load": "wire58982:A",
+          "elmore_worst_delay_ns": 0.00014974261816853997,
+          "load_delays_ns": {
+            "wire58982:A": 0.00014974261816853997
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58983:X",
+          "loads": [
+            "wire58982:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 21,
+          "node_cap_sum_pf": 0.00581838281,
+          "coupling_cap_pf": 0.00296802181,
+          "elmore_worst_load": "wire58982:A",
+          "elmore_worst_delay_ns": 0.00022392899822516299,
+          "load_delays_ns": {
+            "wire58982:A": 0.00022392899822516299
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58983:X",
+          "loads": [
+            "wire58982:A"
+          ],
+          "reachable_nodes": 4,
+          "total_nodes": 4,
+          "node_cap_sum_pf": 0.002850361,
+          "coupling_cap_pf": 0.00296802181,
+          "elmore_worst_load": "wire58982:A",
+          "elmore_worst_delay_ns": 0.000122553636672,
+          "load_delays_ns": {
+            "wire58982:A": 0.000122553636672
+          }
+        }
+      }
+    },
+    "net58844": {
+      "net": "net58844",
+      "spef_cap_pf": 0.00609908,
+      "n_res": 2,
+      "n_caps": 20,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58984:X",
+          "loads": [
+            "wire58983:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 12,
+          "node_cap_sum_pf": 0.0060990811200000005,
+          "coupling_cap_pf": 0.0033819061200000004,
+          "elmore_worst_load": "wire58983:A",
+          "elmore_worst_delay_ns": 0.00015089524680570598,
+          "load_delays_ns": {
+            "wire58983:A": 0.00015089524680570598
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58984:X",
+          "loads": [
+            "wire58983:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 20,
+          "node_cap_sum_pf": 0.0060990811200000005,
+          "coupling_cap_pf": 0.0033819061200000004,
+          "elmore_worst_load": "wire58983:A",
+          "elmore_worst_delay_ns": 0.00017722969377639302,
+          "load_delays_ns": {
+            "wire58983:A": 0.00017722969377639302
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58984:X",
+          "loads": [
+            "wire58983:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 3,
+          "node_cap_sum_pf": 0.002717175,
+          "coupling_cap_pf": 0.0033819061200000004,
+          "elmore_worst_load": "wire58983:A",
+          "elmore_worst_delay_ns": 8.1568951774e-05,
+          "load_delays_ns": {
+            "wire58983:A": 8.1568951774e-05
+          }
+        }
+      }
+    },
+    "net58845": {
+      "net": "net58845",
+      "spef_cap_pf": 0.173332,
+      "n_res": 12,
+      "n_caps": 117,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58985:X",
+          "loads": [
+            "wire58984:A"
+          ],
+          "reachable_nodes": 13,
+          "total_nodes": 89,
+          "node_cap_sum_pf": 0.17333156346,
+          "coupling_cap_pf": 0.09232294186,
+          "elmore_worst_load": "wire58984:A",
+          "elmore_worst_delay_ns": 0.030931854077721328,
+          "load_delays_ns": {
+            "wire58984:A": 0.030931854077721328
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58985:X",
+          "loads": [
+            "wire58984:A"
+          ],
+          "reachable_nodes": 13,
+          "total_nodes": 110,
+          "node_cap_sum_pf": 0.17333156346,
+          "coupling_cap_pf": 0.09232294186,
+          "elmore_worst_load": "wire58984:A",
+          "elmore_worst_delay_ns": 0.03142922151187845,
+          "load_delays_ns": {
+            "wire58984:A": 0.03142922151187845
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58985:X",
+          "loads": [
+            "wire58984:A"
+          ],
+          "reachable_nodes": 13,
+          "total_nodes": 13,
+          "node_cap_sum_pf": 0.0810086216,
+          "coupling_cap_pf": 0.09232294186,
+          "elmore_worst_load": "wire58984:A",
+          "elmore_worst_delay_ns": 0.0127976890670974,
+          "load_delays_ns": {
+            "wire58984:A": 0.0127976890670974
+          }
+        }
+      }
+    },
+    "net58846": {
+      "net": "net58846",
+      "spef_cap_pf": 0.0239093,
+      "n_res": 2,
+      "n_caps": 30,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58986:X",
+          "loads": [
+            "wire58985:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 26,
+          "node_cap_sum_pf": 0.023909257360000002,
+          "coupling_cap_pf": 0.00772235736,
+          "elmore_worst_load": "wire58985:A",
+          "elmore_worst_delay_ns": 0.0003894525119361001,
+          "load_delays_ns": {
+            "wire58985:A": 0.0003894525119361001
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58986:X",
+          "loads": [
+            "wire58985:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 30,
+          "node_cap_sum_pf": 0.023909257360000002,
+          "coupling_cap_pf": 0.00772235736,
+          "elmore_worst_load": "wire58985:A",
+          "elmore_worst_delay_ns": 0.000520741489460913,
+          "load_delays_ns": {
+            "wire58985:A": 0.000520741489460913
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58986:X",
+          "loads": [
+            "wire58985:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 3,
+          "node_cap_sum_pf": 0.0161869,
+          "coupling_cap_pf": 0.00772235736,
+          "elmore_worst_load": "wire58985:A",
+          "elmore_worst_delay_ns": 0.00037007518065999996,
+          "load_delays_ns": {
+            "wire58985:A": 0.00037007518065999996
+          }
+        }
+      }
+    },
+    "net58847": {
+      "net": "net58847",
+      "spef_cap_pf": 0.019544,
+      "n_res": 5,
+      "n_caps": 26,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58987:X",
+          "loads": [
+            "wire58986:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 23,
+          "node_cap_sum_pf": 0.01954396361,
+          "coupling_cap_pf": 0.01496899061,
+          "elmore_worst_load": "wire58986:A",
+          "elmore_worst_delay_ns": 0.000360488408371837,
+          "load_delays_ns": {
+            "wire58986:A": 0.000360488408371837
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58987:X",
+          "loads": [
+            "wire58986:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 24,
+          "node_cap_sum_pf": 0.01954396361,
+          "coupling_cap_pf": 0.01496899061,
+          "elmore_worst_load": "wire58986:A",
+          "elmore_worst_delay_ns": 0.0011480755474292184,
+          "load_delays_ns": {
+            "wire58986:A": 0.0011480755474292184
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58987:X",
+          "loads": [
+            "wire58986:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 6,
+          "node_cap_sum_pf": 0.0045749729999999995,
+          "coupling_cap_pf": 0.01496899061,
+          "elmore_worst_load": "wire58986:A",
+          "elmore_worst_delay_ns": 0.0003603669139184,
+          "load_delays_ns": {
+            "wire58986:A": 0.0003603669139184
+          }
+        }
+      }
+    },
+    "net58848": {
+      "net": "net58848",
+      "spef_cap_pf": 0.0248078,
+      "n_res": 2,
+      "n_caps": 19,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58988:X",
+          "loads": [
+            "wire58987:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 13,
+          "node_cap_sum_pf": 0.024807752199999998,
+          "coupling_cap_pf": 0.0142129322,
+          "elmore_worst_load": "wire58987:A",
+          "elmore_worst_delay_ns": 0.0005063887092474599,
+          "load_delays_ns": {
+            "wire58987:A": 0.0005063887092474599
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58988:X",
+          "loads": [
+            "wire58987:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 19,
+          "node_cap_sum_pf": 0.024807752199999998,
+          "coupling_cap_pf": 0.0142129322,
+          "elmore_worst_load": "wire58987:A",
+          "elmore_worst_delay_ns": 0.0005997286498226099,
+          "load_delays_ns": {
+            "wire58987:A": 0.0005997286498226099
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58988:X",
+          "loads": [
+            "wire58987:A"
+          ],
+          "reachable_nodes": 3,
+          "total_nodes": 3,
+          "node_cap_sum_pf": 0.01059482,
+          "coupling_cap_pf": 0.0142129322,
+          "elmore_worst_load": "wire58987:A",
+          "elmore_worst_delay_ns": 0.000256130303241,
+          "load_delays_ns": {
+            "wire58987:A": 0.000256130303241
+          }
+        }
+      }
+    },
+    "net58849": {
+      "net": "net58849",
+      "spef_cap_pf": 0.0182682,
+      "n_res": 5,
+      "n_caps": 22,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58989:X",
+          "loads": [
+            "wire58988:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 20,
+          "node_cap_sum_pf": 0.0182682155,
+          "coupling_cap_pf": 0.007549078,
+          "elmore_worst_load": "wire58988:A",
+          "elmore_worst_delay_ns": 0.00092159914279915,
+          "load_delays_ns": {
+            "wire58988:A": 0.00092159914279915
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58989:X",
+          "loads": [
+            "wire58988:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 21,
+          "node_cap_sum_pf": 0.0182682155,
+          "coupling_cap_pf": 0.007549078,
+          "elmore_worst_load": "wire58988:A",
+          "elmore_worst_delay_ns": 0.0013032671746937001,
+          "load_delays_ns": {
+            "wire58988:A": 0.0013032671746937001
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58989:X",
+          "loads": [
+            "wire58988:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 6,
+          "node_cap_sum_pf": 0.0107191375,
+          "coupling_cap_pf": 0.007549078,
+          "elmore_worst_load": "wire58988:A",
+          "elmore_worst_delay_ns": 0.0008948544638107501,
+          "load_delays_ns": {
+            "wire58988:A": 0.0008948544638107501
+          }
+        }
+      }
+    },
+    "net58850": {
+      "net": "net58850",
+      "spef_cap_pf": 0.0220118,
+      "n_res": 5,
+      "n_caps": 29,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58990:X",
+          "loads": [
+            "wire58989:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 20,
+          "node_cap_sum_pf": 0.02201176451,
+          "coupling_cap_pf": 0.011276126309999999,
+          "elmore_worst_load": "wire58989:A",
+          "elmore_worst_delay_ns": 0.001444333669536643,
+          "load_delays_ns": {
+            "wire58989:A": 0.001444333669536643
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58990:X",
+          "loads": [
+            "wire58989:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 28,
+          "node_cap_sum_pf": 0.02201176451,
+          "coupling_cap_pf": 0.011276126309999999,
+          "elmore_worst_load": "wire58989:A",
+          "elmore_worst_delay_ns": 0.0014818498848214474,
+          "load_delays_ns": {
+            "wire58989:A": 0.0014818498848214474
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58990:X",
+          "loads": [
+            "wire58989:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 6,
+          "node_cap_sum_pf": 0.0107356382,
+          "coupling_cap_pf": 0.011276126309999999,
+          "elmore_worst_load": "wire58989:A",
+          "elmore_worst_delay_ns": 0.0007962660624133401,
+          "load_delays_ns": {
+            "wire58989:A": 0.0007962660624133401
+          }
+        }
+      }
+    },
+    "net58851": {
+      "net": "net58851",
+      "spef_cap_pf": 0.0223093,
+      "n_res": 5,
+      "n_caps": 37,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58991:X",
+          "loads": [
+            "wire58990:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 20,
+          "node_cap_sum_pf": 0.022309256,
+          "coupling_cap_pf": 0.010720658399999998,
+          "elmore_worst_load": "wire58990:A",
+          "elmore_worst_delay_ns": 0.0022378708995887493,
+          "load_delays_ns": {
+            "wire58990:A": 0.0022378708995887493
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58991:X",
+          "loads": [
+            "wire58990:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 34,
+          "node_cap_sum_pf": 0.022309256,
+          "coupling_cap_pf": 0.010720658399999998,
+          "elmore_worst_load": "wire58990:A",
+          "elmore_worst_delay_ns": 0.001784472262410667,
+          "load_delays_ns": {
+            "wire58990:A": 0.001784472262410667
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58991:X",
+          "loads": [
+            "wire58990:A"
+          ],
+          "reachable_nodes": 6,
+          "total_nodes": 6,
+          "node_cap_sum_pf": 0.0115885976,
+          "coupling_cap_pf": 0.010720658399999998,
+          "elmore_worst_load": "wire58990:A",
+          "elmore_worst_delay_ns": 0.00113469395699884,
+          "load_delays_ns": {
+            "wire58990:A": 0.00113469395699884
+          }
+        }
+      }
+    },
+    "net58852": {
+      "net": "net58852",
+      "spef_cap_pf": 0.0156067,
+      "n_res": 4,
+      "n_caps": 34,
+      "variants": {
+        "coupling_local": {
+          "driver": "wire58992:X",
+          "loads": [
+            "wire58991:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 25,
+          "node_cap_sum_pf": 0.01560672515,
+          "coupling_cap_pf": 0.00572320515,
+          "elmore_worst_load": "wire58991:A",
+          "elmore_worst_delay_ns": 0.00090325364600641,
+          "load_delays_ns": {
+            "wire58991:A": 0.00090325364600641
+          }
+        },
+        "coupling_half": {
+          "driver": "wire58992:X",
+          "loads": [
+            "wire58991:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 31,
+          "node_cap_sum_pf": 0.015606725150000002,
+          "coupling_cap_pf": 0.00572320515,
+          "elmore_worst_load": "wire58991:A",
+          "elmore_worst_delay_ns": 0.0009863249181241403,
+          "load_delays_ns": {
+            "wire58991:A": 0.0009863249181241403
+          }
+        },
+        "coupling_drop": {
+          "driver": "wire58992:X",
+          "loads": [
+            "wire58991:A"
+          ],
+          "reachable_nodes": 5,
+          "total_nodes": 5,
+          "node_cap_sum_pf": 0.00988352,
+          "coupling_cap_pf": 0.00572320515,
+          "elmore_worst_load": "wire58991:A",
+          "elmore_worst_delay_ns": 0.000773226493886,
+          "load_delays_ns": {
+            "wire58991:A": 0.000773226493886
+          }
+        }
+      }
+    }
+  }
+}

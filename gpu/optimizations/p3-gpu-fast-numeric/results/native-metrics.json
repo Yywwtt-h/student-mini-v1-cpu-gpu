@@ -35,7 +35,19 @@
         ],
         "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=5 p1=1 p2=4 p3=22",
         "instructions": 842200,
-        "cycles": 8394731
+        "cycles": 8394731,
+        "seed": 0,
+        "input_image_sha256": "666c39a97a385eb9e9bb7777eb4a33e5e79bdbf703fe7a1ae84c2447f6170c04",
+        "prompt_tokens": [
+          1,
+          2,
+          9,
+          29,
+          9,
+          111,
+          3
+        ],
+        "question": "一加一？"
       },
       "optimized": {
         "tag": "opt-2f4",
@@ -68,7 +80,19 @@
         ],
         "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=5 p1=1 p2=4 p3=22",
         "instructions": 633260,
-        "cycles": 6354437
+        "cycles": 6354437,
+        "seed": 0,
+        "input_image_sha256": "666c39a97a385eb9e9bb7777eb4a33e5e79bdbf703fe7a1ae84c2447f6170c04",
+        "prompt_tokens": [
+          1,
+          2,
+          9,
+          29,
+          9,
+          111,
+          3
+        ],
+        "question": "一加一？"
       },
       "tokens_equal": true,
       "baseline_tokens_match_golden": true,
@@ -77,7 +101,19 @@
       "session_instructions_ratio": 1.3299434671383001,
       "token_count": 5,
       "baseline_cycles_per_token_mean": 1678946.2,
-      "optimized_cycles_per_token_mean": 1270887.4
+      "optimized_cycles_per_token_mean": 1270887.4,
+      "seed": 0,
+      "input_image_sha256": "666c39a97a385eb9e9bb7777eb4a33e5e79bdbf703fe7a1ae84c2447f6170c04",
+      "prompt_tokens": [
+        1,
+        2,
+        9,
+        29,
+        9,
+        111,
+        3
+      ],
+      "question": "一加一？"
     },
     {
       "tag": "0a7",
@@ -118,7 +154,19 @@
         ],
         "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=7 p1=1 p2=6 p3=26",
         "instructions": 1059540,
-        "cycles": 10567226
+        "cycles": 10567226,
+        "seed": 0,
+        "input_image_sha256": "4db433925cc2ba45974dbe54b5332d55754b96b2740051b0e9b642685c72dd78",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          33,
+          17,
+          14,
+          3
+        ],
+        "question": "你叫什么"
       },
       "optimized": {
         "tag": "opt-0a7",
@@ -157,7 +205,19 @@
         ],
         "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=7 p1=1 p2=6 p3=26",
         "instructions": 812418,
-        "cycles": 8153644
+        "cycles": 8153644,
+        "seed": 0,
+        "input_image_sha256": "4db433925cc2ba45974dbe54b5332d55754b96b2740051b0e9b642685c72dd78",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          33,
+          17,
+          14,
+          3
+        ],
+        "question": "你叫什么"
       },
       "tokens_equal": true,
       "baseline_tokens_match_golden": true,
@@ -166,7 +226,19 @@
       "session_instructions_ratio": 1.3041808527137508,
       "token_count": 7,
       "baseline_cycles_per_token_mean": 1509603.7142857143,
-      "optimized_cycles_per_token_mean": 1164806.2857142857
+      "optimized_cycles_per_token_mean": 1164806.2857142857,
+      "seed": 0,
+      "input_image_sha256": "4db433925cc2ba45974dbe54b5332d55754b96b2740051b0e9b642685c72dd78",
+      "prompt_tokens": [
+        1,
+        2,
+        23,
+        33,
+        17,
+        14,
+        3
+      ],
+      "question": "你叫什么"
     },
     {
       "tag": "823",
@@ -207,7 +279,19 @@
         ],
         "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=7 p1=1 p2=6 p3=26",
         "instructions": 1059161,
-        "cycles": 10563698
+        "cycles": 10563698,
+        "seed": 0,
+        "input_image_sha256": "949f39d138c41884a55b20aa5aec12eb214d29940ea3bfb3bb59f4439e24a47c",
+        "prompt_tokens": [
+          1,
+          2,
+          19,
+          94,
+          96,
+          60,
+          3
+        ],
+        "question": "介绍自己"
       },
       "optimized": {
         "tag": "opt-823",
@@ -246,7 +330,19 @@
         ],
         "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=7 p1=1 p2=6 p3=26",
         "instructions": 812213,
-        "cycles": 8151893
+        "cycles": 8151893,
+        "seed": 0,
+        "input_image_sha256": "949f39d138c41884a55b20aa5aec12eb214d29940ea3bfb3bb59f4439e24a47c",
+        "prompt_tokens": [
+          1,
+          2,
+          19,
+          94,
+          96,
+          60,
+          3
+        ],
+        "question": "介绍自己"
       },
       "tokens_equal": true,
       "baseline_tokens_match_golden": true,
@@ -255,7 +351,19 @@
       "session_instructions_ratio": 1.3040433974831724,
       "token_count": 7,
       "baseline_cycles_per_token_mean": 1509099.7142857143,
-      "optimized_cycles_per_token_mean": 1164556.142857143
+      "optimized_cycles_per_token_mean": 1164556.142857143,
+      "seed": 0,
+      "input_image_sha256": "949f39d138c41884a55b20aa5aec12eb214d29940ea3bfb3bb59f4439e24a47c",
+      "prompt_tokens": [
+        1,
+        2,
+        19,
+        94,
+        96,
+        60,
+        3
+      ],
+      "question": "介绍自己"
     },
     {
       "tag": "bc1",
@@ -296,7 +404,19 @@
         ],
         "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=7 p1=1 p2=6 p3=26",
         "instructions": 1058758,
-        "cycles": 10559509
+        "cycles": 10559509,
+        "seed": 0,
+        "input_image_sha256": "018d6b5a10b135e4237572979d05b74b1e48f5d0da72d6d65de00580571f133f",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          73,
+          103,
+          37,
+          3
+        ],
+        "question": "你是谁呀"
       },
       "optimized": {
         "tag": "opt-bc1",
@@ -335,7 +455,19 @@
         ],
         "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=7 p1=1 p2=6 p3=26",
         "instructions": 811826,
-        "cycles": 8147883
+        "cycles": 8147883,
+        "seed": 0,
+        "input_image_sha256": "018d6b5a10b135e4237572979d05b74b1e48f5d0da72d6d65de00580571f133f",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          73,
+          103,
+          37,
+          3
+        ],
+        "question": "你是谁呀"
       },
       "tokens_equal": true,
       "baseline_tokens_match_golden": true,
@@ -344,7 +476,19 @@
       "session_instructions_ratio": 1.3041686272674193,
       "token_count": 7,
       "baseline_cycles_per_token_mean": 1508501.2857142857,
-      "optimized_cycles_per_token_mean": 1163983.2857142857
+      "optimized_cycles_per_token_mean": 1163983.2857142857,
+      "seed": 0,
+      "input_image_sha256": "018d6b5a10b135e4237572979d05b74b1e48f5d0da72d6d65de00580571f133f",
+      "prompt_tokens": [
+        1,
+        2,
+        23,
+        73,
+        103,
+        37,
+        3
+      ],
+      "question": "你是谁呀"
     }
   ],
   "first_token_measurement": {
@@ -371,7 +515,19 @@
       ],
       "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=1 p1=1 p2=0 p3=14",
       "instructions": 436057,
-      "cycles": 4344767
+      "cycles": 4344767,
+      "seed": 0,
+      "input_image_sha256": "666c39a97a385eb9e9bb7777eb4a33e5e79bdbf703fe7a1ae84c2447f6170c04",
+      "prompt_tokens": [
+        1,
+        2,
+        9,
+        29,
+        9,
+        111,
+        3
+      ],
+      "question": "一加一？"
     },
     "optimized": {
       "tag": "first-opt",
@@ -396,7 +552,19 @@
       ],
       "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=1 p1=1 p2=0 p3=14",
       "instructions": 303174,
-      "cycles": 3048018
+      "cycles": 3048018,
+      "seed": 0,
+      "input_image_sha256": "666c39a97a385eb9e9bb7777eb4a33e5e79bdbf703fe7a1ae84c2447f6170c04",
+      "prompt_tokens": [
+        1,
+        2,
+        9,
+        29,
+        9,
+        111,
+        3
+      ],
+      "question": "一加一？"
     },
     "cycles_ratio": 1.4254400728604621,
     "instructions_ratio": 1.4383060552685916,
@@ -418,5 +586,9 @@
       "failures": 0,
       "note": "12 images x 101 scale variants, including 100 random valid scale sets per image"
     }
+  },
+  "seed_semantics": {
+    "seed": 0,
+    "note": "No RNG is used: native Nano generation is deterministic greedy/argmax. seed=0 is recorded as the conventional non-stochastic value; the exact input binding is input_image_sha256 (SHA-256 of image.bin)."
   }
 }
