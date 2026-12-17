@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
-  "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738",
+  "final_work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/b03cd8c42ce1259e020d5f5329aab6a4fbb768583f27aa2fd23a230bb1784916",
+  "initial_work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738",
   "variant": "student-mini-gpu-final-794b653968028600",
   "result_directory": "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600",
   "metrics_directory": "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600",
@@ -9,14 +10,59 @@
     "die_um": 10000.0,
     "margin_um": 151.64,
     "channel_um": 843.88,
-    "note": "blocks moved to origins aligned to the 27.2 um met5 power-stripe grid; 2366 chip pins inside die (extra 262 in left-edge gap 6633.4..6988.36 um)"
+    "block_origins": {
+      "LL": [
+        151.64,
+        151.64
+      ],
+      "LR": [
+        5421.64,
+        151.64
+      ],
+      "UL": [
+        151.64,
+        5421.64
+      ],
+      "UR": [
+        5421.64,
+        5421.64
+      ]
+    },
+    "shifts_um": {
+      "low": 136.0,
+      "high": 870.4,
+      "met5_pdn_pitch_um": 27.2
+    }
   },
   "completion": {
-    "status": "HOLD",
-    "reason": "ValueError: route signoff failed: detailedroute__antenna__violating__nets",
-    "elapsed_seconds": 7453.208353446999,
+    "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+    "reason": "10 ns setup/hold, DRC/antenna zero, macro access and PDN connectivity pass; workload power remains",
+    "elapsed_seconds": 268.2966974730007,
     "make_exit_code": 0,
     "route_drc_errors": 0,
+    "route_metrics": {
+      "clock_period_ns": 10,
+      "drc": 0,
+      "antenna_nets": 0,
+      "antenna_pins": 0,
+      "budget_setup_ws_ns": -15.8654,
+      "budget_hold_ws_ns": -1.70454,
+      "timing_signoff": "full-chip STA"
+    },
+    "macro_audit": {
+      "macros": 4,
+      "supply_pins_connected": 8,
+      "supply_pins_bad": 0,
+      "connected_signal_pins": 25108,
+      "pins_reached_by_route": 24165,
+      "pins_without_access": 0,
+      "unrouted_pins": 0,
+      "floating_output_pins": 943,
+      "power_grid": {
+        "VDD": "PASS",
+        "VSS": "PASS"
+      }
+    },
     "stage_seconds": {
       "1_2_yosys": 0.05,
       "2_1_floorplan": 23.03,
@@ -33,104 +79,118 @@
       "6_report": 316.97
     }
   },
-  "detailed_route": {
-    "detailedroute__route__net": 22217,
-    "detailedroute__route__net__special": 2,
-    "detailedroute__route__drc_errors__iter:0": 36416,
-    "detailedroute__route__wirelength__iter:0": 14781396,
-    "detailedroute__route__drc_errors__iter:1": 16107,
-    "detailedroute__route__wirelength__iter:1": 14773221,
-    "detailedroute__route__drc_errors__iter:2": 15929,
-    "detailedroute__route__wirelength__iter:2": 14769608,
-    "detailedroute__route__drc_errors__iter:3": 10664,
-    "detailedroute__route__wirelength__iter:3": 14770087,
-    "detailedroute__route__drc_errors__iter:4": 9003,
-    "detailedroute__route__wirelength__iter:4": 14770159,
-    "detailedroute__route__drc_errors__iter:5": 8077,
-    "detailedroute__route__wirelength__iter:5": 14769664,
-    "detailedroute__route__drc_errors__iter:6": 7078,
-    "detailedroute__route__wirelength__iter:6": 14769276,
-    "detailedroute__route__drc_errors__iter:7": 6210,
-    "detailedroute__route__wirelength__iter:7": 14769091,
-    "detailedroute__route__drc_errors__iter:8": 5529,
-    "detailedroute__route__wirelength__iter:8": 14768940,
-    "detailedroute__route__drc_errors__iter:9": 5116,
-    "detailedroute__route__wirelength__iter:9": 14768776,
-    "detailedroute__route__drc_errors__iter:10": 1146,
-    "detailedroute__route__wirelength__iter:10": 14768385,
-    "detailedroute__route__drc_errors__iter:11": 267,
-    "detailedroute__route__wirelength__iter:11": 14768213,
-    "detailedroute__route__drc_errors__iter:12": 134,
-    "detailedroute__route__wirelength__iter:12": 14768159,
-    "detailedroute__route__drc_errors__iter:13": 123,
-    "detailedroute__route__wirelength__iter:13": 14768157,
-    "detailedroute__route__drc_errors__iter:14": 123,
-    "detailedroute__route__wirelength__iter:14": 14768157,
-    "detailedroute__route__drc_errors__iter:15": 123,
-    "detailedroute__route__wirelength__iter:15": 14768157,
-    "detailedroute__route__drc_errors__iter:16": 123,
-    "detailedroute__route__wirelength__iter:16": 14768157,
-    "detailedroute__route__drc_errors__iter:17": 57,
-    "detailedroute__route__wirelength__iter:17": 14768136,
-    "detailedroute__route__drc_errors__iter:18": 0,
-    "detailedroute__route__wirelength__iter:18": 14768125,
+  "initial_route": {
     "detailedroute__route__drc_errors": 0,
     "detailedroute__route__wirelength": 14768125,
     "detailedroute__route__vias": 129901,
-    "detailedroute__route__vias__singlecut": 129901,
-    "detailedroute__route__vias__multicut": 0,
-    "detailedroute__antenna_diodes_count": -1,
     "detailedroute__antenna__violating__nets": 762,
-    "detailedroute__antenna__violating__pins": 765,
-    "detailedroute__flow__warnings__count": 15762,
-    "detailedroute__flow__errors__count": 0,
-    "detailedroute__flow__warnings__count:DRT-0349": 10,
-    "detailedroute__flow__warnings__count:DRT-0419": 1001,
-    "detailedroute__flow__warnings__count:DRT-0422": 1001,
-    "detailedroute__flow__warnings__count:STA-0450": 1,
-    "detailedroute__flow__warnings__type_count": 4
+    "detailedroute__antenna__violating__pins": 765
   },
-  "finish_metrics": {
-    "finish__design__die__area": 100000000.0,
-    "finish__design__nets": 22219,
-    "finish__design__instance__count": 2800208,
-    "finish__power__total": 0.00650476,
-    "finish__timing__setup__ws": -15.8579,
-    "finish__timing__setup__tns": -2867.57,
-    "finish__timing__hold__ws": -1.64147,
-    "finish__timing__hold__tns": -7.14099,
-    "finish__design_powergrid__drop__worst__net:VDD__corner:default": 0.000270738,
-    "finish__design_powergrid__drop__worst__net:VSS__corner:default": 0.000280701
-  },
-  "audit": {
+  "antenna_repair_rounds": [
+    {
+      "round": 1,
+      "mode": "default",
+      "before": 762,
+      "after": 49,
+      "diodes_inserted": 1143,
+      "split": null
+    },
+    {
+      "round": 2,
+      "mode": "default",
+      "before": 49,
+      "after": 8,
+      "diodes_inserted": 125,
+      "split": null
+    },
+    {
+      "round": 3,
+      "mode": "default",
+      "before": 8,
+      "after": 3,
+      "diodes_inserted": 25,
+      "split": null
+    },
+    {
+      "round": 4,
+      "mode": "default",
+      "before": 3,
+      "after": 1,
+      "diodes_inserted": 3,
+      "split": null
+    },
+    {
+      "round": 5,
+      "mode": "split",
+      "before": 1,
+      "after": 1,
+      "diodes_inserted": 0,
+      "split": {
+        "pins": 1,
+        "buffers": 2
+      }
+    },
+    {
+      "round": 6,
+      "mode": "default",
+      "before": 1,
+      "after": 1,
+      "diodes_inserted": 1,
+      "split": null
+    },
+    {
+      "round": 7,
+      "mode": "default",
+      "before": 1,
+      "after": 0,
+      "diodes_inserted": 1,
+      "split": null
+    }
+  ],
+  "final_audit": {
     "text": [
       "[INFO PSM-0040] All shapes on net VDD are connected.",
       "PLATFORM_AUDIT_PDN net=VDD status=PASS",
       "[INFO PSM-0040] All shapes on net VSS are connected.",
       "PLATFORM_AUDIT_PDN net=VSS status=PASS",
-      "[INFO ANT-0002] Found 762 net violations.",
-      "[INFO ANT-0001] Found 765 pin violations.",
-      "PLATFORM_AUDIT_ANTENNA nets=762",
+      "[INFO ANT-0002] Found 0 net violations.",
+      "[INFO ANT-0001] Found 0 pin violations.",
+      "PLATFORM_AUDIT_ANTENNA nets=0",
       "PLATFORM_AUDIT_COMPLETE"
     ],
-    "antenna_nets": 762,
-    "pins_line": []
+    "antenna_nets": 0,
+    "pins": [
+      "PLATFORM_AUDIT_PINS reached=24165 not_reached=0 floating=943",
+      "PLATFORM_AUDIT_PINS_COMPLETE"
+    ]
+  },
+  "finish_metrics": {
+    "finish__design__die__area": 100000000.0,
+    "finish__design__nets": 22221,
+    "finish__design__instance__count": 2801532,
+    "finish__design__instance__count__class:antenna_cell": 1298,
+    "finish__power__total": 0.00652716,
+    "finish__timing__setup__ws": -15.8654,
+    "finish__timing__setup__tns": -2868.72,
+    "finish__timing__hold__ws": -1.70454,
+    "finish__timing__hold__tns": -15.6261,
+    "finish__design_powergrid__drop__worst__net:VDD__corner:default": 0.000270745,
+    "finish__design_powergrid__drop__worst__net:VSS__corner:default": 0.000280694
   },
   "fullchip_sta_v3": {
-    "setup_wns_ns": -19.328,
-    "setup_tns_ns": -16950.055,
-    "hold_wns_ns": -1.648,
-    "hold_tns_ns": -103.577,
-    "top_parasitics": "real OpenRCX 6_final.spef from DRC-0 top route",
+    "setup_wns_ns": -19.302,
+    "setup_tns_ns": -16805.186,
+    "hold_wns_ns": -1.511,
+    "hold_tns_ns": -82.407,
+    "top_parasitics": "real OpenRCX 6_final.spef from final DRC-0/antenna-0 top route",
     "block_parasitics": "real routed block 6_final.spef of all four blocks",
     "report": "gpu/evidence/fullchip-sta-v3/fullchip.rpt",
     "log_wsl": "/home/ywt/gpu-resignoff/sources/build/student-mini/top-real-v3/sta-real.log"
   },
   "artifacts": {
-    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.v": "9513efe45a67b43dbb9bddbcc196f9cbfecda344956a4c307c383610b4f66352",
-    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.spef": "a82bf9e5fb6399357913047e80ce8432e97d66394fa7e07d716a3ef6378c7578",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.v": "65740bec0d5e65c4ad1fac5d3c6e569e97a0e37700324c57992d085b13d5e4b0",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.spef": "84aa68ca9b7816bba2cece21bf2e634aac792366651468aa7add51a249b4f551",
     "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.sdc": "786307b748e83ada7928d8bfe38f19f483e70b868a798a2cd920d4b6a54496ec",
-    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738/config.mk": "55bb97988c91f2d972cc36c3ae58f1c2457b64ad147aa61c825adf5ce30cbc79",
     "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-top-v3/config.mk": "d2475c399d4c9823d1decc49d0307b79e6bf7dac1eff92236bcebaa7bd8aeaf2",
     "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-top-v3/io.tcl": "2b8730dcee54409f19c25a52fe69ffdbff3feaeb78c2c0e633d625e9dc645fd4",
     "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-top-v3/macro-placement.tcl": "15aa6d0a90980062c08e88a0eb61bee12c4682aa39cd649db26253ceb8fdbb57"

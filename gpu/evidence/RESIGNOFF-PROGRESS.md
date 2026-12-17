@@ -45,9 +45,12 @@ versus the frozen top's 9,217 nets / 15,860 signal pins. Details in `top-route-a
 
 Moved the top assembly to 10000 um die with 843.88 um cross channels and block origins aligned to
 the 27.2 um met5 power-stripe grid (shifts +136.0 / +870.4 um). Top detailed route converged to
-DRC 0 in 18 iterations (wirelength 14,768,125 um), finish PSM passed (VDD/VSS all shapes
-connected, worst IR 0.27 mV / 0.02%), and real top 6_final.v/spef/sdc/def were generated.
-Top antenna residual is 762 nets / 765 pins (default repair round inserted 1059 diodes then failed
-DRT-1231 block-pin access; v3 finish used --antenna-rounds 0). Full-chip STA with real top and
-block SPEFs: setup WNS -19.328 ns (TNS -16950.055), hold WNS -1.648 ns (TNS -103.577). Status
-remains HOLD. Details in `top-route-v3.md`, `top-route-v3.json`, and `fullchip-sta-v3/`.
+DRC 0 in 18 iterations (wirelength 14,768,125 um), then seven post-route antenna repair rounds
+reduced the top antenna violations 762 → 49 → 8 → 3 → 1 → 1 → 1 → 0 with DRC 0 every round.
+Finish PSM passed (VDD/VSS all shapes connected, worst IR 0.27 mV / 0.02%), real top
+6_final.v/spef/sdc/def were generated, and the official reaudit status is
+PLATFORM_PHYSICAL_ROUTE_STAGE_PASS (DRC 0, antenna 0/0, macro pins reached 24,165, unrouted 0,
+floating 943, 1298 antenna cells). Full-chip STA with real top and block SPEFs: setup WNS
+-19.302 ns (TNS -16805.186), hold WNS -1.511 ns (TNS -82.407). Block residuals and 10 ns timing
+remain open; overall status HOLD. Details in `top-route-v3.md`, `top-route-v3.json`,
+`fullchip-sta-v3/`, and `top-route-fixes/antenna_repair_rounds.json`.

@@ -1,0 +1,61 @@
+[
+  {
+    "round": 1,
+    "mode": "default",
+    "before": 762,
+    "after": 49,
+    "diodes_inserted": 1143,
+    "split": null
+  },
+  {
+    "round": 2,
+    "mode": "default",
+    "before": 49,
+    "after": 8,
+    "diodes_inserted": 125,
+    "split": null
+  },
+  {
+    "round": 3,
+    "mode": "default",
+    "before": 8,
+    "after": 3,
+    "diodes_inserted": 25,
+    "split": null
+  },
+  {
+    "round": 4,
+    "mode": "default",
+    "before": 3,
+    "after": 1,
+    "diodes_inserted": 3,
+    "split": null
+  },
+  {
+    "round": 5,
+    "mode": "split",
+    "before": 1,
+    "after": 1,
+    "diodes_inserted": 0,
+    "split": {
+      "pins": 1,
+      "buffers": 2
+    }
+  },
+  {
+    "round": 6,
+    "mode": "default",
+    "before": 1,
+    "after": 1,
+    "diodes_inserted": 1,
+    "split": null
+  },
+  {
+    "round": 7,
+    "mode": "default",
+    "before": 1,
+    "after": 0,
+    "diodes_inserted": 1,
+    "split": null
+  }
+]

@@ -7,7 +7,7 @@ PLATFORM_AUDIT_MACROS macros=4 supply_ok=8 supply_bad=0 signals=25108 unrouted=0
 PLATFORM_AUDIT_PDN net=VDD status=PASS
 [INFO PSM-0040] All shapes on net VSS are connected.
 PLATFORM_AUDIT_PDN net=VSS status=PASS
-[INFO ANT-0002] Found 762 net violations.
-[INFO ANT-0001] Found 765 pin violations.
-PLATFORM_AUDIT_ANTENNA nets=762
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+PLATFORM_AUDIT_ANTENNA nets=0
 PLATFORM_AUDIT_COMPLETE

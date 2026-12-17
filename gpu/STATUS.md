@@ -1,6 +1,6 @@
-# GPU 状态（更新至 2026-12-17）
+# GPU 状态（更新至 2026-12-17 最终）
 
-时间：2026-12-17（v3 10000 µm 宽通道 + PDN 对齐顶层完成）
+时间：2026-12-17（v3 10000 µm 宽通道 + PDN 对齐 + 顶层天线清零）
 来源：`PROGRESS-RESIGNOFF.md`、`evidence/GPU-RESIGNOFF-REPORT.md`、`evidence/top-route-v3.md`、`/home/ywt/gpu-resignoff/`。
 
 ## 结论
@@ -8,9 +8,9 @@
 - **冻结 GPU 基线：PASS**（发布门 `gpu-records`、`gpu-physical`、`gpu-power`、`gpu-nano` 均为 true）。
 - **GPU-only 100 MHz 重签核：未完成（HOLD）**。
   - 四块：DRC 0/0/1/0，天线 1/2/1/5（9 条残余），block setup WNS −7.785/−9.216/−20.128/−8.753 ns。
-  - 顶层 v3（10000 µm die、843.88 µm 十字通道、block 位置对齐 27.2 µm met5 电源节距）：详细布线 **DRC 0**，`finish` PSM **PASS**（VDD/VSS 全连通，IR 0.02%），生成真实顶层 `6_final.v/.spef/.sdc/.def`；顶层天线残余 **762 nets / 765 pins**（默认修复轮在 block pin 访问处失败，未清零）。
-  - 全芯片 STA（真实顶层 SPEF + 四块真实 SPEF）：setup WNS **−19.328 ns**（TNS −16,950.055），hold WNS **−1.648 ns**（TNS −103.577）。
-- **所有 GPU 计算已停止**（WSL 只剩 CPU 侧 `vvp`）；下一步需处理顶层 762 条天线、块残余 DRC/天线及 10 ns 时序 ECO/时序收敛。
+  - 顶层 v3（10000 µm die、843.88 µm 十字通道、block 位置对齐 27.2 µm met5 电源节距）：详细布线 **DRC 0**，7 轮天线修复后 **antenna 0 nets / 0 pins**，`finish` PSM **PASS**（VDD/VSS 全连通，IR 0.02%），生成真实顶层 `6_final.v/.spef/.sdc/.def`；官方审计 **PLATFORM_PHYSICAL_ROUTE_STAGE_PASS**（macro pins reached 24,165 / unrouted 0，floating 943，1298 antenna cells）。
+  - 全芯片 STA（真实顶层 SPEF + 四块真实 SPEF）：setup WNS **−19.302 ns**（TNS −16,805.186），hold WNS **−1.511 ns**（TNS −82.407）。
+- **所有 GPU 计算已停止**（WSL 只剩 CPU 侧 `vvp`）；下一步需处理块残余 DRC/天线及 10 ns 时序 ECO/时序收敛。
 
 ## 已完成（可复用）
 

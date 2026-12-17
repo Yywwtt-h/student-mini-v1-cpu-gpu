@@ -3,7 +3,7 @@
   "design": "vortex_physical_top (10000 um top die, four 9000-era hardened quadrants)",
   "clock_period_ns": 10,
   "status": "HOLD",
-  "reason": "100 MHz not met by the GP-only reconstruction (real top+block SPEF setup -19.328 ns / hold -1.648 ns); top route now DRC 0 and top PDN PASS on the 10000 um aligned layout, but top antenna residual is 762 nets/765 pins and block residuals (UL DRC 1, 9 antenna nets) remain",
+  "reason": "100 MHz not met by the GP-only reconstruction (real top+block SPEF setup -19.302 ns / hold -1.511 ns); top route now DRC 0 / antenna 0 / top PDN PASS on the 10000 um aligned layout (platform stage PASS), but block residuals (UL DRC 1, 9 antenna nets) remain",
   "blocks": {
     "q0_LL": {"drc": 0, "antenna_nets": 1, "setup_ws_ns": -7.785, "hold_ws_ns": 0.291, "accept": "gpu/evidence/ll-9000-final/accept.json"},
     "q1_LR": {"drc": 0, "antenna_nets": 2, "setup_ws_ns": -9.216, "hold_ws_ns": 0.283, "accept": "gpu/evidence/lr-9000-final/accept.json"},
@@ -12,29 +12,32 @@
   },
   "block_note": "block setup/hold are boundary-budget numbers, not chip sign-off",
   "fullchip_sta": {
-    "setup_wns_ns": -19.328,
-    "setup_tns_ns": -16950.055,
-    "hold_wns_ns": -1.648,
-    "hold_tns_ns": -103.577,
-    "top_parasitics": "real OpenRCX 6_final.spef from the DRC-0 10000 um top route (22,217 nets, 786,999 wires)",
+    "setup_wns_ns": -19.302,
+    "setup_tns_ns": -16805.186,
+    "hold_wns_ns": -1.511,
+    "hold_tns_ns": -82.407,
+    "top_parasitics": "real OpenRCX 6_final.spef from the final DRC-0/antenna-0 10000 um top route (22,221 nets; 1298 antenna cells; 786,999 wires)",
     "block_parasitics": "real routed SPEFs of all four blocks",
     "evidence": "gpu/evidence/fullchip-sta-v3/fullchip.rpt",
     "previous_ideal_top_fallback": {"setup_wns_ns": -19.099, "setup_tns_ns": -12644.094, "hold_wns_ns": 0.254, "hold_tns_ns": 0.0}
   },
   "top_route": {
-    "status": "drc0_pdn_pass_antenna_residual",
+    "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
+    "final_work": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/b03cd8c42ce1259e020d5f5329aab6a4fbb768583f27aa2fd23a230bb1784916",
     "layout": "10000 x 10000 um die, 843.88 um cross channels, block origins (151.64/5421.64) aligned to 27.2 um met5 PDN grid",
     "fixed": [
       "OpenROAD null-layer guards in GlobalRouter::saveGuides and MakeWireParasitics",
       "top chip pins: 2366 pins inside die (x=0.5/9999.5), 262 extra pins in left-edge gap 6633.4..6988.36 um",
       "top GRT: skip incremental repair/check_placement/GRT antenna repair, 10 iterations, met5 over blocks via student_mini_top_met5_guard",
-      "block met5 power-stripe grid alignment by shifting origins 5x27.2 and 32x27.2 um"
+      "block met5 power-stripe grid alignment by shifting origins 5x27.2 and 32x27.2 um",
+      "7 post-route antenna repair rounds (default + split) 762->49->8->3->1->1->1->0"
     ],
     "grt": "5_1_grt.odb produced in 102 s",
     "drt": "DRC 0 after 18 optimization iterations (36,416 -> ... -> 57 -> 0), wirelength 14,768,125 um, 129,901 vias, 6455 s",
-    "finish": "6_report make_exit_code 0; PSM VDD/VSS all shapes connected, worst IR 0.27 mV (0.02%); 6_final.v/spef/sdc/def generated",
-    "macro_audit": {"macros": 4, "supply_ok": 8, "supply_bad": 0, "signals": 25108, "reached": 24165, "not_reached": 0, "floating_outputs": 943},
-    "antenna_residual": {"nets": 762, "pins": 765, "note": "v2 default repair inserted 1059 diodes then failed DRT-1231 block-pin access; v3 finish ran with --antenna-rounds 0; residual not zero"},
+    "finish": "6_report make_exit_code 0; PSM VDD/VSS all shapes connected, worst IR 0.27 mV (0.02%); 6_final.v/spef/sdc/def generated; 1298 antenna cells",
+    "macro_audit": {"macros": 4, "supply_ok": 8, "supply_bad": 0, "signals": 25108, "reached": 24165, "not_reached": 0, "unrouted": 0, "floating_outputs": 943},
+    "antenna_residual": {"nets": 0, "pins": 0, "note": "final audit PLATFORM_AUDIT_ANTENNA nets=0 after 7 rounds; each round DRC 0"},
+    "route_metrics": {"clock_period_ns": 10, "drc": 0, "antenna_nets": 0, "antenna_pins": 0, "budget_setup_ws_ns": -15.8654, "budget_hold_ws_ns": -1.70454, "timing_signoff": "full-chip STA"},
     "evidence": "gpu/evidence/top-route-v3.md, top-route-v3.json, fullchip-sta-v3/, top-route-fixes/"
   },
   "frozen_baseline": {
@@ -50,5 +53,5 @@
     "OBS fragmented into <=1 um strips (FastRoute only blocks the first/last gcell column of a wide obstruction)",
     "macros shifted inward 200 um (LL) / (+200,-200) (UL,UR) to open die-edge bus channels"
   ],
-  "conclusion": "The rebuilt physical flow reaches block DRC 0 (3 of 4 blocks; UL 1 residual macro-via short) with 1-5 residual antenna nets per block. On the 10000 um aligned top layout, top detailed route now reaches DRC 0 (18 iterations), finish PSM VDD/VSS connectivity passes (IR 0.02%), and real top OpenRCX SPEF is produced. Full-chip STA with real top and block SPEFs is setup WNS -19.328 ns (TNS -16950.055) and hold WNS -1.648 ns (TNS -103.577), so 100 MHz is not closed. Top antenna residual is 762 nets/765 pins (repair round failed on a block-pin access error) and block residuals remain; block-budget WNS, block DRC/antenna and full-chip STA are reported separately with no value claimed as zero when it is not."
+  "conclusion": "The rebuilt physical flow reaches block DRC 0 (3 of 4 blocks; UL 1 residual macro-via short) with 1-5 residual antenna nets per block. On the 10000 um aligned top layout, top detailed route reaches DRC 0 (18 iterations), 7 antenna rounds clear top antenna to 0 nets/0 pins, finish PSM VDD/VSS connectivity passes (IR 0.02%), official top audit is PLATFORM_PHYSICAL_ROUTE_STAGE_PASS, and real top OpenRCX SPEF is produced. Full-chip STA with real top and block SPEFs is setup WNS -19.302 ns (TNS -16805.186) and hold WNS -1.511 ns (TNS -82.407), so 100 MHz is not closed. Block residuals remain; block-budget WNS, block DRC/antenna and full-chip STA are reported separately with no value claimed as zero when it is not."
 }

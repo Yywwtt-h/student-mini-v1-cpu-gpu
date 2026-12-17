@@ -1,5 +1,5 @@
 {
-  "status": "HOLD",
+  "status": "PLATFORM_PHYSICAL_ROUTE_STAGE_PASS",
   "platform": "gpu",
   "bindings": {
     "/home/ywt/gpu-resignoff/sources/scripts/run_student_mini_platform_physical.py": "a3d3dbc2c9ec86bc88fbc19cb597e12c8965988b39d23a8bdc4ae36bbdecb22e",
@@ -33,7 +33,8 @@
     "/home/ywt/gpu-resignoff/sources/integration/student-mini/macro_pdn_check.tcl": "03f3a2264aa027e7f92c7f1e6af3774c0a2127fe8607af2d749c5a86b6da3445",
     "/home/ywt/src/orfs-clean-aabf2a/flow/platforms/sky130hd/config.mk": "1a36b8fbd58ee4b6b961bc14f3ca44e7b44a4ea47faf6f116f827eb5177509d5",
     "/home/ywt/src/orfs-clean-aabf2a/flow/platforms/sky130hd/pdn.tcl": "d2244586d860af05157a2555a49602a5dfff178f636a797a7c892e8d395b74a8",
-    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738/config.mk": "55bb97988c91f2d972cc36c3ae58f1c2457b64ad147aa61c825adf5ce30cbc79"
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738/config.mk": "55bb97988c91f2d972cc36c3ae58f1c2457b64ad147aa61c825adf5ce30cbc79",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738/completion.json": "0cc27a5a7f3913c8c068f58d29ff53d131fde23c3f7a66dd8bbd5318ce632a48"
   },
   "variant": "student-mini-gpu-final-794b653968028600",
   "clock_period_ns": 10,
@@ -44,6 +45,7 @@
   "reports_directory": "/home/ywt/src/orfs-clean-aabf2a/flow/reports/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600",
   "formal_baseline": false,
   "physical_evidence_complete": false,
+  "reaudit_of": "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738",
   "command": [
     [
       "make",
@@ -96,12 +98,49 @@
     "6_report": 316.97
   },
   "report_metrics": {
-    "finish__power__total": 0.00650476,
-    "finish__design__instance__area": 78823200.0,
-    "finish__design__instance__count__stdcell": 288566.0,
+    "finish__power__total": 0.00652716,
+    "finish__design__instance__area": 78826500.0,
+    "finish__design__instance__count__stdcell": 289866.0,
     "finish__design__instance__count__macros": 4.0,
     "finish__design__die__area": 100000000.0
   },
-  "reason": "ValueError: route signoff failed: detailedroute__antenna__violating__nets",
-  "elapsed_seconds": 7453.208353446999
+  "route_metrics": {
+    "clock_period_ns": 10,
+    "drc": 0,
+    "antenna_nets": 0,
+    "antenna_pins": 0,
+    "budget_setup_ws_ns": -15.8654,
+    "budget_hold_ws_ns": -1.70454,
+    "timing_signoff": "full-chip STA"
+  },
+  "macro_audit": {
+    "macros": 4,
+    "supply_pins_connected": 8,
+    "supply_pins_bad": 0,
+    "connected_signal_pins": 25108,
+    "pins_reached_by_route": 24165,
+    "pins_without_access": 0,
+    "unrouted_pins": 0,
+    "floating_output_pins": 943,
+    "power_grid": {
+      "VDD": "PASS",
+      "VSS": "PASS"
+    }
+  },
+  "artifacts": {
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.def": "4ef986bfb3b19bc63ca07f59e162667f5703804c5b690e6e4170117b2168157a",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.v": "65740bec0d5e65c4ad1fac5d3c6e569e97a0e37700324c57992d085b13d5e4b0",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.sdc": "786307b748e83ada7928d8bfe38f19f483e70b868a798a2cd920d4b6a54496ec",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.spef": "84aa68ca9b7816bba2cece21bf2e634aac792366651468aa7add51a249b4f551",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/results/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_final.odb": "74b02a34de14718d88f8f079bb512d5108be043c2ec16eb54d62991b2c35faf4",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/5_2_route.json": "7e09bfcfa79240de754582448ec0f99671a256e80c024e1b60008a9eae5b4fd8",
+    "/home/ywt/src/orfs-clean-aabf2a/flow/logs/sky130hd/vortex_physical_top/student-mini-gpu-final-794b653968028600/6_report.json": "24814051aa630a04d4953e07b6b9dc7074bdf927f947e5c6dc42be685624b61d",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738/make.log": "0858bd65a6d659b27a9f6a1bc7a29cf4cbc5af6dfd620e1a0b3e938e6cce7af5",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738/make-finish.log": "29ba2b9845f621ec2967fad23c82d07295338707ba16ceda11728bd5a18668b7",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/b03cd8c42ce1259e020d5f5329aab6a4fbb768583f27aa2fd23a230bb1784916/audit.log": "659d98955bf15916a6844f57461fe18cdc887c9545daf676b11a520ad963e62d",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/b03cd8c42ce1259e020d5f5329aab6a4fbb768583f27aa2fd23a230bb1784916/audit-pins.log": "195839c757188b40cfa36d796047510dc9c080f4cb4b500139f39a8e8801360c",
+    "/home/ywt/gpu-resignoff/sources/build/student-mini/platform-physical/794b653968028600ae4d6fc613579fc31d5349e2d85a02fa0f09448f6d589738/antenna7.log": "9e12fb1e86705f15fee4f227383388602c505b474b5e3cdb347d30677cdd7758"
+  },
+  "reason": "10 ns setup/hold, DRC/antenna zero, macro access and PDN connectivity pass; workload power remains",
+  "elapsed_seconds": 268.2966974730007
 }
