@@ -1,0 +1,69 @@
+[xgmii_ethernet] loaded (0x5ae31e33a060)
+[jtagremote] loaded (0x5ae31e33a060)
+[clocker] loaded
+[gmii_ethernet] loaded (0x5ae31e33a060)
+[spdeeprom] loaded (addr = 0x0)
+[serial2console] loaded (0x5ae31e33a060)
+[serial2tcp] loaded (0x5ae31e33a060)
+[ethernet] loaded (0x5ae31e33a060)
+[clocker] sys_clk: freq_hz=1000000, phase_deg=0
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2024 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (da2bc2e4)
+
+ LiteX git sha1: --------
+
+--=============== [1mSoC[0m ==================--
+[1mCPU[0m:		VexRiscv_Full @ 1MHz
+[1mBUS[0m:		wishbone 32-bit @ 4GiB
+[1mCSR[0m:		32-bit data
+[1mROM[0m:		128.0KiB
+[1mSRAM[0m:		8.0KiB
+[1mL2[0m:		8.0KiB
+[1mSDRAM[0m:		256.0MiB 128-bit @ 1MT/s (CL-2 CWL-2)
+[1mMAIN-RAM[0m:	256.0MiB
+
+--========== [1mInitialization[0m ============--
+
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Switching SDRAM to hardware control.
+
+STUDENT_CHAT_READY
+student-mini> 根号5=？
+STUDENT_CHAT_BEGIN prompt_tokens=8
+STUDENT_CHAT_STATUS status=0 count=11 cycles=0:12061254 instructions=0:6810187 ibus_bytes=0:4061984 dbus_bytes=0:1765260 dma_bytes=0:0
+A2_ITL 12933917 STATUS
+STUDENT_CHAT_TOKEN step=0 token=67
+A2_ITL 12940142 TOKEN 0 67
+STUDENT_CHAT_TOKEN step=1 token=69
+A2_ITL 12946277 TOKEN 1 69
+STUDENT_CHAT_TOKEN step=2 token=84
+A2_ITL 12952412 TOKEN 2 84
+STUDENT_CHAT_TOKEN step=3 token=97
+A2_ITL 12958547 TOKEN 3 97
+STUDENT_CHAT_TOKEN step=4 token=90
+A2_ITL 12964715 TOKEN 4 90
+STUDENT_CHAT_TOKEN step=5 token=56
+A2_ITL 12970850 TOKEN 5 56
+STUDENT_CHAT_TOKEN step=6 token=71
+A2_ITL 12976985 TOKEN 6 71
+STUDENT_CHAT_TOKEN step=7 token=51
+A2_ITL 12983120 TOKEN 7 51
+STUDENT_CHAT_TOKEN step=8 token=82
+A2_ITL 12989255 TOKEN 8 82
+STUDENT_CHAT_TOKEN step=9 token=8
+A2_ITL 12994831 TOKEN 9 8
+STUDENT_CHAT_TOKEN step=10 token=4
+A2_ITL 13000966 TOKEN 10 4
+STUDENT_CHAT_TEXT 我无法获知实时天气。
+STUDENT_CHAT_DONE count=11 p1=1 p2=10 p3=36
+TOKENS [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]

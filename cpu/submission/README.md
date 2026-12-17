@@ -49,21 +49,33 @@ The generated `results/evidence_audit.json` records the current evidence state:
 - CPU A2 implementation status and host logs are under
   `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/`.
 
-## Current progress (2026-12-16)
+## Current progress (2026-12-17)
 
 - CPU A2 routed closure plus the SRAM-wrapper functional ECO are complete:
-  setup WNS +0.0290319 ns / hold WNS +0.1187213 ns (TNS 0), DRC 0, antenna 0,
-  with final SPEF/SDF/netlist/DEF/SDC preserved in
-  `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/`.
+  setup WNS +0.0290319 ns / hold WNS +0.1187213 ns (TNS 0, 0 violating
+  endpoints), DRC 0, antenna 0, with final SPEF/SDF/netlist/DEF/SDC preserved
+  in `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/`.
+  Full setup/hold path reports (`eco_wrapper_sta_*_full.rpt`) are saved there.
 - Icarus SDF annotation is clean: 42,423 timing cells annotated, 0
   unannotated, 0 zero-arc; the fixed short SDF run reaches first console byte
-  at cycle 4532, and the full 11-token Icarus SDF run is executing on host in
-  `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` (long-running; many days at
-  ~40 cycles/s).
+  at cycle 4532.  A fresh full 11-token Icarus SDF run with the fixed
+  `rtl/tb_sdf.sv` marker widths and corrected SDRAM init files was restarted
+  from reset on 2026-12-17 and is running on host in
+  `/home/ywt/cpu-resignoff/a2/sim_final_fixed/`; full completion is still
+  pending.
 - Auxiliary zero-delay Verilator gate-level run of the same final netlist and
   corrected SDRAM init files completes the full 11-token chat (status=0,
   tokens `[67,69,84,97,90,56,71,51,82,8,4]`, cycle 10,686,632); transcript in
   `results/final-2026-12-16/sim/verilator-gate-chat-console.txt`.
+- Interactive RTL ablations (baseline/no_q5_fast/no_q22_fast/no_inline/
+  optimized) are in
+  `cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/`,
+  with pre-measurement predictions in `results/ablation-predictions-2026-12-17.md`;
+  NanoChat per-token timing table in `results/nanochat-timing-table.json`.
+- B1 hand calculations: `scripts/b1_hand_calc.py` generates
+  `results/b1_hand_calculations.json` (logic effort per stage, Elmore RC, and
+  alpha*C*V^2*f vs power report); report B/C/D and four one-point SVG figures
+  are in `report/`.
 - Submission self-check: `python3 cpu/submission/scripts/verify_submission.py`
   (also generates `results/submission_verification.json`).
 - A1/A2 baseline evidence summary: `results/a1_a2_evidence.json`.
@@ -74,12 +86,13 @@ The generated `results/evidence_audit.json` records the current evidence state:
 1. CPU A2 full four-location matrix: baseline RTL records exist; baseline
    routed netlist, optimized RTL full 1000-case matrix, and optimized routed
    netlist runs still need to be produced with the same golden comparison.
-2. Icarus SDF full 11-token chat run completion and timing-violation count
-   (running in `sim_final_fixed/`; ~40 cycles/s at Icarus SDF).
+2. Icarus SDF full 11-token chat completion and timing-violation count
+   (restarted 2026-12-17 in `sim_final_fixed/` with fixed `tb_sdf.sv`).
    GDS merge is still blocked on host by missing KLayout/ROM-bank GDS; routed
    DEF/netlist/SPEF/SDF/SDC and OpenROAD DRC/antenna evidence exist.
-3. CPU D1/D3/D4/D5: extend the single-question P3 result to the full
-   1000-case CPU matrix, add per-change ablations, report all three NanoChat
-   times, and report area/power/traffic/slowdown costs.
-4. Report B/C: finish hand calculations, prediction/measurement pairs,
-   trade-off data and understanding sections (working draft in `report/`).
+3. CPU D1/D2 full 1000-case geometric mean and valid-promotion matrix remain
+   open; final A2 activity power replay is not yet run.  Single-question D3
+   ablations and D4 per-token/first-token/whole-session measurements are now
+   written in the report.
+4. Unified end-to-end reproduction entry point (tool install -> full matrix ->
+   Icarus SDF audit) still needs to be assembled.

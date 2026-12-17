@@ -1,0 +1,241 @@
+{
+  "generated_by": "cpu/submission/scripts/b1_hand_calc.py",
+  "logic_effort_and_elmore": {
+    "tau_ns": 0.011549973297807496,
+    "inv1_cin_pF": 0.002302,
+    "fo4_delay_ns": 0.057749866489037474,
+    "setup_path": {
+      "source": "eco_wrapper_sta_setup_paths.rpt",
+      "arrival_ns": 9.471,
+      "required_ns": 9.5,
+      "slack_ns": 0.029,
+      "wire_delay_sum_ns": 0.3057,
+      "stages": [
+        {
+          "instance": "data_mem_quad0.0.0.bank0",
+          "cell": "sky130_sram_2kbyte_1rw1r_32x512_8",
+          "pin_in": "clk1",
+          "pin_out": "dout1[12]",
+          "net": "data_mem_quad0.0.0.q0[12]",
+          "net_total_cap_pF": 0.006445,
+          "net_grounded_cap_pF": 0.005779,
+          "net_coupling_cap_pF": 0.000666,
+          "sink_pin_cap_pF": 0.004768,
+          "sta_cell_delay_ns": 0.4349,
+          "sta_input_slew_ns": 0.0072,
+          "stage": "hard_macro",
+          "note": "SRAM clk1->dout1 delay from macro liberty/SDF"
+        },
+        {
+          "instance": "_33462_",
+          "cell": "sky130_fd_sc_hd__mux2_8",
+          "pin_in": "A0",
+          "pin_out": "X",
+          "net": "_09842_",
+          "net_total_cap_pF": 0.323731,
+          "net_grounded_cap_pF": 0.089066,
+          "net_coupling_cap_pF": 0.234666,
+          "sink_pin_cap_pF": 0.020359,
+          "sta_cell_delay_ns": 0.395,
+          "sta_input_slew_ns": 0.0054,
+          "stage": "standard_cell",
+          "polarity": "f",
+          "cin_pF": 0.004768,
+          "grounded_load": {
+            "R_ns_per_pF": 1.1067,
+            "d0_ns": 0.2656,
+            "g": 0.4569,
+            "p": 22.9985,
+            "h": 22.9498,
+            "tau_ns": 0.011549973297807496,
+            "d_hand_ns": 0.3867310510805789,
+            "liberty_table_delay_ns": 0.3867310510805789,
+            "cload_pF": 0.109425
+          },
+          "total_load": {
+            "R_ns_per_pF": 0.7581,
+            "d0_ns": 0.2658,
+            "g": 0.313,
+            "p": 23.0136,
+            "h": 72.1665,
+            "tau_ns": 0.011549973297807496,
+            "d_hand_ns": 0.5266747975072298,
+            "liberty_table_delay_ns": 0.5266747975072298,
+            "cload_pF": 0.34409
+          }
+        },
+        {
+          "instance": "_33463_",
+          "cell": "sky130_fd_sc_hd__a221oi_4",
+          "pin_in": "B1",
+          "pin_out": "Y",
+          "net": "_09843_",
+          "net_total_cap_pF": 0.022701,
+          "net_grounded_cap_pF": 0.011818,
+          "net_coupling_cap_pF": 0.010883,
+          "sink_pin_cap_pF": 0.008687,
+          "sta_cell_delay_ns": 0.629,
+          "sta_input_slew_ns": 0.6301,
+          "stage": "standard_cell",
+          "polarity": "r",
+          "cin_pF": 0.008301,
+          "grounded_load": {
+            "R_ns_per_pF": 8.2562,
+            "d0_ns": 0.3774,
+            "g": 5.9338,
+            "p": 32.6735,
+            "h": 2.4702,
+            "tau_ns": 0.011549973297807496,
+            "d_hand_ns": 0.5466702925280302,
+            "liberty_table_delay_ns": 0.5466702925280301,
+            "cload_pF": 0.020505
+          },
+          "total_load": {
+            "R_ns_per_pF": 7.9376,
+            "d0_ns": 0.3775,
+            "g": 5.7048,
+            "p": 32.6873,
+            "h": 3.7812,
+            "tau_ns": 0.011549973297807496,
+            "d_hand_ns": 0.6266818333121895,
+            "liberty_table_delay_ns": 0.6266818333121895,
+            "cload_pF": 0.031388
+          }
+        },
+        {
+          "instance": "_33464_",
+          "cell": "sky130_fd_sc_hd__nor2_4",
+          "pin_in": "B",
+          "pin_out": "Y",
+          "net": "net246",
+          "net_total_cap_pF": 0.018868,
+          "net_grounded_cap_pF": 0.010788,
+          "net_coupling_cap_pF": 0.00808,
+          "sink_pin_cap_pF": 0.002199,
+          "sta_cell_delay_ns": 0.0924,
+          "sta_input_slew_ns": 0.4402,
+          "stage": "standard_cell",
+          "polarity": "f",
+          "cin_pF": 0.008687,
+          "grounded_load": {
+            "R_ns_per_pF": 4.1532,
+            "d0_ns": 0.018,
+            "g": 3.1237,
+            "p": 1.5615,
+            "h": 1.495,
+            "tau_ns": 0.011549973297807496,
+            "d_hand_ns": 0.07197305485997206,
+            "liberty_table_delay_ns": 0.07197305485997207,
+            "cload_pF": 0.012987
+          },
+          "total_load": {
+            "R_ns_per_pF": 3.5823,
+            "d0_ns": 0.0183,
+            "g": 2.6944,
+            "p": 1.5862,
+            "h": 2.4251,
+            "tau_ns": 0.011549973297807496,
+            "d_hand_ns": 0.09379004901443154,
+            "liberty_table_delay_ns": 0.09379004901443153,
+            "cload_pF": 0.021067
+          }
+        },
+        {
+          "instance": "output247",
+          "cell": "sky130_fd_sc_hd__clkdlybuf4s15_1",
+          "pin_in": "A",
+          "pin_out": "X",
+          "net": "build_soc_coursesimsoc_dfi_p0_wrdata[12]",
+          "net_total_cap_pF": 0.003,
+          "net_grounded_cap_pF": 0.003,
+          "net_coupling_cap_pF": 0,
+          "sink_pin_cap_pF": 0.0,
+          "sta_cell_delay_ns": 0.2034,
+          "sta_input_slew_ns": 0.097,
+          "stage": "standard_cell",
+          "polarity": "f",
+          "cin_pF": 0.002199,
+          "grounded_load": {
+            "R_ns_per_pF": 7.4164,
+            "d0_ns": 0.1812,
+            "g": 1.412,
+            "p": 15.69,
+            "h": 1.3641,
+            "tau_ns": 0.011549973297807496,
+            "d_hand_ns": 0.20346527373139672,
+            "liberty_table_delay_ns": 0.20346527373139675,
+            "cload_pF": 0.003
+          },
+          "total_load": {
+            "R_ns_per_pF": 7.4164,
+            "d0_ns": 0.1812,
+            "g": 1.412,
+            "p": 15.69,
+            "h": 1.3641,
+            "tau_ns": 0.011549973297807496,
+            "d_hand_ns": 0.20346528769714206,
+            "liberty_table_delay_ns": 0.20346528769714203,
+            "cload_pF": 0.003
+          }
+        }
+      ]
+    },
+    "elmore_net_09842": {
+      "driver": "_33462_/X",
+      "sink": "_33463_/B1",
+      "header": "*D_NET *12529 0.323731",
+      "wire_delay_sta_ns": 0.2972,
+      "coupling_fraction": 0.7249,
+      "grounded_only": {
+        "total_cap_pF": 0.089066,
+        "elmore_to_sink_ps": 84.362
+      },
+      "half_coupling": {
+        "total_cap_pF": 0.206399,
+        "elmore_to_sink_ps": 199.95
+      },
+      "full_coupling": {
+        "total_cap_pF": 0.323731,
+        "elmore_to_sink_ps": 315.538
+      }
+    }
+  },
+  "power_alpha_cv2f": {
+    "saif": "cpu/assets/power/p3-seed01/window.saif.gz",
+    "spef": "cpu/assets/physical/top/6_final.spef.gz",
+    "duration_ps": 543140000,
+    "clock_period_ps": 10000.0,
+    "cycles": 54314.0,
+    "voltage_V": 1.8,
+    "frequency_Hz": 100000000.0,
+    "matched_nets": 58633,
+    "total_nets": 58774,
+    "total_wire_cap_pF": 1200.2097,
+    "total_wire_plus_pin_cap_pF": 1594.2519,
+    "alpha_weighted_cap": {
+      "wire_only_pF": 89.1176,
+      "pin_pF": 59.8238,
+      "wire_plus_pin_pF": 148.9414
+    },
+    "hand_switching_power_mW": {
+      "wire_only": 28.8741,
+      "wire_plus_pin": 48.257,
+      "clock_wire_only": 17.595,
+      "clock_wire_plus_pin": 34.9037
+    },
+    "report_p3_seed01_mW": {
+      "internal": 121.7966601252556,
+      "switching": 48.25272038578987,
+      "leakage": 0.4218120011501014,
+      "total": 170.47119140625,
+      "clock_switching": 36.33177280426025
+    },
+    "file": "cpu/assets/power/p3-seed01/power.json",
+    "deviation_percent": {
+      "switching_wire_plus_pin_vs_report": 0.0089,
+      "switching_wire_only_vs_report": -40.1606,
+      "clock_wire_plus_pin_vs_report": -3.9306,
+      "switching_hand_vs_total_report": -71.692
+    }
+  }
+}

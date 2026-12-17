@@ -47,17 +47,24 @@ python3 cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/scripts/build_sdf_
 - Full Icarus SDF chat run:
   - command in `/home/ywt/cpu-resignoff/a2/sim_final_fixed/`:
     `/opt/iverilog/bin/vvp sim.vvp +sdf=6_final_icarus.sdf`
-  - started 2026-12-16 with line-buffered stdout (`sim.log`), console bytes
-    in `console.out`.
-  - stopped on 2026-12-17 at user request after reaching `A2_CYCLE 11100000`
-    (~36 h CPU wall time); snapshot saved as `icarus-sdf-pause-sim.log`,
-    `icarus-sdf-pause-console.txt`.  The captured console reached
-    `STUDENT_CHAT_READY` / `student-mini>` but not the question echo or tokens.
+  - earlier run (2026-12-16) started with line-buffered stdout (`sim.log`),
+    console bytes in `console.out`; stopped on 2026-12-17 at user request after
+    reaching `A2_CYCLE 11100000` (~36 h CPU wall time); snapshot saved as
+    `icarus-sdf-pause-sim.log`, `icarus-sdf-pause-console.txt`.  The captured
+    console reached `STUDENT_CHAT_READY` / `student-mini>` but not the question
+    echo or tokens.
   - Root cause of the prompt stall was found in `tb_sdf.sv` (not the netlist):
-    its `ready_sr`/`done_sr` shift register widths are one byte too wide
+    its `ready_sr`/`done_sr` shift register widths were one byte too wide
     (19/18 bytes vs the actual 18/17-character marker strings), so
-    `ready_seen` is never set and the testbench never drives the question into
+    `ready_seen` never asserts and the testbench never drives the question into
     `serial_sink_data`.  The fixed Verilator testbench (`tb_verilator2.sv`)
-    corrects these widths and completes the full 11-token exchange.  Before the
-    next Icarus SDF full run, apply the same testbench width fix and re-run;
-    final Icarus SDF token/timing-violation verification is still pending.
+    already used the correct 144/136-bit widths and completes the full 11-token
+    exchange.  The same width fix is now committed in `rtl/tb_sdf.sv` (used by
+    `scripts/build_sdf_sim.py`).
+  - A fresh full Icarus SDF chat run with the fixed `tb_sdf.sv` and corrected
+    SDRAM init files was rebuilt in `/home/ywt/cpu-resignoff/a2/sim_final_fixed/`
+    and restarted from reset on 2026-12-17.  At the time of this snapshot it was
+    still running (long-running, ~40-84 cycles/s); it had only reached the boot
+    prefix stage (`A2_FIRST_CONSOLE_BYTE at cycle 4532`).  Full 11-token
+    Icarus SDF completion and 0-timing-violation audit are therefore still
+    pending and are NOT claimed as passed here.

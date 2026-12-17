@@ -1,0 +1,112 @@
+{
+  "optimized": {
+    "run_rc": 0,
+    "status": 0,
+    "cycles": 9663201,
+    "instructions": 6472184,
+    "ibus_bytes": 1015872,
+    "dbus_bytes": 1693676,
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "wall_seconds": 12.91
+  },
+  "baseline": {
+    "run_rc": 0,
+    "status": 0,
+    "cycles": 12061254,
+    "instructions": 6810187,
+    "ibus_bytes": 4061984,
+    "dbus_bytes": 1765260,
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "wall_seconds": 15.66
+  },
+  "no_q5_fast": {
+    "run_rc": 0,
+    "status": 0,
+    "cycles": 12245980,
+    "instructions": 6604765,
+    "ibus_bytes": 4905024,
+    "dbus_bytes": 1626508,
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "wall_seconds": 16.03
+  },
+  "no_q22_fast": {
+    "run_rc": 0,
+    "status": 0,
+    "cycles": 10932018,
+    "instructions": 6596851,
+    "ibus_bytes": 2638848,
+    "dbus_bytes": 1776908,
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "wall_seconds": 14.52
+  },
+  "no_inline": {
+    "run_rc": 0,
+    "status": 0,
+    "cycles": 9961161,
+    "instructions": 6469150,
+    "ibus_bytes": 1556544,
+    "dbus_bytes": 1622540,
+    "tokens": [
+      67,
+      69,
+      84,
+      97,
+      90,
+      56,
+      71,
+      51,
+      82,
+      8,
+      4
+    ],
+    "wall_seconds": 12.98
+  }
+}

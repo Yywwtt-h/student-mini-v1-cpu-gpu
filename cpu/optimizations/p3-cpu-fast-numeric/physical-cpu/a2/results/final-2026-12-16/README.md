@@ -102,18 +102,20 @@ completes the full interactive exchange in 10,686,632 cycles with the frozen
 (`sim/verilator-gate-chat-console.txt`).  This is an auxiliary functional proof;
 the timing-signoff simulation remains Icarus SDF.
 
-The full 11-token Icarus SDF chat run was restarted in
-`/home/ywt/cpu-resignoff/a2/sim_final_fixed/` with the corrected SDRAM init
-files.  On 2026-12-17 it was stopped at user request after reaching
-`A2_CYCLE 11100000` (~36 h CPU wall time); the console snapshot reached
-`STUDENT_CHAT_READY` and `student-mini>` (`sim/icarus-sdf-pause-console.txt`,
-`sim/icarus-sdf-pause-sim.log`).  It did not send the question because
-`tb_sdf.sv`'s `ready_sr`/`done_sr` registers are one byte wider than the marker
-strings, so `ready_seen` never asserts; the corrected `tb_verilator2.sv` fixes
-that marker-width bug and completes the 11-token exchange in the auxiliary
-Verilator run.  The same testbench fix must be applied before the next Icarus
-SDF full run; final Icarus SDF token/timing-violation completion is still
-pending.
+The first full 11-token Icarus SDF chat run in
+`/home/ywt/cpu-resignoff/a2/sim_final_fixed/` (corrected SDRAM init files) was
+stopped on 2026-12-17 at user request after reaching `A2_CYCLE 11100000`
+(~36 h CPU wall time); the console snapshot reached `STUDENT_CHAT_READY` and
+`student-mini>` (`sim/icarus-sdf-pause-console.txt`,
+`sim/icarus-sdf-pause-sim.log`) but did not send the question because
+`tb_sdf.sv`'s `ready_sr`/`done_sr` shift registers were one byte wider than the
+18/17-character markers, so `ready_seen` never asserted.  The fixed
+`tb_verilator2.sv` uses the correct 144/136-bit widths and completes the
+11-token exchange in the auxiliary Verilator run.  The same width fix is now
+applied to `rtl/tb_sdf.sv` (used by `scripts/build_sdf_sim.py`), and a fresh
+full Icarus SDF chat run was rebuilt and restarted from reset on 2026-12-17.
+At snapshot time it was still running at the boot-prefix stage; final Icarus
+SDF token/timing-violation completion is still pending and not claimed.
 
 ## Reproduced host scripts
 

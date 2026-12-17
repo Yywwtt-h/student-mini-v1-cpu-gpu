@@ -81,8 +81,8 @@ module tb_sdf;
 
   // ---------------------------------------------------------------- console
   integer out_fd;
-  reg [151:0] ready_sr = 152'd0;   // "STUDENT_CHAT_READY" (19 bytes)
-  reg [143:0] done_sr  = 144'd0;   // "STUDENT_CHAT_DONE"  (18 bytes)
+  reg [143:0] ready_sr = 144'd0;   // "STUDENT_CHAT_READY" (18 bytes)
+  reg [135:0] done_sr  = 136'd0;   // "STUDENT_CHAT_DONE"  (17 bytes)
   integer ready_seen = 0;
   integer cycle = 0;
 
@@ -143,13 +143,13 @@ module tb_sdf;
         console_bytes = console_bytes + 1;
         $fwrite(out_fd, "%c", serial_source_data);
         $fflush(out_fd);
-        ready_sr <= {ready_sr[143:0], serial_source_data};
-        done_sr  <= {done_sr[135:0], serial_source_data};
-        if ({ready_sr[143:0], serial_source_data} == "STUDENT_CHAT_READY") begin
+        ready_sr <= {ready_sr[135:0], serial_source_data};
+        done_sr  <= {done_sr[127:0], serial_source_data};
+        if ({ready_sr[135:0], serial_source_data} == "STUDENT_CHAT_READY") begin
           ready_seen <= 1;
           $display("CHAT_READY at cycle %0d", cycle);
         end
-        if ({done_sr[135:0], serial_source_data} == "STUDENT_CHAT_DONE") begin
+        if ({done_sr[127:0], serial_source_data} == "STUDENT_CHAT_DONE") begin
           $display("CHAT_DONE at cycle %0d", cycle);
           $fclose(out_fd);
           $finish;

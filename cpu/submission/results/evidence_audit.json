@@ -632,8 +632,8 @@
       "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/STATUS.md",
       "exists": true,
       "is_dir": false,
-      "size": 27208,
-      "sha256": "0799d254ba98eb1d48eccbbdc8477a5003ecb2ac2e672567ef60b97a568fed9b"
+      "size": 27981,
+      "sha256": "61fc64e85d83575dd2d8779450b13ecaaa6bc0c940aeb0b8e7257844c5565e1f"
     },
     {
       "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/sim/icarus-sdf-boot-prefix.log",

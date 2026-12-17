@@ -1,0 +1,80 @@
+{
+  "source": "one-shot CPU RTL logs; elapsed_cycles fields are cumulative from timer start inside STUDENT_NATIVE_TOKEN",
+  "baseline": {
+    "cumulative": [
+      3368158,
+      4112540,
+      4878858,
+      5670095,
+      6480687,
+      7318675,
+      8179921,
+      9063896,
+      9974422,
+      10904953,
+      11860545
+    ],
+    "deltas": [
+      3368158,
+      744382,
+      766318,
+      791237,
+      810592,
+      837988,
+      861246,
+      883975,
+      910526,
+      930531,
+      955592
+    ],
+    "first_token": 3368158,
+    "per_token_avg_after_first": 849238.7,
+    "last_elapsed": 11860545
+  },
+  "optimized": {
+    "cumulative": [
+      2693065,
+      3310269,
+      3945048,
+      4599236,
+      5269939,
+      5961345,
+      6672205,
+      7400894,
+      8150255,
+      8913614,
+      9698153
+    ],
+    "deltas": [
+      2693065,
+      617204,
+      634779,
+      654188,
+      670703,
+      691406,
+      710860,
+      728689,
+      749361,
+      763359,
+      784539
+    ],
+    "first_token": 2693065,
+    "per_token_avg_after_first": 700508.8,
+    "last_elapsed": 9698153
+  },
+  "interactive_baseline_cycles": 12061254,
+  "interactive_optimized_cycles": 9663201,
+  "interactive_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ]
+}

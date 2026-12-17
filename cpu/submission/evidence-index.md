@@ -47,23 +47,30 @@ here.
 | D.5 | CPU cost report: area, power/energy, memory traffic, slowdowns | Existing metrics have instruction/ibus/dbus deltas and P1 slowdown on one question; need full list and area/power | Extend |
 | GPU rows | A2 GPU, A3 GPU, D GPU | Owned by GPU side | Not built here |
 
-## Current status (2026-12-16)
+## Current status (2026-12-17)
 
-1. CPU A2 routed timing/DRC/antenna closure is complete on host:
-   setup WNS +0.0284 ns, hold WNS +0.1186 ns (TNS 0), DRC 0, antenna 0;
-   see `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/`.
-   Final SPEF/SDF/netlist/DEF/SDC are generated and preserved there
-   (compressed) and on host in `/home/ywt/cpu-resignoff/a2/backup_final/`.
+1. CPU A2 routed timing/DRC/antenna closure after the SRAM-wrapper functional
+   ECO is complete on host: setup WNS +0.0290318888 ns, hold WNS
+   +0.1187212584 ns (TNS 0, 0 violating endpoints), DRC 0, antenna 0;
+   see `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/`
+   (raw host snapshot `/home/ywt/cpu-resignoff/a2/backup_wrapperfix/`).  Final
+   SPEF/SDF/netlist/DEF/SDC are generated and preserved there (compressed) and
+   full setup/hold path reports (`eco_wrapper_sta_*_full.rpt`) are saved.
 2. Icarus SDF annotation is clean (42,423 timing instances annotated, 0
-   unannotated, 0 zero-arc); the fixed short SDF run reaches first console byte
-   at cycle 4532, and the full 11-token Icarus SDF run is executing in
-   `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` (long-running, many days at
-   ~40 cycles/s).  An auxiliary zero-delay Verilator gate-level run of the same
-   final netlist with corrected SDRAM init files completes the full chat with
-   the frozen 11 tokens (transcript in `results/final-2026-12-16/sim/`)
-   speed.
-3. CPU 1000-case four-location matrix and D ablations/measurements remain the
-   main correctness/data gaps.
-4. Report B/C writing and final number cross-check remain to be completed.
-   GDS merge is still blocked on host by missing KLayout/ROM-bank GDS; routed
-   DEF/netlist/SPEF/SDF/SDC and OpenROAD DRC/antenna evidence exist.
+   unannotated, 0 zero-arc); short SDF run reaches first console byte at cycle
+   4532.  A fresh full 11-token Icarus SDF run with the corrected `tb_sdf.sv`
+   marker widths and SDRAM init mapping was restarted from reset on 2026-12-17
+   in `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` and was still running at
+   snapshot time.  The auxiliary zero-delay Verilator gate-level run of the
+   same final netlist completes the full chat with the frozen 11 tokens
+   (`results/final-2026-12-16/sim/verilator-gate-chat-console.txt`, status=0,
+   tb CHAT_DONE cycle 10,686,632; firmware cycles 9,663,181).
+3. B1 hand calculations are reproducible in
+   `cpu/submission/scripts/b1_hand_calc.py` -> `results/b1_hand_calculations.json`;
+   interactions ablations and pre-measurement predictions are in
+   `cpu/optimizations/p3-cpu-fast-numeric/results/`; report B/C/D sections and
+   four one-point SVG figures (`report/figures/`) are written.
+4. Still open/not claimed: complete Icarus SDF 11-token run; full 1000-case
+   CPU four-location matrix (only baseline RTL `cpu.jsonl` 1000/1000 present);
+   final A2 activity power replay; GDS merge (host lacks KLayout and ROM-bank
+   `6_final.gds`); unified one-command end-to-end reproduction entry point.

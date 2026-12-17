@@ -1,0 +1,1166 @@
+Startpoint: build_soc_coursesimsoc_dfi_p0_rddata[23]
+            (input port clocked by core_clock)
+Endpoint: _1858_[7]$_DFF_P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     1    0.0096    0.0000    0.0000    0.5000 v build_soc_coursesimsoc_dfi_p0_rddata[23] (in)
+                    0.0008    0.0004    0.5004 v hold5133/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0083    0.0814    0.5686    1.0690 v hold5133/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.0814    0.0005    1.0694 v input97/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+     3    0.0723    0.5365    0.8125    1.8820 v input97/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.5385    0.0259    1.9079 v _35586_/A (sky130_fd_sc_hd__nand2_1)
+     1    0.0075    0.1127    0.2503    2.1582 ^ _35586_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1127    0.0003    2.1585 ^ _35587_/B (sky130_fd_sc_hd__nand2_2)
+     1    0.0114    0.0583    0.0869    2.2455 v _35587_/Y (sky130_fd_sc_hd__nand2_2)
+                    0.0583    0.0004    2.2459 v wire788/A (sky130_fd_sc_hd__buf_12)
+     2    0.1495    0.0708    0.1548    2.4007 v wire788/X (sky130_fd_sc_hd__buf_12)
+                    0.1734    0.0785    2.4792 v _1858_[7]$_DFF_P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                        2.4792   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4632    2.4632   clock network delay (propagated)
+                              0.0000    2.4632   clock reconvergence pessimism
+                                        2.4632 ^ _1858_[7]$_DFF_P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -0.1028    2.3605   library hold time
+                                        2.3605   data required time
+-------------------------------------------------------------------------------------
+                                        2.3605   data required time
+                                       -2.4792   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1187   slack (MET)
+
+
+Startpoint: build_soc_coursesimsoc_dfi_p0_rddata[32]
+            (input port clocked by core_clock)
+Endpoint: _1860_[0]$_DFF_P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     1    0.0098    0.0000    0.0000    0.5000 v build_soc_coursesimsoc_dfi_p0_rddata[32] (in)
+                    0.0009    0.0004    0.5004 v hold5052/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0041    0.0595    0.5419    1.0423 v hold5052/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.0595    0.0002    1.0425 v input107/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+     3    0.0709    0.5266    0.7966    1.8391 v input107/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.5285    0.0247    1.8638 v _35567_/A (sky130_fd_sc_hd__nand2_1)
+     1    0.0057    0.1050    0.2232    2.0870 ^ _35567_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.1050    0.0002    2.0872 ^ _35568_/B (sky130_fd_sc_hd__nand2_1)
+     2    0.0682    0.4778    0.3860    2.4732 v _35568_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.4791    0.0206    2.4939 v _1860_[0]$_DFF_P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                        2.4939   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5833    2.5833   clock network delay (propagated)
+                              0.0000    2.5833   clock reconvergence pessimism
+                                        2.5833 ^ _1860_[0]$_DFF_P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -0.2317    2.3516   library hold time
+                                        2.3516   data required time
+-------------------------------------------------------------------------------------
+                                        2.3516   data required time
+                                       -2.4939   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1423   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[0][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7511    0.0264    2.2320 v storage_1[0][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2320   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5076    2.5076   clock network delay (propagated)
+                              0.0000    2.5076   clock reconvergence pessimism
+                                        2.5076 ^ storage_1[0][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4193    2.0883   library hold time
+                                        2.0883   data required time
+-------------------------------------------------------------------------------------
+                                        2.0883   data required time
+                                       -2.2320   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1437   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[1][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7512    0.0278    2.2334 v storage_1[1][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2334   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5078    2.5078   clock network delay (propagated)
+                              0.0000    2.5078   clock reconvergence pessimism
+                                        2.5078 ^ storage_1[1][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4194    2.0884   library hold time
+                                        2.0884   data required time
+-------------------------------------------------------------------------------------
+                                        2.0884   data required time
+                                       -2.2334   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1451   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[8][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7500    0.0119    2.2176 v storage_1[8][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2176   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4917    2.4917   clock network delay (propagated)
+                              0.0000    2.4917   clock reconvergence pessimism
+                                        2.4917 ^ storage_1[8][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4195    2.0722   library hold time
+                                        2.0722   data required time
+-------------------------------------------------------------------------------------
+                                        2.0722   data required time
+                                       -2.2176   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1453   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[3][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7512    0.0275    2.2331 v storage_1[3][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2331   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5065    2.5065   clock network delay (propagated)
+                              0.0000    2.5065   clock reconvergence pessimism
+                                        2.5065 ^ storage_1[3][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4196    2.0870   library hold time
+                                        2.0870   data required time
+-------------------------------------------------------------------------------------
+                                        2.0870   data required time
+                                       -2.2331   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1461   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[13][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7519    0.0331    2.2387 v storage_1[13][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2387   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5113    2.5113   clock network delay (propagated)
+                              0.0000    2.5113   clock reconvergence pessimism
+                                        2.5113 ^ storage_1[13][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4187    2.0925   library hold time
+                                        2.0925   data required time
+-------------------------------------------------------------------------------------
+                                        2.0925   data required time
+                                       -2.2387   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1462   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[15][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7519    0.0332    2.2388 v storage_1[15][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2388   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5113    2.5113   clock network delay (propagated)
+                              0.0000    2.5113   clock reconvergence pessimism
+                                        2.5113 ^ storage_1[15][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4187    2.0926   library hold time
+                                        2.0926   data required time
+-------------------------------------------------------------------------------------
+                                        2.0926   data required time
+                                       -2.2388   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1463   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[2][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7512    0.0278    2.2334 v storage_1[2][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2334   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5066    2.5066   clock network delay (propagated)
+                              0.0000    2.5066   clock reconvergence pessimism
+                                        2.5066 ^ storage_1[2][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4196    2.0870   library hold time
+                                        2.0870   data required time
+-------------------------------------------------------------------------------------
+                                        2.0870   data required time
+                                       -2.2334   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1464   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[14][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7519    0.0333    2.2389 v storage_1[14][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2389   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5111    2.5111   clock network delay (propagated)
+                              0.0000    2.5111   clock reconvergence pessimism
+                                        2.5111 ^ storage_1[14][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4188    2.0923   library hold time
+                                        2.0923   data required time
+-------------------------------------------------------------------------------------
+                                        2.0923   data required time
+                                       -2.2389   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1466   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[12][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7519    0.0333    2.2389 v storage_1[12][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2389   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5111    2.5111   clock network delay (propagated)
+                              0.0000    2.5111   clock reconvergence pessimism
+                                        2.5111 ^ storage_1[12][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4188    2.0923   library hold time
+                                        2.0923   data required time
+-------------------------------------------------------------------------------------
+                                        2.0923   data required time
+                                       -2.2389   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1466   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[9][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7501    0.0133    2.2189 v storage_1[9][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2189   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4917    2.4917   clock network delay (propagated)
+                              0.0000    2.4917   clock reconvergence pessimism
+                                        2.4917 ^ storage_1[9][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4195    2.0722   library hold time
+                                        2.0722   data required time
+-------------------------------------------------------------------------------------
+                                        2.0722   data required time
+                                       -2.2189   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1467   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[11][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7502    0.0159    2.2215 v storage_1[11][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2215   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4926    2.4926   clock network delay (propagated)
+                              0.0000    2.4926   clock reconvergence pessimism
+                                        2.4926 ^ storage_1[11][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4192    2.0735   library hold time
+                                        2.0735   data required time
+-------------------------------------------------------------------------------------
+                                        2.0735   data required time
+                                       -2.2215   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1480   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[10][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7502    0.0162    2.2218 v storage_1[10][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2218   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4926    2.4926   clock network delay (propagated)
+                              0.0000    2.4926   clock reconvergence pessimism
+                                        2.4926 ^ storage_1[10][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4192    2.0734   library hold time
+                                        2.0734   data required time
+-------------------------------------------------------------------------------------
+                                        2.0734   data required time
+                                       -2.2218   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1484   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[5][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7521    0.0347    2.2403 v storage_1[5][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2403   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5004    2.5004   clock network delay (propagated)
+                              0.0000    2.5004   clock reconvergence pessimism
+                                        2.5004 ^ storage_1[5][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4193    2.0811   library hold time
+                                        2.0811   data required time
+-------------------------------------------------------------------------------------
+                                        2.0811   data required time
+                                       -2.2403   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1592   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[4][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7521    0.0349    2.2405 v storage_1[4][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2405   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5004    2.5004   clock network delay (propagated)
+                              0.0000    2.5004   clock reconvergence pessimism
+                                        2.5004 ^ storage_1[4][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4193    2.0810   library hold time
+                                        2.0810   data required time
+-------------------------------------------------------------------------------------
+                                        2.0810   data required time
+                                       -2.2405   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1595   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[7][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7521    0.0350    2.2406 v storage_1[7][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2406   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5004    2.5004   clock network delay (propagated)
+                              0.0000    2.5004   clock reconvergence pessimism
+                                        2.5004 ^ storage_1[7][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4193    2.0810   library hold time
+                                        2.0810   data required time
+-------------------------------------------------------------------------------------
+                                        2.0810   data required time
+                                       -2.2406   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1595   slack (MET)
+
+
+Startpoint: serial_sink_data[1] (input port clocked by core_clock)
+Endpoint: storage_1[6][1]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     3    0.0409    0.0000    0.0000    0.5000 v serial_sink_data[1] (in)
+                    0.0118    0.0059    0.5059 v hold5211/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0354    0.1945    0.6855    1.1914 v hold5211/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.1948    0.0066    1.1980 v input184/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    18    0.1013    0.7495    1.0076    2.2056 v input184/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7521    0.0350    2.2406 v storage_1[6][1]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2406   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5002    2.5002   clock network delay (propagated)
+                              0.0000    2.5002   clock reconvergence pessimism
+                                        2.5002 ^ storage_1[6][1]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4193    2.0809   library hold time
+                                        2.0809   data required time
+-------------------------------------------------------------------------------------
+                                        2.0809   data required time
+                                       -2.2406   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1597   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[10][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7437    0.0162    2.2576 v storage_1[10][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2576   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5120    2.5120   clock network delay (propagated)
+                              0.0000    2.5120   clock reconvergence pessimism
+                                        2.5120 ^ storage_1[10][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4164    2.0956   library hold time
+                                        2.0956   data required time
+-------------------------------------------------------------------------------------
+                                        2.0956   data required time
+                                       -2.2576   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1620   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[0][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7439    0.0199    2.2614 v storage_1[0][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2614   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5114    2.5114   clock network delay (propagated)
+                              0.0000    2.5114   clock reconvergence pessimism
+                                        2.5114 ^ storage_1[0][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4165    2.0949   library hold time
+                                        2.0949   data required time
+-------------------------------------------------------------------------------------
+                                        2.0949   data required time
+                                       -2.2614   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1665   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[1][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7439    0.0200    2.2614 v storage_1[1][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2614   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5114    2.5114   clock network delay (propagated)
+                              0.0000    2.5114   clock reconvergence pessimism
+                                        2.5114 ^ storage_1[1][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4165    2.0949   library hold time
+                                        2.0949   data required time
+-------------------------------------------------------------------------------------
+                                        2.0949   data required time
+                                       -2.2614   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1665   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[12][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7441    0.0217    2.2631 v storage_1[12][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2631   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5110    2.5110   clock network delay (propagated)
+                              0.0000    2.5110   clock reconvergence pessimism
+                                        2.5110 ^ storage_1[12][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4165    2.0944   library hold time
+                                        2.0944   data required time
+-------------------------------------------------------------------------------------
+                                        2.0944   data required time
+                                       -2.2631   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1687   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[14][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7441    0.0218    2.2633 v storage_1[14][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2633   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5109    2.5109   clock network delay (propagated)
+                              0.0000    2.5109   clock reconvergence pessimism
+                                        2.5109 ^ storage_1[14][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4165    2.0944   library hold time
+                                        2.0944   data required time
+-------------------------------------------------------------------------------------
+                                        2.0944   data required time
+                                       -2.2633   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1689   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[15][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7441    0.0219    2.2633 v storage_1[15][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2633   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5108    2.5108   clock network delay (propagated)
+                              0.0000    2.5108   clock reconvergence pessimism
+                                        2.5108 ^ storage_1[15][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4165    2.0943   library hold time
+                                        2.0943   data required time
+-------------------------------------------------------------------------------------
+                                        2.0943   data required time
+                                       -2.2633   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1690   slack (MET)
+
+
+Startpoint: build_soc_cpu_traffic_dma_count[35]$_SDFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: build_soc_cpu_traffic_dma_snapshot[35]$_SDFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.3705    2.3705   clock network delay (propagated)
+                    0.0603    0.0000    2.3705 ^ build_soc_cpu_traffic_dma_count[35]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     3    0.0186    0.0931    0.3553    2.7258 v build_soc_cpu_traffic_dma_count[35]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+                    0.0931    0.0010    2.7268 v _50231_/A (sky130_fd_sc_hd__nand2_1)
+     1    0.0062    0.0699    0.0960    2.8228 ^ _50231_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.0699    0.0003    2.8231 ^ _50234_/A1 (sky130_fd_sc_hd__a21oi_1)
+     1    0.0033    0.0422    0.0644    2.8875 v _50234_/Y (sky130_fd_sc_hd__a21oi_1)
+                    0.0422    0.0001    2.8876 v build_soc_cpu_traffic_dma_snapshot[35]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                        2.8876   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.7638    2.7638   clock network delay (propagated)
+                              0.0000    2.7638   clock reconvergence pessimism
+                                        2.7638 ^ build_soc_cpu_traffic_dma_snapshot[35]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -0.0456    2.7182   library hold time
+                                        2.7182   data required time
+-------------------------------------------------------------------------------------
+                                        2.7182   data required time
+                                       -2.8876   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1693   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[3][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7440    0.0202    2.2617 v storage_1[3][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2617   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5074    2.5074   clock network delay (propagated)
+                              0.0000    2.5074   clock reconvergence pessimism
+                                        2.5074 ^ storage_1[3][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4173    2.0901   library hold time
+                                        2.0901   data required time
+-------------------------------------------------------------------------------------
+                                        2.0901   data required time
+                                       -2.2617   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1716   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[2][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7440    0.0203    2.2617 v storage_1[2][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2617   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5075    2.5075   clock network delay (propagated)
+                              0.0000    2.5075   clock reconvergence pessimism
+                                        2.5075 ^ storage_1[2][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4173    2.0901   library hold time
+                                        2.0901   data required time
+-------------------------------------------------------------------------------------
+                                        2.0901   data required time
+                                       -2.2617   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1716   slack (MET)
+
+
+Startpoint: build_soc_cpu_traffic_dma_count[34]$_SDFFE_PP0P_
+            (rising edge-triggered flip-flop clocked by core_clock)
+Endpoint: build_soc_cpu_traffic_dma_snapshot[34]$_SDFFE_PP0P_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.3719    2.3719   clock network delay (propagated)
+                    0.0604    0.0000    2.3719 ^ build_soc_cpu_traffic_dma_count[34]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+     5    0.0166    0.0842    0.3485    2.7204 v build_soc_cpu_traffic_dma_count[34]$_SDFFE_PP0P_/Q (sky130_fd_sc_hd__dfxtp_1)
+                    0.0842    0.0005    2.7208 v _50235_/A (sky130_fd_sc_hd__nand2_1)
+     1    0.0075    0.0792    0.1001    2.8209 ^ _50235_/Y (sky130_fd_sc_hd__nand2_1)
+                    0.0792    0.0005    2.8213 ^ _50237_/A1 (sky130_fd_sc_hd__a21oi_1)
+     1    0.0037    0.0447    0.0697    2.8910 v _50237_/Y (sky130_fd_sc_hd__a21oi_1)
+                    0.0447    0.0001    2.8911 v build_soc_cpu_traffic_dma_snapshot[34]$_SDFFE_PP0P_/D (sky130_fd_sc_hd__dfxtp_1)
+                                        2.8911   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.7638    2.7638   clock network delay (propagated)
+                              0.0000    2.7638   clock reconvergence pessimism
+                                        2.7638 ^ build_soc_cpu_traffic_dma_snapshot[34]$_SDFFE_PP0P_/CLK (sky130_fd_sc_hd__dfxtp_1)
+                             -0.0466    2.7171   library hold time
+                                        2.7171   data required time
+-------------------------------------------------------------------------------------
+                                        2.7171   data required time
+                                       -2.8911   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1740   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[13][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7441    0.0219    2.2633 v storage_1[13][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2633   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5068    2.5068   clock network delay (propagated)
+                              0.0000    2.5068   clock reconvergence pessimism
+                                        2.5068 ^ storage_1[13][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4176    2.0892   library hold time
+                                        2.0892   data required time
+-------------------------------------------------------------------------------------
+                                        2.0892   data required time
+                                       -2.2633   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1741   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[5][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7431    0.0090    2.2504 v storage_1[5][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2504   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4923    2.4923   clock network delay (propagated)
+                              0.0000    2.4923   clock reconvergence pessimism
+                                        2.4923 ^ storage_1[5][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4170    2.0753   library hold time
+                                        2.0753   data required time
+-------------------------------------------------------------------------------------
+                                        2.0753   data required time
+                                       -2.2504   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1752   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[9][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7437    0.0163    2.2578 v storage_1[9][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2578   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5014    2.5014   clock network delay (propagated)
+                              0.0000    2.5014   clock reconvergence pessimism
+                                        2.5014 ^ storage_1[9][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4188    2.0825   library hold time
+                                        2.0825   data required time
+-------------------------------------------------------------------------------------
+                                        2.0825   data required time
+                                       -2.2578   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1752   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[7][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7431    0.0090    2.2505 v storage_1[7][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2505   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4921    2.4921   clock network delay (propagated)
+                              0.0000    2.4921   clock reconvergence pessimism
+                                        2.4921 ^ storage_1[7][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4170    2.0750   library hold time
+                                        2.0750   data required time
+-------------------------------------------------------------------------------------
+                                        2.0750   data required time
+                                       -2.2505   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1754   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[6][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7431    0.0091    2.2505 v storage_1[6][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2505   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4921    2.4921   clock network delay (propagated)
+                              0.0000    2.4921   clock reconvergence pessimism
+                                        2.4921 ^ storage_1[6][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4170    2.0751   library hold time
+                                        2.0751   data required time
+-------------------------------------------------------------------------------------
+                                        2.0751   data required time
+                                       -2.2505   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1755   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[8][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7437    0.0164    2.2578 v storage_1[8][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2578   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5010    2.5010   clock network delay (propagated)
+                              0.0000    2.5010   clock reconvergence pessimism
+                                        2.5010 ^ storage_1[8][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4188    2.0822   library hold time
+                                        2.0822   data required time
+-------------------------------------------------------------------------------------
+                                        2.0822   data required time
+                                       -2.2578   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1757   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[11][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7437    0.0171    2.2585 v storage_1[11][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2585   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.5014    2.5014   clock network delay (propagated)
+                              0.0000    2.5014   clock reconvergence pessimism
+                                        2.5014 ^ storage_1[11][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4188    2.0826   library hold time
+                                        2.0826   data required time
+-------------------------------------------------------------------------------------
+                                        2.0826   data required time
+                                       -2.2585   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1760   slack (MET)
+
+
+Startpoint: serial_sink_data[5] (input port clocked by core_clock)
+Endpoint: storage_1[4][5]$_DFFE_PP_
+          (rising edge-triggered flip-flop clocked by core_clock)
+Path Group: core_clock
+Path Type: min
+
+Fanout       Cap      Slew     Delay      Time   Description
+-------------------------------------------------------------------------------------
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              0.0000    0.0000   clock network delay (propagated)
+                              0.5000    0.5000 v input external delay
+     2    0.0428    0.0000    0.0000    0.5000 v serial_sink_data[5] (in)
+                    0.0131    0.0066    0.5066 v hold5199/A (sky130_fd_sc_hd__dlygate4sd3_1)
+     1    0.0406    0.2173    0.7050    1.2116 v hold5199/X (sky130_fd_sc_hd__dlygate4sd3_1)
+                    0.2176    0.0075    1.2191 v input188/A (sky130_fd_sc_hd__clkdlybuf4s50_1)
+    16    0.1007    0.7430    1.0224    2.2414 v input188/X (sky130_fd_sc_hd__clkdlybuf4s50_1)
+                    0.7431    0.0085    2.2499 v storage_1[4][5]$_DFFE_PP_/D (sky130_fd_sc_hd__edfxtp_1)
+                                        2.2499   data arrival time
+
+                              0.0000    0.0000   clock core_clock (rise edge)
+                              2.4911    2.4911   clock network delay (propagated)
+                              0.0000    2.4911   clock reconvergence pessimism
+                                        2.4911 ^ storage_1[4][5]$_DFFE_PP_/CLK (sky130_fd_sc_hd__edfxtp_1)
+                             -0.4176    2.0736   library hold time
+                                        2.0736   data required time
+-------------------------------------------------------------------------------------
+                                        2.0736   data required time
+                                       -2.2499   data arrival time
+-------------------------------------------------------------------------------------
+                                        0.1764   slack (MET)
+
+
