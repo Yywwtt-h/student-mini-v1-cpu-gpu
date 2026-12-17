@@ -61,10 +61,20 @@ python3 cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/scripts/build_sdf_
     already used the correct 144/136-bit widths and completes the full 11-token
     exchange.  The same width fix is now committed in `rtl/tb_sdf.sv` (used by
     `scripts/build_sdf_sim.py`).
-  - A fresh full Icarus SDF chat run with the fixed `tb_sdf.sv` and corrected
-    SDRAM init files was rebuilt in `/home/ywt/cpu-resignoff/a2/sim_final_fixed/`
-    and restarted from reset on 2026-12-17.  At the time of this snapshot it was
-    still running (long-running, ~40-84 cycles/s); it had only reached the boot
-    prefix stage (`A2_FIRST_CONSOLE_BYTE at cycle 4532`).  Full 11-token
-    Icarus SDF completion and 0-timing-violation audit are therefore still
-    pending and are NOT claimed as passed here.
+  - The first restarted Icarus run reached `STUDENT_CHAT_READY` at cycle
+    858,624 and consumed the prompt, but a testbench drive-timing bug corrupted
+    the echoed question bytes (`prompt_tokens=14` instead of 8).  Driving
+    `serial_sink_data/valid` on posedge in the testbench raced the routed
+    clock-tree insertion (~2.4 ns from `sys_clk` to leaf flops); the sender
+    was moved to negedge (7.4 ns setup / 2.6 ns hold to leaf edge) and verified
+    against a delayed-capture sender test to deliver the exact 12 bytes
+    `e6 a0 b9 e5 8f b7 35 3d ef bc 9f 0a`.  Evidence of the failed prompt
+    run: `icarus-sdf-prompt-timing-bug-console.txt`,
+    `icarus-sdf-prompt-timing-bug-sim.log` (truncated at ~1.4M cycles when the
+    server restarted).
+  - A fresh full Icarus SDF chat run with the negedge-driver `tb_sdf.sv` and
+    corrected SDRAM init files was rebuilt in
+    `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` and restarted from reset on
+    2026-12-18.  At the time of this snapshot it was still running (long-running,
+    ~40-84 cycles/s).  Full 11-token Icarus SDF completion and 0-timing-violation
+    audit are therefore still pending and are NOT claimed as passed here.

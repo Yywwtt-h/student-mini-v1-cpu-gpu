@@ -1,0 +1,23 @@
+SDF WARNING: tb_sdf.sv:117: $sdf_annotate currently only uses the first two argument.
+WARNING: sdram_model.v:688: $readmemh(mem.init): Not enough words in the file for the requested range [0:4194303].
+WARNING: sdram_model.v:708: $readmemh(mem_1.init): Not enough words in the file for the requested range [0:4194303].
+WARNING: sdram_model.v:728: $readmemh(mem_2.init): Not enough words in the file for the requested range [0:4194303].
+WARNING: sdram_model.v:748: $readmemh(mem_3.init): Not enough words in the file for the requested range [0:4194303].
+WARNING: tb_sdf.sv:97: $readmemh(question.hex): Not enough words in the file for the requested range [0:255].
+QUESTION_LEN=12
+A2_FIRST_CONSOLE_BYTE at cycle 4532
+A2_CYCLE 100000
+A2_CYCLE 200000
+A2_CYCLE 300000
+A2_CYCLE 400000
+A2_CYCLE 500000
+A2_CYCLE 600000
+A2_CYCLE 700000
+A2_CYCLE 800000
+CHAT_READY at cycle 858624
+A2_CYCLE 900000
+A2_CYCLE 1000000
+A2_CYCLE 1100000
+A2_CYCLE 1200000
+A2_CYCLE 1300000
+A2_CYCLE 1400000

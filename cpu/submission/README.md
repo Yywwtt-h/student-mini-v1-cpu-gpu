@@ -58,11 +58,12 @@ The generated `results/evidence_audit.json` records the current evidence state:
   Full setup/hold path reports (`eco_wrapper_sta_*_full.rpt`) are saved there.
 - Icarus SDF annotation is clean: 42,423 timing cells annotated, 0
   unannotated, 0 zero-arc; the fixed short SDF run reaches first console byte
-  at cycle 4532.  A fresh full 11-token Icarus SDF run with the fixed
-  `rtl/tb_sdf.sv` marker widths and corrected SDRAM init files was restarted
-  from reset on 2026-12-17 and is running on host in
-  `/home/ywt/cpu-resignoff/a2/sim_final_fixed/`; full completion is still
-  pending.
+  at cycle 4532.  A fresh full 11-token Icarus SDF run with fixed
+  `rtl/tb_sdf.sv` marker widths + negedge question drive (after exposing a
+  posedge/clock-tree-insertion race in the prior prompt run) and corrected
+  SDRAM init files was rebuilt and restarted from reset on 2026-12-18; it is
+  running on host in `/home/ywt/cpu-resignoff/a2/sim_final_fixed/`, full
+  completion still pending.
 - Auxiliary zero-delay Verilator gate-level run of the same final netlist and
   corrected SDRAM init files completes the full 11-token chat (status=0,
   tokens `[67,69,84,97,90,56,71,51,82,8,4]`, cycle 10,686,632); transcript in

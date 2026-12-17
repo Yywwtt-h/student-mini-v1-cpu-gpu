@@ -113,9 +113,16 @@ stopped on 2026-12-17 at user request after reaching `A2_CYCLE 11100000`
 `tb_verilator2.sv` uses the correct 144/136-bit widths and completes the
 11-token exchange in the auxiliary Verilator run.  The same width fix is now
 applied to `rtl/tb_sdf.sv` (used by `scripts/build_sdf_sim.py`), and a fresh
-full Icarus SDF chat run was rebuilt and restarted from reset on 2026-12-17.
-At snapshot time it was still running at the boot-prefix stage; final Icarus
-SDF token/timing-violation completion is still pending and not claimed.
+full Icarus SDF chat run was restarted.  That run reached READY at cycle
+858,624 but exposed a second testbench timing bug: driving
+`serial_sink_data/valid` on posedge raced the routed clock-tree insertion
+(~2.4 ns), corrupting echoed question bytes (`prompt_tokens=14`; snapshot in
+`sim/icarus-sdf-prompt-timing-bug-console.txt`/`.log`).  The sender is now
+driven on negedge (verified against a delayed-capture model to deliver exactly
+the 12 frozen question bytes), and a fresh full Icarus SDF run was rebuilt and
+restarted from reset on 2026-12-18.  At snapshot time it is still running;
+final Icarus SDF token/timing-violation completion is still pending and not
+claimed.
 
 ## Reproduced host scripts
 

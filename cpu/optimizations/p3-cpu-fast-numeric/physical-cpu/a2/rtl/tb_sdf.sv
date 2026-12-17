@@ -89,7 +89,7 @@ module tb_sdf;
   reg [7:0] question [0:255];
   integer question_len = 0;
   integer q_index = 0;
-  reg q_active = 0;
+  reg q_active = 0;   // updated on negedge to avoid gate-level clock-tree skew
 
   always #(CLK_HALF_PS) sys_clk = ~sys_clk;
 
@@ -118,11 +118,13 @@ module tb_sdf;
   end
 
   // ------------------------------------------------------------------- UART
-  integer console_bytes = 0;
-  always @(posedge sys_clk) begin
-    cycle <= cycle + 1;
-    if (cycle != 0 && (cycle % 100000) == 0)
-      $display("A2_CYCLE %0d", cycle);
+  // Input bytes are driven on negedge: the routed clock tree inserts ~2.4 ns
+  // from sys_clk to leaf flops, so changing serial_sink_data/valid at posedge
+  // would race that delayed capture edge.  At negedge the inputs are stable
+  // 7.4 ns before the next leaf clock edge and 2.6 ns after the previous one.
+  // The RX FIFO is 16 entries deep and the frozen question is 12 bytes, so
+  // one byte per cycle never fills it; still gate on serial_sink_ready.
+  always @(negedge sys_clk) begin
     if (!asic_reset_i) begin
       if (!q_active && ready_seen && q_index < question_len) begin
         q_active <= 1'b1;
@@ -137,6 +139,15 @@ module tb_sdf;
           serial_sink_data <= question[q_index + 1];
         end
       end
+    end
+  end
+
+  integer console_bytes = 0;
+  always @(posedge sys_clk) begin
+    cycle <= cycle + 1;
+    if (cycle != 0 && (cycle % 100000) == 0)
+      $display("A2_CYCLE %0d", cycle);
+    if (!asic_reset_i) begin
       if (serial_source_valid && serial_source_ready) begin
         if (console_bytes == 0)
           $display("A2_FIRST_CONSOLE_BYTE at cycle %0d", cycle);

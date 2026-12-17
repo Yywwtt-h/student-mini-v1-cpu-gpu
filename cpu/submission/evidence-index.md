@@ -59,8 +59,10 @@ here.
 2. Icarus SDF annotation is clean (42,423 timing instances annotated, 0
    unannotated, 0 zero-arc); short SDF run reaches first console byte at cycle
    4532.  A fresh full 11-token Icarus SDF run with the corrected `tb_sdf.sv`
-   marker widths and SDRAM init mapping was restarted from reset on 2026-12-17
-   in `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` and was still running at
+   marker widths, negedge question drive (fixing a posedge/clock-tree-insertion
+   race found when the prior run echoed corrupted question bytes), and SDRAM
+   init mapping was rebuilt and restarted from reset on 2026-12-18 in
+   `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` and was still running at
    snapshot time.  The auxiliary zero-delay Verilator gate-level run of the
    same final netlist completes the full chat with the frozen 11 tokens
    (`results/final-2026-12-16/sim/verilator-gate-chat-console.txt`, status=0,
