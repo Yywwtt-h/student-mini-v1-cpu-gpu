@@ -37,7 +37,17 @@ full-chip sign-off number and must not claim DRC/antenna zero where the accept r
 Top assembly and top GRT were completed after fixing OpenROAD null-layer guards, top chip-pin
 placement (175 y-outside-die pins and half-outside-die x centers), top GRT incremental-repair
 placement violations, and met4→met5 macro OBS propagation. Top detailed route still does not
-converge: the rebuilt top has 19,285 nets / 25,116 block pins versus the frozen top's 9,217 nets /
-15,860 signal pins, so GRT overflow crosses blocks on met1–met4 and DRT reports 705k–1.6M
-violations at 10% of its first iteration. Full-chip post-route SPEF and 100 MHz closure remain
-HOLD. Details in `top-route-attempts.md`, `top-route-attempts.json`, and `top-route-fixes/`.
+converge at 9000 die / 100 um channels: the rebuilt top has 19,285 nets / 25,116 block pins
+versus the frozen top's 9,217 nets / 15,860 signal pins. Details in `top-route-attempts.md`,
+`top-route-attempts.json`, and `top-route-fixes/`.
+
+## 2026-12-17 update (v3)
+
+Moved the top assembly to 10000 um die with 843.88 um cross channels and block origins aligned to
+the 27.2 um met5 power-stripe grid (shifts +136.0 / +870.4 um). Top detailed route converged to
+DRC 0 in 18 iterations (wirelength 14,768,125 um), finish PSM passed (VDD/VSS all shapes
+connected, worst IR 0.27 mV / 0.02%), and real top 6_final.v/spef/sdc/def were generated.
+Top antenna residual is 762 nets / 765 pins (default repair round inserted 1059 diodes then failed
+DRT-1231 block-pin access; v3 finish used --antenna-rounds 0). Full-chip STA with real top and
+block SPEFs: setup WNS -19.328 ns (TNS -16950.055), hold WNS -1.648 ns (TNS -103.577). Status
+remains HOLD. Details in `top-route-v3.md`, `top-route-v3.json`, and `fullchip-sta-v3/`.

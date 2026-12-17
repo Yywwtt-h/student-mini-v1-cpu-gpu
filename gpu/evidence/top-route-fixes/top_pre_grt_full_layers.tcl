@@ -33,7 +33,7 @@ source [file join [file dirname [info script]] grt_allow_congestion.tcl]
 if {[info commands student_mini_top_global_route_orig] eq ""} {
   rename global_route student_mini_top_global_route_orig
   proc global_route {args} {
-    set iters 30
+    set iters 10
     set out {}
     for {set i 0} {$i < [llength $args]} {incr i} {
       set a [lindex $args $i]

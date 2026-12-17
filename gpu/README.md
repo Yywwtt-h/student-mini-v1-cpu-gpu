@@ -20,15 +20,15 @@
 
 `PROGRESS-RESIGNOFF.md` 是重构前的完整进度快照，保留原文；本文件与 `STATUS.md` 是重构后的入口说明。
 
-## 当前状态（2026-12-16 更新）
+## 当前状态（2026-12-17 更新）
 
 - **功能重放：1000/1000 PASS**（`gpu/evidence/backup-progress/rtl/gpu-rtl-recheck.json`）；30 条总线故障注入按预期返回 `BUS_ERROR`；周期约为冻结值的 0.92×。
 - **冻结 GPU 物理/功耗/Nano：发布门已通过**（层次化：top + 4 个象限块，全芯片 STA 签核）。
 - **GPU-only 重签核（100 MHz）未完成（HOLD）**：
-  - 9000 die 四块已完成：DRC 0/0/1/0，残余天线 1/2/1/5（共 9 条），block setup WNS −7.785/−9.216/−20.128/−8.753 ns，hold 为正；
-  - 顶层 assembly 和 GRT 已跑通（修复了 OpenROAD 空层崩溃、chip pin 越界、增量 repair 布局违例及 met5 OBS 传播），但顶层 DRT 不收敛：重建顶层 19,285 nets / 25,116 block pins（冻结 top 为 9,217 nets / 15,860 pins），100 µm 通道不足，GRT overflow 穿越 block met1–met4，DRT 10% 即 70 万–160 万 violation；
-  - 全芯片 STA 仅有 block SPEF + 顶层理想线回退值：setup −19.099 ns、hold +0.254 ns；无顶层详细布线 SPEF；
-  - 证据与尝试记录：`gpu/evidence/GPU-RESIGNOFF-REPORT.md`、`gpu/evidence/top-route-attempts.md`、`top-route-attempts.json`、`top-route-fixes/`。
+  - 9000 die 四块：DRC 0/0/1/0，残余天线 1/2/1/5（9 条），block setup WNS −7.785/−9.216/−20.128/−8.753 ns，hold 为正；
+  - 顶层 v3：改用 10000 µm die、843.88 µm 十字通道、block 原点按 27.2 µm met5 电源节距对齐；详细布线 18 轮收敛到 **DRC 0**，`finish` PSM **PASS**（VDD/VSS 全连通，IR 0.02%），生成真实顶层 `6_final.v/.spef/.sdc/.def`；顶层天线残余 762 nets / 765 pins（未清零）；
+  - 全芯片 STA（真实顶层 SPEF + 四块真实 SPEF）：setup WNS −19.328 ns（TNS −16,950.055），hold WNS −1.648 ns（TNS −103.577）；
+  - 证据与尝试记录：`gpu/evidence/GPU-RESIGNOFF-REPORT.md`、`gpu/evidence/top-route-v3.md`、`top-route-v3.json`、`fullchip-sta-v3/`、`top-route-attempts.md`、`top-route-attempts.json`、`top-route-fixes/`。
 - **所有 GPU 计算已停止**；CPU 侧 `vvp` 未受影响。
 - **GPU P3 优化（软件/kernel 路径，不改硬件网表）**：见 `optimizations/p3-gpu-fast-numeric/`；对 mapped-core RTL 的 330 条 P3 记录（10 seed × 33 case）做逐位正确性与周期对比。
 

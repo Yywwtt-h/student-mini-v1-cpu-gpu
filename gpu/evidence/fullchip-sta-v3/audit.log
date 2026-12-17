@@ -1,0 +1,13 @@
+OpenROAD 90e29809c3d41f5ad289576e4c0c05b80c700bcd 
+Features included (+) or not (-): +GPU -GUI +Python
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+PLATFORM_AUDIT_MACROS macros=4 supply_ok=8 supply_bad=0 signals=25108 unrouted=0
+[INFO PSM-0040] All shapes on net VDD are connected.
+PLATFORM_AUDIT_PDN net=VDD status=PASS
+[INFO PSM-0040] All shapes on net VSS are connected.
+PLATFORM_AUDIT_PDN net=VSS status=PASS
+[INFO ANT-0002] Found 762 net violations.
+[INFO ANT-0001] Found 765 pin violations.
+PLATFORM_AUDIT_ANTENNA nets=762
+PLATFORM_AUDIT_COMPLETE

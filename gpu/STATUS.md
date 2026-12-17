@@ -1,14 +1,16 @@
-# GPU 状态（更新至 2026-12-16）
+# GPU 状态（更新至 2026-12-17）
 
-时间：2026-12-16（顶层重签核尝试后）
-来源：`PROGRESS-RESIGNOFF.md`、`evidence/GPU-RESIGNOFF-REPORT.md`、`evidence/top-route-attempts.md`、`/home/ywt/gpu-resignoff/`。
+时间：2026-12-17（v3 10000 µm 宽通道 + PDN 对齐顶层完成）
+来源：`PROGRESS-RESIGNOFF.md`、`evidence/GPU-RESIGNOFF-REPORT.md`、`evidence/top-route-v3.md`、`/home/ywt/gpu-resignoff/`。
 
 ## 结论
 
 - **冻结 GPU 基线：PASS**（发布门 `gpu-records`、`gpu-physical`、`gpu-power`、`gpu-nano` 均为 true）。
-- **GPU-only 100 MHz 重签核：未完成（HOLD）**。9000 die 四块已完成（DRC 0/0/1/0，天线 1/2/1/5，block setup WNS 负值），顶层 assembly + GRT 已跑通，但顶层 DRT 因重建 partition 的顶层网表/通道拥塞不收敛（GRT overflow 穿越 block met1–met4，DRT 首个迭代 10% 即 70 万–160 万 violation）。
-- **全芯片 STA**：仅有 block 真实 SPEF + 顶层理想线回退值：setup −19.099 ns，hold +0.254 ns；无顶层详细布线 SPEF。
-- **所有 GPU 计算已停止**（WSL 只剩 CPU 侧 `vvp`），等待恢复/重做 partition 或顶层通道方案。
+- **GPU-only 100 MHz 重签核：未完成（HOLD）**。
+  - 四块：DRC 0/0/1/0，天线 1/2/1/5（9 条残余），block setup WNS −7.785/−9.216/−20.128/−8.753 ns。
+  - 顶层 v3（10000 µm die、843.88 µm 十字通道、block 位置对齐 27.2 µm met5 电源节距）：详细布线 **DRC 0**，`finish` PSM **PASS**（VDD/VSS 全连通，IR 0.02%），生成真实顶层 `6_final.v/.spef/.sdc/.def`；顶层天线残余 **762 nets / 765 pins**（默认修复轮在 block pin 访问处失败，未清零）。
+  - 全芯片 STA（真实顶层 SPEF + 四块真实 SPEF）：setup WNS **−19.328 ns**（TNS −16,950.055），hold WNS **−1.648 ns**（TNS −103.577）。
+- **所有 GPU 计算已停止**（WSL 只剩 CPU 侧 `vvp`）；下一步需处理顶层 762 条天线、块残余 DRC/天线及 10 ns 时序 ECO/时序收敛。
 
 ## 已完成（可复用）
 

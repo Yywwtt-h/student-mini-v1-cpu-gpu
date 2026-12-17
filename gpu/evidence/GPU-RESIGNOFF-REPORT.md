@@ -1,14 +1,14 @@
-# GPU-only 物理重签核报告（9000 die，100 MHz）
+# GPU-only 物理重签核报告（9000→10000 die，100 MHz）
 
-2026-12-14（2026-12-16 更新：顶层 GRT 已跑通，DRT 因顶层通道拥塞不收敛）
+2026-12-14（2026-12-16 顶层 GRT 修复；2026-12-17 **v3 宽通道+PDN 对齐完成顶层 DRC 0/finish/真实顶层 SPEF**）
 
 ## 1. 结论摘要
 
-- **块级 DRC 可以归零**：LR、LL、UR 均为 **0**，UL 为 **1**（32×256 宏的 met2 穿透热点，换 seed/重布均未消除）。
-- **天线**：LR 2、LL 1、UL 1、UR 5（共 9 条，均为稀疏 GP 放置下 met1/met3 side-area 长线；`edfxtp` 无更大驱动、已带二极管的网络被 repair 拒绝再加）。四条都没有达到 0。
-- **全芯片 STA（10 ns）**：setup **−19.099 ns**、TNS −12644；hold **+0.254 ns**。此结果使用四块**真实布线 SPEF**，但顶层因布线未完成而**未标注顶层寄生**（理想线），所以真实值只会更差。
-- **顶层布线状态（2026-12-16 更新）**：OpenROAD 的 `saveGuides`/`estimate_parasitics` 空层崩溃已通过本地补丁消除，chip pin 越界/半边出 die 问题已修正，top GRT 可以完成并生成 `5_1_grt.odb`/`route.guide`；但 top **详细布线不收敛**（705k–1.6M violation at 10%），原因是重建顶层有 19,285 nets / 25,116 block pins（冻结 top 为 9,217 nets / 15,860 signal pins），100 µm 通道容量不足，GRT overflow 穿过 block 内部 met1–met4，DRT 触发宏 OBS 海量 violation。详见 `top-route-attempts.md` / `top-route-attempts.json`。
-- **没有达到 100 MHz**。冻结基线的 +0.090 ns 依赖其 **resized 网表 + chip-context useful-skew ECO**，本次 GP-only 重建没有复现这两者。
+- **块级 DRC**：LR、LL、UR 为 **0**，UL 为 **1**（32×256 宏的 met2 穿透热点，换 seed/重布均未消除）。
+- **天线（block）**：LR 2、LL 1、UL 1、UR 5（共 9 条，均为稀疏 GP 放置下 met1/met3 side-area 长线）；加上顶层 **762 nets / 765 pins**，天线尚未清零。
+- **顶层物理（2026-12-17 v3）**：将 top die 扩为 **10000 µm**、十字通道加宽到 **843.88 µm**，并让 block 位移为 met5 电源条带 27.2 µm 节距的整数倍（低侧 +136.0 µm、高侧 +870.4 µm）。顶层详细布线 18 轮收敛到 **DRC 0**（wirelength 14,768,125 µm），`finish` 的 PSM **PASS**（VDD/VSS 全连通，IR 0.02%），并生成真实顶层 `6_final.v/.spef/.sdc/.def`。块仍使用既有 9000 物理结果，未重跑块 P&R。
+- **全芯片 STA（10 ns，v3 真实顶层 SPEF + 四块真实 SPEF）**：setup WNS **−19.328 ns**（TNS −16,950.055），hold WNS **−1.648 ns**（TNS −103.577）。v2 宽通道无 PDN 对齐时是 setup −19.673 / hold −1.853；加宽顶层布局没有解决时序，反而暴露真实顶层 RC 下的 hold 问题。
+- **没有达到 100 MHz**。冻结基线的 +0.090 ns 依赖其 **resized 网表 + chip-context useful-skew ECO**，本次 GP-only 重建没有复现这两者；块残余 DRC/天线与顶层 762 条天线也仍未清零。
 
 ## 2. 环境
 
@@ -40,42 +40,53 @@ FastRoute 的 `addVerticalAdjustments` / `addHorizontalAdjustments` 对一个宽
 - block setup/hold 是**块边界预算**数字，不是芯片签核。
 - 天线轮次使用 `STUDENT_MINI_ANTENNA_ITERS=6`（单进程多轮 repair）：LL 669→37→1（2 轮），LR 需要 8 轮，UR 223→12→2→2→5（震荡）。
 
-## 5. 全芯片 STA（真实块 SPEF，顶层理想线）
+## 5. 全芯片 STA
+
+### 5.1 v3 真实顶层 SPEF + 四块真实 SPEF（2026-12-17，当前签核视图）
+
+- setup **−19.328 ns**，TNS **−16,950.055 ns**；hold **−1.648 ns**，TNS **−103.577 ns**。
+- 顶层 `6_final.spef`（OpenRCX，786,999 wires/22,217 nets）与四块 `6_final.spef` 均为真实布线寄生；报告见 `fullchip-sta-v3/fullchip.rpt`。
+- 加宽顶层通道后真实顶层 RC 也导致 hold 违例（此前顶层理想线回退值为 +0.254 ns）。
+
+### 5.2 早期回退（仅块真实 SPEF，顶层理想线）
 
 - setup **−19.099 ns**，TNS −12644.094；hold **+0.254 ns**，TNS 0。
 - 最差路径（`gpu/evidence/fullchip-sta/worst-path.txt`）：
   UL icache `vortex_sp_32x256_w1` 的 `clk1` → `dout1[15]` → 缓冲链 → `core_rsp_queue` 触发器。
   `clk1` 在 10.906 ns 才到达（顶层时钟树 + 块内时钟树 + **16 级 `delaybuf`**），`clk1→dout1` 2.724 ns，再加约 5 ns 缓冲链 —— 即已知的 **SRAM 半周期/时钟插入延迟**问题。
 - 其后 −12.45/−12.33/−12.31 ns 为跨块路径（UL issue → LL 乘法器流水）。
-- 顶层寄生未标注是**乐观**处理；真实 WNS 会更差。
+- 顶层寄生未标注是**乐观**处理；真实 WNS 更差。
 
-## 6. 顶层布线阻塞（2026-12-16 更新）
+## 6. 顶层布线（2026-12-17 v3 最终）
 
-- 之前的 `saveGuides` / `estimate_parasitics` 空层崩溃已通过本地 OpenROAD 守卫补丁消除（`openroad-guide-crash-fix.md`），GRT 已可完成。
-- chip pin 越界已修：175 个额外芯片引脚 y 原在 die 外（9001–9238 µm），移到左边空闲轨道 5763–5999.64 µm；左右边界引脚中心移到 x=0.5 / 8999.5，避免 pin 图形一半在 die 外触发 `DRT-0218`。
-- 顶层 GRT 在开启 `extendObstructions` met5 保护（`student_mini_top_met5_guard`）和跳过增量 repair/GRT 天线修复后可以完成（5 次迭代约 82 s，30 次约 4823 s），但详细布线仍不收敛：
-  - 重建顶层为 19,285 nets / 25,116 block pins / 29,681 instances（其中 24,427 tap cell、5,231 signal cell）；冻结 top 仅 9,217 nets / 15,860 signal pins / 20,215 stdcells。
-  - 最终 30 次迭代 `route.guide` 仍有 5,964 个 net 以 met1–met4 深入 block 内部（63,903 个 guide rect：met4 40,712、met3 11,409、met2 6,751、met1 5,031）；这是 `-allow_congestion` 对 100 µm 通道容量不足的 overflow，因为 met5 只能水平走线，无法承担通道内长竖向穿越。
-  - DRT 首次迭代 10% 分别为 705,088 violations（5 次迭代 run）与 1,603,064 violations（30 次迭代 run，已中止），无法在可接受时间内收敛。
-- 因此仍没有顶层 `6_final.v/.spef/.sdc`；完整尝试记录与工作区/日志路径见 `top-route-attempts.md`、`top-route-attempts.json`、`top-route-fixes/`。
+- OpenROAD `saveGuides`/`estimate_parasitics` 空层崩溃已通过本地守卫补丁消除（`openroad-guide-crash-fix.md`），chip pin 越界修复见 `top-route-attempts.md`。
+- 9000 die + 100 µm 通道方案 DRT 不收敛；改用 **10000 µm die、843.88 µm 十字通道**，并令 block 位移为 met5 电源条带 27.2 µm 节距整数倍（低侧 +136.0 µm=5×27.2，高侧 +870.4 µm=32×27.2），使 top PDN 与 block PDN 对齐。
+- v3 顶层结果：
+  - **DRC 0**（DRT 18 轮收敛：36,416 → … → 57 → 0），顶层 wirelength 14,768,125 µm，vias 129,901。
+  - `finish` `6_report` PSM **PASS**（VDD/VSS 全连通，worst IR 0.27 mV / 0.02%），`6_final.v/.spef/.sdc/.def` 已生成。
+  - 顶层审计：macros 4，supply 8/8，signal pins reached 24,165 / not_reached 0，floating 943。
+  - **顶层天线残余 762 nets / 765 pins**（未清零；此前 v2 默认天线 round 插入 1059 diodes 后因 `DRT-1231 Pin vortex_physical_top_q2_inst/part__068558_ does not have access point` 失败，故 v3 以 `--antenna-rounds 0` 先完成 finish/STA）。
+- 完整记录：`top-route-v3.md`、`top-route-v3.json`、`fullchip-sta-v3/`；早期尝试见 `top-route-attempts.md/json`。
 
 ## 7. 与冻结基线对比
 
-| 项目 | 冻结发布 | 本次重建 |
+| 项目 | 冻结发布 | 本次重建（v3） |
 |---|---|---|
 | 块 DRC | 0 | 0/0/1/0 |
-| 天线 | 0 | 2/1/1/5 |
-| 全芯片 setup WNS | +0.090 ns | **−19.099 ns（顶层理想线）** |
-| 全芯片 hold WNS | +0.178 ns | +0.254 ns |
-| 顶层布线 | 完成 | OpenROAD 崩溃 |
-| 净表 | resized（368k cells） | GP-only（319k cells） |
+| 天线 | 0 | block 2/1/1/5 + top 762 nets/765 pins |
+| 全芯片 setup WNS | +0.090 ns | **−19.328 ns（真实顶层+块 SPEF）** |
+| 全芯片 hold WNS | +0.178 ns | **−1.648 ns（真实顶层+块 SPEF）** |
+| 顶层布线 | 完成 | DRC 0 完成；天线残余 762 nets |
+| 顶层 PDN | 连通 | PSM PASS（IR 0.02%） |
+| 净表 | resized（368k cells） | GP-only（块 82.5k/75.6k/80.1k/80.9k） |
 | 时序收敛手段 | context useful-skew ECO | 未执行 |
 
 ## 8. 差距根因
 
 1. **网表不同**：冻结块来自 resized + 切分网表（块 cells 129.8k/86.2k/84.0k/68.5k），本次是 GP-only 平面网表（82.5k/75.6k/80.1k/80.9k）。GP-only 未做面向 10 ns 的 resize/时序驱动重布局。
-2. **未做 context ECO**：SRAM 读路径的 16 级 `delaybuf` 与顶层时钟延迟需要冻结流程的 chip-context useful-skew ECO；本次顶层未布通，无法执行。
-3. **顶层布线 bug**：OpenROAD 在 9000 die 顶层 GRT 崩溃，导致顶层 SPEF 缺失。
+2. **未做 context ECO**：SRAM 读路径的 16 级 `delaybuf` 与顶层时钟延迟需要冻结流程的 chip-context useful-skew ECO。
+3. **顶层天线未清零**：v3 顶层 DRC/PDN 已闭合，但 762 条天线网尚未修复；块残余 DRC/天线也仍在。
+4. **顶层通道**：9000 die 的 100 µm 通道不足，已通过 10000 µm + 843.88 µm 通道 + PDN 对齐解决 DRC/PDN；后续若要正式签核仍需清理天线与时序。
 
 ## 9. 复现
 
@@ -91,18 +102,17 @@ python3 gpu/tools/gpu_block_run.py <block config> <key> <macros>
 STUDENT_MINI_ANTENNA_ITERS=6 python3 gpu/tools/gpu_antenna_rounds.py <key> 2
 python3 gpu/tools/gpu_block_finish.py <key>
 python3 gpu/tools/gpu_accept_block.py <key> --allow-known-gaps
-# 顶层
-bash gpu/tools/gpu_top_prepare.sh --allow-known-gaps
-bash gpu/tools/gpu_top_run.sh          # 当前在 OpenROAD GRT 崩溃
-# 全芯片 STA（回退：顶层理想线）
-bash gpu/tools/gpu_fullchip_sta_est.sh
+# 顶层 v3（10000 µm die，843.88 µm 通道，PDN 对齐）
+# 布局生成见 gpu/evidence/top-route-v3.md；运行命令见 gpu/work/gpu_top_run_v3.sh
+# 全芯片 STA（v3 真实顶层 SPEF + 块 SPEF）见 gpu/evidence/fullchip-sta-v3/
 ```
 
 ## 10. 证据索引
 
 - 宏视图：`obs-fragmentation-fix.md`、`macro-shift-fix.md`、`block-view-fix.md`
-- 顶层 GRT/DRT 尝试：`top-route-attempts.md`、`top-route-attempts.json`、`top-route-fixes/`（最终 hook、config、io 补丁脚本、OpenROAD met5 补丁、尝试记录）
+- 顶层 v3 结果：`top-route-v3.md`、`top-route-v3.json`、`fullchip-sta-v3/`（fullchip.rpt、6_report.json、5_2_route.json、audit.log、completion.json）
+- 顶层修复与早期尝试：`top-route-attempts.md`、`top-route-attempts.json`、`top-route-fixes/`
 - 块：`lr-9000-final/`、`ll-9000-final/`、`ul-9000-final/`、`ur-9000-final/`（各含 6_final.v/spef/sdc、LEF/lib、5_2_route.odb、accept.json、antenna.json）
-- 全芯片：`fullchip-sta/`（fullchip.rpt、worst-path.txt、sta-est.log、top.v、top-make.log）
+- 早期全芯片回退：`fullchip-sta/`（fullchip.rpt、worst-path.txt、sta-est.log、top.v、top-make.log）
 - 机器可读汇总：`gpu-physical-signoff.json`
 - 早期诊断：`gpu-9000-timing-diagnosis.md`
