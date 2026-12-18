@@ -42,9 +42,13 @@ in WSL under `/home/ywt/gpu-resignoff/gate-replay/` and the activity work dir.
 
 - This is **representative** gate-level replay (P1/P2/P3 one record each), not
   the full 1000-record post-route replay required for a strict D.2 "all
-  questions on RTL and post-route netlist" claim. Gate replay costs about
-  100 s of CPU per record (~28 h serial for 1000 records), so the full matrix
-  was not run in this pass.
+  questions on RTL and post-route netlist" claim. The recorded P2 ordinal 330
+  gate replay took **464.52 s** for 115,555 checked cycles
+  (`/home/ywt/gpu-resignoff/gate-replay/replay-p2-0330.log`), i.e. roughly
+  7.7 min per record and ~100+ hours serial for 1000 records (even 8-way
+  parallel would be >12 h plus RTL trace generation); the full matrix was not
+  run in this pass. A gate-level replay of the new P2 patch 0003 is also not
+  run; these 3 records predate it.
 - Hardware RTL/netlist and clock are unchanged by the optimization (software
   device-kernel change only); no new timing/DRC/antenna signoff is triggered,
   and the frozen physical signoff (setup +0.090 ns, hold +0.178 ns, DRC 0,
