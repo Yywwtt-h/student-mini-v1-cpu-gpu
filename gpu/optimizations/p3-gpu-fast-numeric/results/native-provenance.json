@@ -36,5 +36,248 @@
   "seed_semantics": {
     "seed": 0,
     "note": "Deterministic greedy/argmax decoding; runtime uses no RNG. Input identity is bound by selected image image_sha256 in native-metrics.json."
+  },
+  "full12": {
+    "questions": 12,
+    "prompt_lengths": [
+      4,
+      6,
+      7,
+      9,
+      10,
+      11
+    ],
+    "works": {
+      "base": {
+        "7": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl/786fc3c74c3e5e03aff1ab10c9b1c79b0d23da9319aca07b4f572d665e984bbb",
+          "build_json_sha256": "2063da4d6b07be6cbf9e0a197aa098a5ddf73b05fb8388e074d7849a56ef53b6",
+          "binary_sha256": "249cd2657ede270c78673684ca57b5b836db9beea06c7e57fc814bd3956b44b6",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/2f4bd781665ca7d91ffb4c45f6c2be5e04a8ae57dd2267a462cb6affd8430e89",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/f3812166abc50811487acb06af2f3ddf0e019b839f3d6427272401fbc6769df3",
+          "runs": {
+            "base-0a7": {
+              "record_sha256": "ac2222e20c726d2d2968de0ef63a6dd76cde018082fc3f6b5a3c68f5fcbdb958",
+              "transcript_sha256": "27c836196cb9066b6b9fcbb882fd3f9458959a3761bebb8884b64d8755b01b93"
+            },
+            "base-bc1": {
+              "record_sha256": "5d74654b48053fb744c195d2a517bbb8eddf763934cd65dd0f1ce38729fd2201",
+              "transcript_sha256": "ca7a45f80e4eb586b2a97a00ec9c75264a823cdfcb57f5ee6895ba797504ffd3"
+            },
+            "base-823": {
+              "record_sha256": "a10498413abbcba2b3b9d14d6419dfbf9edbaf169f99d3863320a78e4876df31",
+              "transcript_sha256": "f4f9a2d1ccda3dbb9a00bec71634b10a9c6a145b7a9745f23eff48db5dfd605c"
+            },
+            "base-2f4": {
+              "record_sha256": "980432d95a17f158b64a25d3105b9133f3551fdb9c19cd754882757e63065e35",
+              "transcript_sha256": "aed76934419277c4373991cda7e868a45a7aad869193566e409e7fb24dd28e01"
+            }
+          }
+        },
+        "4": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/17db8d20d4f7f9f9f3eabdcd07c9ef406becfee1f1a98650d1fa7454bc48a573",
+          "build_json_sha256": "a5d1cf6574c5caf45046b01b32805b915b0d407d6f11f583ee50bb3146b82dcf",
+          "binary_sha256": "8805dfd4be4f76c59abc6073656e089d5660c8be197541856ce4ee46410cd196",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/daff2462ea9ae84f0685b7430a088df6fcb9d1c20dbfd34b9bb3b4edda219cbe",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/cff344fb07d5e4393ee501c98e41bc2961b462e74e52a3dccc5f5a00f2e5a4f8",
+          "runs": {
+            "base-daf": {
+              "record_sha256": "e3b7a783491041fb763c7cd31e0bb431d8d758848fb5a72034e26a58ab3c47d3",
+              "transcript_sha256": "445e33be4ea5c76cd142e4987b4ff7c591f67c1e4f308136182f5e24230aaf6b"
+            }
+          }
+        },
+        "6": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/41fb0f7c132792b6b90a84a42483e1dbfdbd3fae8fb764d5b6655978c1d4f194",
+          "build_json_sha256": "d53590187d9fefe6c8a009ac9c911288fa8c32897103476776c16dc4ec29e16c",
+          "binary_sha256": "e01adebfbbe444fb1dd1251bd15398e4777565c38e8c9a4d9f1a971cd24f5ed5",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/ed5a20f62d288936ec42a7877ffc5b246ec19a8cfd955627a4ffa40ed4fd2d1b",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/e0a7ea36f16c8e85007afe0f77797d3c2fe380ac4744aab1735ea1801f4e67f1",
+          "runs": {
+            "base-ed5": {
+              "record_sha256": "e66f91133d734250724676fd1a012b0f1fe504e97e87bb03fc554dad5633d30e",
+              "transcript_sha256": "cf969a89f9ea129e11a98553ea5ba80328a5fe3a4b11d050933af909235dd6e7"
+            },
+            "base-8df": {
+              "record_sha256": "421afb2f2352ef96eb446a7db5292ecedf38389065d719977310f86f29364905",
+              "transcript_sha256": "3e533ba0f990ba865951c3521dbf07e362925381f026167b4409523cf7a91352"
+            }
+          }
+        },
+        "9": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/b7b9295b885dff42247fe5ee835765d751a7a8e1abcdd01e8553944b3886b5e2",
+          "build_json_sha256": "9bdc4c4a9a4a3908f3d061d60506ac6c62f2e6a9fcf39cbd06c82d015863371b",
+          "binary_sha256": "390dfbdd2c473a1c857d21fe68cf96737dcf0fa999589541a24ad36bcf3e9bc5",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/eb4be20e77e4236c4d5ba5614a674bfde80d637496d6c7f2601f4a8bf1fc433f",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/11c058093cd1863bcffdd4ede59523a1f8b570c33b4504482bf3dd4baa551eae",
+          "runs": {
+            "base-eb4": {
+              "record_sha256": "86579afaba5b1d86a985e8c6ad2c736e628d0eab890bc4584744d8348692679e",
+              "transcript_sha256": "800243ecca10491f9c1b78579fff58c535702c740a416d329ba30bd6cb4e6f06"
+            }
+          }
+        },
+        "10": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/36d689b0e3e9f97a5f8e1a82db9e0491fd792a8e01b298b76325aac0835546ad",
+          "build_json_sha256": "e4652e163a2fe8030ed4ac2fb26196ce755fb79576d6e5d68871a9e9499e848f",
+          "binary_sha256": "12b7bad4fc78bfba9435c2ec42c6f8ccda6d04109bd73772ff6fb0ee398973b1",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/b5590cc89b90d93b9235c2be0b8369d0f8f3d5ecb29aefe415f68c6b0a729f95",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/ce3981b8aa1c69e1fff1f290b28b07ba95e84a4f0bf32019bae16cff7e3d5e08",
+          "runs": {
+            "base-2cc": {
+              "record_sha256": "6174fbc177f61a8be2a45364d8616f8371efd38db28cbc406b441766dd4ce0ff",
+              "transcript_sha256": "5d27428b62c62ece9364c51c17f2c91ab190ba46dad71a4b32b559db6250b6cc"
+            },
+            "base-b55": {
+              "record_sha256": "1d92c1a8e0ee6d29426bf23378d6839af19bbcb0e6411b487c046ce787fc661e",
+              "transcript_sha256": "68909798453dbca088369d7e17e1ca64fe0494a178eac9baacc92ea13783abc4"
+            },
+            "base-635": {
+              "record_sha256": "b4531d4c19cbe19a82afdd9003be42b232641a1eed9fd7954048233d3fa00518",
+              "transcript_sha256": "4c79156cc2b57b963e7ef7856ea25676fc4cef164c3fd3cc6d056465d6bb610f"
+            },
+            "base-open": {
+              "record_sha256": "024e04f6e6f0a37154076bc34fcc962997242c69b5785a37078f428bbb732b8c",
+              "transcript_sha256": "ca80226f138832360abc38334cbff189358d3af2742d3910f9d24fd8b54c37b4"
+            }
+          }
+        },
+        "11": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/9c0e14b7502972e7375aa37d804eb49cf91cb736ff27cb0db7cdb840f68e7d95",
+          "build_json_sha256": "29f6464d3a8a184684b1286c1a1f0fb0a459db7965462f92a8e640d6f4d100b9",
+          "binary_sha256": "e6b1656e569a88906d8f0486593cec2e51af67f64fbd61d980a608a7fc38b876",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/87947e186ba4c3907548538037cf0ef8e940ff1965845f17cc50fc262f820810",
+          "runs": {
+            "base-7de": {
+              "record_sha256": "fcf176e5bbccd11aabe2ce16af13398b193de2660e9a221b77dbe5ce27d7ce8f",
+              "transcript_sha256": "2cd9de6e3fbbf28e0ac251ec45166d9e01277fb15e0e5da18515a41e8216c255"
+            }
+          }
+        }
+      },
+      "opt": {
+        "7": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl/42f411c03683810e6d12142c029bd498e98754acd0f846c4569412e823822bf9",
+          "build_json_sha256": "f9a58c6786e16cdc77651e28a9a401bce8d3fc3153fb4b7cd057571fe880dbbe",
+          "binary_sha256": "c31efc632833543f8854eb16607aa11e3526a1888504b7625d5ced08a162ac74",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/2f4bd781665ca7d91ffb4c45f6c2be5e04a8ae57dd2267a462cb6affd8430e89",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/74b4a14f8134dc884e85f38c3b428c6e024e0e983fc477dbcf0ab91f16f0eda6",
+          "runs": {
+            "opt-0a7": {
+              "record_sha256": "26287fd5daf11f7e0415a0220cdc3587819273ef7b7d0b7505c0514ce1dd9ef7",
+              "transcript_sha256": "711bcb8d5e1c660076bf8716851951a19ff003a9717faba44c542098e9fe2df9"
+            },
+            "opt-bc1": {
+              "record_sha256": "7b4935d50d5062a58a71ff01de67523004400afd7b9956521df09c08d5948e89",
+              "transcript_sha256": "dfc97f0b24ac8e3827974190b02bf840be4b9a07780cf532d6a7a981cc2a18b7"
+            },
+            "opt-823": {
+              "record_sha256": "99991e44556ea8e0c28ed866fb9e2dda2c960c34a5beaff07ad8338c792b50ca",
+              "transcript_sha256": "3bcbf58b4714222372fd695899f831540873e51ffa1f6d43b2ab19fd71822f7e"
+            },
+            "opt-2f4": {
+              "record_sha256": "31d64f781b02cd3d8bc928f90338aaf472c4092e77c8824149b0f8c3cda2ae47",
+              "transcript_sha256": "1eadd84fdec5e0a7c2bd2b24670aa588d5a66b319e266ca6a4603f63d862db7d"
+            }
+          }
+        },
+        "4": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/0f96e164257e4c9746fc7cee745a579882bb0d4552d7a9c03e5264dbef6af6ac",
+          "build_json_sha256": "0971460cd14709d1376c6a5e04f821f99c1be59badf810b7fb3b8f83d362d26a",
+          "binary_sha256": "c5a50ab07048ffc0421ce5282a13daf133fd0d3c34e2acdaa742fa45721f75f7",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/daff2462ea9ae84f0685b7430a088df6fcb9d1c20dbfd34b9bb3b4edda219cbe",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/83f94f9e9edfead996c228f5563050aac1ae6968eb1e1d8ab31b0757b3fe8e4e",
+          "runs": {
+            "opt-daf": {
+              "record_sha256": "659cde24bfc1d9217d95ec5f90010ff0d0dbdbd82df2ab35ae408aefc4d2699f",
+              "transcript_sha256": "98542e5afce10c505e9567a69cdff0f318f0fb50c830b2103d41a131632a609e"
+            }
+          }
+        },
+        "6": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/d31ea0bf3fd36d377ac75d5ea3becbadc3292ff0839e07e8f301a336e4217aff",
+          "build_json_sha256": "51f197fada48b1e17256ff4fa702910ef86322d3ab68713f1b31983fea19d111",
+          "binary_sha256": "2846606b464650d2c7a2e10173b87947ea3bdf75cbeae7b61f93dc1c3f9684c9",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/ed5a20f62d288936ec42a7877ffc5b246ec19a8cfd955627a4ffa40ed4fd2d1b",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/4851cfa5492b525bd006a0de573a559519f354542022c1a6af8103c6ae65ae10",
+          "runs": {
+            "opt-ed5": {
+              "record_sha256": "e03d9c4750e9f3eadfe1bde12788d29abc8a951e982942ed6d8b08718ea381dc",
+              "transcript_sha256": "954bd652eada8829a881e1f877a3a0a88fe706f22f93cbd1a5e2b52c78d49738"
+            },
+            "opt-8df": {
+              "record_sha256": "ebc264a926e8d55c77f68272164e5716c2010ee4cdcd4af5ef393ed846933c4d",
+              "transcript_sha256": "5ec2f412262a42546e9b0e9fcb490c3aaac027006b899ba21cbd5076eddf3bfa"
+            }
+          }
+        },
+        "9": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/47931c9a14395ee512d379a67fde5bac30834e3e3059d457d0ca35cfaee42fe3",
+          "build_json_sha256": "3f9fa0ed6f34b8aedfdb6225d549acef927889a593dc66dda39c0ae0075a3f7e",
+          "binary_sha256": "4f42d9d3f3bf8ce2f129badb0d61d9bf1b42195fb1f8c51b8c2ca5311be99a4c",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/eb4be20e77e4236c4d5ba5614a674bfde80d637496d6c7f2601f4a8bf1fc433f",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/7235ad39e12e99cb93c86cf4cb785730b92c81722ccae2b98f746fe088333b7d",
+          "runs": {
+            "opt-eb4": {
+              "record_sha256": "2c80af846f1638325bcd0fe8eb5d41b732c46f412740d6dba40ec6826ca5a591",
+              "transcript_sha256": "79ca3694053e6e000a1548aae385c3068c1abd3191ac80d4691b80f2a756c1d4"
+            }
+          }
+        },
+        "10": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/8f9120fecedc2488cfeab7feb1b8bf238fb86dd8f5b65dfe6a0f810aa98da06b",
+          "build_json_sha256": "8395ce2295106bfbe0ad48da25c49e923f75cb47e0e327e8df41928db309f319",
+          "binary_sha256": "9c80b3d9c22c71e7fced9a27c84d8219d01e04e8c57dbf28e0f9b17950023c85",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/b5590cc89b90d93b9235c2be0b8369d0f8f3d5ecb29aefe415f68c6b0a729f95",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/4b31c6ae9bd1ea08b849911a439f80d0a04548df8a016f728ffcca220223a162",
+          "runs": {
+            "opt-2cc": {
+              "record_sha256": "de35d62adcd15a3db7761f883a595afbeafffd3499bae48dd76d38d0f9b73083",
+              "transcript_sha256": "37d14577b0e10f845b0bd001bfb9e4e60fdc2b699796d28df63808a2be9c93b3"
+            },
+            "opt-b55": {
+              "record_sha256": "0b636edb5203a852d12e24809413f32083849213290d8b99e7a5754027e2b333",
+              "transcript_sha256": "c4d544d74c258fa10a629603e849bb0ef9a942fcb8f59f162b2d53823b262629"
+            },
+            "opt-635": {
+              "record_sha256": "a8fee57fcd9f3107326dd59bc94030d7a93b014c3831f40a80fa9f19a39006e1",
+              "transcript_sha256": "2e6358e35137f518d665876fe394ad0d0cccd276eaba460de2421273285c009e"
+            },
+            "opt-open": {
+              "record_sha256": "a670f7801a84fb5283533831d16993d7316f7d6f428f8454b46300b55eaa3b97",
+              "transcript_sha256": "4f7ce2fc694e181cd7940ee87a3fea20c8eb88bc59d15a5567375ad97d384232"
+            }
+          }
+        },
+        "11": {
+          "work": "/home/ywt/gpu-resignoff/native-gpu-rtl-full12/75c7cdf43b3336a66922802d496450c3127b73eb86f8d0934031cb769c52c37d",
+          "build_json_sha256": "91c59ff86d1a460ea157178edb7a1c649375f5c55984f7be0ddbe4a99b731f2f",
+          "binary_sha256": "14286d1dc5c116ff91756a6b4d7838d60ef49fa7adefe3dbe173965af6069ffb",
+          "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/7de13d49c71d6a6a0b2e816757d1eb8e6a2480d4438c6bd40f5fc84cf50a1a64",
+          "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-gpu/f2d0fceb628125c647427ad3590b450adc9a14e5688ed83d12a6238f85ddff03",
+          "runs": {
+            "opt-7de": {
+              "record_sha256": "ccbdaeaa0c044c52f5e117bef046f5e7c1d88b3d3e000f8837d99fc463056abe",
+              "transcript_sha256": "87650f99043bee718cdac04f57fd6b3b19bb7c1e534c117bf68fe937f3c4980f"
+            }
+          }
+        }
+      }
+    },
+    "open_question": {
+      "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/sqrt5",
+      "image_sha256": "9d30e181ec709efb7c80b17716368bedf724d2d532f1e9e972c1d740c03dc2d7",
+      "question": "根号5等于几？",
+      "prompt_length": 10,
+      "baseline_record_sha256": "024e04f6e6f0a37154076bc34fcc962997242c69b5785a37078f428bbb732b8c",
+      "optimized_record_sha256": "a670f7801a84fb5283533831d16993d7316f7d6f428f8454b46300b55eaa3b97",
+      "answer_text": "我无法获知实时天气。"
+    },
+    "native_metrics_sha256": "34a7b436fc674782565c90419f8b345fa789eb08b2674e6f9c6ad946c5af4224",
+    "seed_semantics": {
+      "seed": 0,
+      "note": "Deterministic greedy/argmax decoding; runtime uses no RNG. Input identity is bound by selected image image_sha256 in native-metrics.json."
+    }
   }
 }

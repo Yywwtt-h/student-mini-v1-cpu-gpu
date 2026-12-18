@@ -23,6 +23,15 @@ python3 gpu/analysis/scripts/generate_figures.py    # B4.1 SVG figures (6 includ
 python3 gpu/analysis/scripts/build_report.py        # consolidated GPU-FINAL-REPORT.md
 ```
 
+Unified GPU reproduction entry (prepared WSL environment):
+
+```bash
+bash gpu/analysis/reproduce_gpu_all.sh evidence   # raw copies + handcalc + figures + report
+bash gpu/analysis/reproduce_gpu_all.sh collect    # re-collect P2 340/full1000 + Native Nano 12/open metrics
+bash gpu/analysis/reproduce_gpu_all.sh p2-run     # rebuild/run P2 340 records x classes 0/4/7 (long)
+bash gpu/analysis/reproduce_gpu_all.sh nano-run   # run Native Nano 12 frozen + open question RTL (long)
+```
+
 P2 fast-numeric RTL reproduction (prepared WSL environment):
 
 ```bash
@@ -36,6 +45,8 @@ python3 gpu/optimizations/p2-gpu-fast-numeric/tools/collect_p2_metrics.py \
   --vectors /home/ywt/gpu-resignoff/sources/data/golden/vectors.jsonl \
   --prediction gpu/optimizations/p2-gpu-fast-numeric/prediction.json \
   --out-dir gpu/optimizations/p2-gpu-fast-numeric/results
+# when all 1000 records exist in the work tree:
+python3 gpu/optimizations/p2-gpu-fast-numeric/tools/collect_p2_full1000.py --work "$W"
 ```
 
 The repository also contains the upstream installer/runner

@@ -65,10 +65,52 @@ for p in sorted((work / "runs").glob("*-c*/record.json")):
     o = p.parent.name.split("-")[0]
     if 330 <= int(o) <= 659 or 990 <= int(o) <= 999:
         rows.append(json.loads(p.read_text()))
-with gzip.open(out, "wt", encoding="utf-8") as f:
-    for r in rows:
-        f.write(json.dumps(r, sort_keys=True) + "\n")
+payload = "".join(json.dumps(r, sort_keys=True) + "\n" for r in rows).encode("utf-8")
+out.write_bytes(gzip.compress(payload, mtime=0))
 print("p2 raw records:", len(rows))
+PY
+fi
+
+# Native Nano all-12 + open-question full RTL transcripts (new lengths + open).
+if [ -f "$ROOT/native-full12-work.json" ]; then
+  mkdir -p "$RAW/nano/full12"
+  python3 - "$ROOT/native-full12-work.json" "$RAW/nano/full12" \
+    "$ROOT/sources/build/student-mini/native-image-open/sqrt5" <<'PY'
+import gzip, json, shutil, sys
+from pathlib import Path
+work_map = json.loads(Path(sys.argv[1]).read_text())
+out = Path(sys.argv[2])
+open_dir = Path(sys.argv[3])
+seen = set()
+for entry in work_map.values():
+    work = Path(entry["work"])
+    runs = work / "runs"
+    if not runs.is_dir():
+        continue
+    for run in sorted(runs.iterdir()):
+        rec = run / "record.json"
+        tr = run / "transcript.log"
+        if not rec.is_file() or not tr.is_file():
+            continue
+        label = work.name[:8] + "-" + run.name
+        if label in seen:
+            continue
+        seen.add(label)
+        data = tr.read_bytes()
+        (out / f"{label}.transcript.log.gz").write_bytes(gzip.compress(data, mtime=0))
+for name, target in [("manifest.json", "open-question.manifest.json"),
+                     ("host-golden.json", "open-question.host-golden.json"),
+                     ("student_mini_native_image.h", "open-question.student_mini_native_image.h")]:
+    p = open_dir / name
+    if p.is_file():
+        shutil.copyfile(p, out / target)
+img = open_dir / "image.bin"
+if img.is_file():
+    (out / "open-question.image.bin.gz").write_bytes(gzip.compress(img.read_bytes(), mtime=0))
+summary = Path(sys.argv[1]).parent / "logs" / "native-full12" / "native-full12-run-summary.json"
+if summary.is_file():
+    (out / "run-summary.json").write_bytes(summary.read_bytes())
+print("nano full12 transcripts:", len(seen))
 PY
 fi
 

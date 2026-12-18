@@ -28,5 +28,5 @@
       "p3": 1.9793114352450367
     }
   },
-  "note": "P1/P3 records were replayed with the P2-patched binary; source-level P1/P3 algorithms are unchanged from the P3 patch. P1 compiler code-generation/inlining shifted relative to the P3-only build (golden outputs unchanged). Shards skipped already-complete records; all 4 shards reported incomplete=0 after resume (retries recorded in run logs)."
+  "note": "P1/P3 records were replayed with the P2-patched binary; source-level P1/P3 algorithms are unchanged from the P3 patch. P1 compiler code-generation/inlining shifted relative to the P3-only build (golden outputs unchanged). All 4 shards reported incomplete=0."
 }
