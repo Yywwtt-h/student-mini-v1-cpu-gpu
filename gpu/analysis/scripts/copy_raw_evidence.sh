@@ -48,6 +48,13 @@ if [ -f "$ROOT/p2-gpu-work.txt" ]; then
     cp "$P2WORK/runs/$rec/record.json" "$RAW/p2/$rec.record.json"
     gzip -c "$P2WORK/runs/$rec/transcript.log" > "$RAW/p2/$rec.transcript.log.gz"
   done
+  # Representative final-source P1/P3 transcripts from the same full-1000 work tree.
+  for rec in 0000-c0 0660-c0; do
+    if [ -f "$P2WORK/runs/$rec/record.json" ]; then
+      cp "$P2WORK/runs/$rec/record.json" "$RAW/p2/final-$rec.record.json"
+      gzip -c "$P2WORK/runs/$rec/transcript.log" > "$RAW/p2/final-$rec.transcript.log.gz"
+    fi
+  done
   python3 - "$P2WORK" "$RAW/p2/all-records.jsonl.gz" <<'PY'
 import json, gzip, sys
 from pathlib import Path

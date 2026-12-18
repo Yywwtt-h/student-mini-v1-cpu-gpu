@@ -20,6 +20,7 @@
 |---|---|---|---|
 | `gpu/optimizations/p3-gpu-fast-numeric/results/metrics.json` / `metrics.csv` | 逐条 `rows[i].seed`（1..10） | 逐条 `rows[i].input_sha256` | 1000 条 RTL 重放主结果；`provenance.json` 记录 records/vectors/boundary/source/patch SHA |
 | `gpu/optimizations/p2-gpu-fast-numeric/results/metrics.json` / `metrics.csv` | 逐条 `rows[i].seed`（1..10） | 逐条 `rows[i].input_sha256` | P2 340 条×classes 0/4/7 RTL 重放；`provenance.json` 记录预测/补丁/父源/最终源/build/inputs SHA |
+| `gpu/optimizations/p2-gpu-fast-numeric/results/full1000-metrics.json` / `.csv` | 逐条 `rows[i].seed`（1..10） | 逐条 `rows[i].input_sha256` | 最终 P3+P2 源单次全 1000 条×classes 0/4/7 RTL；`full1000-provenance.json` 绑定源/补丁/边界/build SHA |
 | `gpu/optimizations/p2-gpu-fast-numeric/results/comparison.json` / `comparison.md` | 逐 case 聚合（源记录带 seed） | 逐 case/逐记录来自 `metrics.json` 的 `input_sha256` | 预测 vs 实测全 34 case 并排表 |
 | `gpu/optimizations/p2-gpu-fast-numeric/results/posthoc-ablation.json` | 逐条 `rows[o].seed` | 逐条 `rows[o].input_sha256` | post-hoc 偏差分解 10 条代表 ordinal（3 个变体，均逐位匹配 golden/final） |
 | `results/ablations.json` | 每个 sample 已补 `seed` | 每个 sample 已补 `input_sha256` | 另记录 `boundary_project_banked_sha256`、`records_sha256`、`vectors_sha256`、`prng` |
@@ -30,7 +31,7 @@
 
 ### 1.2 原始日志/数据副本（A4.3）
 
-- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 31 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）、`gpu/evidence/raw/p2/`（4 条代表 P2 ordinal 的 record/transcript 与全部 1020 条 P2 record 的 `all-records.jsonl.gz` 索引）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。
+- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 35 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）、`gpu/evidence/raw/p2/`（4 条代表 P2 ordinal、最终源 P1 ordinal 0 与 P3 ordinal 660 的 record/transcript，以及全部 1020 条 P2 record 的 `all-records.jsonl.gz` 索引）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。
 - v3 全芯片 STA 工作包已有 `gpu/evidence/fullchip-sta-v3/fullchip.rpt`、`completion.json`、`6_report.json`、`5_2_route.json`、`audit.log`；其 STA 详细 fields 报告与手算输入输出在 `gpu/evidence/handcalc/sta-fields/`。
 - `gpu/evidence/handcalc/conditions.json` 给出条件字段和来源；`power-abcvf.json/csv`、`logical-effort-vs-sta.json/csv`、`elmore-vs-spef.json/csv` 给出可机读的手算与 STA/SPEF 对照。
 
@@ -43,7 +44,7 @@
 
 - 1000 条 GPU RTL 重放（P3 330 + P1 330 + P2 340）全部完成：`records_measured=1000`，`mismatches=[]`，`class_drift=[]`；P3 valid 250 条、P3 330 条几何平均 **1.97605×**，全 1000 条 **1.25750×**（`metrics.json` `summary`；`README.md` 表格一致）。P1 1.00680×、P2 1.00628×；最差题 1.00160×，无变慢题。
 - P2 优化（补丁 `0003`，独立工作树 `2beeff…94681c`，同一重建 release 边界/时钟/输入）：340 条 P2 record × counter classes 0/4/7 共 1020 runs 全部完成，`mismatches=0`、`class_drift=0`，每条输出逐位匹配冻结 baseline 与 golden；全 340 geomean **1.10855×**（预注册预测 1.01812×），260 OK geomean **1.13838×**（预测 1.02376×），min 1.01603× / max 1.23336×；mean cycles 129,366.55→113,906.76（总周期 43,984,627→38,728,300，省 5,256,327），mean instructions 11,211.66→9,770.02（共省 490,160 条）。
-- D.1 组合口径：P3 工作树的全 1000 条结果与 P2 工作树的 340 条结果来自两个独立构建；把 P2 340 条替换进同基线 1000 条列表得到指示性合并 geomean **1.29957×**（非同一次 1000 条全量运行，报告不把它当作单次全量结果；单次全量结果以 P3 1000 条 1.25750× 与 P2 340 条 1.10855× 分开列出）。
+- 在含 P2 补丁的最终源（`a200459…9089d`，补丁 0003 on P3 父源）同一工作树重跑全部 1000 条×classes 0/4/7：`records_measured=1000`，`mismatches=0`，`class_drift=0`，全 1000 条 geomean **1.31368×**（valid 770 **1.41790×**，min 1.01603× / max 2.69145×）；分算子 P1 **1.03856×**（330）、P2 **1.10855×**（340）、P3 **1.97931×**（330）。mean cycles 179,371.84→115,586.89（总 179,371,840→115,586,893，−35.56%），mean instructions 15,871.86→9,971.83；class 4/7 访存：D-cache accepted 8B requests 1,920,863→1,565,366（−18.5%），DMA accepted blocks 27,078,912→25,216,640 bytes（−6.9%）。这是 P3+P2 单一最终源的 GPU RTL 结果（`results/full1000-metrics.json`、`full1000-provenance.json`）。注意 P2 补丁源码只改 `op==2` 分支；最终 build 的 P1 源码路径未改但其 geomean 从 P3-only build 的 1.00680× 变为 1.03856×（逐位 golden 不变），来自新增 P2 函数/分支后编译器内联与代码生成变化（P1 mean instructions 9,542.3→9,218.7 vs P3-only 9,539.8；约每 query 行省 ~365 条指令）；不要把 P1 的这部分增益当作新的 P1 算法改动。P3 1.97931× 与 P3-only build 1.97605× 的微小差异同为代码布局效应。
 - Host 等价性：`results/host-equiv.txt` 16,501,000 次比较，0 失败；A1 数据类型/范围/舍入与饱和的逐位等价论证见 `design.md` 第 61–77 行。
 - 布线后门级重放：目前只有 3 条代表记录（P3 ordinal 660、P1 0、P2 330），均 0 mismatched cycles / 0 races（`results/gate-replay.json`）。这**不是**全 1000 条门级通过，报告和 `GATE-REPLAY.md` 均如实注明；全量 1000 条优化前后门级重放仍是未完成项。
 - Nano（D.4）：4 题 GPU RTL session geomean **1.3022×**；`一加一？` session 8,394,731→6,354,437 cycles（1.3211×），首 token 4,344,767→3,048,018（1.4254×），后续 per-token 1,012,491→826,604.8（1.2249×）；host 等价 1,212/1,212 通过。其余 8 题只有 host 等价，未跑 GPU RTL；Nano 门级未跑（`NANO.md`）。
@@ -266,7 +267,7 @@
 
 ### 5.3 实验控制与测量边界（C3）
 
-- 主对比：P3 1000 条与 P2 340 条分别在各自构建工作树中执行，均使用同一重建 release 边界（`bf9002ed…fa03`）、同一冻结 1000 条输入/种子、同一 10 ns 时钟与逐位 baseline/golden 比较；P2 provenance 绑定预测/补丁/父源/最终源/build/input/functional ISO SHA。消融变体在较早同一 `ae31…` 边界上对比（相对效果可比，绝对值差已声明）；P1/P2 算法未变但代码布局变化产生的约 0.6% 周期/指令偏移保留为布局对照；基线冻结值在边界上 4 个采样 ordinal 精确复现。测量只采用 Vortex mapped-core RTL 的 `cycles/instructions` 与 MPM 计数器，排除 host 耗时/功能模拟器。P2 事后诊断只覆盖 10 条代表 ordinal，不是全 340；现有 3 条门级代表记录不能当作全量门级通过。
+- 主对比：P3-only 工作树 1000 条、P2 340 条与最终 P3+P2 源单次全 1000 条（`full1000-metrics.json`）均在同一重建 release 边界（`bf9002ed…fa03`）、同一冻结 1000 条输入/种子、同一 10 ns 时钟上逐条执行并逐位比较 baseline/golden；P2 provenance 绑定预测/补丁/父源/最终源/build/input/functional SHA。消融变体在较早同一 `ae31…` 边界上对比（相对效果可比，绝对值差已声明）；P1/P2 源码路径未变但编译器/代码布局变化产生的偏移（P3-only 对 P1/P2 约 +0.6%，最终 build 对 P1 约 +3.2% 内联/代码生成收益）被单独标明；基线冻结值在边界上 4 个采样 ordinal 精确复现。测量只采用 Vortex mapped-core RTL 的 `cycles/instructions` 与 MPM 计数器，排除 host 耗时/功能模拟器。P2 事后诊断只覆盖 10 条代表 ordinal，不是全 340；现有 3 条门级代表记录不能当作全量门级通过。
 
 ## 6. 时序方程与正确性论证（B3.1 / B3.3）
 

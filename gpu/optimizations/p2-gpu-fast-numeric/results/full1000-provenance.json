@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "Single-build full 1000-record GPU RTL replay on the final P3+P2 device scalar source",
+  "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/2beeff2977847bd9ea76017129b4fa5095f282c046b68781f29e2d4e5e94681c",
+  "scalar_source": "gpu/optimizations/p2-gpu-fast-numeric/student_mini_scalar_p2.c",
+  "scalar_sha256": "a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d",
+  "patch": "gpu/optimizations/p2-gpu-fast-numeric/patches/0003-p2-gpu-fast-numeric.patch",
+  "patch_sha256": "738fcb8d653af2a4f83b10b57e8c2a753abcfdcadb0f07870584cc5f5394cf5f",
+  "boundary_project_banked_sha256": "bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03",
+  "baseline_records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
+  "input_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/input-images/d56e95aa4f195328b50f3a65f854c00f2c4e489b5c23041b03148bcd44ed70ec",
+  "functional": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-fault/38cdefdc9499dee7df3c29a7f4c7a097b9af0f1a102b30111369cb050fb85d14",
+  "build_work_provenance": "gpu/optimizations/p2-gpu-fast-numeric/results/provenance.json",
+  "collector": "gpu/optimizations/p3-gpu-fast-numeric/tools/collect_p3_metrics.py --operator all --baseline-records gpu/assets/data/records/gpu.jsonl --frozen-records gpu/assets/data/records/gpu.jsonl",
+  "metrics_file": "gpu/optimizations/p2-gpu-fast-numeric/results/full1000-metrics.json",
+  "metrics_sha256": "ecf13074d3dec3456220316a1ceacc96f345d85d8e260d2a5f6a5f12ad37ae70",
+  "csv_sha256": "35e865561ef3998d56322d11c494c2c87b5571ff179f20dfce707370485d6750",
+  "records": 1000,
+  "classes": "0/4/7 for all 1000 records (runner CLASSES=(0,4,7))",
+  "mismatches": 0,
+  "class_drift": 0,
+  "summary": {
+    "speedup_geomean_all": 1.3136769244748723,
+    "speedup_geomean_valid": 1.4178992008511155,
+    "operators": {
+      "p1": 1.038561297710203,
+      "p2": 1.1085462874777976,
+      "p3": 1.9793114352450367
+    }
+  },
+  "note": "P1/P3 records were replayed with the P2-patched binary; source-level P1/P3 algorithms are unchanged from the P3 patch. P1 compiler code-generation/inlining shifted relative to the P3-only build (golden outputs unchanged). Shards skipped already-complete records; all 4 shards reported incomplete=0 after resume (retries recorded in run logs)."
+}

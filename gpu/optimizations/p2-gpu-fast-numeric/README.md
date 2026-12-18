@@ -14,7 +14,7 @@ source (`parent-student_mini_scalar.c`, SHA-256
 | Prediction commit (written before any P2 source change) | `73dc085` (`PREDICTION.md`, `prediction.json`) |
 | P2 patch | `patches/0003-p2-gpu-fast-numeric.patch` SHA-256 `738fcb8d653af2a4f83b10b57e8c2a753abcfdcadb0f07870584cc5f5394cf5f` |
 | P2 final scalar source | `student_mini_scalar_p2.c` SHA-256 `a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d` |
-| Verified records | 340/340 P2 records × counter classes 0/4/7 = 1020 complete runs |
+| Verified records | 340/340 P2 records × counter classes 0/4/7 = 1020 complete runs; plus a single-build full 1000-record × classes 0/4/7 run on the same P3+P2 source (`results/full1000-metrics.json`) |
 | Mismatches / class drift | `0` / `0` (all outputs bit-identical to frozen baseline and golden) |
 | Measured geomean speedup, all 340 | **1.10855×** (predicted 1.01812×) |
 | Measured geomean speedup, 260 OK | **1.13838×** (predicted 1.02376×) |
@@ -64,6 +64,31 @@ records, with `N_q5 = rows*n` and `N_exp = 2*rows*(n-1)`.
 Full per-case side-by-side table: `results/comparison.md` and
 `results/comparison.json`; per-record rows with seed/input SHA:
 `results/metrics.json` / `results/metrics.csv`.
+
+### Single-build full 1000-record check on the final P3+P2 source
+
+After the 340-record P2 run, the remaining P1/P3 ordinals were replayed in the
+same work tree with the same P2 final binary (runner `CLASSES=(0,4,7)`;
+already-complete P2 records reused; all four shards finished `incomplete=0`).
+`results/full1000-metrics.json` (collected by the P3 collector with
+`--operator all` against frozen baseline/golden) reports:
+
+- `records_measured=1000`, `mismatches=[]`, `class_drift=[]`; all 1000
+  outputs/statuses bit-identical to frozen baseline and golden.
+- All 1000 geomean **1.31368×** (valid 770 **1.41790×**); operators:
+  P1 **1.03856×** (330), P2 **1.10855×** (340), P3 **1.97931×** (330).
+- Mean cycles 179,371.84 → 115,586.89 (total 179,371,840 → 115,586,893,
+  −35.56%); mean instructions 15,871.86 → 9,971.83; D-cache 8-byte requests
+  1,920,863 → 1,565,366 (−18.5%); DMA 64-byte blocks bytes 27,078,912 →
+  25,216,640 (−6.9%).
+- Caveat: the P2 patch only changes the device `op==2` branch. P1's source
+  path is unchanged, yet the final P3+P2 build gives P1 1.03856× vs
+  P3-only build's 1.00680× (P1 mean instructions 9,542.3 → 9,218.7 vs
+  P3-only 9,539.8), a compiler inlining/code-generation shift from adding the
+  P2 functions/branch (≈365 instructions saved per query row; outputs remain
+  bit-exact). P3's 1.97931× vs 1.97605× is likewise a small code-layout
+  shift. These are reported as build/codegen effects, not new P1/P3
+  algorithm changes. Provenance: `results/full1000-provenance.json`.
 
 ### Why the measured speedup is much larger than predicted
 
@@ -152,7 +177,8 @@ gate-level (D.2) signoff were **not measured** and are not claimed.
 - Results: `results/provenance.json` (build/inputs/patch/source/prediction
   hashes, build boundary `bf9002ed…fa03`, input image `d56e95aa…70ec`,
   functional `38cdefdc…5d14`), `results/metrics.json/.csv`,
-  `results/comparison.json/.md`, `results/posthoc-ablation.json`.
+  `results/comparison.json/.md`, `results/posthoc-ablation.json`,
+  `results/full1000-metrics.json/.csv`, `results/full1000-provenance.json`.
 - Reproduction (prepared GPU WSL environment):
   `bash gpu/optimizations/p2-gpu-fast-numeric/tools/build_p2_rtl.sh`, then
   `bash gpu/optimizations/p2-gpu-fast-numeric/tools/run_p2_rtl.sh <shard> 4`
