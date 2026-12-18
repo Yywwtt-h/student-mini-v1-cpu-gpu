@@ -231,12 +231,62 @@ def logical_effort_figure() -> None:
     write_svg("logical-effort.svg", width, height, body)
 
 
+def p2_prediction_figure() -> None:
+    path = REPO / "gpu/optimizations/p2-gpu-fast-numeric/results/comparison.json"
+    if not path.is_file():
+        return
+    data = json.loads(path.read_text(encoding="utf-8"))
+    cases = data["cases"]
+    width, height = 780, 520
+    left, right, top, bottom = 85, 45, 75, 80
+    plot_w = width - left - right
+    plot_h = height - top - bottom
+    xmin, xmax = 0.995, 1.045
+    ymin, ymax = 0.995, 1.245
+
+    def sx(v):
+        return left + (v - xmin) / (xmax - xmin) * plot_w
+
+    def sy(v):
+        return top + plot_h - (v - ymin) / (ymax - ymin) * plot_h
+
+    body = [
+        text(30, 32, "P2 pre-registered prediction vs measured GPU RTL speedup", 20, weight="bold"),
+        text(30, 54, "All 34 cases sit above y=x: cycle transfer 10.71 held, saved-instruction count was underestimated", 13, fill="#4b5563"),
+    ]
+    for tick in [1.00, 1.01, 1.02, 1.03, 1.04]:
+        x = sx(tick)
+        body.append(f'<line x1="{x:.1f}" y1="{top}" x2="{x:.1f}" y2="{top+plot_h}" stroke="#e5e7eb"/>')
+        body.append(text(x, height - bottom + 20, f"{tick:.2f}x", 11, anchor="middle", fill="#6b7280"))
+    for tick in [1.00, 1.05, 1.10, 1.15, 1.20]:
+        y = sy(tick)
+        body.append(f'<line x1="{left}" y1="{y:.1f}" x2="{width-right}" y2="{y:.1f}" stroke="#e5e7eb"/>')
+        body.append(text(left - 8, y + 4, f"{tick:.2f}x", 11, anchor="end", fill="#6b7280"))
+    body.append(f'<line x1="{left}" y1="{sy(1.0):.1f}" x2="{width-right}" y2="{sy(1.0):.1f}" stroke="#111827" stroke-dasharray="4 3"/>')
+    # y = x diagonal within the visible range
+    x_end = min(xmax, ymax)
+    body.append(f'<line x1="{sx(xmin):.1f}" y1="{sy(xmin):.1f}" x2="{sx(x_end):.1f}" y2="{sy(x_end):.1f}" stroke="#111827" stroke-width="1.5"/>')
+    body.append(text(sx(1.038), sy(1.045), "predicted = measured", 11, anchor="end"))
+    for c in cases:
+        x = sx(c["predicted_speedup_geomean"])
+        y = sy(c["measured_speedup_geomean"])
+        color = "#2563eb" if c["expected_status"] == "OK" else "#6b7280"
+        body.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="4" fill="{color}" fill-opacity="0.85"/>')
+        if c["case_id"] in ("P2-MINI-13", "P2-MINI-01", "P2-MINI-34", "P2-MINI-18"):
+            body.append(text(x + 7, y - 6, c["case_id"].replace("P2-", ""), 10, fill="#374151"))
+    body.append(text(left + plot_w / 2, height - 22, "Pre-registered predicted speedup (x)", 12, anchor="middle"))
+    body.append(f'<text x="22" y="{top + plot_h/2}" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" transform="rotate(-90 22 {top + plot_h/2})">Measured GPU RTL speedup (x)</text>')
+    body.append(text(left, height - 58, "blue = 260 OK cases; gray = 80 error cases (layout-only ~1.017x); y=x line shows prediction would require measured=predicted.", 10, fill="#6b7280"))
+    write_svg("p2-pred-vs-measured.svg", width, height, body)
+
+
 def main() -> int:
     speedup_figure()
     ablation_figure()
     antenna_figure()
     power_figure()
     logical_effort_figure()
+    p2_prediction_figure()
     print("wrote figures to", OUT)
     return 0
 

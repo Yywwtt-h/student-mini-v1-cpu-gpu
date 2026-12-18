@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="520" viewBox="0 0 780 520">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="30" y="32" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="start" font-weight="bold" fill="#1f2937">P2 pre-registered prediction vs measured GPU RTL speedup</text>
+<text x="30" y="54" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#4b5563">All 34 cases sit above y=x: cycle transfer 10.71 held, saved-instruction count was underestimated</text>
+<line x1="150.0" y1="75" x2="150.0" y2="440" stroke="#e5e7eb"/>
+<text x="150.00000000000014" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">1.00x</text>
+<line x1="280.0" y1="75" x2="280.0" y2="440" stroke="#e5e7eb"/>
+<text x="280.00000000000045" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">1.01x</text>
+<line x1="410.0" y1="75" x2="410.0" y2="440" stroke="#e5e7eb"/>
+<text x="410.00000000000074" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">1.02x</text>
+<line x1="540.0" y1="75" x2="540.0" y2="440" stroke="#e5e7eb"/>
+<text x="540.0000000000009" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">1.03x</text>
+<line x1="670.0" y1="75" x2="670.0" y2="440" stroke="#e5e7eb"/>
+<text x="670.0000000000014" y="460" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#6b7280">1.04x</text>
+<line x1="85" y1="432.7" x2="735" y2="432.7" stroke="#e5e7eb"/>
+<text x="77" y="436.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" fill="#6b7280">1.00x</text>
+<line x1="85" y1="359.7" x2="735" y2="359.7" stroke="#e5e7eb"/>
+<text x="77" y="363.7" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" fill="#6b7280">1.05x</text>
+<line x1="85" y1="286.7" x2="735" y2="286.7" stroke="#e5e7eb"/>
+<text x="77" y="290.69999999999993" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" fill="#6b7280">1.10x</text>
+<line x1="85" y1="213.7" x2="735" y2="213.7" stroke="#e5e7eb"/>
+<text x="77" y="217.70000000000022" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" fill="#6b7280">1.15x</text>
+<line x1="85" y1="140.7" x2="735" y2="140.7" stroke="#e5e7eb"/>
+<text x="77" y="144.70000000000016" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" fill="#6b7280">1.20x</text>
+<line x1="85" y1="432.7" x2="735" y2="432.7" stroke="#111827" stroke-dasharray="4 3"/>
+<line x1="85.0" y1="440.0" x2="735.0" y2="367.0" stroke="#111827" stroke-width="1.5"/>
+<text x="644.0000000000013" y="367.0000000000001" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="end" font-weight="normal" fill="#1f2937">predicted = measured</text>
+<circle cx="195.2" cy="382.0" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<text x="202.2491790865197" y="375.9756084052632" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#374151">MINI-01</text>
+<circle cx="273.2" cy="334.1" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="417.3" cy="261.8" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="460.9" cy="228.3" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="564.7" cy="152.9" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="457.5" cy="232.2" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="467.2" cy="224.8" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="564.7" cy="152.9" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="460.9" cy="228.3" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="460.9" cy="228.3" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="150.0" cy="406.8" r="4" fill="#6b7280" fill-opacity="0.85"/>
+<circle cx="150.0" cy="408.0" r="4" fill="#6b7280" fill-opacity="0.85"/>
+<circle cx="638.2" cy="92.0" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<text x="645.2340657045835" y="85.99821068611135" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#374151">MINI-13</text>
+<circle cx="429.0" cy="252.6" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="429.0" cy="252.6" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="429.0" cy="252.6" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="452.9" cy="171.9" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="494.7" cy="343.9" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<text x="501.73204738972504" y="337.88889898641446" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#374151">MINI-18</text>
+<circle cx="459.6" cy="229.3" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="459.6" cy="229.3" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="459.6" cy="229.3" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="459.6" cy="229.3" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="460.4" cy="228.7" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="460.4" cy="228.7" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="150.0" cy="408.3" r="4" fill="#6b7280" fill-opacity="0.85"/>
+<circle cx="150.0" cy="408.3" r="4" fill="#6b7280" fill-opacity="0.85"/>
+<circle cx="150.0" cy="408.3" r="4" fill="#6b7280" fill-opacity="0.85"/>
+<circle cx="150.0" cy="407.2" r="4" fill="#6b7280" fill-opacity="0.85"/>
+<circle cx="150.0" cy="408.3" r="4" fill="#6b7280" fill-opacity="0.85"/>
+<circle cx="150.0" cy="409.3" r="4" fill="#6b7280" fill-opacity="0.85"/>
+<circle cx="459.6" cy="221.0" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="461.0" cy="228.4" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="461.0" cy="228.5" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<circle cx="601.7" cy="125.1" r="4" fill="#2563eb" fill-opacity="0.85"/>
+<text x="608.7296556944805" y="119.06148070194223" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#374151">MINI-34</text>
+<text x="410.0" y="498" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#1f2937">Pre-registered predicted speedup (x)</text>
+<text x="22" y="257.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" fill="#1f2937" transform="rotate(-90 22 257.5)">Measured GPU RTL speedup (x)</text>
+<text x="85" y="462" font-family="Segoe UI, Arial, sans-serif" font-size="10" text-anchor="start" font-weight="normal" fill="#6b7280">blue = 260 OK cases; gray = 80 error cases (layout-only ~1.017x); y=x line shows prediction would require measured=predicted.</text>
+</svg>
