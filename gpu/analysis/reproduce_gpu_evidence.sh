@@ -4,6 +4,9 @@
 # The v3 routed netlists/SPEFs and the fixed GPU toolchain are expected in the
 # prepared /home/ywt/gpu-resignoff and ORFS work trees documented in
 # gpu/evidence/GPU-FINAL-REPORT.md and gpu/evidence/handcalc/README.md.
+# For the upstream from-APT/Python/OpenROAD installer and P1-P4 runner see
+# gpu/sources/scripts/install_and_run_p1_p4.sh; this wrapper does not install
+# the GPU-specific Vortex/chipStar/OpenSTA/v3 assets from scratch.
 set -euo pipefail
 cd /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu
 bash gpu/analysis/scripts/copy_raw_evidence.sh

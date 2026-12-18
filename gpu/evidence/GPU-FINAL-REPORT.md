@@ -34,6 +34,11 @@
 - v3 全芯片 STA 工作包已有 `gpu/evidence/fullchip-sta-v3/fullchip.rpt`、`completion.json`、`6_report.json`、`5_2_route.json`、`audit.log`；其 STA 详细 fields 报告与手算输入输出在 `gpu/evidence/handcalc/sta-fields/`。
 - `gpu/evidence/handcalc/conditions.json` 给出条件字段和来源；`power-abcvf.json/csv`、`logical-effort-vs-sta.json/csv`、`elmore-vs-spef.json/csv` 给出可机读的手算与 STA/SPEF 对照。
 
+### 1.3 一键安装/复现脚本（A4.1）
+
+- 工作包自带 `gpu/sources/scripts/install_and_run_p1_p4.sh`：从 APT 包、Python 锁文件、版本锁定源码到 ORFS/SKY130 工具链安装，并可跑 P1–P4 golden/RTL/PPA（支持 `--phase setup|golden|rtl|ppa`、`--project`、`--yes`、`--skip-openroad`；日志在 `build/setup-logs/`）。该脚本属于冻结 `gpu/sources` 原工作包；本轮未在全新机器上重新执行它，因此只作为安装/运行入口证据，不把未验证的从零安装写成已测通过。
+- GPU 侧已准备的 WSL 环境上一键重建：`SKIP_STA_FIELDS=1 bash gpu/analysis/reproduce_gpu_evidence.sh`（重新生成手算/格式变体/图/报告/原始日志副本；不加 `SKIP_STA_FIELDS=1` 会重跑约 20 分钟的 v3 STA fields）；P2 快数值重放：`tools/build_p2_rtl.sh` → `tools/run_p2_rtl.sh <shard> 4` → `tools/collect_p2_provenance.py` / `collect_p2_metrics.py`；P3/Nano/门级代表性重放脚本在 `gpu/optimizations/p3-gpu-fast-numeric/tools/`。Vortex/chipStar/OpenSTA/v3 物理资产的从零安装仍需按 `gpu/README.md` 与 `gpu/analysis/README.md` 的 WSL 路径说明准备，未提供并验证一个完全从零安装这些 GPU 专用工具的一键脚本。
+
 ## 2. 正确性与优化结果（A1/A2/D）
 
 - 1000 条 GPU RTL 重放（P3 330 + P1 330 + P2 340）全部完成：`records_measured=1000`，`mismatches=[]`，`class_drift=[]`；P3 valid 250 条、P3 330 条几何平均 **1.97605×**，全 1000 条 **1.25750×**（`metrics.json` `summary`；`README.md` 表格一致）。P1 1.00680×、P2 1.00628×；最差题 1.00160×，无变慢题。

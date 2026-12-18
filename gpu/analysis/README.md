@@ -19,8 +19,30 @@ bash gpu/analysis/scripts/copy_raw_evidence.sh      # raw log/summary copies + S
 python3 gpu/analysis/scripts/add_run_provenance.py  # seed/input metadata on existing result JSON
 python3 gpu/analysis/scripts/handcalc.py            # B1.1 logical effort + B1.2 Elmore
 python3 gpu/analysis/scripts/power_abcvf.py         # B1.3 alpha*C*V^2*f
-python3 gpu/analysis/scripts/generate_figures.py    # B4.1 SVG figures
+python3 gpu/analysis/scripts/generate_figures.py    # B4.1 SVG figures (6 including P2 prediction vs measured)
 python3 gpu/analysis/scripts/build_report.py        # consolidated GPU-FINAL-REPORT.md
 ```
+
+P2 fast-numeric RTL reproduction (prepared WSL environment):
+
+```bash
+bash gpu/optimizations/p2-gpu-fast-numeric/tools/build_p2_rtl.sh
+# repeat shards 0..3 (resumable)
+bash gpu/optimizations/p2-gpu-fast-numeric/tools/run_p2_rtl.sh 0 4
+W=$(cat /home/ywt/gpu-resignoff/p2-gpu-work.txt)
+python3 gpu/optimizations/p2-gpu-fast-numeric/tools/collect_p2_provenance.py --work "$W"
+python3 gpu/optimizations/p2-gpu-fast-numeric/tools/collect_p2_metrics.py \
+  --work "$W" --records gpu/assets/data/records/gpu.jsonl \
+  --vectors /home/ywt/gpu-resignoff/sources/data/golden/vectors.jsonl \
+  --prediction gpu/optimizations/p2-gpu-fast-numeric/prediction.json \
+  --out-dir gpu/optimizations/p2-gpu-fast-numeric/results
+```
+
+The repository also contains the upstream installer/runner
+`gpu/sources/scripts/install_and_run_p1_p4.sh` (APT + pinned Python +
+locked source + OpenROAD/SKY130 setup and P1–P4 golden/RTL/PPA runs). This
+analysis wrapper and the P2/P3 GPU scripts assume the prepared GPU WSL
+environment (Vortex/chipStar/OpenSTA/v3 physical assets); they do not install
+those GPU-specific tools from a clean machine.
 
 Inputs and hashes are listed in `gpu/evidence/handcalc/README.md`. The prepared environment provenance (versions/bindings) remains in the existing GPU evidence JSON files; this wrapper does not install OpenROAD or recreate the frozen build environment from scratch.
