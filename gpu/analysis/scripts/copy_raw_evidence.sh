@@ -39,6 +39,32 @@ if [ -f "$ROOT/gate-replay/replay-p2-0330.log" ]; then
   cp "$ROOT/gate-replay/replay-p2-0330.log" "$RAW/gate-replay/replay-p2-0330.log"
 fi
 
+# P2 fast-numeric RTL replay raw evidence: representative records/transcripts
+# plus a compact index of all 1020 P2 record.json files (340 ordinals x classes 0/4/7).
+if [ -f "$ROOT/p2-gpu-work.txt" ]; then
+  P2WORK=$(cat "$ROOT/p2-gpu-work.txt")
+  mkdir -p "$RAW/p2"
+  for rec in 0330-c0 0370-c0 0570-c0 0990-c0; do
+    cp "$P2WORK/runs/$rec/record.json" "$RAW/p2/$rec.record.json"
+    gzip -c "$P2WORK/runs/$rec/transcript.log" > "$RAW/p2/$rec.transcript.log.gz"
+  done
+  python3 - "$P2WORK" "$RAW/p2/all-records.jsonl.gz" <<'PY'
+import json, gzip, sys
+from pathlib import Path
+work = Path(sys.argv[1])
+out = Path(sys.argv[2])
+rows = []
+for p in sorted((work / "runs").glob("*-c*/record.json")):
+    o = p.parent.name.split("-")[0]
+    if 330 <= int(o) <= 659 or 990 <= int(o) <= 999:
+        rows.append(json.loads(p.read_text()))
+with gzip.open(out, "wt", encoding="utf-8") as f:
+    for r in rows:
+        f.write(json.dumps(r, sort_keys=True) + "\n")
+print("p2 raw records:", len(rows))
+PY
+fi
+
 # Hashes make the copied raw logs self-checking.
 ( cd "$RAW" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum ) > "$RAW/SHA256SUMS"
 echo "copied raw evidence: $(wc -l < "$RAW/SHA256SUMS") files"

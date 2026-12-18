@@ -7,7 +7,8 @@
 
 - 平台：GPU。冻结记录：`gpu/assets/data/records/gpu.jsonl`，1000 条，SHA-256 `bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee`；golden vectors SHA-256 `b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974`。
 - 优化补丁：`gpu/optimizations/p3-gpu-fast-numeric/patches/0001-p3-gpu-fast-numeric.patch`（SHA-256 `b6d538d5f5151d72396896b97925866c0d5538422d67ebd3f6f70cd48a80b096`），只修改 `software/student_mini_scalar.c` 的设备端 P3 数值路径；GPU 硬件 RTL/netlist、时钟、输入和 golden 未变。Nano 补丁 `0002-gpu-native-nano-p3-fast-numeric.patch` 同样只修改设备端。
-- 优化后最终标量源 SHA-256：`9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9`；重建 release 边界 `project-banked.v` SHA-256：`bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03`。
+- P2 补丁：`gpu/optimizations/p2-gpu-fast-numeric/patches/0003-p2-gpu-fast-numeric.patch`（SHA-256 `738fcb8d653af2a4f83b10b57e8c2a753abcfdcadb0f07870584cc5f5394cf5f`），在 P3-patched 父源 `9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9` 上只增加 `op==2` 设备端快速数值路径；P2 最终设备源 `student_mini_scalar_p2.c` SHA-256 `a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d`。P3/P2 均为设备端标量软件优化，GPU 硬件 RTL/netlist、时钟、输入和 golden 未变，CPU/host 分支未改。
+- 优化后最终标量源 SHA-256：P3-only `9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9`，含 P2 的最终源 `a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d`；重建 release 边界 `project-banked.v` SHA-256：`bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03`。
 - 工具链/模型/测试集版本：
   - 工具版本（`conditions.json` `tool_versions`）：ORFS `aabf2a39`，OpenROAD `90e29809c3`，OpenSTA `3.1.0`，Yosys `0.69`，Verilator `5.050`，Vortex `b8c5a24`，OpenRAM `1.2.50`。
   - 标准单元 Liberty：`sky130_fd_sc_hd__tt_025C_1v80.lib`，SHA-256 `ec0e1067a35c8bf20b11e58d1e8ac53326067e4dac84a125cc1b917a3518d0d9`；工艺角 `sky130hd tt`，电压 1.8 V，温度 25 °C。
@@ -18,6 +19,9 @@
 | 结果文件 | seed 记录 | 输入校验值 | 说明 |
 |---|---|---|---|
 | `gpu/optimizations/p3-gpu-fast-numeric/results/metrics.json` / `metrics.csv` | 逐条 `rows[i].seed`（1..10） | 逐条 `rows[i].input_sha256` | 1000 条 RTL 重放主结果；`provenance.json` 记录 records/vectors/boundary/source/patch SHA |
+| `gpu/optimizations/p2-gpu-fast-numeric/results/metrics.json` / `metrics.csv` | 逐条 `rows[i].seed`（1..10） | 逐条 `rows[i].input_sha256` | P2 340 条×classes 0/4/7 RTL 重放；`provenance.json` 记录预测/补丁/父源/最终源/build/inputs SHA |
+| `gpu/optimizations/p2-gpu-fast-numeric/results/comparison.json` / `comparison.md` | 逐 case 聚合（源记录带 seed） | 逐 case/逐记录来自 `metrics.json` 的 `input_sha256` | 预测 vs 实测全 34 case 并排表 |
+| `gpu/optimizations/p2-gpu-fast-numeric/results/posthoc-ablation.json` | 逐条 `rows[o].seed` | 逐条 `rows[o].input_sha256` | post-hoc 偏差分解 10 条代表 ordinal（3 个变体，均逐位匹配 golden/final） |
 | `results/ablations.json` | 每个 sample 已补 `seed` | 每个 sample 已补 `input_sha256` | 另记录 `boundary_project_banked_sha256`、`records_sha256`、`vectors_sha256`、`prng` |
 | `results/native-metrics.json` | 顶层及每个 `questions[i]`/baseline/optimized/first-token 记录 `seed=0`，并注明确定性 argmax 无 RNG | 每个记录补 `input_image_sha256`（image.bin SHA）、`prompt_tokens`、`question` | 来源：4 个 selected image manifest |
 | `results/native-provenance.json` | 补 `seed_semantics` | 绑定 build/binary/run/record SHA | 与 `native-metrics.json` 互相对应 |
@@ -26,17 +30,27 @@
 
 ### 1.2 原始日志/数据副本（A4.3）
 
-- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 22 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。
+- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 31 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）、`gpu/evidence/raw/p2/`（4 条代表 P2 ordinal 的 record/transcript 与全部 1020 条 P2 record 的 `all-records.jsonl.gz` 索引）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。
 - v3 全芯片 STA 工作包已有 `gpu/evidence/fullchip-sta-v3/fullchip.rpt`、`completion.json`、`6_report.json`、`5_2_route.json`、`audit.log`；其 STA 详细 fields 报告与手算输入输出在 `gpu/evidence/handcalc/sta-fields/`。
 - `gpu/evidence/handcalc/conditions.json` 给出条件字段和来源；`power-abcvf.json/csv`、`logical-effort-vs-sta.json/csv`、`elmore-vs-spef.json/csv` 给出可机读的手算与 STA/SPEF 对照。
 
 ## 2. 正确性与优化结果（A1/A2/D）
 
 - 1000 条 GPU RTL 重放（P3 330 + P1 330 + P2 340）全部完成：`records_measured=1000`，`mismatches=[]`，`class_drift=[]`；P3 valid 250 条、P3 330 条几何平均 **1.97605×**，全 1000 条 **1.25750×**（`metrics.json` `summary`；`README.md` 表格一致）。P1 1.00680×、P2 1.00628×；最差题 1.00160×，无变慢题。
+- P2 优化（补丁 `0003`，独立工作树 `2beeff…94681c`，同一重建 release 边界/时钟/输入）：340 条 P2 record × counter classes 0/4/7 共 1020 runs 全部完成，`mismatches=0`、`class_drift=0`，每条输出逐位匹配冻结 baseline 与 golden；全 340 geomean **1.10855×**（预注册预测 1.01812×），260 OK geomean **1.13838×**（预测 1.02376×），min 1.01603× / max 1.23336×；mean cycles 129,366.55→113,906.76（总周期 43,984,627→38,728,300，省 5,256,327），mean instructions 11,211.66→9,770.02（共省 490,160 条）。
+- D.1 组合口径：P3 工作树的全 1000 条结果与 P2 工作树的 340 条结果来自两个独立构建；把 P2 340 条替换进同基线 1000 条列表得到指示性合并 geomean **1.29957×**（非同一次 1000 条全量运行，报告不把它当作单次全量结果；单次全量结果以 P3 1000 条 1.25750× 与 P2 340 条 1.10855× 分开列出）。
 - Host 等价性：`results/host-equiv.txt` 16,501,000 次比较，0 失败；A1 数据类型/范围/舍入与饱和的逐位等价论证见 `design.md` 第 61–77 行。
 - 布线后门级重放：目前只有 3 条代表记录（P3 ordinal 660、P1 0、P2 330），均 0 mismatched cycles / 0 races（`results/gate-replay.json`）。这**不是**全 1000 条门级通过，报告和 `GATE-REPLAY.md` 均如实注明；全量 1000 条优化前后门级重放仍是未完成项。
 - Nano（D.4）：4 题 GPU RTL session geomean **1.3022×**；`一加一？` session 8,394,731→6,354,437 cycles（1.3211×），首 token 4,344,767→3,048,018（1.4254×），后续 per-token 1,012,491→826,604.8（1.2249×）；host 等价 1,212/1,212 通过。其余 8 题只有 host 等价，未跑 GPU RTL；Nano 门级未跑（`NANO.md`）。
 - 物理状态（与 P3 软件优化分开）：冻结 release 物理 PASS；GPU-only 10000 µm 重签核 v3 顶层 DRC 0、天线 0、PDM PASS，但块残余 DRC 0/0/1/0、天线 9，全芯片 setup WNS −19.302 ns / hold −1.511 ns，因此 100 MHz 重签核仍为 **HOLD**（`gpu-physical-signoff.json`、`top-route-v3.json`）。
+
+### 2.1 三个算子与 CPU/GPU 实现差别（C.1）
+
+- 数值格式（`gpu/sources/grading/student-mini/spec.json`）：输入 int8 `[-128,127]`，点积 int32，score/权重中间量按现有合同使用 signed Q5.11、exp 输出 Q1.15，最终输出 BF16-RNE 并饱和；scale 为有限正 fp32，范围 `[2^-16, 2^16]`。
+- P1（attention top-k）：先 `dot(index_query,index_key,8)` 排序选出 top-k tokens，再对选中 token 计算 `dot(query,key,12)` 并转 Q5.11，用 `course_exp_neg_q15` 做 Q5.11→Q6 LUT 的 exp 归一化/加权平均（Q16 中间值），最后按 `total.sum` 做 RNE 除法、乘 value scale、BF16-RNE 输出。
+- P2（split-page attention）：与 P1 共用 score→Q5.11、exp、update/merge 权重累积和 BF16 输出，但没有 top-k 排序；每个 page/chunk 独立累积后按 split 顺序 merge（`valid` 标志、max 稳定化、Q15 权重、RNE），最后按 `splits` 分块顺序合并成同一加权平均。
+- P3（MoE）：每行取 expert，`dot(x,gate/up,16)` 乘 input*gate/up scale 后转 Q5.11；SiLU 在 Q11→Q6 LUT 上计算，乘以 up 得 Q22 中间值，再按 intermediate scale 做 RNE+饱和到 INT8；对 down 投影做 int32 点积并乘 down*intermediate*route scale，输出 BF16-RNE；输入校验/错误状态在进入 fast path 前保持不变。
+- CPU vs GPU 差别：CPU/host 走 `software/student_mini_scalar.c` + `software/operator_scalar.c` 的普通 C 标量路径；GPU device build 把 `integration/vortex/platform_full.cu` 中的 `course_*` 数值 helper 映射为 `noinline,optnone` B0 函数，并把同一 scalar kernel 映射到 Vortex core 上运行。P3/P2 的新增 patch 都只在 `__HIP_DEVICE_COMPILE__ || __CUDA_ARCH__` 下替换 device 数值 helper，host/CPU 分支保持原语义；RTL 与 host 结果逐位一致见 `host-equiv.txt`/`metrics.json`。
 
 ## 3. 测试条件表（B3.2）
 
@@ -149,11 +163,105 @@
 - 功耗 αCV²f 对报告：全芯片手算 wire+pin 仅 21.65% 动态功耗；top 手算占 top switching 70.05%，缺口对应 top internal 0.2296 mW、未匹配 top 边界 net，以及 block 标准单元 internal power。
 - 结论：三个手算模型都在正确的量级与趋势上，但分别系统性漏掉/近似了 slew、coupling 与 cell internal power；这是模型与工具偏差的定量来源，而不是用拟合系数掩盖。
 
-## 5. 设计取舍、预测与未完成（B2 / B4.3）
+### 4.5 C1 格式/配置变体实验（推导+验证）
 
-- 已完成的对照（B2.3 部分）：同一边界 `ae31…` 的 ordinal 670 cycles：baseline 360,474；关 Q5 pow2 163,456；关 Q22 pow2 148,887；关两者 163,350；final v3 **148,753**；fast numeric + packed loads 165,679（更慢，已舍弃）。硬件面积不变（software-only），优化后功耗/能耗 `没有测`；这些数字在 `gpu/optimizations/p3-gpu-fast-numeric/results/ablations.json` 与 `design.md`。
-- **尚未完成**：按规则新增的“动手前写下算式和预计数→改动→实测对照”的预注册实验尚未执行，因此本报告不声称 B2.1/B2.2 证据；后续需在新提交中先写预测再改代码。Nano 开放问题（如“根号5等于几？”）GPU RTL 记录、12 题完整 GPU RTL token 记录、Nano 布线后网表 token 记录也尚未完成，不声称 A3.2/A3.5 通过。
-- 关键区分：P3 是设备端标量软件优化，不是硬件改动；D.2 的父版本应取冻结 release 硬件（`gpu/assets/data/summary/physical.json` 的冻结物理 PASS），不要把独立未闭合的 10000 µm v3 物理重签核混作 P3 的硬件签核。
+实验文件：`gpu/evidence/handcalc/format-variants.json`，脚本 `gpu/analysis/scripts/format_variant_study.py`。在冻结 330 条 P3 输入镜像（SHA-256 `baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6`）上，标准 host 模型对 250 条 OK 记录的 BF16 输出逐位匹配 golden（250/250）。
+- 变体 `sat8`：保持 Q5.11 位宽和代码，只把 Q5.11 饱和范围从 [-16,16) 收紧为 [-8,8)（阈值 16384/16383）。先从实际输入/scale 预测：15680 次 g/u 转换中有 2560 次落入 8–16 区间而会被新阈值截断，涉及 40 条记录；实测最终 BF16 输出变化 0/7840 位（0 条记录），仍 250/250 匹配 golden。结论：中间 Q5.11 范围收紧确实触发饱和，但被下游 SiLU/Q22/INT8 饱和和这些特殊输入（cancellation/int8 边界）掩盖；说明仅看中间范围预测最终输出会过度悲观，也验证了完整路径仿真的必要性。
+- 变体 `round_trunc`：把 Q5.11/Q22 除法舍入的 RNE 增量去掉（朝零截断）。实测 190/250 条 OK 记录输出改变、4922/7840 位改变；说明舍入规则是输出正确性的硬约束，支持必须保持 exact RNE 的设计选择。
+
+## 5. 设计取舍、预注册预测与实测对照（B2 / B4.3）
+
+### 5.1 B2.1/B2.2 P2 预注册预测 vs 实测
+
+- **B2.1 先预测**：P2 预测在修改任何 P2 代码之前单独提交 `73dc085`，文件 `gpu/optimizations/p2-gpu-fast-numeric/PREDICTION.md` / `prediction.json`（SHA-256 `0205ceaf70a941778d08f11b2c751785db68d9f72430610468de7ba093a33950`）；基线取冻结 `gpu/assets/data/records/gpu.jsonl`（SHA-256 `bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee`）与同一重建边界 `project-banked.v`（SHA-256 `bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03`）。预测式：对 valid 记录 `Δcycles = 10.71 × (35×N_q5 + 20×N_exp)`，`N_q5=rows×n`、`N_exp=2×rows×(n−1)`，error 记录 `Δ=0`；预测全 340 geomean **1.01812×**、260 OK **1.02376×**、min/max 1.00000×/1.03756×；例：P2-MINI-04 150,459→146,871 cycles（1.02443×），P2-MINI-05 192,016→186,018（1.03224×），P2-MINI-34 357,439→345,444（1.03472×）。
+- **B2.2 再实测对照**：补丁 `0003-p2-gpu-fast-numeric.patch`（SHA `738fcb8d653af2a4f83b10b57e8c2a753abcfdcadb0f07870584cc5f5394cf5f`）在父源 `9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9` 上实现并重建（work `2beeff297784…`；input image `d56e95aa…70ec`，functional `38cdefdc…5d14`）；340 条×classes 0/4/7 共 1020 runs 全部 complete，`mismatches=0`、`class_drift=0`，输出逐位匹配冻结 baseline 与 golden。并排汇总：
+
+| 指标 | 预注册预测 | 实测 | 偏差（实测/预测） |
+|---|---:|---:|---:|
+| 全 340 geomean speedup | 1.01812× | **1.10855×** | ×1.08882 |
+| 260 OK geomean speedup | 1.02376× | **1.13838×** | ×1.11196 |
+| 最小 / 最大 speedup | 1.00000× / 1.03756× | 1.01603× / 1.23336× | — |
+| 总节省指令数（340 条） | 93,450 | **490,160** | ×5.245 |
+| valid 记录 cycles/instruction 转移比 | 10.71 | 中位数 10.687，总 10.649（范围 10.31–13.01） | 模型吻合 |
+| error 80 条 geomean speedup | 1.00000× | **1.01688×**（总省 36,420 cycles，总指令变化 −10） | 代码布局偏移 |
+
+全 34 case 逐 case 预测 vs 实测（完整表与 seed/input SHA 见 `results/comparison.json`、`comparison.md`、`metrics.csv`）：
+
+| case | status | baseline→opt cycles | 实测 speedup | 预测 speedup | baseline→opt instr | 省指令（预测） |
+|---|---|---:|---:|---:|---:|---:|
+| P2-MINI-01 minimum | OK | 108,306.3→104,677.9 | 1.03474× | 1.00348× | 9,251.9→8,972.9 | 279.0 (35.0) |
+| P2-MINI-02 two-splits | OK | 125,600.7→117,655.7 | 1.06757× | 1.00947× | 10,849.8→10,143.8 | 706.0 (110.0) |
+| P2-MINI-03 full-page | OK | 138,233.4→123,749.6 | 1.11706× | 1.02056× | 12,024.6→10,689.0 | 1335.6 (260.0) |
+| P2-MINI-04 unequal-splits | OK | 153,614.6→134,752.2 | 1.14000× | 1.02392× | 13,440.5→11,676.5 | 1764.0 (335.0) |
+| P2-MINI-05 four-splits | OK | 194,007.4→162,807.6 | 1.19166× | 1.03190× | 17,256.1→14,274.5 | 2981.6 (560.0) |
+| P2-MINI-06 late-maximum | OK | 155,266.2→136,520.2 | 1.13732× | 1.02366× | 13,605.7→11,849.7 | 1756.0 (335.0) |
+| P2-MINI-07 exp-clamp | OK | 150,961.8→132,191.8 | 1.14237× | 1.02440× | 13,197.1→11,441.1 | 1756.0 (335.0) |
+| P2-MINI-08 arrival-order | OK | 194,007.4→162,807.6 | 1.19166× | 1.03190× | 17,256.1→14,274.5 | 2981.6 (560.0) |
+| P2-MINI-09 shuffled-pages | OK | 153,614.6→134,752.2 | 1.14000× | 1.02392× | 13,440.5→11,676.5 | 1764.0 (335.0) |
+| P2-MINI-10 poison-padding | OK | 153,614.6→134,752.2 | 1.14000× | 1.02392× | 13,440.5→11,676.5 | 1764.0 (335.0) |
+| P2-MINI-11 bad-length | BAD_LENGTH | 26,689.0→26,224.0 | 1.01773× | 1.00000× | 1,706.0→1,707.0 | -1.0 (0.0) |
+| P2-MINI-12 bad-split | BAD_DESCRIPTOR | 27,216.0→26,764.0 | 1.01689× | 1.00000× | 1,749.0→1,749.0 | 0.0 (0.0) |
+| P2-MINI-13 all-zero | OK | 99,120.0→80,366.0 | 1.23336× | 1.03756× | 8,257.0→6,501.0 | 1756.0 (335.0) |
+| P2-MINI-14 int8-min | OK | 170,776.0→152,022.0 | 1.12336× | 1.02146× | 15,081.0→13,325.0 | 1756.0 (335.0) |
+| P2-MINI-15 int8-max | OK | 170,776.0→152,022.0 | 1.12336× | 1.02146× | 15,081.0→13,325.0 | 1756.0 (335.0) |
+| P2-MINI-16 alternating | OK | 170,776.0→152,022.0 | 1.12336× | 1.02146× | 15,081.0→13,325.0 | 1756.0 (335.0) |
+| P2-MINI-17 scale-min | OK | 157,641.2→133,764.2 | 1.17860× | 1.02330× | 13,816.5→11,568.7 | 2247.8 (335.0) |
+| P2-MINI-18 scale-max | OK | 139,172.4→131,208.6 | 1.06083× | 1.02652× | 12,101.4→11,345.4 | 756.0 (335.0) |
+| P2-MINI-19 rne-positive-even | OK | 154,248.6→135,386.2 | 1.13935× | 1.02382× | 13,497.5→11,733.5 | 1764.0 (335.0) |
+| P2-MINI-20 rne-positive-odd | OK | 154,258.6→135,396.2 | 1.13934× | 1.02382× | 13,498.5→11,734.5 | 1764.0 (335.0) |
+| P2-MINI-21 rne-negative-even | OK | 154,248.6→135,386.2 | 1.13935× | 1.02382× | 13,497.5→11,733.5 | 1764.0 (335.0) |
+| P2-MINI-22 rne-negative-odd | OK | 154,258.6→135,396.2 | 1.13934× | 1.02382× | 13,498.5→11,734.5 | 1764.0 (335.0) |
+| P2-MINI-23 saturate-min | OK | 153,872.6→135,010.2 | 1.13974× | 1.02388× | 13,461.5→11,697.5 | 1764.0 (335.0) |
+| P2-MINI-24 saturate-max | OK | 153,872.6→135,010.2 | 1.13974× | 1.02388× | 13,461.5→11,697.5 | 1764.0 (335.0) |
+| P2-MINI-25 scale-zero | NUMERIC_ERROR | 27,492.0→27,040.0 | 1.01672× | 1.00000× | 1,766.0→1,766.0 | 0.0 (0.0) |
+| P2-MINI-26 scale-negative | NUMERIC_ERROR | 27,492.0→27,040.0 | 1.01672× | 1.00000× | 1,766.0→1,766.0 | 0.0 (0.0) |
+| P2-MINI-27 scale-nan | NUMERIC_ERROR | 27,492.0→27,040.0 | 1.01672× | 1.00000× | 1,766.0→1,766.0 | 0.0 (0.0) |
+| P2-MINI-28 scale-positive-inf | NUMERIC_ERROR | 27,564.0→27,090.0 | 1.01750× | 1.00000× | 1,770.0→1,770.0 | 0.0 (0.0) |
+| P2-MINI-29 scale-negative-inf | NUMERIC_ERROR | 27,492.0→27,040.0 | 1.01672× | 1.00000× | 1,766.0→1,766.0 | 0.0 (0.0) |
+| P2-MINI-30 dma-error | BUS_ERROR | 28,078.0→27,635.0 | 1.01603× | 1.00000× | 1,810.0→1,810.0 | 0.0 (0.0) |
+| P2-MINI-31 backpressure | OK | 154,283.7→134,752.2 | 1.14497× | 1.02381× | 13,440.5→11,676.5 | 1764.0 (335.0) |
+| P2-MINI-32 response-hold | OK | 153,606.6→134,752.2 | 1.13994× | 1.02392× | 13,440.5→11,676.5 | 1764.0 (335.0) |
+| P2-MINI-33 reset-recovery | OK | 153,599.6→134,752.2 | 1.13989× | 1.02392× | 13,440.5→11,676.5 | 1764.0 (335.0) |
+| P2-MINI-34 two-query-maximum | OK | 357,209.6→295,043.4 | 1.21071× | 1.03475× | 32,680.4→26,655.0 | 6025.4 (1120.0) |
+
+- **为什么差、差在哪（B2.2/C.4）**：预测的 10.71 cycles/instruction 转移比与实测吻合（valid 260 条总省 5,219,907 cycles / 490,170 条指令 = 10.649，逐记录中位数 10.687，范围 10.31–13.01）；偏差几乎全部来自**少估了实际节省的指令数**（预测合计 93,450 vs 实测 490,160，实测是预测的 5.245×）。预测未改动；下面用事后诊断变体（仅用于解释，不参与改预测）量化来源；`results/posthoc-ablation.json` 中 10 条代表 ordinal 的 3 个变体全部 complete、逐位匹配 golden 与最终 P2 输出：
+
+| ordinal | case | status | N_q5/N_exp | final 省 cycles/instr | A q5-only 省 cycles/instr | B um-only 省 cycles/instr | C exp+baseline-rne 省 cycles/instr |
+|---:|---|---|---|---:|---:|---:|---:|
+| 330 | P2-MINI-01 | OK | 1/0 | 3,630/279 | 3,124/266 | 1,315/93 | 3,277/269 |
+| 340 | P2-MINI-02 | OK | 2/2 | 7,945/706 | 6,313/579 | 2,733/241 | 7,531/687 |
+| 350 | P2-MINI-03 | OK | 4/6 | 14,510/1,339 | 10,984/1,012 | 5,857/561 | 15,157/1,390 |
+| 360 | P2-MINI-04 | OK | 5/8 | 18,863/1,765 | 14,197/1,325 | 7,323/709 | 19,459/1,808 |
+| 370 | P2-MINI-05 | OK | 8/14 | 31,207/2,982 | 23,275/2,202 | 11,835/1,178 | 32,006/3,029 |
+| 450 | P2-MINI-13 | OK | 5/8 | 18,754/1,756 | 14,244/1,325 | 7,209/697 | 19,388/1,800 |
+| 490 | P2-MINI-17 | OK | 5/8 | 23,875/2,248 | 19,349/1,818 | 7,664/747 | 24,496/2,292 |
+| 500 | P2-MINI-18 | OK | 5/8 | 7,965/756 | 3,431/326 | 6,303/607 | 8,571/800 |
+| 570 | P2-MINI-25 | NUMERIC_ERROR | 0/0 | 452/0 | 205/1 | 216/0 | 241/0 |
+| 990 | P2-MINI-34 | OK | 16/28 | 62,226/6,028 | 46,867/4,471 | 23,185/2,358 | 64,031/6,126 |
+
+- **Q5.11 转换**：基线 `course_gpu_int32_scale_to_q5_11` 是 `noinline,optnone`，内部再调用 `gpu_signed_magnitude_i64` 与 `gpu_round_even_u64`（均 `noinline,optnone`）。变体 A（仅换 Q5.11）实测典型每条转换省 ~253–289 条指令（ordinal 330 单次转换省 266 条，而预测只给 35 条；ordinal 370 8 次省 2,202 条 ≈275/次；ordinal 990 16 次省 4,471 条 ≈279/次）；随 scale 指数分支变化（scale-min ordinal 490：1,818/5≈364/次；scale-max ordinal 500：326/5≈65/次，因为 `shift>=0` 路径跳过 round helper）。这约是预测 35 条/次的 7–8 倍。
+- **指数 helper**：基线 `course_gpu_exp_neg_q15` → `gpu_round_q11_to_q6` → `gpu_signed_magnitude_i32` 是三层 `noinline,optnone` 调用链。`C − A` 在每个代表 case 上给出 54–63 条/次（ordinal 370：(3,029−2,202)/14≈59；ordinal 990：(6,126−4,471)/28≈59），约是预测 20 条/次的 3 倍。
+- **固定移位 RNE 不是偏差来源**：final 与变体 C（仅 RNE 改回基线 `rne(...,32768)`）相比，n=5–8/16 的 case 上 C 反而少 44–98 条指令、少 600–1,800 cycles（约快 0.4–0.7%），ordinal 330/340 上 final 仅好 10–19 条；整体中性偏负，说明预测对 RNE 记 0 条是合理的。
+- **error 路径的 1.6% 偏差**：80 条 error 记录不执行 P2 fast loop，实测 geomean 1.01688× 但总指令变化仅 −10；事后变体在 ordinal 570 上 cycles 27,040（final）至 27,287（A/B/C 变体）不等，基线 27,492，跨代码布局相差约 1%，说明这是代码布局/icache 对齐偏移（与 P3 运行中未改 P1/P2 分支约 0.6%、error 路径约 1.7% 的布局效应一致）。
+- 结论与教训：P3 标定来的 cycles/instruction 比值可迁移；但“每条 helper 省多少指令”不能凭保守常数拍脑袋，必须按实际 `noinline,optnone` 调用链层数和分支（含 `gpu_round_even_u64` 的 scale 相关循环）估算。若换到不同编译器/内联策略或不同 scale 分布，节省量会变化。
+
+### 5.2 B2.3 方案取舍（速度、面积、功耗）
+
+| 方案 | 速度证据 | 硬件面积 | 功耗/能耗 | 代价与取舍 |
+|---|---|---|---|---|
+| 基线（不优化） | 1.000× 参考 | 基线 | 冻结 release 报告（同一硬件：p1-seed01 全芯片动态 1263.180 mW，手算 wire+pin 273.499 mW） | `noinline,optnone` helper 链慢 |
+| **P2 final**（本次补丁） | 全 340×3 RTL：全 340 **1.10855×**，260 OK **1.13838×**，min 1.01603×/max 1.23336×；共省 490,160 条指令 | **不变**（software-only，硬件 RTL/netlist/时钟未改） | **没有测**（优化后门级动态功耗/能耗未测；现有 3 条代表门级回放早于补丁 0003） | 设备代码/布局变化造成约 1.7% error 路径布局偏移；固定移位 RNE 在部分 case 略慢于基线 `rne` 常量折叠 |
+| P2 变体 A（q5-only） | 仅 post-hoc 10 条代表 ordinal：ordinal 370 省 2,202 instr/23,275 cycles（final 2,982/31,207），ordinal 990 省 4,471/46,867（final 6,028/62,226）；无全 340 测量 | 不变 | **没有测** | 更简单子集，但保留 exp/update/merge helper 链，收益低于 final |
+| P2 变体 C（fast Q5.11+inline exp+baseline `rne(...,32768)`） | 仅 post-hoc 10 条代表 ordinal：n=5–8/16 的 case 比 final 少 44–98 instr、少 600–1,800 cycles（约快 0.4–0.7%）；330/340 略慢 | 不变 | **没有测** | 更简单且略快，但属于预测/实测之后的改动且未跑全 340×3，保留为后续候选，不冒充最终结果 |
+| P3 packed-loads/hoisted-x 变体（ordinal 670） | 165,679 cycles vs numeric-only final 148,753（慢 11.4%，已舍弃） | 不变 | **没有测** | 访存/指令更多，无收益 |
+| P3 power-of-two fast-path 消融（ordinal 670） | 关 Q5 pow2：163,456（慢 9.9%）；关 Q22 pow2：148,887（+0.1%，中性） | 不变 | **没有测** | Q5 pow2 路径值得保留，Q22 pow2 中性 |
+
+- 面积/物理：以上优化全是设备端标量软件改动，硬件逻辑面积不变；P3/P2 的 D.2 父版本取冻结 release 物理 PASS（`gpu/assets/data/summary/physical.json`），独立未闭合的 10000 µm v3 重签核仍为 HOLD，不作为软件优化的硬件签核；P2 新补丁没有新的门级全量/单条回放，门级代表 3 条记录早于 0003。
+- **尚未完成**：Nano 开放问题（如“根号5等于几？”）GPU RTL 记录、12 题完整 GPU RTL token 记录、Nano 布线后网表 token 记录、全 1000 条门级四矩阵、A4.1 从零安装工具链脚本尚未完成；不声称 A3.2/A3.5 通过或 D.2 全量通过。
+
+### 5.3 实验控制与测量边界（C3）
+
+- 主对比：P3 1000 条与 P2 340 条分别在各自构建工作树中执行，均使用同一重建 release 边界（`bf9002ed…fa03`）、同一冻结 1000 条输入/种子、同一 10 ns 时钟与逐位 baseline/golden 比较；P2 provenance 绑定预测/补丁/父源/最终源/build/input/functional ISO SHA。消融变体在较早同一 `ae31…` 边界上对比（相对效果可比，绝对值差已声明）；P1/P2 算法未变但代码布局变化产生的约 0.6% 周期/指令偏移保留为布局对照；基线冻结值在边界上 4 个采样 ordinal 精确复现。测量只采用 Vortex mapped-core RTL 的 `cycles/instructions` 与 MPM 计数器，排除 host 耗时/功能模拟器。P2 事后诊断只覆盖 10 条代表 ordinal，不是全 340；现有 3 条门级代表记录不能当作全量门级通过。
 
 ## 6. 时序方程与正确性论证（B3.1 / B3.3）
 
@@ -169,7 +277,7 @@
 ## 8. 口径与来源（B4.2 / B4.3）
 
 - 平台/单位：RTL 结果用 cycles（`metrics.json`、`NANO.md`）；host 等价测试用测试次数（16,501,000 / 1,212），不混作 GPU 周期；Nano 100 MHz 换算为 63.54 ms 是由 6,354,437 RTL cycles 推导，并明确不是 host 耗时（`NANO.md`）。物理长度用 µm、时延用 ns、功耗用 mW/W，均在表中写明。
-- 引用与改动：冻结 `gpu/assets/...`、`gpu/sources/...` 属于原工作包；新增改动为 `gpu/optimizations/p3-gpu-fast-numeric/patches/0001...`、`0002...`、`gpu/analysis/scripts/` 的手算/报告脚本、`gpu/evidence/raw/` 副本和本报告；未改 CPU 文件。未完成项已在第 2、5、7 节列出。
+- 引用与改动：冻结 `gpu/assets/...`、`gpu/sources/...` 属于原工作包；新增改动为 `gpu/optimizations/p3-gpu-fast-numeric/patches/0001...`、`0002...`、`gpu/optimizations/p2-gpu-fast-numeric/patches/0003-p2-gpu-fast-numeric.patch`、`gpu/analysis/scripts/` 的手算/报告脚本、`gpu/evidence/raw/` 副本和本报告；未改 CPU 文件。未完成项已在第 2、5、7 节列出。
 
 ## 9. 图（B4.1：一图一论点）
 
@@ -195,7 +303,8 @@
 
 ## 10. 代码与结果文件
 
-- `gpu/analysis/scripts/build_report.py`：生成本报告；`liberty_effort.py`：Liberty NLDM 特征化逻辑努力；`handcalc.py`：逻辑努力/Elmore；`spef_elmore.py`：SPEF RC 树 Elmore；`power_abcvf.py`：αCV²f 手算；`generate_figures.py`：生成 5 张 SVG；`add_run_provenance.py`：补 seed/input 元数据；`copy_raw_evidence.sh`：收集原始日志副本。
+- `gpu/analysis/scripts/build_report.py`：生成本报告；`liberty_effort.py`：Liberty NLDM 特征化逻辑努力；`handcalc.py`：逻辑努力/Elmore；`spef_elmore.py`：SPEF RC 树 Elmore；`power_abcvf.py`：αCV²f 手算；`generate_figures.py`：生成 5 张 SVG；`add_run_provenance.py`：补 seed/input 元数据；`copy_raw_evidence.sh`：收集原始日志副本；`format_variant_study.py`：C1 格式/配置变体 host 实验；`make_p2_prediction.py` / `make_p2_source.py`：P2 预测与源码生成。
+- `gpu/optimizations/p2-gpu-fast-numeric/`：`PREDICTION.md`/`prediction.json`（预注册）、`student_mini_scalar_p2.c`、`parent-student_mini_scalar.c`、`patches/0003-p2-gpu-fast-numeric.patch`、`tools/{build_p2_rtl.sh,run_p2_rtl.sh,collect_p2_provenance.py,collect_p2_metrics.py,collect_p2_ablation.py}`、`results/{provenance.json,metrics.json,metrics.csv,comparison.json,comparison.md,posthoc-ablation.json}`、`README.md`。
 - `gpu/evidence/handcalc/sta-fields/sta-fields.rpt`：v3 同一 STA 的详细逐级 fields 报告（由 `gpu/analysis/run_sta_fields.sh` 生成）；`gpu/evidence/handcalc/README.md` 记录复现命令和输入哈希。
 - 证据文件：`gpu/evidence/raw/SHA256SUMS`、`gpu/evidence/handcalc/logical-effort-vs-sta.{json,csv}`、`elmore-vs-spef.{json,csv}`、`power-abcvf.{json,csv}`、`conditions.json`、`gpu/evidence/GPU-RESIGNOFF-REPORT.md`、`gpu/evidence/top-route-v3.{md,json}`。
 - 一键脚本（在已准备好的 GPU WSL 环境中运行，不负责从零安装工具）：`SKIP_STA_FIELDS=1 bash gpu/analysis/reproduce_gpu_evidence.sh`；步骤和前置条件见 `gpu/analysis/README.md`。

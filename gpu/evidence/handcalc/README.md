@@ -19,6 +19,7 @@ All files here are GPU-only. No CPU files were modified.
 | File | Purpose |
 |---|---|
 | `conditions.json` | Test-condition table values and source paths (B3.2) |
+| `format-variants.json` | C1 host format/config study: standard host vs `sat8` range clamp and `round_trunc` rounding variant over frozen P3 vectors |
 | `logical-effort-vs-sta.json/.csv` | 43 data-path stages: per-stage characterized logical-effort estimate vs STA cell delay (B1.1), all Elmore variants merged per stage |
 | `elmore-vs-spef.json/.csv` | RC-tree Elmore delay vs OpenSTA extracted wire delay for all stage nets; top 8 long nets in report (B1.2) |
 | `power-abcvf.json/.csv` | Per-module alpha*C*V^2*f hand estimate (wire and wire+Liberty pin cap) vs OpenROAD power report (B1.3) |
@@ -35,6 +36,7 @@ bash gpu/analysis/run_sta_fields.sh
 # 2) Hand calculations from the checked-in report/SPEF/Liberty
 python3 gpu/analysis/scripts/handcalc.py
 python3 gpu/analysis/scripts/power_abcvf.py
+python3 gpu/analysis/scripts/format_variant_study.py
 python3 gpu/analysis/scripts/generate_figures.py
 python3 gpu/analysis/scripts/build_report.py
 ```

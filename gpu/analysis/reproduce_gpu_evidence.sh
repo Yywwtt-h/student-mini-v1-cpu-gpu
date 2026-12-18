@@ -13,6 +13,7 @@ if [ "${SKIP_STA_FIELDS:-0}" != "1" ]; then
 fi
 python3 gpu/analysis/scripts/handcalc.py
 python3 gpu/analysis/scripts/power_abcvf.py
+python3 gpu/analysis/scripts/format_variant_study.py
 python3 gpu/analysis/scripts/generate_figures.py
 python3 gpu/analysis/scripts/build_report.py
 echo "GPU report evidence rebuilt."

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import statistics
 import sys
 from pathlib import Path
@@ -24,10 +25,20 @@ def main() -> int:
     el = json.loads((HAND / "elmore-vs-spef.json").read_text(encoding="utf-8"))
     pw = json.loads((HAND / "power-abcvf.json").read_text(encoding="utf-8"))
     cond = json.loads((HAND / "conditions.json").read_text(encoding="utf-8"))
+    fv = json.loads((HAND / "format-variants.json").read_text(encoding="utf-8"))
     metrics = json.loads((OPT / "metrics.json").read_text(encoding="utf-8"))
     native = json.loads((OPT / "native-metrics.json").read_text(encoding="utf-8"))
     gate = json.loads((OPT / "gate-replay.json").read_text(encoding="utf-8"))
     ab = json.loads((OPT / "ablations.json").read_text(encoding="utf-8"))
+    p2dir = REPO / "gpu/optimizations/p2-gpu-fast-numeric"
+    p2opt = p2dir / "results"
+    p2m = json.loads((p2opt / "metrics.json").read_text(encoding="utf-8"))
+    p2cmp = json.loads((p2opt / "comparison.json").read_text(encoding="utf-8"))
+    p2prov = json.loads((p2opt / "provenance.json").read_text(encoding="utf-8"))
+    p2pred = json.loads((p2dir / "prediction.json").read_text(encoding="utf-8"))
+    p2ab = json.loads((p2opt / "posthoc-ablation.json").read_text(encoding="utf-8"))
+    p2full_path = p2opt / "full1000-metrics.json"
+    p2full = json.loads(p2full_path.read_text(encoding="utf-8")) if p2full_path.exists() else None
     mc = json.loads((REPO / "gpu/assets/data/nano/model-card.json").read_text(encoding="utf-8"))
     sessions = json.loads((REPO / "gpu/assets/data/nano/sessions.json").read_text(encoding="utf-8"))["gpu"]["sessions"]
     top_v3 = json.loads((EVID / "top-route-v3.json").read_text(encoding="utf-8"))
@@ -36,6 +47,25 @@ def main() -> int:
     rec = next(r for r in power_report["records"] if r["seed"] == 1 and r["operator"] == "p1")
     path = parse_first_path((EVID / "fullchip-sta-v3/fullchip.rpt").read_text(encoding="utf-8", errors="replace"))
     ssum = metrics["summary"]
+    p2s = p2m["summary"]
+    p2rows = p2m["rows"]
+    p2valid = [r for r in p2rows if r["expected_status"] == "OK"]
+    p2err = [r for r in p2rows if r["expected_status"] != "OK"]
+    p2_valid_cycles_saved = sum(r["baseline_cycles"] - r["optimized_cycles"] for r in p2valid)
+    p2_valid_instr_saved = sum(r["saved_instructions"] for r in p2valid)
+    p2_cycles_per_instr = [((r["baseline_cycles"] - r["optimized_cycles"]) / r["saved_instructions"])
+                           for r in p2valid if r["saved_instructions"]]
+    p2_pred_saved_total = sum(r["predicted_saved_instructions"] for r in p2rows)
+    p2_err_gm = math.exp(sum(math.log(r["speedup"]) for r in p2err) / len(p2err))
+    p2_by_ordinal = {r["ordinal"]: r for r in p2rows}
+    merged_speedups = []
+    for r in metrics["rows"]:
+        if r["ordinal"] in p2_by_ordinal:
+            rr = p2_by_ordinal[r["ordinal"]]
+            merged_speedups.append(rr["baseline_cycles"] / rr["optimized_cycles"])
+        else:
+            merged_speedups.append(r["speedup"])
+    merged_geomean = math.exp(sum(math.log(v) for v in merged_speedups) / len(merged_speedups))
 
     stages = le["stages"]
     errs = [abs(s["le_error_pct"]) for s in stages if s["le_error_pct"] is not None]
@@ -68,7 +98,8 @@ def main() -> int:
     a("")
     a("- 平台：GPU。冻结记录：`gpu/assets/data/records/gpu.jsonl`，1000 条，SHA-256 `bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee`；golden vectors SHA-256 `b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974`。")
     a("- 优化补丁：`gpu/optimizations/p3-gpu-fast-numeric/patches/0001-p3-gpu-fast-numeric.patch`（SHA-256 `b6d538d5f5151d72396896b97925866c0d5538422d67ebd3f6f70cd48a80b096`），只修改 `software/student_mini_scalar.c` 的设备端 P3 数值路径；GPU 硬件 RTL/netlist、时钟、输入和 golden 未变。Nano 补丁 `0002-gpu-native-nano-p3-fast-numeric.patch` 同样只修改设备端。")
-    a("- 优化后最终标量源 SHA-256：`9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9`；重建 release 边界 `project-banked.v` SHA-256：`bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03`。")
+    a(f"- P2 补丁：`gpu/optimizations/p2-gpu-fast-numeric/patches/0003-p2-gpu-fast-numeric.patch`（SHA-256 `{p2prov['patch_sha256']}`），在 P3-patched 父源 `9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9` 上只增加 `op==2` 设备端快速数值路径；P2 最终设备源 `student_mini_scalar_p2.c` SHA-256 `{p2prov['p2_scalar_sha256']}`。P3/P2 均为设备端标量软件优化，GPU 硬件 RTL/netlist、时钟、输入和 golden 未变，CPU/host 分支未改。")
+    a("- 优化后最终标量源 SHA-256：P3-only `9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9`，含 P2 的最终源 `a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d`；重建 release 边界 `project-banked.v` SHA-256：`bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03`。")
     a("- 工具链/模型/测试集版本：")
     a(f"  - 工具版本（`conditions.json` `tool_versions`）：ORFS `{cond['tool_versions']['orfs']}`，OpenROAD `{cond['tool_versions']['openroad']}`，OpenSTA `{cond['tool_versions']['opensta']}`，Yosys `{cond['tool_versions']['yosys']}`，Verilator `{cond['tool_versions']['verilator']}`，Vortex `{cond['tool_versions']['vortex']}`，OpenRAM `{cond['tool_versions']['openram']}`。")
     a(f"  - 标准单元 Liberty：`{cond['process']['stdcell_liberty']}`，SHA-256 `{cond['process']['stdcell_liberty_sha256']}`；工艺角 `{cond['process']['pdk']} {cond['process']['corner']}`，电压 {cond['process']['voltage_v']} V，温度 {cond['process']['temperature_c']} °C。")
@@ -79,6 +110,9 @@ def main() -> int:
     a("| 结果文件 | seed 记录 | 输入校验值 | 说明 |")
     a("|---|---|---|---|")
     a("| `gpu/optimizations/p3-gpu-fast-numeric/results/metrics.json` / `metrics.csv` | 逐条 `rows[i].seed`（1..10） | 逐条 `rows[i].input_sha256` | 1000 条 RTL 重放主结果；`provenance.json` 记录 records/vectors/boundary/source/patch SHA |")
+    a("| `gpu/optimizations/p2-gpu-fast-numeric/results/metrics.json` / `metrics.csv` | 逐条 `rows[i].seed`（1..10） | 逐条 `rows[i].input_sha256` | P2 340 条×classes 0/4/7 RTL 重放；`provenance.json` 记录预测/补丁/父源/最终源/build/inputs SHA |")
+    a("| `gpu/optimizations/p2-gpu-fast-numeric/results/comparison.json` / `comparison.md` | 逐 case 聚合（源记录带 seed） | 逐 case/逐记录来自 `metrics.json` 的 `input_sha256` | 预测 vs 实测全 34 case 并排表 |")
+    a("| `gpu/optimizations/p2-gpu-fast-numeric/results/posthoc-ablation.json` | 逐条 `rows[o].seed` | 逐条 `rows[o].input_sha256` | post-hoc 偏差分解 10 条代表 ordinal（3 个变体，均逐位匹配 golden/final） |")
     a("| `results/ablations.json` | 每个 sample 已补 `seed` | 每个 sample 已补 `input_sha256` | 另记录 `boundary_project_banked_sha256`、`records_sha256`、`vectors_sha256`、`prng` |")
     a("| `results/native-metrics.json` | 顶层及每个 `questions[i]`/baseline/optimized/first-token 记录 `seed=0`，并注明确定性 argmax 无 RNG | 每个记录补 `input_image_sha256`（image.bin SHA）、`prompt_tokens`、`question` | 来源：4 个 selected image manifest |")
     a("| `results/native-provenance.json` | 补 `seed_semantics` | 绑定 build/binary/run/record SHA | 与 `native-metrics.json` 互相对应 |")
@@ -89,17 +123,30 @@ def main() -> int:
     a("")
     raw_dir = EVID / "raw"
     raw_count = sum(1 for p in raw_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
-    a(f"- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 {raw_count} 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。")
+    a(f"- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 {raw_count} 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）、`gpu/evidence/raw/p2/`（4 条代表 P2 ordinal 的 record/transcript 与全部 1020 条 P2 record 的 `all-records.jsonl.gz` 索引）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。")
     a("- v3 全芯片 STA 工作包已有 `gpu/evidence/fullchip-sta-v3/fullchip.rpt`、`completion.json`、`6_report.json`、`5_2_route.json`、`audit.log`；其 STA 详细 fields 报告与手算输入输出在 `gpu/evidence/handcalc/sta-fields/`。")
     a("- `gpu/evidence/handcalc/conditions.json` 给出条件字段和来源；`power-abcvf.json/csv`、`logical-effort-vs-sta.json/csv`、`elmore-vs-spef.json/csv` 给出可机读的手算与 STA/SPEF 对照。")
     a("")
     a("## 2. 正确性与优化结果（A1/A2/D）")
     a("")
     a("- 1000 条 GPU RTL 重放（P3 330 + P1 330 + P2 340）全部完成：`records_measured=1000`，`mismatches=[]`，`class_drift=[]`；P3 valid 250 条、P3 330 条几何平均 **1.97605×**，全 1000 条 **1.25750×**（`metrics.json` `summary`；`README.md` 表格一致）。P1 1.00680×、P2 1.00628×；最差题 1.00160×，无变慢题。")
+    a(f"- P2 优化（补丁 `0003`，独立工作树 `2beeff…94681c`，同一重建 release 边界/时钟/输入）：340 条 P2 record × counter classes 0/4/7 共 1020 runs 全部完成，`mismatches={len(p2s['mismatches'])}`、`class_drift={len(p2s['class_drift'])}`，每条输出逐位匹配冻结 baseline 与 golden；全 340 geomean **{p2s['speedup_geomean_all']:.5f}×**（预注册预测 {p2s['predicted_geomean_all']:.5f}×），260 OK geomean **{p2s['speedup_geomean_valid']:.5f}×**（预测 {p2s['predicted_geomean_valid']:.5f}×），min {p2s['speedup_min']:.5f}× / max {p2s['speedup_max']:.5f}×；mean cycles {p2s['baseline_cycles_mean']:,.2f}→{p2s['optimized_cycles_mean']:,.2f}（总周期 {p2s['baseline_cycles_total']:,}→{p2s['optimized_cycles_total']:,}，省 {p2s['baseline_cycles_total']-p2s['optimized_cycles_total']:,}），mean instructions {p2s['baseline_instructions_mean']:,.2f}→{p2s['optimized_instructions_mean']:,.2f}（共省 {p2s['saved_instructions_total']:,} 条）。")
+    if p2full is not None:
+        a(f"- 在含 P2 补丁的最终源（`a200459…9089d`）同一工作树重跑全部 1000 条×classes 0/4/7：`records_measured={p2full['summary']['records_measured']}`，`mismatches={len(p2full['summary']['mismatches'])}`，`class_drift={len(p2full['summary']['class_drift'])}`，全 1000 条 geomean **{p2full['summary']['speedup_geomean_all']:.5f}×**（P3/P1/P2 分别为 …）；这是 P3+P2 单一最终源的 GPU RTL 结果。")
+    else:
+        a(f"- D.1 组合口径：P3 工作树的全 1000 条结果与 P2 工作树的 340 条结果来自两个独立构建；把 P2 340 条替换进同基线 1000 条列表得到指示性合并 geomean **{merged_geomean:.5f}×**（非同一次 1000 条全量运行，报告不把它当作单次全量结果；单次全量结果以 P3 1000 条 1.25750× 与 P2 340 条 1.10855× 分开列出）。")
     a(f"- Host 等价性：`results/host-equiv.txt` 16,501,000 次比较，0 失败；A1 数据类型/范围/舍入与饱和的逐位等价论证见 `design.md` 第 61–77 行。")
     a(f"- 布线后门级重放：目前只有 3 条代表记录（P3 ordinal 660、P1 0、P2 330），均 0 mismatched cycles / 0 races（`results/gate-replay.json`）。这**不是**全 1000 条门级通过，报告和 `GATE-REPLAY.md` 均如实注明；全量 1000 条优化前后门级重放仍是未完成项。")
     a(f"- Nano（D.4）：4 题 GPU RTL session geomean **{native['summary']['session_speedup_geomean']:.4f}×**；`一加一？` session 8,394,731→6,354,437 cycles（1.3211×），首 token 4,344,767→3,048,018（1.4254×），后续 per-token 1,012,491→826,604.8（1.2249×）；host 等价 1,212/1,212 通过。其余 8 题只有 host 等价，未跑 GPU RTL；Nano 门级未跑（`NANO.md`）。")
     a("- 物理状态（与 P3 软件优化分开）：冻结 release 物理 PASS；GPU-only 10000 µm 重签核 v3 顶层 DRC 0、天线 0、PDM PASS，但块残余 DRC 0/0/1/0、天线 9，全芯片 setup WNS −19.302 ns / hold −1.511 ns，因此 100 MHz 重签核仍为 **HOLD**（`gpu-physical-signoff.json`、`top-route-v3.json`）。")
+    a("")
+    a("### 2.1 三个算子与 CPU/GPU 实现差别（C.1）")
+    a("")
+    a("- 数值格式（`gpu/sources/grading/student-mini/spec.json`）：输入 int8 `[-128,127]`，点积 int32，score/权重中间量按现有合同使用 signed Q5.11、exp 输出 Q1.15，最终输出 BF16-RNE 并饱和；scale 为有限正 fp32，范围 `[2^-16, 2^16]`。")
+    a("- P1（attention top-k）：先 `dot(index_query,index_key,8)` 排序选出 top-k tokens，再对选中 token 计算 `dot(query,key,12)` 并转 Q5.11，用 `course_exp_neg_q15` 做 Q5.11→Q6 LUT 的 exp 归一化/加权平均（Q16 中间值），最后按 `total.sum` 做 RNE 除法、乘 value scale、BF16-RNE 输出。")
+    a("- P2（split-page attention）：与 P1 共用 score→Q5.11、exp、update/merge 权重累积和 BF16 输出，但没有 top-k 排序；每个 page/chunk 独立累积后按 split 顺序 merge（`valid` 标志、max 稳定化、Q15 权重、RNE），最后按 `splits` 分块顺序合并成同一加权平均。")
+    a("- P3（MoE）：每行取 expert，`dot(x,gate/up,16)` 乘 input*gate/up scale 后转 Q5.11；SiLU 在 Q11→Q6 LUT 上计算，乘以 up 得 Q22 中间值，再按 intermediate scale 做 RNE+饱和到 INT8；对 down 投影做 int32 点积并乘 down*intermediate*route scale，输出 BF16-RNE；输入校验/错误状态在进入 fast path 前保持不变。")
+    a("- CPU vs GPU 差别：CPU/host 走 `software/student_mini_scalar.c` + `software/operator_scalar.c` 的普通 C 标量路径；GPU device build 把 `integration/vortex/platform_full.cu` 中的 `course_*` 数值 helper 映射为 `noinline,optnone` B0 函数，并把同一 scalar kernel 映射到 Vortex core 上运行。P3/P2 的新增 patch 都只在 `__HIP_DEVICE_COMPILE__ || __CUDA_ARCH__` 下替换 device 数值 helper，host/CPU 分支保持原语义；RTL 与 host 结果逐位一致见 `host-equiv.txt`/`metrics.json`。")
     a("")
     a("## 3. 测试条件表（B3.2）")
     a("")
@@ -166,11 +213,67 @@ def main() -> int:
     a(f"- 功耗 αCV²f 对报告：全芯片手算 wire+pin 仅 21.65% 动态功耗；top 手算占 top switching 70.05%，缺口对应 top internal {cond['activity']['reported_top_power_breakdown_w']['internal']*1e3:.4f} mW、未匹配 top 边界 net，以及 block 标准单元 internal power。")
     a("- 结论：三个手算模型都在正确的量级与趋势上，但分别系统性漏掉/近似了 slew、coupling 与 cell internal power；这是模型与工具偏差的定量来源，而不是用拟合系数掩盖。")
     a("")
-    a("## 5. 设计取舍、预测与未完成（B2 / B4.3）")
+    a("### 4.5 C1 格式/配置变体实验（推导+验证）")
     a("")
-    a("- 已完成的对照（B2.3 部分）：同一边界 `ae31…` 的 ordinal 670 cycles：baseline 360,474；关 Q5 pow2 163,456；关 Q22 pow2 148,887；关两者 163,350；final v3 **148,753**；fast numeric + packed loads 165,679（更慢，已舍弃）。硬件面积不变（software-only），优化后功耗/能耗 `没有测`；这些数字在 `gpu/optimizations/p3-gpu-fast-numeric/results/ablations.json` 与 `design.md`。")
-    a("- **尚未完成**：按规则新增的“动手前写下算式和预计数→改动→实测对照”的预注册实验尚未执行，因此本报告不声称 B2.1/B2.2 证据；后续需在新提交中先写预测再改代码。Nano 开放问题（如“根号5等于几？”）GPU RTL 记录、12 题完整 GPU RTL token 记录、Nano 布线后网表 token 记录也尚未完成，不声称 A3.2/A3.5 通过。")
-    a("- 关键区分：P3 是设备端标量软件优化，不是硬件改动；D.2 的父版本应取冻结 release 硬件（`gpu/assets/data/summary/physical.json` 的冻结物理 PASS），不要把独立未闭合的 10000 µm v3 物理重签核混作 P3 的硬件签核。")
+    a(f"实验文件：`gpu/evidence/handcalc/format-variants.json`，脚本 `gpu/analysis/scripts/format_variant_study.py`。在冻结 330 条 P3 输入镜像（SHA-256 `{fv['input_image_sha']}`）上，标准 host 模型对 250 条 OK 记录的 BF16 输出逐位匹配 golden（{fv['standard_host_matches_golden']}/{fv['p3_ok_records']}）。")
+    a(f"- 变体 `sat8`：保持 Q5.11 位宽和代码，只把 Q5.11 饱和范围从 [-16,16) 收紧为 [-8,8)（阈值 16384/16383）。先从实际输入/scale 预测：15680 次 g/u 转换中有 {fv['predicted']['conversions_in_8_to_16']} 次落入 8–16 区间而会被新阈值截断，涉及 {len(fv['prediction_records'])} 条记录；实测最终 BF16 输出变化 {fv['measured_changed_bits']}/{fv['measured_total_bits']} 位（{fv['measured_changed_records']} 条记录），仍 {fv['variant_host_matches_golden']}/{fv['p3_ok_records']} 匹配 golden。结论：中间 Q5.11 范围收紧确实触发饱和，但被下游 SiLU/Q22/INT8 饱和和这些特殊输入（cancellation/int8 边界）掩盖；说明仅看中间范围预测最终输出会过度悲观，也验证了完整路径仿真的必要性。")
+    a(f"- 变体 `round_trunc`：把 Q5.11/Q22 除法舍入的 RNE 增量去掉（朝零截断）。实测 {fv['round_trunc']['changed_records']}/{fv['p3_ok_records']} 条 OK 记录输出改变、{fv['round_trunc']['changed_bits']}/{fv['measured_total_bits']} 位改变；说明舍入规则是输出正确性的硬约束，支持必须保持 exact RNE 的设计选择。")
+    a("")
+    a("## 5. 设计取舍、预注册预测与实测对照（B2 / B4.3）")
+    a("")
+    a("### 5.1 B2.1/B2.2 P2 预注册预测 vs 实测")
+    a("")
+    a(f"- **B2.1 先预测**：P2 预测在修改任何 P2 代码之前单独提交 `73dc085`，文件 `gpu/optimizations/p2-gpu-fast-numeric/PREDICTION.md` / `prediction.json`（SHA-256 `{p2prov['prediction_file_sha256']}`）；基线取冻结 `gpu/assets/data/records/gpu.jsonl`（SHA-256 `{p2pred['baseline_records_sha256']}`）与同一重建边界 `project-banked.v`（SHA-256 `{p2pred['boundary_project_banked_sha256']}`）。预测式：对 valid 记录 `Δcycles = 10.71 × (35×N_q5 + 20×N_exp)`，`N_q5=rows×n`、`N_exp=2×rows×(n−1)`，error 记录 `Δ=0`；预测全 340 geomean **{p2s['predicted_geomean_all']:.5f}×**、260 OK **{p2s['predicted_geomean_valid']:.5f}×**、min/max 1.00000×/1.03756×；例：P2-MINI-04 150,459→146,871 cycles（1.02443×），P2-MINI-05 192,016→186,018（1.03224×），P2-MINI-34 357,439→345,444（1.03472×）。")
+    a(f"- **B2.2 再实测对照**：补丁 `0003-p2-gpu-fast-numeric.patch`（SHA `{p2prov['patch_sha256']}`）在父源 `{p2prov['parent_scalar_sha256']}` 上实现并重建（work `{p2prov['build_work'].split('/')[-1][:12]}…`；input image `d56e95aa…70ec`，functional `38cdefdc…5d14`）；340 条×classes 0/4/7 共 1020 runs 全部 complete，`mismatches={len(p2s['mismatches'])}`、`class_drift={len(p2s['class_drift'])}`，输出逐位匹配冻结 baseline 与 golden。并排汇总：")
+    a("")
+    a("| 指标 | 预注册预测 | 实测 | 偏差（实测/预测） |")
+    a("|---|---:|---:|---:|")
+    a(f"| 全 340 geomean speedup | {p2s['predicted_geomean_all']:.5f}× | **{p2s['speedup_geomean_all']:.5f}×** | ×{p2s['speedup_geomean_all']/p2s['predicted_geomean_all']:.5f} |")
+    a(f"| 260 OK geomean speedup | {p2s['predicted_geomean_valid']:.5f}× | **{p2s['speedup_geomean_valid']:.5f}×** | ×{p2s['speedup_geomean_valid']/p2s['predicted_geomean_valid']:.5f} |")
+    a(f"| 最小 / 最大 speedup | 1.00000× / 1.03756× | {p2s['speedup_min']:.5f}× / {p2s['speedup_max']:.5f}× | — |")
+    a(f"| 总节省指令数（340 条） | {p2_pred_saved_total:,.0f} | **{p2s['saved_instructions_total']:,}** | ×{p2s['saved_instructions_total']/p2_pred_saved_total:.3f} |")
+    a(f"| valid 记录 cycles/instruction 转移比 | 10.71 | 中位数 {statistics.median(p2_cycles_per_instr):.3f}，总 {p2_valid_cycles_saved/p2_valid_instr_saved:.3f}（范围 {min(p2_cycles_per_instr):.2f}–{max(p2_cycles_per_instr):.2f}） | 模型吻合 |")
+    a(f"| error 80 条 geomean speedup | 1.00000× | **{p2_err_gm:.5f}×**（总省 36,420 cycles，总指令变化 −10） | 代码布局偏移 |")
+    a("")
+    a("全 34 case 逐 case 预测 vs 实测（完整表与 seed/input SHA 见 `results/comparison.json`、`comparison.md`、`metrics.csv`）：")
+    a("")
+    a("| case | status | baseline→opt cycles | 实测 speedup | 预测 speedup | baseline→opt instr | 省指令（预测） |")
+    a("|---|---|---:|---:|---:|---:|---:|")
+    for c in p2cmp["cases"]:
+        a(f"| {c['case_id']} {c['scenario']} | {c['expected_status']} | {c['baseline_cycles_mean']:,.1f}→{c['optimized_cycles_mean']:,.1f} | {c['measured_speedup_geomean']:.5f}× | {c['predicted_speedup_geomean']:.5f}× | {c['baseline_instructions_mean']:,.1f}→{c['optimized_instructions_mean']:,.1f} | {c['measured_saved_instr_mean']:.1f} ({c['predicted_saved_instr_mean']:.1f}) |")
+    a("")
+    a(f"- **为什么差、差在哪（B2.2/C.4）**：预测的 10.71 cycles/instruction 转移比与实测吻合（valid 260 条总省 {p2_valid_cycles_saved:,} cycles / {p2_valid_instr_saved:,} 条指令 = {p2_valid_cycles_saved/p2_valid_instr_saved:.3f}，逐记录中位数 {statistics.median(p2_cycles_per_instr):.3f}，范围 {min(p2_cycles_per_instr):.2f}–{max(p2_cycles_per_instr):.2f}）；偏差几乎全部来自**少估了实际节省的指令数**（预测合计 {p2_pred_saved_total:,.0f} vs 实测 {p2s['saved_instructions_total']:,}，实测是预测的 {p2s['saved_instructions_total']/p2_pred_saved_total:.3f}×）。预测未改动；下面用事后诊断变体（仅用于解释，不参与改预测）量化来源；`results/posthoc-ablation.json` 中 10 条代表 ordinal 的 3 个变体全部 complete、逐位匹配 golden 与最终 P2 输出：")
+    a("")
+    a("| ordinal | case | status | N_q5/N_exp | final 省 cycles/instr | A q5-only 省 cycles/instr | B um-only 省 cycles/instr | C exp+baseline-rne 省 cycles/instr |")
+    a("|---:|---|---|---|---:|---:|---:|---:|")
+    for k in sorted(p2ab["rows"], key=int):
+        r = p2ab["rows"][k]
+        v = r["variants"]
+        a(f"| {r['ordinal']} | {r['case_id']} | {r['expected_status']} | {r['n_q5_calls']}/{r['n_exp_calls']} | {r['final_saved_cycles']:,}/{r['final_saved_instructions']:,} | {v['A_q5_only']['saved_cycles']:,}/{v['A_q5_only']['saved_instructions']:,} | {v['B_um_only']['saved_cycles']:,}/{v['B_um_only']['saved_instructions']:,} | {v['C_exp_baseline_rne']['saved_cycles']:,}/{v['C_exp_baseline_rne']['saved_instructions']:,} |")
+    a("")
+    a("- **Q5.11 转换**：基线 `course_gpu_int32_scale_to_q5_11` 是 `noinline,optnone`，内部再调用 `gpu_signed_magnitude_i64` 与 `gpu_round_even_u64`（均 `noinline,optnone`）。变体 A（仅换 Q5.11）实测典型每条转换省 ~253–289 条指令（ordinal 330 单次转换省 266 条，而预测只给 35 条；ordinal 370 8 次省 2,202 条 ≈275/次；ordinal 990 16 次省 4,471 条 ≈279/次）；随 scale 指数分支变化（scale-min ordinal 490：1,818/5≈364/次；scale-max ordinal 500：326/5≈65/次，因为 `shift>=0` 路径跳过 round helper）。这约是预测 35 条/次的 7–8 倍。")
+    a("- **指数 helper**：基线 `course_gpu_exp_neg_q15` → `gpu_round_q11_to_q6` → `gpu_signed_magnitude_i32` 是三层 `noinline,optnone` 调用链。`C − A` 在每个代表 case 上给出 54–63 条/次（ordinal 370：(3,029−2,202)/14≈59；ordinal 990：(6,126−4,471)/28≈59），约是预测 20 条/次的 3 倍。")
+    a("- **固定移位 RNE 不是偏差来源**：final 与变体 C（仅 RNE 改回基线 `rne(...,32768)`）相比，n=5–8/16 的 case 上 C 反而少 44–98 条指令、少 600–1,800 cycles（约快 0.4–0.7%），ordinal 330/340 上 final 仅好 10–19 条；整体中性偏负，说明预测对 RNE 记 0 条是合理的。")
+    a("- **error 路径的 1.6% 偏差**：80 条 error 记录不执行 P2 fast loop，实测 geomean 1.01688× 但总指令变化仅 −10；事后变体在 ordinal 570 上 cycles 27,040（final）至 27,287（A/B/C 变体）不等，基线 27,492，跨代码布局相差约 1%，说明这是代码布局/icache 对齐偏移（与 P3 运行中未改 P1/P2 分支约 0.6%、error 路径约 1.7% 的布局效应一致）。")
+    a("- 结论与教训：P3 标定来的 cycles/instruction 比值可迁移；但“每条 helper 省多少指令”不能凭保守常数拍脑袋，必须按实际 `noinline,optnone` 调用链层数和分支（含 `gpu_round_even_u64` 的 scale 相关循环）估算。若换到不同编译器/内联策略或不同 scale 分布，节省量会变化。")
+    a("")
+    a("### 5.2 B2.3 方案取舍（速度、面积、功耗）")
+    a("")
+    a("| 方案 | 速度证据 | 硬件面积 | 功耗/能耗 | 代价与取舍 |")
+    a("|---|---|---|---|---|")
+    a(f"| 基线（不优化） | 1.000× 参考 | 基线 | 冻结 release 报告（同一硬件：p1-seed01 全芯片动态 1263.180 mW，手算 wire+pin 273.499 mW） | `noinline,optnone` helper 链慢 |")
+    a(f"| **P2 final**（本次补丁） | 全 340×3 RTL：全 340 **{p2s['speedup_geomean_all']:.5f}×**，260 OK **{p2s['speedup_geomean_valid']:.5f}×**，min {p2s['speedup_min']:.5f}×/max {p2s['speedup_max']:.5f}×；共省 {p2s['saved_instructions_total']:,} 条指令 | **不变**（software-only，硬件 RTL/netlist/时钟未改） | **没有测**（优化后门级动态功耗/能耗未测；现有 3 条代表门级回放早于补丁 0003） | 设备代码/布局变化造成约 1.7% error 路径布局偏移；固定移位 RNE 在部分 case 略慢于基线 `rne` 常量折叠 |")
+    a("| P2 变体 A（q5-only） | 仅 post-hoc 10 条代表 ordinal：ordinal 370 省 2,202 instr/23,275 cycles（final 2,982/31,207），ordinal 990 省 4,471/46,867（final 6,028/62,226）；无全 340 测量 | 不变 | **没有测** | 更简单子集，但保留 exp/update/merge helper 链，收益低于 final |")
+    a("| P2 变体 C（fast Q5.11+inline exp+baseline `rne(...,32768)`） | 仅 post-hoc 10 条代表 ordinal：n=5–8/16 的 case 比 final 少 44–98 instr、少 600–1,800 cycles（约快 0.4–0.7%）；330/340 略慢 | 不变 | **没有测** | 更简单且略快，但属于预测/实测之后的改动且未跑全 340×3，保留为后续候选，不冒充最终结果 |")
+    a("| P3 packed-loads/hoisted-x 变体（ordinal 670） | 165,679 cycles vs numeric-only final 148,753（慢 11.4%，已舍弃） | 不变 | **没有测** | 访存/指令更多，无收益 |")
+    a("| P3 power-of-two fast-path 消融（ordinal 670） | 关 Q5 pow2：163,456（慢 9.9%）；关 Q22 pow2：148,887（+0.1%，中性） | 不变 | **没有测** | Q5 pow2 路径值得保留，Q22 pow2 中性 |")
+    a("")
+    a("- 面积/物理：以上优化全是设备端标量软件改动，硬件逻辑面积不变；P3/P2 的 D.2 父版本取冻结 release 物理 PASS（`gpu/assets/data/summary/physical.json`），独立未闭合的 10000 µm v3 重签核仍为 HOLD，不作为软件优化的硬件签核；P2 新补丁没有新的门级全量/单条回放，门级代表 3 条记录早于 0003。")
+    a("- **尚未完成**：Nano 开放问题（如“根号5等于几？”）GPU RTL 记录、12 题完整 GPU RTL token 记录、Nano 布线后网表 token 记录、全 1000 条门级四矩阵、A4.1 从零安装工具链脚本尚未完成；不声称 A3.2/A3.5 通过或 D.2 全量通过。")
+    a("")
+    a("### 5.3 实验控制与测量边界（C3）")
+    a("")
+    a("- 主对比：P3 1000 条与 P2 340 条分别在各自构建工作树中执行，均使用同一重建 release 边界（`bf9002ed…fa03`）、同一冻结 1000 条输入/种子、同一 10 ns 时钟与逐位 baseline/golden 比较；P2 provenance 绑定预测/补丁/父源/最终源/build/input/functional ISO SHA。消融变体在较早同一 `ae31…` 边界上对比（相对效果可比，绝对值差已声明）；P1/P2 算法未变但代码布局变化产生的约 0.6% 周期/指令偏移保留为布局对照；基线冻结值在边界上 4 个采样 ordinal 精确复现。测量只采用 Vortex mapped-core RTL 的 `cycles/instructions` 与 MPM 计数器，排除 host 耗时/功能模拟器。P2 事后诊断只覆盖 10 条代表 ordinal，不是全 340；现有 3 条门级代表记录不能当作全量门级通过。")
     a("")
     a("## 6. 时序方程与正确性论证（B3.1 / B3.3）")
     a("")
@@ -190,7 +293,7 @@ def main() -> int:
     a("## 8. 口径与来源（B4.2 / B4.3）")
     a("")
     a("- 平台/单位：RTL 结果用 cycles（`metrics.json`、`NANO.md`）；host 等价测试用测试次数（16,501,000 / 1,212），不混作 GPU 周期；Nano 100 MHz 换算为 63.54 ms 是由 6,354,437 RTL cycles 推导，并明确不是 host 耗时（`NANO.md`）。物理长度用 µm、时延用 ns、功耗用 mW/W，均在表中写明。")
-    a("- 引用与改动：冻结 `gpu/assets/...`、`gpu/sources/...` 属于原工作包；新增改动为 `gpu/optimizations/p3-gpu-fast-numeric/patches/0001...`、`0002...`、`gpu/analysis/scripts/` 的手算/报告脚本、`gpu/evidence/raw/` 副本和本报告；未改 CPU 文件。未完成项已在第 2、5、7 节列出。")
+    a("- 引用与改动：冻结 `gpu/assets/...`、`gpu/sources/...` 属于原工作包；新增改动为 `gpu/optimizations/p3-gpu-fast-numeric/patches/0001...`、`0002...`、`gpu/optimizations/p2-gpu-fast-numeric/patches/0003-p2-gpu-fast-numeric.patch`、`gpu/analysis/scripts/` 的手算/报告脚本、`gpu/evidence/raw/` 副本和本报告；未改 CPU 文件。未完成项已在第 2、5、7 节列出。")
     a("")
     a("## 9. 图（B4.1：一图一论点）")
     a("")
@@ -216,7 +319,8 @@ def main() -> int:
     a("")
     a("## 10. 代码与结果文件")
     a("")
-    a("- `gpu/analysis/scripts/build_report.py`：生成本报告；`liberty_effort.py`：Liberty NLDM 特征化逻辑努力；`handcalc.py`：逻辑努力/Elmore；`spef_elmore.py`：SPEF RC 树 Elmore；`power_abcvf.py`：αCV²f 手算；`generate_figures.py`：生成 5 张 SVG；`add_run_provenance.py`：补 seed/input 元数据；`copy_raw_evidence.sh`：收集原始日志副本。")
+    a("- `gpu/analysis/scripts/build_report.py`：生成本报告；`liberty_effort.py`：Liberty NLDM 特征化逻辑努力；`handcalc.py`：逻辑努力/Elmore；`spef_elmore.py`：SPEF RC 树 Elmore；`power_abcvf.py`：αCV²f 手算；`generate_figures.py`：生成 5 张 SVG；`add_run_provenance.py`：补 seed/input 元数据；`copy_raw_evidence.sh`：收集原始日志副本；`format_variant_study.py`：C1 格式/配置变体 host 实验；`make_p2_prediction.py` / `make_p2_source.py`：P2 预测与源码生成。")
+    a("- `gpu/optimizations/p2-gpu-fast-numeric/`：`PREDICTION.md`/`prediction.json`（预注册）、`student_mini_scalar_p2.c`、`parent-student_mini_scalar.c`、`patches/0003-p2-gpu-fast-numeric.patch`、`tools/{build_p2_rtl.sh,run_p2_rtl.sh,collect_p2_provenance.py,collect_p2_metrics.py,collect_p2_ablation.py}`、`results/{provenance.json,metrics.json,metrics.csv,comparison.json,comparison.md,posthoc-ablation.json}`、`README.md`。")
     a("- `gpu/evidence/handcalc/sta-fields/sta-fields.rpt`：v3 同一 STA 的详细逐级 fields 报告（由 `gpu/analysis/run_sta_fields.sh` 生成）；`gpu/evidence/handcalc/README.md` 记录复现命令和输入哈希。")
     a("- 证据文件：`gpu/evidence/raw/SHA256SUMS`、`gpu/evidence/handcalc/logical-effort-vs-sta.{json,csv}`、`elmore-vs-spef.{json,csv}`、`power-abcvf.{json,csv}`、`conditions.json`、`gpu/evidence/GPU-RESIGNOFF-REPORT.md`、`gpu/evidence/top-route-v3.{md,json}`。")
     a("- 一键脚本（在已准备好的 GPU WSL 环境中运行，不负责从零安装工具）：`SKIP_STA_FIELDS=1 bash gpu/analysis/reproduce_gpu_evidence.sh`；步骤和前置条件见 `gpu/analysis/README.md`。")

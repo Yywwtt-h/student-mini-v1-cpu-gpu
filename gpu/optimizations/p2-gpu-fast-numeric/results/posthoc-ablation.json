@@ -1,0 +1,768 @@
+{
+  "schema_version": 1,
+  "purpose": "Post-hoc diagnostic variants to explain prediction deviation; not used to alter pre-registered prediction.",
+  "final_p2": {
+    "scalar_sha256": "a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d",
+    "build_work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/2beeff2977847bd9ea76017129b4fa5095f282c046b68781f29e2d4e5e94681c"
+  },
+  "variants": {
+    "A_q5_only": {
+      "source_sha256": "55a62f932c342b3fb20879b13d70de6bc3a3ffd92bbc898ae767b0fa89bb57d7",
+      "build_work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/d7a255f98f6059ca17be73ffc5eb9c5770fd4835af5001ae3440803792de2e67",
+      "records": {
+        "330": {
+          "cycles": 109445,
+          "instructions": 9393,
+          "baseline_cycles": 112569,
+          "baseline_instructions": 9659,
+          "saved_cycles": 3124,
+          "saved_instructions": 266,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "340": {
+          "cycles": 120277,
+          "instructions": 10365,
+          "baseline_cycles": 126590,
+          "baseline_instructions": 10944,
+          "saved_cycles": 6313,
+          "saved_instructions": 579,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "350": {
+          "cycles": 125994,
+          "instructions": 10892,
+          "baseline_cycles": 136978,
+          "baseline_instructions": 11904,
+          "saved_cycles": 10984,
+          "saved_instructions": 1012,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "360": {
+          "cycles": 136262,
+          "instructions": 11814,
+          "baseline_cycles": 150459,
+          "baseline_instructions": 13139,
+          "saved_cycles": 14197,
+          "saved_instructions": 1325,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "370": {
+          "cycles": 168741,
+          "instructions": 14866,
+          "baseline_cycles": 192016,
+          "baseline_instructions": 17068,
+          "saved_cycles": 23275,
+          "saved_instructions": 2202,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "450": {
+          "cycles": 84876,
+          "instructions": 6932,
+          "baseline_cycles": 99120,
+          "baseline_instructions": 8257,
+          "saved_cycles": 14244,
+          "saved_instructions": 1325,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "490": {
+          "cycles": 139747,
+          "instructions": 12135,
+          "baseline_cycles": 159096,
+          "baseline_instructions": 13953,
+          "saved_cycles": 19349,
+          "saved_instructions": 1818,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "500": {
+          "cycles": 137616,
+          "instructions": 11955,
+          "baseline_cycles": 141047,
+          "baseline_instructions": 12281,
+          "saved_cycles": 3431,
+          "saved_instructions": 326,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "570": {
+          "cycles": 27287,
+          "instructions": 1765,
+          "baseline_cycles": 27492,
+          "baseline_instructions": 1766,
+          "saved_cycles": 205,
+          "saved_instructions": 1,
+          "expected_status": "NUMERIC_ERROR",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "990": {
+          "cycles": 310572,
+          "instructions": 28223,
+          "baseline_cycles": 357439,
+          "baseline_instructions": 32694,
+          "saved_cycles": 46867,
+          "saved_instructions": 4471,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        }
+      }
+    },
+    "B_um_only": {
+      "source_sha256": "117ae45b02d3b40738dbbd06dc4750ab0a726615d0092dd410e4f316e7868e69",
+      "build_work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/c0ff3ccbae93936ed80a65d87c67fa40b5be06204a9a251af33378329b922357",
+      "records": {
+        "330": {
+          "cycles": 111254,
+          "instructions": 9566,
+          "baseline_cycles": 112569,
+          "baseline_instructions": 9659,
+          "saved_cycles": 1315,
+          "saved_instructions": 93,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "340": {
+          "cycles": 123857,
+          "instructions": 10703,
+          "baseline_cycles": 126590,
+          "baseline_instructions": 10944,
+          "saved_cycles": 2733,
+          "saved_instructions": 241,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "350": {
+          "cycles": 131121,
+          "instructions": 11343,
+          "baseline_cycles": 136978,
+          "baseline_instructions": 11904,
+          "saved_cycles": 5857,
+          "saved_instructions": 561,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "360": {
+          "cycles": 143136,
+          "instructions": 12430,
+          "baseline_cycles": 150459,
+          "baseline_instructions": 13139,
+          "saved_cycles": 7323,
+          "saved_instructions": 709,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "370": {
+          "cycles": 180181,
+          "instructions": 15890,
+          "baseline_cycles": 192016,
+          "baseline_instructions": 17068,
+          "saved_cycles": 11835,
+          "saved_instructions": 1178,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "450": {
+          "cycles": 91911,
+          "instructions": 7560,
+          "baseline_cycles": 99120,
+          "baseline_instructions": 8257,
+          "saved_cycles": 7209,
+          "saved_instructions": 697,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "490": {
+          "cycles": 151432,
+          "instructions": 13206,
+          "baseline_cycles": 159096,
+          "baseline_instructions": 13953,
+          "saved_cycles": 7664,
+          "saved_instructions": 747,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "500": {
+          "cycles": 134744,
+          "instructions": 11674,
+          "baseline_cycles": 141047,
+          "baseline_instructions": 12281,
+          "saved_cycles": 6303,
+          "saved_instructions": 607,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "570": {
+          "cycles": 27276,
+          "instructions": 1766,
+          "baseline_cycles": 27492,
+          "baseline_instructions": 1766,
+          "saved_cycles": 216,
+          "saved_instructions": 0,
+          "expected_status": "NUMERIC_ERROR",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "990": {
+          "cycles": 334254,
+          "instructions": 30336,
+          "baseline_cycles": 357439,
+          "baseline_instructions": 32694,
+          "saved_cycles": 23185,
+          "saved_instructions": 2358,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        }
+      }
+    },
+    "C_exp_baseline_rne": {
+      "source_sha256": "cf9dc8b9329ff608b95d7a9c775dce6d11709ee1b55819577fdb5fc850175fdc",
+      "build_work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/52754d2b48873d1480f92f124fd7ec529397a29176b046cf2654144b3b14f0c3",
+      "records": {
+        "330": {
+          "cycles": 109292,
+          "instructions": 9390,
+          "baseline_cycles": 112569,
+          "baseline_instructions": 9659,
+          "saved_cycles": 3277,
+          "saved_instructions": 269,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "340": {
+          "cycles": 119059,
+          "instructions": 10257,
+          "baseline_cycles": 126590,
+          "baseline_instructions": 10944,
+          "saved_cycles": 7531,
+          "saved_instructions": 687,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "350": {
+          "cycles": 121821,
+          "instructions": 10514,
+          "baseline_cycles": 136978,
+          "baseline_instructions": 11904,
+          "saved_cycles": 15157,
+          "saved_instructions": 1390,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "360": {
+          "cycles": 131000,
+          "instructions": 11331,
+          "baseline_cycles": 150459,
+          "baseline_instructions": 13139,
+          "saved_cycles": 19459,
+          "saved_instructions": 1808,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "370": {
+          "cycles": 160010,
+          "instructions": 14039,
+          "baseline_cycles": 192016,
+          "baseline_instructions": 17068,
+          "saved_cycles": 32006,
+          "saved_instructions": 3029,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "450": {
+          "cycles": 79732,
+          "instructions": 6457,
+          "baseline_cycles": 99120,
+          "baseline_instructions": 8257,
+          "saved_cycles": 19388,
+          "saved_instructions": 1800,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "490": {
+          "cycles": 134600,
+          "instructions": 11661,
+          "baseline_cycles": 159096,
+          "baseline_instructions": 13953,
+          "saved_cycles": 24496,
+          "saved_instructions": 2292,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "500": {
+          "cycles": 132476,
+          "instructions": 11481,
+          "baseline_cycles": 141047,
+          "baseline_instructions": 12281,
+          "saved_cycles": 8571,
+          "saved_instructions": 800,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "570": {
+          "cycles": 27251,
+          "instructions": 1766,
+          "baseline_cycles": 27492,
+          "baseline_instructions": 1766,
+          "saved_cycles": 241,
+          "saved_instructions": 0,
+          "expected_status": "NUMERIC_ERROR",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        },
+        "990": {
+          "cycles": 293408,
+          "instructions": 26568,
+          "baseline_cycles": 357439,
+          "baseline_instructions": 32694,
+          "saved_cycles": 64031,
+          "saved_instructions": 6126,
+          "expected_status": "OK",
+          "complete": true,
+          "match_golden": true,
+          "match_final_output": true
+        }
+      }
+    }
+  },
+  "tested_ordinals": [
+    330,
+    340,
+    350,
+    360,
+    370,
+    450,
+    490,
+    500,
+    570,
+    990
+  ],
+  "notes": {
+    "A_q5_only": "P3 4-line fast Q5.11 helper replaces course_int32_scale_to_q5_11; baseline update/merge helpers retained.",
+    "B_um_only": "Baseline Q5.11 helper; p2_update/p2_merge (inline exp + shift15 RNE) used.",
+    "C_exp_baseline_rne": "Fast Q5.11 + inline exp, but baseline rne(...,32768) retained in p2_update/p2_merge.",
+    "all_variant_outputs": "Every tested variant record is complete, matches golden, and is bit-identical to final P2 output."
+  },
+  "rows": {
+    "330": {
+      "ordinal": 330,
+      "case_id": "P2-MINI-01",
+      "scenario": "minimum",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "996dbcdde7c2d015aae168e479e4fbd3f6de6042fcb22a6a1794407120528bb7",
+      "n_q5_calls": 1,
+      "n_exp_calls": 0,
+      "baseline_cycles": 112569,
+      "baseline_instructions": 9659,
+      "final_cycles": 108939,
+      "final_instructions": 9380,
+      "final_saved_cycles": 3630,
+      "final_saved_instructions": 279,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 109445,
+          "instructions": 9393,
+          "saved_cycles": 3124,
+          "saved_instructions": 266
+        },
+        "B_um_only": {
+          "cycles": 111254,
+          "instructions": 9566,
+          "saved_cycles": 1315,
+          "saved_instructions": 93
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 109292,
+          "instructions": 9390,
+          "saved_cycles": 3277,
+          "saved_instructions": 269
+        }
+      }
+    },
+    "340": {
+      "ordinal": 340,
+      "case_id": "P2-MINI-02",
+      "scenario": "two-splits",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "d6061b36ac4ad44c3f7b35e4056ec6412c2ec39a637596b3f61ebf08463ed84c",
+      "n_q5_calls": 2,
+      "n_exp_calls": 2,
+      "baseline_cycles": 126590,
+      "baseline_instructions": 10944,
+      "final_cycles": 118645,
+      "final_instructions": 10238,
+      "final_saved_cycles": 7945,
+      "final_saved_instructions": 706,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 120277,
+          "instructions": 10365,
+          "saved_cycles": 6313,
+          "saved_instructions": 579
+        },
+        "B_um_only": {
+          "cycles": 123857,
+          "instructions": 10703,
+          "saved_cycles": 2733,
+          "saved_instructions": 241
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 119059,
+          "instructions": 10257,
+          "saved_cycles": 7531,
+          "saved_instructions": 687
+        }
+      }
+    },
+    "350": {
+      "ordinal": 350,
+      "case_id": "P2-MINI-03",
+      "scenario": "full-page",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "fd8002e9edf39a543c3f5ab68b0201f922697ea0282cee00bee2ab06540d80c7",
+      "n_q5_calls": 4,
+      "n_exp_calls": 6,
+      "baseline_cycles": 136978,
+      "baseline_instructions": 11904,
+      "final_cycles": 122468,
+      "final_instructions": 10565,
+      "final_saved_cycles": 14510,
+      "final_saved_instructions": 1339,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 125994,
+          "instructions": 10892,
+          "saved_cycles": 10984,
+          "saved_instructions": 1012
+        },
+        "B_um_only": {
+          "cycles": 131121,
+          "instructions": 11343,
+          "saved_cycles": 5857,
+          "saved_instructions": 561
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 121821,
+          "instructions": 10514,
+          "saved_cycles": 15157,
+          "saved_instructions": 1390
+        }
+      }
+    },
+    "360": {
+      "ordinal": 360,
+      "case_id": "P2-MINI-04",
+      "scenario": "unequal-splits",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "8bd085ad743e16bb5ac4054523c6c25cd8ad9fb4640fd0f922d6bc48b8ff1f11",
+      "n_q5_calls": 5,
+      "n_exp_calls": 8,
+      "baseline_cycles": 150459,
+      "baseline_instructions": 13139,
+      "final_cycles": 131596,
+      "final_instructions": 11374,
+      "final_saved_cycles": 18863,
+      "final_saved_instructions": 1765,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 136262,
+          "instructions": 11814,
+          "saved_cycles": 14197,
+          "saved_instructions": 1325
+        },
+        "B_um_only": {
+          "cycles": 143136,
+          "instructions": 12430,
+          "saved_cycles": 7323,
+          "saved_instructions": 709
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 131000,
+          "instructions": 11331,
+          "saved_cycles": 19459,
+          "saved_instructions": 1808
+        }
+      }
+    },
+    "370": {
+      "ordinal": 370,
+      "case_id": "P2-MINI-05",
+      "scenario": "four-splits",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "99d74480f3cd25146db70f1f2fa81603c4ff5d3ecb689d2e5a5f2cb4cd29bc41",
+      "n_q5_calls": 8,
+      "n_exp_calls": 14,
+      "baseline_cycles": 192016,
+      "baseline_instructions": 17068,
+      "final_cycles": 160809,
+      "final_instructions": 14086,
+      "final_saved_cycles": 31207,
+      "final_saved_instructions": 2982,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 168741,
+          "instructions": 14866,
+          "saved_cycles": 23275,
+          "saved_instructions": 2202
+        },
+        "B_um_only": {
+          "cycles": 180181,
+          "instructions": 15890,
+          "saved_cycles": 11835,
+          "saved_instructions": 1178
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 160010,
+          "instructions": 14039,
+          "saved_cycles": 32006,
+          "saved_instructions": 3029
+        }
+      }
+    },
+    "450": {
+      "ordinal": 450,
+      "case_id": "P2-MINI-13",
+      "scenario": "all-zero",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "296d3559293d8ed2331c635229607596b3116c8cba30720366dfdedbf0e9b7c4",
+      "n_q5_calls": 5,
+      "n_exp_calls": 8,
+      "baseline_cycles": 99120,
+      "baseline_instructions": 8257,
+      "final_cycles": 80366,
+      "final_instructions": 6501,
+      "final_saved_cycles": 18754,
+      "final_saved_instructions": 1756,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 84876,
+          "instructions": 6932,
+          "saved_cycles": 14244,
+          "saved_instructions": 1325
+        },
+        "B_um_only": {
+          "cycles": 91911,
+          "instructions": 7560,
+          "saved_cycles": 7209,
+          "saved_instructions": 697
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 79732,
+          "instructions": 6457,
+          "saved_cycles": 19388,
+          "saved_instructions": 1800
+        }
+      }
+    },
+    "490": {
+      "ordinal": 490,
+      "case_id": "P2-MINI-17",
+      "scenario": "scale-min",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "c5a5803f5914d7c83136dcca9290e2cd2ac14d857610140a44ce58e5da86ead4",
+      "n_q5_calls": 5,
+      "n_exp_calls": 8,
+      "baseline_cycles": 159096,
+      "baseline_instructions": 13953,
+      "final_cycles": 135221,
+      "final_instructions": 11705,
+      "final_saved_cycles": 23875,
+      "final_saved_instructions": 2248,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 139747,
+          "instructions": 12135,
+          "saved_cycles": 19349,
+          "saved_instructions": 1818
+        },
+        "B_um_only": {
+          "cycles": 151432,
+          "instructions": 13206,
+          "saved_cycles": 7664,
+          "saved_instructions": 747
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 134600,
+          "instructions": 11661,
+          "saved_cycles": 24496,
+          "saved_instructions": 2292
+        }
+      }
+    },
+    "500": {
+      "ordinal": 500,
+      "case_id": "P2-MINI-18",
+      "scenario": "scale-max",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "2f0fb54ca00404d540ae3b057176f22c997ce4bb80657efbd8b297686af4435d",
+      "n_q5_calls": 5,
+      "n_exp_calls": 8,
+      "baseline_cycles": 141047,
+      "baseline_instructions": 12281,
+      "final_cycles": 133082,
+      "final_instructions": 11525,
+      "final_saved_cycles": 7965,
+      "final_saved_instructions": 756,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 137616,
+          "instructions": 11955,
+          "saved_cycles": 3431,
+          "saved_instructions": 326
+        },
+        "B_um_only": {
+          "cycles": 134744,
+          "instructions": 11674,
+          "saved_cycles": 6303,
+          "saved_instructions": 607
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 132476,
+          "instructions": 11481,
+          "saved_cycles": 8571,
+          "saved_instructions": 800
+        }
+      }
+    },
+    "570": {
+      "ordinal": 570,
+      "case_id": "P2-MINI-25",
+      "scenario": "scale-zero",
+      "expected_status": "NUMERIC_ERROR",
+      "seed": 1,
+      "input_sha256": "b27343862ab40aa7aea26a45171389e16a633a8443343d88342cd2a7758dadcd",
+      "n_q5_calls": 0,
+      "n_exp_calls": 0,
+      "baseline_cycles": 27492,
+      "baseline_instructions": 1766,
+      "final_cycles": 27040,
+      "final_instructions": 1766,
+      "final_saved_cycles": 452,
+      "final_saved_instructions": 0,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 27287,
+          "instructions": 1765,
+          "saved_cycles": 205,
+          "saved_instructions": 1
+        },
+        "B_um_only": {
+          "cycles": 27276,
+          "instructions": 1766,
+          "saved_cycles": 216,
+          "saved_instructions": 0
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 27251,
+          "instructions": 1766,
+          "saved_cycles": 241,
+          "saved_instructions": 0
+        }
+      }
+    },
+    "990": {
+      "ordinal": 990,
+      "case_id": "P2-MINI-34",
+      "scenario": "two-query-maximum",
+      "expected_status": "OK",
+      "seed": 1,
+      "input_sha256": "18d9384ba6695b2f8604fddbf8708a1f40e5a7ff6e58eee8d606b29fd44e1b59",
+      "n_q5_calls": 16,
+      "n_exp_calls": 28,
+      "baseline_cycles": 357439,
+      "baseline_instructions": 32694,
+      "final_cycles": 295213,
+      "final_instructions": 26666,
+      "final_saved_cycles": 62226,
+      "final_saved_instructions": 6028,
+      "variants": {
+        "A_q5_only": {
+          "cycles": 310572,
+          "instructions": 28223,
+          "saved_cycles": 46867,
+          "saved_instructions": 4471
+        },
+        "B_um_only": {
+          "cycles": 334254,
+          "instructions": 30336,
+          "saved_cycles": 23185,
+          "saved_instructions": 2358
+        },
+        "C_exp_baseline_rne": {
+          "cycles": 293408,
+          "instructions": 26568,
+          "saved_cycles": 64031,
+          "saved_instructions": 6126
+        }
+      }
+    }
+  }
+}
