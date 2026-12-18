@@ -262,7 +262,7 @@
 | P3 power-of-two fast-path 消融（ordinal 670） | 关 Q5 pow2：163,456（慢 9.9%）；关 Q22 pow2：148,887（+0.1%，中性） | 不变 | **没有测** | Q5 pow2 路径值得保留，Q22 pow2 中性 |
 
 - 面积/物理：以上优化全是设备端标量软件改动，硬件逻辑面积不变；P3/P2 的 D.2 父版本取冻结 release 物理 PASS（`gpu/assets/data/summary/physical.json`），独立未闭合的 10000 µm v3 重签核仍为 HOLD，不作为软件优化的硬件签核；P2 新补丁没有新的门级全量/单条回放，门级代表 3 条记录早于 0003。
-- **尚未完成**：Nano 开放问题（如“根号5等于几？”）GPU RTL 记录、12 题完整 GPU RTL token 记录、Nano 布线后网表 token 记录、全 1000 条门级四矩阵、A4.1 从零安装工具链脚本尚未完成；不声称 A3.2/A3.5 通过或 D.2 全量通过。
+- **尚未完成/边界**：Nano 开放问题（如“根号5等于几？”）GPU RTL 记录、12 题完整 GPU RTL token 记录、Nano 布线后网表 token 记录、全 1000 条门级四矩阵尚未完成；A4.1 的原工作包脚本 `gpu/sources/scripts/install_and_run_p1_p4.sh` 提供 APT/Python/OpenROAD/ORFS 安装与 P1–P4 golden/RTL/PPA 入口，但 GPU 专用 Vortex/chipStar/OpenSTA/v3 资产的从零安装尚未在干净机器验证，本轮只在已准备 WSL 环境提供 `reproduce_gpu_evidence.sh` 与 P2/P3 构建/运行脚本。不声称 A3.2/A3.5 或 D.2 全量通过。
 
 ### 5.3 实验控制与测量边界（C3）
 
