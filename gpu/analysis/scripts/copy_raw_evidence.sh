@@ -38,6 +38,9 @@ fi
 if [ -f "$ROOT/gate-replay/replay-p2-0330.log" ]; then
   cp "$ROOT/gate-replay/replay-p2-0330.log" "$RAW/gate-replay/replay-p2-0330.log"
 fi
+if [ -f "$ROOT/gate-replay/replay-p2-0330-p2patch.log" ]; then
+  cp "$ROOT/gate-replay/replay-p2-0330-p2patch.log" "$RAW/gate-replay/replay-p2-0330-p2patch.log"
+fi
 
 # P2 fast-numeric RTL replay raw evidence: representative records/transcripts
 # plus a compact index of all 1020 P2 record.json files (340 ordinals x classes 0/4/7).

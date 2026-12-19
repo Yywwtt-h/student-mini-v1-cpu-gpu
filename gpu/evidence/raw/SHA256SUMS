@@ -1,5 +1,6 @@
 dc2aa22ea9c24ba6ed8c396784bedcb5a510985d6ef539edadc112f6f01ee71b  ./fullchip-sta-v3/sta-real.log.gz
 c1d75fad6a6dc46a3fc446ee5a69861eddca3dbbc44045fb3141d3c201a06618  ./gate-replay/replay-p1-0000.log
+20efb6095454d0cf3cb212300e062973a8e80e4a6418b2e49613e3256673faf1  ./gate-replay/replay-p2-0330-p2patch.log
 22afa34f02298b49a8e497e5727a94dd4c0af564566f2ac27dbd0528ece239b8  ./gate-replay/replay-p2-0330.log
 b1aa2485cc300e86d54658cf6746a2f3fb9a7176859076bdc0f8dc3a95465bb2  ./nano/base-0a7.transcript.log.gz
 cae7fb6738792278b4a2ca081e4de5a90f022fe03af891fb0bf45fd919708f46  ./nano/base-2f4.transcript.log.gz

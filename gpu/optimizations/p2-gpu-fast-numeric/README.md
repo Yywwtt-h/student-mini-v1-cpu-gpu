@@ -190,7 +190,10 @@ gate-level (D.2) signoff were **not measured** and are not claimed.
   `all-records.jsonl.gz` (all 1020 P2 `record.json` rows), with hashes in
   `gpu/evidence/raw/SHA256SUMS`.
 - Scope limits: P2 RTL replay covers 340 P2 records × classes 0/4/7 on the
-  reconstructed release boundary; no new gate-level matrix was run for patch
-  0003, and the existing 3-record representative gate replay predates it
-  (see `gpu/optimizations/p3-gpu-fast-numeric/GATE-REPLAY.md`). Host/CPU code
-  is untouched.
+  reconstructed release boundary. A representative post-route gate-level
+  replay of P2 patch 0003 final source was added for P2 ordinal 330
+  (`108,939` RTL cycles / `112,346` gate cycles / `112,338` checked,
+  `0` mismatched / `0` races, gatesim `131.85` s; see
+  `gpu/optimizations/p3-gpu-fast-numeric/results/gate-replay.json` and
+  `GATE-REPLAY.md`). No full 1000-record gate-level matrix was run. Host/CPU
+  code is untouched.

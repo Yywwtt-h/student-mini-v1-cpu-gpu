@@ -71,9 +71,37 @@
       "seed": 1,
       "input_sha256": "996dbcdde7c2d015aae168e479e4fbd3f6de6042fcb22a6a1794407120528bb7",
       "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
+    },
+    {
+      "ordinal": 330,
+      "operator": "p2",
+      "trace_scope": "p2-gpu-fast-numeric patch 0003 final source",
+      "trace_sha256": "a0aef4ddb0faf4aa13d1177b7daf575526068157039352d73dbdc0ef289e583b",
+      "rtl_cycles": 108939,
+      "rtl_instructions": 9380,
+      "rtl_complete": true,
+      "trace_recorder_exit_code": -11,
+      "trace_note": "Activity-trace wrapper exited -11 during teardown after writing the complete port-trace (E 112346), STUDENT_GPU output bits and PERF instrs=9380 cycles=108939; output bits match golden. Gate replay checked all 112338 cycles.",
+      "gate_cycles": 112346,
+      "checked_cycles": 112338,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "races": 0,
+      "macro_read_write_conflicts": 756,
+      "gatesim_seconds": 131.85,
+      "case_id": "P2-MINI-01",
+      "seed": 1,
+      "input_sha256": "996dbcdde7c2d015aae168e479e4fbd3f6de6042fcb22a6a1794407120528bb7",
+      "prng": "LCG32:1664525,1013904223,mod2^32;high-byte-low4-minus8"
     }
   ],
-  "scope": "Representative gate-level replay of P3/P1/P2 records; full 1000-record gate replay not run (~100s per record).",
+  "scope": "Representative gate-level replay: 3 original P3-build records (P3/P1/P2) plus 1 P2-patch-0003 final-source record (P2 ordinal 330); full 1000-record gate matrix not run (observed 131.85 s for the P2 final record; older P2 record 464.52 s).",
   "records_sha256": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee",
-  "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
+  "vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+  "p2_patch_0003_trace": {
+    "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/4d8aded830e1f46e39ee797838b185e4d64ffd4522aa02606ba840c0fdb7f582",
+    "scalar_sha256": "a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d",
+    "boundary_project_banked_sha256": "bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03",
+    "trace_recorder_note": "Activity-trace wrapper exited -11 during teardown after writing the complete port-trace (E 112346), STUDENT_GPU output bits and PERF instrs=9380 cycles=108939; output bits match golden. Gate replay checked all 112338 cycles."
+  }
 }
