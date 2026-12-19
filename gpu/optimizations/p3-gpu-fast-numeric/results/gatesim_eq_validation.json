@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "official_source": "/home/ywt/gpu-resignoff/sources/tools/gatesim/gatesim.cpp",
+  "official_source_sha256": "40875f50d818024f22535672c8ec7f2e07d9ad37e5341f7efb09283b7d950b27",
+  "bulk_variant_source": "gpu/optimizations/p3-gpu-fast-numeric/tools/gatesim_eq.cpp",
+  "bulk_variant_source_sha256": "03bd2249bb3461c9956914f090f7d9125cc1b066ebb9da9ed35ba760f15d0a86",
+  "bulk_variant_binary_sha256": "5ba0fe0c6307fad4da74fcc84324a54478cdfa7b9d7073ca5fd0acaf9ee69413",
+  "compile_command": "g++ -O3 -march=native -flto -fno-exceptions -fno-rtti -std=c++17 -o gatesim_eq3 gatesim_eq.cpp",
+  "differences_from_official": [
+    "removed SAIF per-net toggle/high-time counters (tc/t1/last_t) in set_net",
+    "removed SAIF map loading, window base array copying, and window.saif writing",
+    "reuse settle() temporary vectors instead of constructing them each guard iteration"
+  ],
+  "unchanged": [
+    "event-driven netlist propagation and settle loop",
+    "flop and OpenRAM macro models, race detection, macro R/W conflict detection",
+    "output comparison with qualify mask, checked/mismatched cycle counters, first mismatch reporting",
+    "gatesim.json cycle/checked/mismatch/race/conflict summary fields"
+  ],
+  "validated_records": [
+    {
+      "operator": "p2",
+      "ordinal": 330,
+      "trace": "p2 final patch 0003 activity trace a0aef4dd...",
+      "official": {"cycles": 112346, "checked_cycles": 112338, "mismatched_cycles": 0, "races": 0, "macro_read_write_conflicts": 756, "seconds": 131.85},
+      "bulk_variant": {"cycles": 112346, "checked_cycles": 112338, "mismatched_cycles": 0, "races": 0, "macro_read_write_conflicts": 756, "seconds": 91.36},
+      "equal": true
+    },
+    {
+      "operator": "p3",
+      "ordinal": 660,
+      "trace": "old P3-build activity trace f231.../0660-c0",
+      "official": {"cycles": 98923, "checked_cycles": 98915, "mismatched_cycles": 0, "races": 0, "macro_read_write_conflicts": 896},
+      "bulk_variant": {"cycles": 98923, "checked_cycles": 98915, "mismatched_cycles": 0, "races": 0, "macro_read_write_conflicts": 896, "seconds": 115.14, "note": "run concurrently with 4 trace shards, so timing is inflated"},
+      "equal": true
+    },
+    {
+      "operator": "p1",
+      "ordinal": 0,
+      "trace": "old P3-build activity trace f231.../0000-c0",
+      "official": {"cycles": 107522, "checked_cycles": 107514, "mismatched_cycles": 0, "races": 0, "macro_read_write_conflicts": 792},
+      "bulk_variant": {"cycles": 107522, "checked_cycles": 107514, "mismatched_cycles": 0, "races": 0, "macro_read_write_conflicts": 792, "seconds": 88.30, "note": "first SAIF-removal derivative (gatesim_eq2) before settle-vector reuse"},
+      "equal": true
+    }
+  ],
+  "conclusion": "On all three operators the bulk-equivalence variant reproduces official gatesim cycles, checked cycles, zero mismatches, zero races, and macro R/W conflict counts exactly; only SAIF activity output is omitted."
+}

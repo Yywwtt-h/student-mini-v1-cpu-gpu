@@ -149,6 +149,33 @@ def main() -> int:
         seed=0,
         note="Host reference golden was generated with the deployed ptq.npz runtime (reproduces frozen 12/12 golden tokens); this answer is the measured GPU RTL output, reported verbatim including any off-topic fallback.",
     )
+    extra_probes = []
+    for tag, length in (("hello_ma", 7), ("who", 6), ("math34", 10)):
+        img_dir = Path(f"/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/{tag}")
+        manifest = json.loads((img_dir / "manifest.json").read_text(encoding="utf-8"))
+        golden = json.loads((img_dir / "host-golden.json").read_text(encoding="utf-8"))
+        image_sha = sha(img_dir / "image.bin")
+        if length == 7:
+            base_work, opt_work = OLD_BASE, OLD_OPT
+        else:
+            base_work = Path(work_map[f"base-{length}"]["work"])
+            opt_work = Path(work_map[f"opt-{length}"]["work"])
+        ob2 = enrich(json.loads((base_work / "runs" / f"base-open-{tag}" / "record.json").read_text(encoding="utf-8")),
+                     manifest, image_sha)
+        oo2 = enrich(json.loads((opt_work / "runs" / f"opt-open-{tag}" / "record.json").read_text(encoding="utf-8")),
+                     manifest, image_sha)
+        extra_probes.append(dict(
+            tag=tag, question=manifest["question"], prompt_tokens=manifest["prompt_tokens"],
+            image_directory=str(img_dir), image_sha256=image_sha,
+            golden_tokens=golden["tokens"], golden_text=golden["text"],
+            baseline=ob2, optimized=oo2,
+            tokens_equal=ob2.get("tokens") == oo2.get("tokens"),
+            baseline_tokens_match_golden=ob2.get("tokens_match"),
+            optimized_tokens_match_golden=oo2.get("tokens_match"),
+            answer_text=decode_tokens(oo2.get("tokens") or [], reverse),
+            session_cycles_ratio=ob2["cycles"] / oo2["cycles"] if oo2.get("cycles") else None,
+            seed=0,
+        ))
     ratios = [r["session_cycles_ratio"] for r in rows if r.get("session_cycles_ratio")]
     summary = dict(
         questions_measured=sum(1 for r in rows if r.get("tokens_equal")),
@@ -161,18 +188,23 @@ def main() -> int:
         session_speedup_2f4=rows[0].get("session_cycles_ratio") if rows and rows[0].get("tag") == "2f4" else next((r.get("session_cycles_ratio") for r in rows if r.get("tag") == "2f4"), None),
         host_equivalence=old.get("summary", {}).get("host_equivalence"),
         open_question_tokens_match_golden=open_rec["tokens_equal"] and open_rec["optimized_tokens_match_golden"],
+        extra_open_probes_measured=len(extra_probes),
+        extra_open_probes_all_match_golden=all(p["tokens_equal"] and p["optimized_tokens_match_golden"] for p in extra_probes),
     )
     out = dict(
         schema_version=1,
         operator="native-nano-gpu-rtl",
         questions=rows,
         open_question=open_rec,
+        extra_open_probes=extra_probes,
         first_token_measurement=old.get("first_token_measurement"),
         summary=summary,
     )
     metrics_path.write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(summary, indent=2, ensure_ascii=False))
     print("open:", open_rec["question"], open_rec["answer_text"], open_rec["optimized"].get("tokens"))
+    for p in extra_probes:
+        print("extra open:", p["question"], "->", p["answer_text"], "speedup", round(p["session_cycles_ratio"], 5))
     return 0
 
 

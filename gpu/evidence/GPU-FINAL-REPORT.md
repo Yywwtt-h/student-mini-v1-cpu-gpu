@@ -31,7 +31,7 @@
 
 ### 1.2 原始日志/数据副本（A4.3）
 
-- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 59 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript；`raw/nano/full12/` 另有全部 12 题新增 prompt 长度的 18 条 baseline/optimized transcript 与开放问题 image/manifest/host-golden）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）、`gpu/evidence/raw/p2/`（4 条代表 P2 ordinal、最终源 P1 ordinal 0 与 P3 ordinal 660 的 record/transcript，以及全部 1020 条 P2 record 的 `all-records.jsonl.gz` 索引）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。
+- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 77 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript；`raw/nano/full12/` 另有全部 12 题新增 prompt 长度的 18 条 baseline/optimized transcript 与开放问题 image/manifest/host-golden）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）、`gpu/evidence/raw/p2/`（4 条代表 P2 ordinal、最终源 P1 ordinal 0 与 P3 ordinal 660 的 record/transcript，以及全部 1020 条 P2 record 的 `all-records.jsonl.gz` 索引）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。
 - v3 全芯片 STA 工作包已有 `gpu/evidence/fullchip-sta-v3/fullchip.rpt`、`completion.json`、`6_report.json`、`5_2_route.json`、`audit.log`；其 STA 详细 fields 报告与手算输入输出在 `gpu/evidence/handcalc/sta-fields/`。
 - `gpu/evidence/handcalc/conditions.json` 给出条件字段和来源；`power-abcvf.json/csv`、`logical-effort-vs-sta.json/csv`、`elmore-vs-spef.json/csv` 给出可机读的手算与 STA/SPEF 对照。
 
@@ -295,6 +295,7 @@
 - 训练数据/模型形态（`gpu/assets/data/nano/model-card.json`、`gpu/sources/scripts/train_student_mini_nano.py` `DOMAINS`/`dataset()`）：这是 1 layer、hidden 16、1 head、vocab 256、context 32、11,344 个 int8 参数的字符级小模型；训练集只有 718 条经过前后缀增广的样本，验证 8 条、测试 12 条，只有 4 个领域（greeting/identity/weather/arithmetic），每个领域 12 个固定问法共用**同一个固定答案字符串**（例如 greeting→“你好！”，identity→“我是小助手。”，weather→“我无法获知实时天气。”，arithmetic→“等于二。”）。
 - 因此冻结测试中的 12 题输出来自词表/训练模板记忆与 11,344 参数的受限拟合：它学到的是短问法到领域答案的映射和字符序列，不具备通用世界知识或任意算术能力。天气题“今天天气怎么样？”在测试集，但训练集中有 12 个同类天气问法全部标为“我无法获知实时天气。”，模型输出该诚实回退；这解释的是“为什么这样回答”，不是运行时查询天气。
 - **开放问题 GPU RTL 记录**（`根号5等于几？`，prompt 10 tokens，不是 12 道冻结题之一）：用部署 `ptq.npz` 生成 input-only image（host 参考可复现冻结 12/12 golden；见 `tools/export_native_open_image.py`），复用 length-10 baseline/optimized kernel 在 mapped-core RTL 上各运行一次；baseline/optimized 输出 token 相同且与 host 参考一致：`[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`，原文为“**我无法获知实时天气。**”；baseline 17,670,867 → optimized 13,945,062 cycles（1.2672×）。该回答是模型把训练中天气类固定回退句套到域外算术题上的答非所问，**不是**正确 √5 计算，也不是编造实时天气事实；按原文如实报告（A3.2/A3.3/A3.4），不把它写成“会算根号”。
+- **额外开放问题 GPU RTL 探针**：`你好吗？`→“你好！”（7,380,024→5,519,846 cycles，1.3370×，golden 一致=True）；`你是谁`→“我是小助手。”（9,795,404→7,566,365 cycles，1.2946×，golden 一致=True）；`3+4是多少？`→“我无法获知实时天气。”（17,681,961→13,955,854 cycles，1.2670×，golden 一致=True）。其中问候/身份改写可合理回答“你好！”/“我是小助手。”，而 `3+4是多少？` 与 `根号5等于几？` 均落回天气模板句——证明模型只在模板附近±小改写上合理，不具备域外算术能力；全部原文如实记录（`native-metrics.json` `extra_open_probes`）。
 - **12 道冻结题 GPU RTL 全量**（baseline+optimized，共 24 runs 全部 complete 且 token 与 golden 逐 token 一致；`results/native-metrics.json`、`native-provenance.json`）：
 
 | # | 问题 | prompt tokens | 输出 tokens | Baseline cycles | Optimized cycles | Speedup | golden 一致 |

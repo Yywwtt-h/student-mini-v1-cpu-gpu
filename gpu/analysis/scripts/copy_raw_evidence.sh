@@ -101,15 +101,26 @@ for entry in work_map.values():
         seen.add(label)
         data = tr.read_bytes()
         (out / f"{label}.transcript.log.gz").write_bytes(gzip.compress(data, mtime=0))
-for name, target in [("manifest.json", "open-question.manifest.json"),
-                     ("host-golden.json", "open-question.host-golden.json"),
-                     ("student_mini_native_image.h", "open-question.student_mini_native_image.h")]:
-    p = open_dir / name
-    if p.is_file():
-        shutil.copyfile(p, out / target)
-img = open_dir / "image.bin"
-if img.is_file():
-    (out / "open-question.image.bin.gz").write_bytes(gzip.compress(img.read_bytes(), mtime=0))
+for tag, od in [("sqrt5", "open-question"), ("hello_ma", "open-hello_ma"), ("who", "open-who"), ("math34", "open-math34")]:
+    open_dir_i = open_dir.parent / tag
+    if not open_dir_i.is_dir():
+        continue
+    for name, suffix in [("manifest.json", ".manifest.json"),
+                         ("host-golden.json", ".host-golden.json"),
+                         ("student_mini_native_image.h", ".student_mini_native_image.h")]:
+        p = open_dir_i / name
+        if p.is_file():
+            shutil.copyfile(p, out / (od + suffix))
+    img = open_dir_i / "image.bin"
+    if img.is_file():
+        (out / (od + ".image.bin.gz")).write_bytes(gzip.compress(img.read_bytes(), mtime=0))
+# Also copy the length-7 open-probe transcript from the old work directory.
+old_work = Path("/home/ywt/gpu-resignoff/native-gpu-rtl/786fc3c74c3e5e03aff1ab10c9b1c79b0d23da9319aca07b4f572d665e984bbb")
+for label, work, run in [("786fc3c7", old_work, "base-open-hello_ma"),
+                         ("786fc3c7", Path("/home/ywt/gpu-resignoff/native-gpu-rtl/42f411c03683810e6d12142c029bd498e98754acd0f846c4569412e823822bf9"), "opt-open-hello_ma")]:
+    tr = work / "runs" / run / "transcript.log"
+    if tr.is_file():
+        (out / f"{label}-{run}.transcript.log.gz").write_bytes(gzip.compress(tr.read_bytes(), mtime=0))
 summary = Path(sys.argv[1]).parent / "logs" / "native-full12" / "native-full12-run-summary.json"
 if summary.is_file():
     (out / "run-summary.json").write_bytes(summary.read_bytes())

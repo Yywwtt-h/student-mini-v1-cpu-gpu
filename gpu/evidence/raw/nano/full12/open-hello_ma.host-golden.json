@@ -1,0 +1,13 @@
+{
+  "kind": "host-reference-only-never-target-input",
+  "tokens": [
+    23,
+    52,
+    109,
+    4
+  ],
+  "text": "你好！",
+  "token_sha256": "f8b585f700fd9a17e7e8953c879d745c6aab60df3ef69c2a3f5cbf36362efbd7",
+  "image_sha256": "5be7991f09b1c01dac1cac9aa263219385b03dbf0a1d59e1080bbe04932a73c4",
+  "manifest_sha256": "6baefb423e3ae85dea72006f61bd5d512142d8b591d4566c5b06960cd24c2f78"
+}

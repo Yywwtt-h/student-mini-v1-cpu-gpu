@@ -1722,6 +1722,420 @@
     "seed": 0,
     "note": "Host reference golden was generated with the deployed ptq.npz runtime (reproduces frozen 12/12 golden tokens); this answer is the measured GPU RTL output, reported verbatim including any off-topic fallback."
   },
+  "extra_open_probes": [
+    {
+      "tag": "hello_ma",
+      "question": "你好吗？",
+      "prompt_tokens": [
+        1,
+        2,
+        23,
+        52,
+        36,
+        111,
+        3
+      ],
+      "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/hello_ma",
+      "image_sha256": "5be7991f09b1c01dac1cac9aa263219385b03dbf0a1d59e1080bbe04932a73c4",
+      "golden_tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "golden_text": "你好！",
+      "baseline": {
+        "tag": "base-open-hello_ma",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/hello_ma",
+        "complete": true,
+        "exit_code": 0,
+        "seconds": 98.57224402099996,
+        "transcript_sha256": "a605a9ecf69a73d7fffcedd652db172c66a880a9e473025e099f6c65690b8e61",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "golden_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "tokens_match": true,
+        "native_token_lines": [
+          "STUDENT_NATIVE_TOKEN step=0 token=23 hidden=c001,4025,3ec8,bfc9,bec9,be33,3f99,3fcd,3fce,4008,bf9b,4008,bf04,c01c,be82,bfec logits=c020,bfe3,bfdd,bff3,401a,c005,c018,bff0,bf8c,c024,c047,c019,c021,c02f,bfcf,3ef9,3fba,c00e,c015,c02c,bfd5,c01d,c053,4131,c00e,c048,c002,c02b,c029,bfea,4057,bf6e,c02c,c011,c025,c02d,c007,c033,bffc,c010,c04a,c035,c041,c070,bfd0,c043,c02a,c01d,c02e,c05a,bf8d,c0ab,c008,c013,bfc9,c007,bfa6,c024,3ff4,bff3,bfc8,c030,c00c,c00d,c03b,c016,c011,40d7,c055,c0a1,c019,3f10,c049,3a26,bfa3,c021,bfdd,c04d,c024,c03d,c02d,c043,c019,c019,3b19,c01c,c035,c00e,c062,c022,c098,bff6,3e44,c031,c02f,c061,c01e,3f50,c012,c01a,c00e,c027,c036,c00c,c00e,c022,bffb,c02a,c005,bfcd,c007,c079,c00a,c005,c02d,c067,bfe3,c014,c030,c02f,c014,bfdf,c012,c02f,c012,c000,c023,c04d,c010,c016,c006,c002,c01e,c02e,c020,c030,c010,bfcb,c039,c06f,bfcd,c011,c036,c017,c074,c00a,c053,c010,c03d,c00a,c053,bfc9,c013,bfc2,c007,c015,c036,bfbb,c032,bfcc,bff3,c015,c017,bfcf,bfeb,bfe8,c020,c048,c001,c01c,bff7,bfef,c014,bfd6,bfe8,c000,c082,c050,c008,c00a,c00d,c009,c03e,c008,bff8,c03a,bfd8,c048,c05f,c005,c030,c036,bfe7,c013,c03a,c02d,c016,c022,c02c,c03b,c00f,bfcc,c012,c02d,c045,bff6,c00a,c019,c03b,c033,bffc,bfb8,c01b,c016,c01b,c05f,c023,c006,c034,c010,c031,c03e,c015,bfe3,c05e,c04b,c01b,c012,c011,bfca,c06c,c01f,c03a,c01d,c02a,c042,c047,bfce,c027,c016,c020,c025,c00c,c009,c042,c01d,bff3,c051,c024,bf8c,c012,c023,c050,c003,bfc3,c04b",
+          "STUDENT_NATIVE_TOKEN step=1 token=52 hidden=c023,3e9e,3fd2,bfa6,bf88,3fb4,3e81,c012,bfd1,bfb4,401d,c008,3f76,bfa3,bfb8,3eb8 logits=bf17,bf83,bf94,bf2b,3e50,bfc9,bfe6,bf8c,3ee3,bf9b,bfa0,bf6c,bfe7,bf47,bf29,c029,3fb3,bf19,bf22,bf69,bf60,bfa9,bf42,bffe,bfb5,bf81,bf3d,bfaf,bf54,bf67,c0a5,bfe4,bf8a,bf99,bfcf,bfaf,bf6c,bf6d,bfbf,bee7,bfcf,bfd0,bfc2,bf8c,bf62,bfd4,bf69,bfa6,bf36,bfb9,bfc3,bfda,4148,bf61,bf72,c00a,c052,bf21,c039,bf2f,bfb7,bf5a,bf4d,bfb4,bfc7,bf6a,be89,bfc0,bfd0,be97,bf95,3f21,bfa3,c0a6,bf6d,c004,bf02,bfaf,bf67,bf9b,bf02,bf3c,bf1a,bf88,3fb6,bf84,bf52,bf1a,bf26,bf69,3f6f,bfc5,4002,bf6e,bf1a,bf8c,befd,4063,bf14,bff9,be6e,bfab,bf1a,bf13,bfa8,bfb0,3e07,bf6d,bf83,bbab,bf3a,bf7b,bdaa,bf2f,bf8e,bfd3,bfde,bfc1,bfa1,bfa9,bee4,bf66,bf13,bf66,bf43,bfac,c01a,bf0d,bf82,bf73,bf17,bf71,bf56,bf55,bf37,c00e,bf86,bfc9,bece,bf70,bf8b,bf95,bf6a,beb5,bf97,bfd3,bfb5,bf8d,bf10,bf5e,bf91,bfa6,bfa3,bf47,bfc7,bf40,bfd7,bf86,bfb0,bfc1,bf75,bf84,bfa0,bfa4,bee6,bf2c,bfd1,bf93,bf82,bfd6,bff6,bee9,bf46,bf35,bf7d,bfc9,bf7a,bfbc,bfbe,bf7d,bf82,bf94,bfa1,bf41,bfc7,bfe6,bf64,c008,bf95,bf0f,bfe1,beba,be6b,bf47,bfa5,c014,bfa3,bf99,bfd7,beb8,3e23,bee2,bfa7,befb,bef5,bfab,befe,bfc6,bf90,bfa1,bf24,bf90,bf68,bf92,bf39,bff2,bfe4,bf91,bf9c,bffe,bf49,bf96,bf22,bfaa,bf43,bf33,be8b,bfa0,be98,bf74,bf0f,bef0,bf58,bf9c,bf60,bff3,bf63,bec4,bf9f,bf9d,bf2b,bf3e,bf48,bf9d,bffb,bf94,be68,bf1e,bfdd,beb0,bf29,bf2f,bf1e,bf78,bf93,bf7d",
+          "STUDENT_NATIVE_TOKEN step=2 token=109 hidden=c013,3d95,3f34,bf89,bec5,c027,3fd1,c015,bede,bfc8,bf20,4020,bd9d,3f8f,3fcd,401c logits=c089,c055,c052,c025,3ef3,c037,c032,c081,4038,c00e,c04c,c046,c023,c04b,bfdf,4043,bec5,c064,c047,c072,c017,c05e,c08c,3f2b,c047,c063,c04d,c044,c057,c007,c050,c068,c049,c03b,c07f,c03c,c067,c01d,c046,c022,c08c,c06d,c06b,c064,c051,c082,c04c,c050,c061,c043,c03f,3fa2,3f24,c02f,c058,c05f,3ea5,c04e,4020,c03b,c03e,c079,c05b,c016,c08a,c081,c060,c001,404e,3da5,c03a,4032,c05a,3f6a,c00f,c074,c02a,c042,c027,c083,c082,c058,3f86,c048,bf04,c065,c04f,c039,c04d,c078,3fe3,c03e,c10d,c05d,c03e,c04f,c073,4005,c062,c03e,c05c,c02f,c06a,c064,c045,c030,c02d,c03e,c00c,4147,c075,c088,c033,c04f,c068,c06f,c040,c037,c06c,c04c,c04a,c01e,c04b,c034,c059,c01d,c047,c06e,c071,c04e,c04d,c05f,c07a,c077,c05b,c04b,c084,c07a,c060,c04e,c019,c018,c052,c025,c044,c014,c04b,c043,c08c,c05e,c049,c023,c06a,c075,c034,c06c,c063,c025,c06f,c053,c041,c05a,c05c,c031,c01a,c03d,c029,c00b,c090,c062,c05a,c04d,c03e,c02a,c019,c067,c050,c048,c018,c02b,c05b,c07b,c043,c054,c082,c01b,c022,c063,c03a,c042,c041,c058,c01f,c036,c00b,c062,c083,c060,c059,c05d,c032,c073,c067,c071,c050,c057,c052,c03d,c086,c029,c049,c024,c07f,c050,c02f,c064,c048,c073,c06b,c06b,c06b,c064,c06d,c05e,c06a,c049,c035,c049,c053,c018,c03f,c02c,c02c,c06b,c05a,c04b,c04e,c03c,c041,c044,c089,c03e,c06a,c06f,c06f,c059,c02e,c06a,c08c,c001,c03f,c031,c053,c050,c013,c068",
+          "STUDENT_NATIVE_TOKEN step=3 token=4 hidden=3f2a,3f0e,3f52,4020,bf8a,3f3a,4002,bfac,bfe1,3f10,bfbd,403f,be55,c010,3fe1,bfe2 logits=c009,c00d,c003,bffe,4141,bff8,c01c,bfca,400e,c016,c008,c013,bff5,c014,bff0,bf85,4010,c007,c011,c00a,bffd,c002,c009,401c,bfd8,bffc,c019,c014,bff7,c010,bedb,bf9e,c01a,c001,bff3,c026,bfdb,c023,bfce,c017,c004,c00e,c01f,c033,bff1,c01f,c020,c025,c012,c035,bfc6,3fcf,c048,c00e,c005,bfde,c095,c032,be45,c007,bfc9,c01e,c011,bfda,c01d,c009,c036,bfc2,4006,c0e7,c00b,becd,c030,4039,c006,bfd2,c00c,bff2,bfb5,c009,c012,c039,c03a,c00a,3f93,c00f,bff0,bffd,c02d,bff2,c0a8,bfc9,c0a6,c005,bffc,c001,c01f,3c35,c008,bfd2,c005,bff1,c017,bfdd,c007,bfff,c013,bff8,c01e,3f02,bffd,c010,c01f,c01f,c014,c014,bfe9,c006,c003,c00b,c013,bfef,c00c,c007,c00c,c007,c008,bfd2,c011,c00c,bfe1,bfaa,c013,c01b,c014,c00e,bff0,bfed,c017,c021,c018,c010,c018,c01e,c04b,bfee,c017,c02d,c000,bff1,c03c,bff3,c001,bfe5,bffc,bfde,c025,bfd2,bfe7,bfda,bfdd,bfc8,c011,bf9a,c017,bfcd,c030,c011,bfd3,c013,c00a,bfc7,c019,c021,bff5,bfa9,c043,c00e,bff1,bfe9,c032,c012,c02c,c016,bfe4,c014,c002,c00f,c010,bfce,bfff,c013,bfed,c011,c010,c013,bfee,bfea,bfd7,bfeb,c05c,c02d,c015,c00b,c01a,bfd8,bfda,c01c,c005,c017,bff9,bff9,c015,c013,c011,c02c,c01b,bfbc,c006,bfe5,bff8,c032,bff3,c00b,c020,c01c,c036,c00d,c02c,c008,c03b,c033,c005,bfe5,c011,c011,c017,c001,bfde,bffd,bfff,bffc,c001,c01c,c01e,c02b,bffc,c024,c012,bfda,bfe5,c01f,c005,c000,c003,c024"
+        ],
+        "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=20",
+        "instructions": 740634,
+        "cycles": 7380024,
+        "seed": 0,
+        "input_image_sha256": "5be7991f09b1c01dac1cac9aa263219385b03dbf0a1d59e1080bbe04932a73c4",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          52,
+          36,
+          111,
+          3
+        ],
+        "question": "你好吗？"
+      },
+      "optimized": {
+        "tag": "opt-open-hello_ma",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/hello_ma",
+        "complete": true,
+        "exit_code": 0,
+        "seconds": 70.97329457000001,
+        "transcript_sha256": "8fa12797a74b6e7e083bef8fe9aeffc948f66462ada092cc6210b491810b3542",
+        "tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "golden_tokens": [
+          23,
+          52,
+          109,
+          4
+        ],
+        "tokens_match": true,
+        "native_token_lines": [
+          "STUDENT_NATIVE_TOKEN step=0 token=23 hidden=c001,4025,3ec8,bfc9,bec9,be33,3f99,3fcd,3fce,4008,bf9b,4008,bf04,c01c,be82,bfec logits=c020,bfe3,bfdd,bff3,401a,c005,c018,bff0,bf8c,c024,c047,c019,c021,c02f,bfcf,3ef9,3fba,c00e,c015,c02c,bfd5,c01d,c053,4131,c00e,c048,c002,c02b,c029,bfea,4057,bf6e,c02c,c011,c025,c02d,c007,c033,bffc,c010,c04a,c035,c041,c070,bfd0,c043,c02a,c01d,c02e,c05a,bf8d,c0ab,c008,c013,bfc9,c007,bfa6,c024,3ff4,bff3,bfc8,c030,c00c,c00d,c03b,c016,c011,40d7,c055,c0a1,c019,3f10,c049,3a26,bfa3,c021,bfdd,c04d,c024,c03d,c02d,c043,c019,c019,3b19,c01c,c035,c00e,c062,c022,c098,bff6,3e44,c031,c02f,c061,c01e,3f50,c012,c01a,c00e,c027,c036,c00c,c00e,c022,bffb,c02a,c005,bfcd,c007,c079,c00a,c005,c02d,c067,bfe3,c014,c030,c02f,c014,bfdf,c012,c02f,c012,c000,c023,c04d,c010,c016,c006,c002,c01e,c02e,c020,c030,c010,bfcb,c039,c06f,bfcd,c011,c036,c017,c074,c00a,c053,c010,c03d,c00a,c053,bfc9,c013,bfc2,c007,c015,c036,bfbb,c032,bfcc,bff3,c015,c017,bfcf,bfeb,bfe8,c020,c048,c001,c01c,bff7,bfef,c014,bfd6,bfe8,c000,c082,c050,c008,c00a,c00d,c009,c03e,c008,bff8,c03a,bfd8,c048,c05f,c005,c030,c036,bfe7,c013,c03a,c02d,c016,c022,c02c,c03b,c00f,bfcc,c012,c02d,c045,bff6,c00a,c019,c03b,c033,bffc,bfb8,c01b,c016,c01b,c05f,c023,c006,c034,c010,c031,c03e,c015,bfe3,c05e,c04b,c01b,c012,c011,bfca,c06c,c01f,c03a,c01d,c02a,c042,c047,bfce,c027,c016,c020,c025,c00c,c009,c042,c01d,bff3,c051,c024,bf8c,c012,c023,c050,c003,bfc3,c04b",
+          "STUDENT_NATIVE_TOKEN step=1 token=52 hidden=c023,3e9e,3fd2,bfa6,bf88,3fb4,3e81,c012,bfd1,bfb4,401d,c008,3f76,bfa3,bfb8,3eb8 logits=bf17,bf83,bf94,bf2b,3e50,bfc9,bfe6,bf8c,3ee3,bf9b,bfa0,bf6c,bfe7,bf47,bf29,c029,3fb3,bf19,bf22,bf69,bf60,bfa9,bf42,bffe,bfb5,bf81,bf3d,bfaf,bf54,bf67,c0a5,bfe4,bf8a,bf99,bfcf,bfaf,bf6c,bf6d,bfbf,bee7,bfcf,bfd0,bfc2,bf8c,bf62,bfd4,bf69,bfa6,bf36,bfb9,bfc3,bfda,4148,bf61,bf72,c00a,c052,bf21,c039,bf2f,bfb7,bf5a,bf4d,bfb4,bfc7,bf6a,be89,bfc0,bfd0,be97,bf95,3f21,bfa3,c0a6,bf6d,c004,bf02,bfaf,bf67,bf9b,bf02,bf3c,bf1a,bf88,3fb6,bf84,bf52,bf1a,bf26,bf69,3f6f,bfc5,4002,bf6e,bf1a,bf8c,befd,4063,bf14,bff9,be6e,bfab,bf1a,bf13,bfa8,bfb0,3e07,bf6d,bf83,bbab,bf3a,bf7b,bdaa,bf2f,bf8e,bfd3,bfde,bfc1,bfa1,bfa9,bee4,bf66,bf13,bf66,bf43,bfac,c01a,bf0d,bf82,bf73,bf17,bf71,bf56,bf55,bf37,c00e,bf86,bfc9,bece,bf70,bf8b,bf95,bf6a,beb5,bf97,bfd3,bfb5,bf8d,bf10,bf5e,bf91,bfa6,bfa3,bf47,bfc7,bf40,bfd7,bf86,bfb0,bfc1,bf75,bf84,bfa0,bfa4,bee6,bf2c,bfd1,bf93,bf82,bfd6,bff6,bee9,bf46,bf35,bf7d,bfc9,bf7a,bfbc,bfbe,bf7d,bf82,bf94,bfa1,bf41,bfc7,bfe6,bf64,c008,bf95,bf0f,bfe1,beba,be6b,bf47,bfa5,c014,bfa3,bf99,bfd7,beb8,3e23,bee2,bfa7,befb,bef5,bfab,befe,bfc6,bf90,bfa1,bf24,bf90,bf68,bf92,bf39,bff2,bfe4,bf91,bf9c,bffe,bf49,bf96,bf22,bfaa,bf43,bf33,be8b,bfa0,be98,bf74,bf0f,bef0,bf58,bf9c,bf60,bff3,bf63,bec4,bf9f,bf9d,bf2b,bf3e,bf48,bf9d,bffb,bf94,be68,bf1e,bfdd,beb0,bf29,bf2f,bf1e,bf78,bf93,bf7d",
+          "STUDENT_NATIVE_TOKEN step=2 token=109 hidden=c013,3d95,3f34,bf89,bec5,c027,3fd1,c015,bede,bfc8,bf20,4020,bd9d,3f8f,3fcd,401c logits=c089,c055,c052,c025,3ef3,c037,c032,c081,4038,c00e,c04c,c046,c023,c04b,bfdf,4043,bec5,c064,c047,c072,c017,c05e,c08c,3f2b,c047,c063,c04d,c044,c057,c007,c050,c068,c049,c03b,c07f,c03c,c067,c01d,c046,c022,c08c,c06d,c06b,c064,c051,c082,c04c,c050,c061,c043,c03f,3fa2,3f24,c02f,c058,c05f,3ea5,c04e,4020,c03b,c03e,c079,c05b,c016,c08a,c081,c060,c001,404e,3da5,c03a,4032,c05a,3f6a,c00f,c074,c02a,c042,c027,c083,c082,c058,3f86,c048,bf04,c065,c04f,c039,c04d,c078,3fe3,c03e,c10d,c05d,c03e,c04f,c073,4005,c062,c03e,c05c,c02f,c06a,c064,c045,c030,c02d,c03e,c00c,4147,c075,c088,c033,c04f,c068,c06f,c040,c037,c06c,c04c,c04a,c01e,c04b,c034,c059,c01d,c047,c06e,c071,c04e,c04d,c05f,c07a,c077,c05b,c04b,c084,c07a,c060,c04e,c019,c018,c052,c025,c044,c014,c04b,c043,c08c,c05e,c049,c023,c06a,c075,c034,c06c,c063,c025,c06f,c053,c041,c05a,c05c,c031,c01a,c03d,c029,c00b,c090,c062,c05a,c04d,c03e,c02a,c019,c067,c050,c048,c018,c02b,c05b,c07b,c043,c054,c082,c01b,c022,c063,c03a,c042,c041,c058,c01f,c036,c00b,c062,c083,c060,c059,c05d,c032,c073,c067,c071,c050,c057,c052,c03d,c086,c029,c049,c024,c07f,c050,c02f,c064,c048,c073,c06b,c06b,c06b,c064,c06d,c05e,c06a,c049,c035,c049,c053,c018,c03f,c02c,c02c,c06b,c05a,c04b,c04e,c03c,c041,c044,c089,c03e,c06a,c06f,c06f,c059,c02e,c06a,c08c,c001,c03f,c031,c053,c050,c013,c068",
+          "STUDENT_NATIVE_TOKEN step=3 token=4 hidden=3f2a,3f0e,3f52,4020,bf8a,3f3a,4002,bfac,bfe1,3f10,bfbd,403f,be55,c010,3fe1,bfe2 logits=c009,c00d,c003,bffe,4141,bff8,c01c,bfca,400e,c016,c008,c013,bff5,c014,bff0,bf85,4010,c007,c011,c00a,bffd,c002,c009,401c,bfd8,bffc,c019,c014,bff7,c010,bedb,bf9e,c01a,c001,bff3,c026,bfdb,c023,bfce,c017,c004,c00e,c01f,c033,bff1,c01f,c020,c025,c012,c035,bfc6,3fcf,c048,c00e,c005,bfde,c095,c032,be45,c007,bfc9,c01e,c011,bfda,c01d,c009,c036,bfc2,4006,c0e7,c00b,becd,c030,4039,c006,bfd2,c00c,bff2,bfb5,c009,c012,c039,c03a,c00a,3f93,c00f,bff0,bffd,c02d,bff2,c0a8,bfc9,c0a6,c005,bffc,c001,c01f,3c35,c008,bfd2,c005,bff1,c017,bfdd,c007,bfff,c013,bff8,c01e,3f02,bffd,c010,c01f,c01f,c014,c014,bfe9,c006,c003,c00b,c013,bfef,c00c,c007,c00c,c007,c008,bfd2,c011,c00c,bfe1,bfaa,c013,c01b,c014,c00e,bff0,bfed,c017,c021,c018,c010,c018,c01e,c04b,bfee,c017,c02d,c000,bff1,c03c,bff3,c001,bfe5,bffc,bfde,c025,bfd2,bfe7,bfda,bfdd,bfc8,c011,bf9a,c017,bfcd,c030,c011,bfd3,c013,c00a,bfc7,c019,c021,bff5,bfa9,c043,c00e,bff1,bfe9,c032,c012,c02c,c016,bfe4,c014,c002,c00f,c010,bfce,bfff,c013,bfed,c011,c010,c013,bfee,bfea,bfd7,bfeb,c05c,c02d,c015,c00b,c01a,bfd8,bfda,c01c,c005,c017,bff9,bff9,c015,c013,c011,c02c,c01b,bfbc,c006,bfe5,bff8,c032,bff3,c00b,c020,c01c,c036,c00d,c02c,c008,c03b,c033,c005,bfe5,c011,c011,c017,c001,bfde,bffd,bfff,bffc,c001,c01c,c01e,c02b,bffc,c024,c012,bfda,bfe5,c01f,c005,c000,c003,c024"
+        ],
+        "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=20",
+        "instructions": 550153,
+        "cycles": 5519846,
+        "seed": 0,
+        "input_image_sha256": "5be7991f09b1c01dac1cac9aa263219385b03dbf0a1d59e1080bbe04932a73c4",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          52,
+          36,
+          111,
+          3
+        ],
+        "question": "你好吗？"
+      },
+      "tokens_equal": true,
+      "baseline_tokens_match_golden": true,
+      "optimized_tokens_match_golden": true,
+      "answer_text": "你好！",
+      "session_cycles_ratio": 1.3369981698764783,
+      "seed": 0
+    },
+    {
+      "tag": "who",
+      "question": "你是谁",
+      "prompt_tokens": [
+        1,
+        2,
+        23,
+        73,
+        103,
+        3
+      ],
+      "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/who",
+      "image_sha256": "cb9a7cf7521a860b11c7dee53f7e445f4367f88918a85e7b483c8a916fa4bd1e",
+      "golden_tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "golden_text": "我是小助手。",
+      "baseline": {
+        "tag": "base-open-who",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/who",
+        "complete": true,
+        "exit_code": 0,
+        "seconds": 138.49838768799998,
+        "transcript_sha256": "89da0e680cd28bdcaf485afee48afbf17381999b8de6349efcbd2d92659fbd6e",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "golden_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "tokens_match": true,
+        "native_token_lines": [
+          "STUDENT_NATIVE_TOKEN step=0 token=67 hidden=bf58,3fac,bfe1,c05a,bee7,bf54,bf42,3fd7,3ca0,bff4,bfc8,3ed8,3ff5,c008,bff8,bf2d logits=c01b,c000,c007,c018,c056,c02d,c050,c004,40ae,c02d,c063,c04b,c04a,c05b,c008,3f1f,c06a,c030,c065,c02e,c009,c03e,c03e,3fda,c03a,c039,c005,c05c,c054,c024,4027,bfd2,c043,c022,c03d,c02c,c02a,c066,c023,c023,c05a,c042,c087,c078,c015,c034,c05a,c048,c06d,c072,c004,c085,4046,c06e,bffa,c024,3ede,c046,4078,c033,c01a,c06c,c026,c038,c048,c04c,c042,4128,bfbb,bf57,bffb,3f93,c049,c06c,c018,c02e,c02f,c03c,c025,c02b,c02b,c082,3f81,c043,bf8b,c01e,c04f,c04f,c03a,c02e,3fff,c03d,3f13,c02e,c02a,c064,c04d,3f8d,c045,c03c,c03b,c023,c03c,c002,c020,c041,c01b,c076,c027,bfe4,c02f,c075,c015,c02a,c035,c086,c01a,c002,c017,c060,c01a,bff4,c04f,c018,c00a,c024,c061,c018,c05a,c05f,c03b,c015,c04f,c068,c049,c04f,c041,c00d,c01a,c068,c03d,c030,c064,c02e,c07a,c060,c06d,c037,c023,c00c,c06c,c017,c027,c005,c028,c02c,c03c,bfee,c044,bff8,c01a,c02f,c043,c00f,c01c,c037,c066,c061,c01c,c04e,c033,c027,c024,c028,c002,c01b,c083,c063,c054,c036,c032,c062,c071,c033,c005,c053,bffb,c05a,c065,c014,c033,c044,c01c,c02b,c02f,c051,c041,c04d,c032,c02b,c03d,c018,c04d,c038,c05f,c02b,c037,c04e,c02d,c06c,bfe9,c031,c03a,c024,c044,c04b,c00a,c031,c03f,c02a,c039,c056,c019,c02a,c070,c07f,c061,c025,c049,c01c,c089,c05e,c05f,c022,c03d,c03c,c03c,c00b,c020,c012,c048,c05f,c02e,c01a,c03d,c046,bff2,c082,c042,bfc2,c036,c05a,c064,c000,c01e,c03b",
+          "STUDENT_NATIVE_TOKEN step=1 token=73 hidden=3f9d,bf88,400c,4033,3fda,bfe8,400e,3faf,4019,be5e,3df9,4013,3f66,bf69,bf06,3f7d logits=bf78,bf5e,bf76,beec,3fae,bf1b,bf3b,bee5,403d,bf5c,bf74,bebd,be5d,bee9,bf19,c00c,3fe8,bf5d,bf8f,be5a,bf49,bfcf,bedf,400d,bf0e,bf02,bf85,bf8a,bf78,bfda,3c82,bf4f,bf35,3d76,bf65,bede,bedd,bfb3,bf5d,bed8,bf7b,bf5a,bf3d,bf0d,bfa4,bf92,bf50,bfaa,bf5e,bf01,bee1,3fa9,c0b1,bf72,bf34,bf90,be18,bf63,c078,bf8d,bf56,bf9f,becc,bf1e,beed,bf05,bf8d,c04c,c066,3ffc,bf2e,c043,bf4b,4156,bf5c,bf30,bf33,bfb3,bf39,bf70,bf42,bf8a,401c,bf63,c015,beed,bea8,bf44,bf5b,bf0d,4036,bf62,c08e,be96,bde6,bf8d,bf67,c0c4,bf91,bd75,bf48,bf27,bfb2,bf5c,bf3d,bee9,bf5d,bf5a,bf69,401c,bf8f,be52,bf47,bfad,befc,bf45,bf4a,be79,bf29,bf8d,bf1b,bf3d,bf70,bf0a,bf52,bf9a,be25,bf31,bf28,bf53,bea0,be86,bf5d,bf05,bf79,bf50,bec2,bf36,bf46,be48,bf84,bf21,bf23,bf09,bf3a,bee5,bdd1,bfd0,be85,be28,bf65,bee3,bfc3,bf94,bf3a,bf70,bfa3,bd34,bf0d,bf37,bfa2,be60,bfb1,bed2,bf0c,bf20,bf7d,bf08,bf22,bf22,bf0f,bf0b,bf3a,bf98,beaa,bedf,bf92,bf88,bf31,be47,bfa2,bf6a,bf05,bfa0,bebf,be76,bf48,bf9e,bf59,be9a,bed0,bf06,bf24,bf83,bf70,bf3a,bec9,be8c,be69,bf96,bfa9,bf87,bfb3,be0d,bf90,be9c,be90,bf56,bf87,beb6,bf25,bf8b,bf0d,bf4c,bf3d,bf2e,bf03,be59,beb8,bee5,beac,bf16,bdf4,bf68,bf7a,bf47,bf50,bf5a,bfba,bf4b,bfac,bfc1,bd07,3d9c,bf8b,bf62,bef9,bf60,bf2d,be9a,bf14,bf14,bf1e,bf71,bf86,bf39,be1e,bf94,bf8f,bf37,be51,bf9b,bfa8,bf28,bf6d,bf22",
+          "STUDENT_NATIVE_TOKEN step=2 token=58 hidden=bfc9,3fa8,bf68,bf8d,3eb8,bf8f,bf12,402e,c033,c032,bf1f,3fc7,bf89,3ff2,bf4d,bfc3 logits=bfbc,bf99,bf6e,bf77,c035,bf94,bf8c,be97,3f38,bfb0,bfb7,bff5,bfd0,bfd3,bfb8,4012,c02d,c011,bf1b,c011,be2b,bf9d,c007,bf49,bfbd,bfef,bff2,bfeb,c019,bede,4008,bf3e,bfbb,c01d,bf21,bfc9,bf9a,c001,bfab,bf6e,bfd8,bfad,bfbd,bf9f,bfd7,bfdb,bf2a,bfb3,be90,bfa3,bfd9,c044,bc8f,bf68,bfa0,be78,c09c,bfeb,414d,be9c,bf31,bf0c,bf91,bfbc,bf85,bfbb,bfcb,402e,3ede,c084,bebe,402c,bfd3,c079,bf9d,bfb5,bfbd,c008,bfce,bfc2,bfe6,bfb9,404a,bfc8,3fc2,c005,bf9b,c024,bfc9,bf90,4090,bfa1,c09d,bfe4,bfd6,c02a,bfd6,c046,bf8f,bff9,c003,bffc,bf88,c020,bfd2,bfe4,bff6,bf8a,bfc7,4035,bff3,c025,bfb3,bf11,bfaf,bf08,bf7a,bfb2,bfc8,c005,bf74,bf36,c012,bf0c,bff5,bda7,bf81,c025,bf93,bfe6,c025,c005,c008,bf8e,bfdc,bef6,bfa2,bfc5,bfef,bfb1,bf94,bfa7,c00b,bfea,bfac,bf23,bfee,bfa7,bfc7,bfaa,bfbb,bfbe,bf67,bfd4,bfea,beea,bfc8,bffc,c00f,bfb7,bfb2,bfea,bf21,bf77,bf79,be80,bf4d,bfd3,bfb3,bf93,bfaa,bfb7,bfb7,3db5,bf90,bfea,bfea,bf9d,bf97,bfe5,bfb4,bfab,bfb2,bf8f,bfa9,bf95,bf61,bf96,c01a,bfda,bff2,c00d,bfe7,bfd1,bf56,bfbe,bfdc,bf78,c00f,c011,bf34,bfe6,bf5a,bff6,bf2a,bfcd,c016,bfb9,bf85,bfca,bfbd,be8d,bfbd,c00a,bfca,bff0,bfb1,bfa7,bfd6,bf94,c000,bf43,bf6e,bfaf,c017,bf9b,bf98,bfee,bf9e,bf73,bfac,bf7c,bffe,c022,bffb,bfdc,c007,bf38,bfe3,bf85,c006,c01e,bfe7,bf98,bfb0,bf9a,bfb6,c005,bf3f,bf95,c02e,c005,bfd7,c004,3da0,c013",
+          "STUDENT_NATIVE_TOKEN step=3 token=30 hidden=3f23,bffe,bf06,c02a,3f6c,3eb6,c02d,3fd9,c018,bd4e,bfba,3fc9,3fb8,bf3c,bf27,c00e logits=c03b,c032,c02c,c039,bf41,c080,c069,c002,4082,c040,c06b,c061,c058,c07b,c060,3f9b,be0e,c066,c07b,c064,bff2,c04c,c045,bfbb,c082,c024,c050,c084,c083,c03a,411b,c010,c059,c04a,c012,c060,c066,c08b,c04c,c026,c059,c082,c08f,c044,c069,c02d,c033,c04e,c057,c066,c05f,3f8d,c001,c05d,c016,c005,be1b,c087,405d,c024,c038,c06e,c046,c043,c03a,c082,c08c,406e,3fef,c015,bfe8,3e39,c079,c079,c075,c063,c05f,c047,c026,c02c,c01b,c09b,400c,c065,c01a,c059,c041,c09d,c023,c05c,3f95,c082,405d,c055,c034,c087,c08f,4014,c06a,c061,c095,c03f,c01b,c039,c04b,c08a,c06c,c086,c064,c099,c052,c04a,c025,c030,c042,c02e,c048,c03a,c026,c08f,c00a,bff1,c085,bff7,c04c,c002,c05f,c048,c064,c08e,c083,c069,c08c,c07a,c06c,c035,c061,c025,c045,c036,c084,c035,c08f,c08a,c033,c069,c07a,c05c,c021,c02b,c040,c069,c039,c04e,c039,c014,c048,c065,c068,bfff,c04e,c021,c052,c013,c068,c028,c07d,c053,c03a,c041,c037,c077,c044,c02c,c048,c065,c04b,c04a,c074,c04b,c039,c08c,c089,c01d,c051,c063,c02c,c059,c07c,c070,c083,c068,c03b,c042,c017,c045,c060,c074,c048,c061,c081,c074,c031,c05c,c039,c04e,c072,c04a,bff8,c060,c052,c035,c04f,c065,c07c,c021,c009,c025,c042,c030,c042,c053,bff4,c02a,c075,c06b,c08f,c072,c074,c046,c065,c069,c05a,c085,c072,c02f,c070,c018,c024,c022,c08a,c08a,c03f,c014,c01f,c06d,c010,c082,c025,c02e,c09c,c07a,c053,c061,c01b,c046",
+          "STUDENT_NATIVE_TOKEN step=4 token=68 hidden=3f46,bf39,bf86,bfe7,3e70,3fb9,bd3a,c01c,bf70,c016,bfac,4062,bfab,3f97,3fbf,bfb8 logits=c06d,c001,c017,c00b,4047,c028,c023,bfe0,406c,c004,bffb,c01b,c005,c021,c01d,40b9,3f19,c061,c00f,c029,bfb9,bfe9,c03f,c01c,c026,bff2,c022,c020,c01a,bfd4,4008,bfb8,c007,c047,bfc5,c042,c039,c019,c002,c016,c02e,c04a,c013,c016,c01c,c023,bfff,bffa,c00d,c03d,bffc,bf91,c01b,bfce,c017,bf9a,bed9,c04f,40a0,bfe0,bff7,c029,c03b,bfdd,c025,c02b,c055,3fbc,412d,c09c,c003,bfa4,c050,c05d,c00b,c00c,bff7,c00c,bffa,c030,c023,c02f,3fa3,c031,3f3a,c056,c016,c042,c028,c035,c060,c01f,c06d,c030,c01d,c029,c063,bf47,c036,c00b,c076,c012,bfca,c040,c033,c03a,c061,bfe7,c02f,402f,c04e,c02b,c01f,c00e,c03f,bfaf,c00b,c035,c03d,c03a,c002,c001,c00e,bfb5,c06b,bfab,bfcf,c024,c004,c03f,c01e,c027,c05b,c01f,c045,bfd1,c020,bfd4,c05e,c003,c008,c000,c040,c061,c015,bfd6,c02c,c024,c041,c00c,c030,c006,c017,c002,c015,bfe9,c01f,c03a,c006,bfeb,bfd2,bfef,bfff,bfa8,c023,bfcf,c02b,bfdb,c03f,bfd8,bfbf,c02e,c044,bfe9,c01c,c017,bffe,c00e,bfe4,c00c,c004,c021,c042,c008,c050,c01c,c00c,c00d,c00c,c053,c046,c057,c008,c008,bfa5,c024,c01b,c002,c022,c01c,c041,c039,c011,c055,c013,bfee,c03e,c023,bff4,bfd8,c058,bf9d,c00d,c045,c01b,c010,c015,bf82,c00d,bfe2,c01c,c034,c00b,bfc5,c02f,bfe1,c034,c03d,c034,bffd,bfe2,bfe6,c01b,c05f,c041,c014,c064,c008,c00b,c01d,c055,c033,c005,c007,c01e,c04d,c028,c02c,c00b,bff7,c04e,c030,c007,c056,bfcc,c072",
+          "STUDENT_NATIVE_TOKEN step=5 token=8 hidden=3f94,bfff,becb,bfe8,3ec9,c066,3fb9,c01b,3ea8,c005,beda,3f86,3fa9,bfc6,be40,bf77 logits=c08d,c06c,c086,c08e,3fa4,c095,c090,c085,413b,c075,c0a4,c09e,c0a6,c0a5,c07d,3fba,c092,c0aa,c0a9,c08b,c068,c094,c097,bfe3,c09f,c082,c073,c09d,c0a2,c098,bf07,c079,c08e,c04d,c094,c08a,c07d,c094,c095,c069,c0b5,c0a7,c0bc,c095,c08e,c093,c0a5,c09a,c09b,c089,c084,3fdb,bdbf,c0ab,c071,c09f,4027,c0a9,bfc7,c0a2,c06f,c0af,c08e,c095,c08a,c0af,c0b3,3f2b,4013,3f87,c062,c090,c097,402b,c094,c0a5,c078,c074,c09c,c0a1,c088,c0b8,3fc3,c090,bed7,c079,c0b5,c0a5,c06f,c09b,bf68,c0b7,c057,c087,c04d,c0ab,c0ae,c072,c0ae,c094,c0a7,c05a,c084,c059,c072,c08f,c084,c0b7,c098,400a,c09d,c0a3,c085,c094,c06f,c0c2,c093,c086,c07d,c098,c08c,c047,c08e,c06c,c068,c082,c0a3,c060,c0c4,c0a6,c082,c091,c0a3,c0ad,c0ab,c093,c092,c08c,c043,c094,c0ab,c097,c08c,c08c,c094,c0b6,c094,c0ad,c087,c08c,c09a,c086,c09f,c081,c086,c09a,c098,c05f,c092,c063,c085,c093,c0a5,c05b,c09c,c0a6,c0a7,c072,c096,c0a6,c090,c096,c05c,c08a,c091,c09f,c087,c0aa,c0b8,c084,c086,c0b4,c094,c08c,c088,c095,c072,c0a8,c08a,c09f,c08d,c086,c077,c076,c060,c089,c092,c0b5,c08c,c078,c0a6,c089,c0a9,c09c,c09b,c08a,c0a3,c08a,c09b,c08b,c084,c094,c094,c0a3,c06f,c092,c050,c065,c093,c0a0,c08b,c093,c05d,c096,c077,c0ab,c0b1,c09f,c093,c081,c0a0,c0a4,c082,c083,c09a,c080,c075,c082,c088,c078,c0a2,c0a2,c07b,c084,c083,c099,c03f,c0ac,c0a5,c058,c08a,c09f,c095,c063,c090,c082",
+          "STUDENT_NATIVE_TOKEN step=6 token=4 hidden=3f3e,3e40,3fd8,401e,bfec,3efa,3ff7,bff3,c01b,3f46,bf9e,3fd0,3f34,bfd1,3fb6,c007 logits=bfd1,bfe2,bff0,bfff,414d,bff3,c00c,bfdb,403c,c003,bfee,bffe,c003,c00f,bffb,c02e,3f62,bfef,c007,bfe7,bfd1,bfcf,bff6,3f55,bfe1,bfd6,c002,c00a,bff3,c001,bf90,bfb7,c003,bfdd,bfc1,c01b,bfd9,c00e,bfd0,bff6,bfd3,c00c,c022,c022,bfec,bfec,c017,c00c,bfff,c01d,bfe6,400e,bf7c,c009,bfef,bfe0,c0c4,c015,bfa7,c00b,bfc4,c003,bff8,c000,c017,c019,c02d,c064,3fc8,c0c4,bfc5,c010,c00f,3fe3,c00a,bfcc,bff7,bfc0,bfb4,bff5,bffe,c025,c080,bfdd,3fb1,bffb,bfee,bffe,c007,bff4,c070,bff1,c096,bff7,bfd2,bfd2,c016,3ff1,c001,bfe2,bfe5,bfd0,bff7,bf91,bff3,bfe8,bfeb,bfed,c009,3e65,bfd0,c004,c01b,c00b,bfe4,c01c,bfbc,bfde,bfbd,bff8,bff9,bfd5,c001,bfd4,bfc4,bff8,c010,bf95,c015,c005,bfd6,bf9d,c002,c002,c002,c002,c000,c000,bfc1,c008,c025,c01a,bfff,c007,c02d,c010,c012,c015,bfd7,bfe5,c018,c00c,bfbb,bfe0,bfd4,bfb8,c005,bfc5,bfe3,bfc2,bfc9,bfdb,bfff,bfb3,c009,bfcb,c028,c000,bfa1,c01b,c009,bfba,bfe5,c012,bff7,bfcc,c01d,c011,c012,bff9,c013,c008,c00f,bfef,bfcc,c00c,bfce,c004,bff8,bfc5,bfd3,bfec,bfe9,c00f,bfed,c003,bfe8,bfef,bfb6,bfc5,c04d,c021,bff9,bffe,bff2,bfed,bfdd,bff4,c003,c00b,bfcf,bfef,c00f,c002,bfff,c00b,bffd,bfdd,c004,bfd9,bff0,c01c,bfe7,c014,bfbe,c00f,c036,bffb,c010,c00d,c01f,c022,bfef,bfc9,bfca,bff1,bff9,c002,bfe6,bfda,bff5,bfec,bffb,c00b,c001,c014,bfd7,c018,c00c,bfbe,bfe2,c005,bfdb,bfd0,c001,bff2"
+        ],
+        "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=7 p1=1 p2=6 p3=24",
+        "instructions": 982858,
+        "cycles": 9795404,
+        "seed": 0,
+        "input_image_sha256": "cb9a7cf7521a860b11c7dee53f7e445f4367f88918a85e7b483c8a916fa4bd1e",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          73,
+          103,
+          3
+        ],
+        "question": "你是谁"
+      },
+      "optimized": {
+        "tag": "opt-open-who",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/who",
+        "complete": true,
+        "exit_code": 0,
+        "seconds": 100.26821823400007,
+        "transcript_sha256": "b1dc3bbba7585aed8b8b4d86abf3ae785d3b5065db59bf6c83ffbbbe64e50385",
+        "tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "golden_tokens": [
+          67,
+          73,
+          58,
+          30,
+          68,
+          8,
+          4
+        ],
+        "tokens_match": true,
+        "native_token_lines": [
+          "STUDENT_NATIVE_TOKEN step=0 token=67 hidden=bf58,3fac,bfe1,c05a,bee7,bf54,bf42,3fd7,3ca0,bff4,bfc8,3ed8,3ff5,c008,bff8,bf2d logits=c01b,c000,c007,c018,c056,c02d,c050,c004,40ae,c02d,c063,c04b,c04a,c05b,c008,3f1f,c06a,c030,c065,c02e,c009,c03e,c03e,3fda,c03a,c039,c005,c05c,c054,c024,4027,bfd2,c043,c022,c03d,c02c,c02a,c066,c023,c023,c05a,c042,c087,c078,c015,c034,c05a,c048,c06d,c072,c004,c085,4046,c06e,bffa,c024,3ede,c046,4078,c033,c01a,c06c,c026,c038,c048,c04c,c042,4128,bfbb,bf57,bffb,3f93,c049,c06c,c018,c02e,c02f,c03c,c025,c02b,c02b,c082,3f81,c043,bf8b,c01e,c04f,c04f,c03a,c02e,3fff,c03d,3f13,c02e,c02a,c064,c04d,3f8d,c045,c03c,c03b,c023,c03c,c002,c020,c041,c01b,c076,c027,bfe4,c02f,c075,c015,c02a,c035,c086,c01a,c002,c017,c060,c01a,bff4,c04f,c018,c00a,c024,c061,c018,c05a,c05f,c03b,c015,c04f,c068,c049,c04f,c041,c00d,c01a,c068,c03d,c030,c064,c02e,c07a,c060,c06d,c037,c023,c00c,c06c,c017,c027,c005,c028,c02c,c03c,bfee,c044,bff8,c01a,c02f,c043,c00f,c01c,c037,c066,c061,c01c,c04e,c033,c027,c024,c028,c002,c01b,c083,c063,c054,c036,c032,c062,c071,c033,c005,c053,bffb,c05a,c065,c014,c033,c044,c01c,c02b,c02f,c051,c041,c04d,c032,c02b,c03d,c018,c04d,c038,c05f,c02b,c037,c04e,c02d,c06c,bfe9,c031,c03a,c024,c044,c04b,c00a,c031,c03f,c02a,c039,c056,c019,c02a,c070,c07f,c061,c025,c049,c01c,c089,c05e,c05f,c022,c03d,c03c,c03c,c00b,c020,c012,c048,c05f,c02e,c01a,c03d,c046,bff2,c082,c042,bfc2,c036,c05a,c064,c000,c01e,c03b",
+          "STUDENT_NATIVE_TOKEN step=1 token=73 hidden=3f9d,bf88,400c,4033,3fda,bfe8,400e,3faf,4019,be5e,3df9,4013,3f66,bf69,bf06,3f7d logits=bf78,bf5e,bf76,beec,3fae,bf1b,bf3b,bee5,403d,bf5c,bf74,bebd,be5d,bee9,bf19,c00c,3fe8,bf5d,bf8f,be5a,bf49,bfcf,bedf,400d,bf0e,bf02,bf85,bf8a,bf78,bfda,3c82,bf4f,bf35,3d76,bf65,bede,bedd,bfb3,bf5d,bed8,bf7b,bf5a,bf3d,bf0d,bfa4,bf92,bf50,bfaa,bf5e,bf01,bee1,3fa9,c0b1,bf72,bf34,bf90,be18,bf63,c078,bf8d,bf56,bf9f,becc,bf1e,beed,bf05,bf8d,c04c,c066,3ffc,bf2e,c043,bf4b,4156,bf5c,bf30,bf33,bfb3,bf39,bf70,bf42,bf8a,401c,bf63,c015,beed,bea8,bf44,bf5b,bf0d,4036,bf62,c08e,be96,bde6,bf8d,bf67,c0c4,bf91,bd75,bf48,bf27,bfb2,bf5c,bf3d,bee9,bf5d,bf5a,bf69,401c,bf8f,be52,bf47,bfad,befc,bf45,bf4a,be79,bf29,bf8d,bf1b,bf3d,bf70,bf0a,bf52,bf9a,be25,bf31,bf28,bf53,bea0,be86,bf5d,bf05,bf79,bf50,bec2,bf36,bf46,be48,bf84,bf21,bf23,bf09,bf3a,bee5,bdd1,bfd0,be85,be28,bf65,bee3,bfc3,bf94,bf3a,bf70,bfa3,bd34,bf0d,bf37,bfa2,be60,bfb1,bed2,bf0c,bf20,bf7d,bf08,bf22,bf22,bf0f,bf0b,bf3a,bf98,beaa,bedf,bf92,bf88,bf31,be47,bfa2,bf6a,bf05,bfa0,bebf,be76,bf48,bf9e,bf59,be9a,bed0,bf06,bf24,bf83,bf70,bf3a,bec9,be8c,be69,bf96,bfa9,bf87,bfb3,be0d,bf90,be9c,be90,bf56,bf87,beb6,bf25,bf8b,bf0d,bf4c,bf3d,bf2e,bf03,be59,beb8,bee5,beac,bf16,bdf4,bf68,bf7a,bf47,bf50,bf5a,bfba,bf4b,bfac,bfc1,bd07,3d9c,bf8b,bf62,bef9,bf60,bf2d,be9a,bf14,bf14,bf1e,bf71,bf86,bf39,be1e,bf94,bf8f,bf37,be51,bf9b,bfa8,bf28,bf6d,bf22",
+          "STUDENT_NATIVE_TOKEN step=2 token=58 hidden=bfc9,3fa8,bf68,bf8d,3eb8,bf8f,bf12,402e,c033,c032,bf1f,3fc7,bf89,3ff2,bf4d,bfc3 logits=bfbc,bf99,bf6e,bf77,c035,bf94,bf8c,be97,3f38,bfb0,bfb7,bff5,bfd0,bfd3,bfb8,4012,c02d,c011,bf1b,c011,be2b,bf9d,c007,bf49,bfbd,bfef,bff2,bfeb,c019,bede,4008,bf3e,bfbb,c01d,bf21,bfc9,bf9a,c001,bfab,bf6e,bfd8,bfad,bfbd,bf9f,bfd7,bfdb,bf2a,bfb3,be90,bfa3,bfd9,c044,bc8f,bf68,bfa0,be78,c09c,bfeb,414d,be9c,bf31,bf0c,bf91,bfbc,bf85,bfbb,bfcb,402e,3ede,c084,bebe,402c,bfd3,c079,bf9d,bfb5,bfbd,c008,bfce,bfc2,bfe6,bfb9,404a,bfc8,3fc2,c005,bf9b,c024,bfc9,bf90,4090,bfa1,c09d,bfe4,bfd6,c02a,bfd6,c046,bf8f,bff9,c003,bffc,bf88,c020,bfd2,bfe4,bff6,bf8a,bfc7,4035,bff3,c025,bfb3,bf11,bfaf,bf08,bf7a,bfb2,bfc8,c005,bf74,bf36,c012,bf0c,bff5,bda7,bf81,c025,bf93,bfe6,c025,c005,c008,bf8e,bfdc,bef6,bfa2,bfc5,bfef,bfb1,bf94,bfa7,c00b,bfea,bfac,bf23,bfee,bfa7,bfc7,bfaa,bfbb,bfbe,bf67,bfd4,bfea,beea,bfc8,bffc,c00f,bfb7,bfb2,bfea,bf21,bf77,bf79,be80,bf4d,bfd3,bfb3,bf93,bfaa,bfb7,bfb7,3db5,bf90,bfea,bfea,bf9d,bf97,bfe5,bfb4,bfab,bfb2,bf8f,bfa9,bf95,bf61,bf96,c01a,bfda,bff2,c00d,bfe7,bfd1,bf56,bfbe,bfdc,bf78,c00f,c011,bf34,bfe6,bf5a,bff6,bf2a,bfcd,c016,bfb9,bf85,bfca,bfbd,be8d,bfbd,c00a,bfca,bff0,bfb1,bfa7,bfd6,bf94,c000,bf43,bf6e,bfaf,c017,bf9b,bf98,bfee,bf9e,bf73,bfac,bf7c,bffe,c022,bffb,bfdc,c007,bf38,bfe3,bf85,c006,c01e,bfe7,bf98,bfb0,bf9a,bfb6,c005,bf3f,bf95,c02e,c005,bfd7,c004,3da0,c013",
+          "STUDENT_NATIVE_TOKEN step=3 token=30 hidden=3f23,bffe,bf06,c02a,3f6c,3eb6,c02d,3fd9,c018,bd4e,bfba,3fc9,3fb8,bf3c,bf27,c00e logits=c03b,c032,c02c,c039,bf41,c080,c069,c002,4082,c040,c06b,c061,c058,c07b,c060,3f9b,be0e,c066,c07b,c064,bff2,c04c,c045,bfbb,c082,c024,c050,c084,c083,c03a,411b,c010,c059,c04a,c012,c060,c066,c08b,c04c,c026,c059,c082,c08f,c044,c069,c02d,c033,c04e,c057,c066,c05f,3f8d,c001,c05d,c016,c005,be1b,c087,405d,c024,c038,c06e,c046,c043,c03a,c082,c08c,406e,3fef,c015,bfe8,3e39,c079,c079,c075,c063,c05f,c047,c026,c02c,c01b,c09b,400c,c065,c01a,c059,c041,c09d,c023,c05c,3f95,c082,405d,c055,c034,c087,c08f,4014,c06a,c061,c095,c03f,c01b,c039,c04b,c08a,c06c,c086,c064,c099,c052,c04a,c025,c030,c042,c02e,c048,c03a,c026,c08f,c00a,bff1,c085,bff7,c04c,c002,c05f,c048,c064,c08e,c083,c069,c08c,c07a,c06c,c035,c061,c025,c045,c036,c084,c035,c08f,c08a,c033,c069,c07a,c05c,c021,c02b,c040,c069,c039,c04e,c039,c014,c048,c065,c068,bfff,c04e,c021,c052,c013,c068,c028,c07d,c053,c03a,c041,c037,c077,c044,c02c,c048,c065,c04b,c04a,c074,c04b,c039,c08c,c089,c01d,c051,c063,c02c,c059,c07c,c070,c083,c068,c03b,c042,c017,c045,c060,c074,c048,c061,c081,c074,c031,c05c,c039,c04e,c072,c04a,bff8,c060,c052,c035,c04f,c065,c07c,c021,c009,c025,c042,c030,c042,c053,bff4,c02a,c075,c06b,c08f,c072,c074,c046,c065,c069,c05a,c085,c072,c02f,c070,c018,c024,c022,c08a,c08a,c03f,c014,c01f,c06d,c010,c082,c025,c02e,c09c,c07a,c053,c061,c01b,c046",
+          "STUDENT_NATIVE_TOKEN step=4 token=68 hidden=3f46,bf39,bf86,bfe7,3e70,3fb9,bd3a,c01c,bf70,c016,bfac,4062,bfab,3f97,3fbf,bfb8 logits=c06d,c001,c017,c00b,4047,c028,c023,bfe0,406c,c004,bffb,c01b,c005,c021,c01d,40b9,3f19,c061,c00f,c029,bfb9,bfe9,c03f,c01c,c026,bff2,c022,c020,c01a,bfd4,4008,bfb8,c007,c047,bfc5,c042,c039,c019,c002,c016,c02e,c04a,c013,c016,c01c,c023,bfff,bffa,c00d,c03d,bffc,bf91,c01b,bfce,c017,bf9a,bed9,c04f,40a0,bfe0,bff7,c029,c03b,bfdd,c025,c02b,c055,3fbc,412d,c09c,c003,bfa4,c050,c05d,c00b,c00c,bff7,c00c,bffa,c030,c023,c02f,3fa3,c031,3f3a,c056,c016,c042,c028,c035,c060,c01f,c06d,c030,c01d,c029,c063,bf47,c036,c00b,c076,c012,bfca,c040,c033,c03a,c061,bfe7,c02f,402f,c04e,c02b,c01f,c00e,c03f,bfaf,c00b,c035,c03d,c03a,c002,c001,c00e,bfb5,c06b,bfab,bfcf,c024,c004,c03f,c01e,c027,c05b,c01f,c045,bfd1,c020,bfd4,c05e,c003,c008,c000,c040,c061,c015,bfd6,c02c,c024,c041,c00c,c030,c006,c017,c002,c015,bfe9,c01f,c03a,c006,bfeb,bfd2,bfef,bfff,bfa8,c023,bfcf,c02b,bfdb,c03f,bfd8,bfbf,c02e,c044,bfe9,c01c,c017,bffe,c00e,bfe4,c00c,c004,c021,c042,c008,c050,c01c,c00c,c00d,c00c,c053,c046,c057,c008,c008,bfa5,c024,c01b,c002,c022,c01c,c041,c039,c011,c055,c013,bfee,c03e,c023,bff4,bfd8,c058,bf9d,c00d,c045,c01b,c010,c015,bf82,c00d,bfe2,c01c,c034,c00b,bfc5,c02f,bfe1,c034,c03d,c034,bffd,bfe2,bfe6,c01b,c05f,c041,c014,c064,c008,c00b,c01d,c055,c033,c005,c007,c01e,c04d,c028,c02c,c00b,bff7,c04e,c030,c007,c056,bfcc,c072",
+          "STUDENT_NATIVE_TOKEN step=5 token=8 hidden=3f94,bfff,becb,bfe8,3ec9,c066,3fb9,c01b,3ea8,c005,beda,3f86,3fa9,bfc6,be40,bf77 logits=c08d,c06c,c086,c08e,3fa4,c095,c090,c085,413b,c075,c0a4,c09e,c0a6,c0a5,c07d,3fba,c092,c0aa,c0a9,c08b,c068,c094,c097,bfe3,c09f,c082,c073,c09d,c0a2,c098,bf07,c079,c08e,c04d,c094,c08a,c07d,c094,c095,c069,c0b5,c0a7,c0bc,c095,c08e,c093,c0a5,c09a,c09b,c089,c084,3fdb,bdbf,c0ab,c071,c09f,4027,c0a9,bfc7,c0a2,c06f,c0af,c08e,c095,c08a,c0af,c0b3,3f2b,4013,3f87,c062,c090,c097,402b,c094,c0a5,c078,c074,c09c,c0a1,c088,c0b8,3fc3,c090,bed7,c079,c0b5,c0a5,c06f,c09b,bf68,c0b7,c057,c087,c04d,c0ab,c0ae,c072,c0ae,c094,c0a7,c05a,c084,c059,c072,c08f,c084,c0b7,c098,400a,c09d,c0a3,c085,c094,c06f,c0c2,c093,c086,c07d,c098,c08c,c047,c08e,c06c,c068,c082,c0a3,c060,c0c4,c0a6,c082,c091,c0a3,c0ad,c0ab,c093,c092,c08c,c043,c094,c0ab,c097,c08c,c08c,c094,c0b6,c094,c0ad,c087,c08c,c09a,c086,c09f,c081,c086,c09a,c098,c05f,c092,c063,c085,c093,c0a5,c05b,c09c,c0a6,c0a7,c072,c096,c0a6,c090,c096,c05c,c08a,c091,c09f,c087,c0aa,c0b8,c084,c086,c0b4,c094,c08c,c088,c095,c072,c0a8,c08a,c09f,c08d,c086,c077,c076,c060,c089,c092,c0b5,c08c,c078,c0a6,c089,c0a9,c09c,c09b,c08a,c0a3,c08a,c09b,c08b,c084,c094,c094,c0a3,c06f,c092,c050,c065,c093,c0a0,c08b,c093,c05d,c096,c077,c0ab,c0b1,c09f,c093,c081,c0a0,c0a4,c082,c083,c09a,c080,c075,c082,c088,c078,c0a2,c0a2,c07b,c084,c083,c099,c03f,c0ac,c0a5,c058,c08a,c09f,c095,c063,c090,c082",
+          "STUDENT_NATIVE_TOKEN step=6 token=4 hidden=3f3e,3e40,3fd8,401e,bfec,3efa,3ff7,bff3,c01b,3f46,bf9e,3fd0,3f34,bfd1,3fb6,c007 logits=bfd1,bfe2,bff0,bfff,414d,bff3,c00c,bfdb,403c,c003,bfee,bffe,c003,c00f,bffb,c02e,3f62,bfef,c007,bfe7,bfd1,bfcf,bff6,3f55,bfe1,bfd6,c002,c00a,bff3,c001,bf90,bfb7,c003,bfdd,bfc1,c01b,bfd9,c00e,bfd0,bff6,bfd3,c00c,c022,c022,bfec,bfec,c017,c00c,bfff,c01d,bfe6,400e,bf7c,c009,bfef,bfe0,c0c4,c015,bfa7,c00b,bfc4,c003,bff8,c000,c017,c019,c02d,c064,3fc8,c0c4,bfc5,c010,c00f,3fe3,c00a,bfcc,bff7,bfc0,bfb4,bff5,bffe,c025,c080,bfdd,3fb1,bffb,bfee,bffe,c007,bff4,c070,bff1,c096,bff7,bfd2,bfd2,c016,3ff1,c001,bfe2,bfe5,bfd0,bff7,bf91,bff3,bfe8,bfeb,bfed,c009,3e65,bfd0,c004,c01b,c00b,bfe4,c01c,bfbc,bfde,bfbd,bff8,bff9,bfd5,c001,bfd4,bfc4,bff8,c010,bf95,c015,c005,bfd6,bf9d,c002,c002,c002,c002,c000,c000,bfc1,c008,c025,c01a,bfff,c007,c02d,c010,c012,c015,bfd7,bfe5,c018,c00c,bfbb,bfe0,bfd4,bfb8,c005,bfc5,bfe3,bfc2,bfc9,bfdb,bfff,bfb3,c009,bfcb,c028,c000,bfa1,c01b,c009,bfba,bfe5,c012,bff7,bfcc,c01d,c011,c012,bff9,c013,c008,c00f,bfef,bfcc,c00c,bfce,c004,bff8,bfc5,bfd3,bfec,bfe9,c00f,bfed,c003,bfe8,bfef,bfb6,bfc5,c04d,c021,bff9,bffe,bff2,bfed,bfdd,bff4,c003,c00b,bfcf,bfef,c00f,c002,bfff,c00b,bffd,bfdd,c004,bfd9,bff0,c01c,bfe7,c014,bfbe,c00f,c036,bffb,c010,c00d,c01f,c022,bfef,bfc9,bfca,bff1,bff9,c002,bfe6,bfda,bff5,bfec,bffb,c00b,c001,c014,bfd7,c018,c00c,bfbe,bfe2,c005,bfdb,bfd0,c001,bff2"
+        ],
+        "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=7 p1=1 p2=6 p3=24",
+        "instructions": 754570,
+        "cycles": 7566365,
+        "seed": 0,
+        "input_image_sha256": "cb9a7cf7521a860b11c7dee53f7e445f4367f88918a85e7b483c8a916fa4bd1e",
+        "prompt_tokens": [
+          1,
+          2,
+          23,
+          73,
+          103,
+          3
+        ],
+        "question": "你是谁"
+      },
+      "tokens_equal": true,
+      "baseline_tokens_match_golden": true,
+      "optimized_tokens_match_golden": true,
+      "answer_text": "我是小助手。",
+      "session_cycles_ratio": 1.2945983969845494,
+      "seed": 0
+    },
+    {
+      "tag": "math34",
+      "question": "3+4是多少？",
+      "prompt_tokens": [
+        1,
+        2,
+        5,
+        6,
+        5,
+        73,
+        49,
+        59,
+        111,
+        3
+      ],
+      "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/math34",
+      "image_sha256": "ed60b183f3ab48e2d687a4f5ee87a61d9d5c02897a10ed1d3825f6d00b923116",
+      "golden_tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "golden_text": "我无法获知实时天气。",
+      "baseline": {
+        "tag": "base-open-math34",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/math34",
+        "complete": true,
+        "exit_code": 0,
+        "seconds": 250.9307523980001,
+        "transcript_sha256": "f7770204e0a3f550b0e2fabc959c7927bff3efe052bcbee75178171258af19b0",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "golden_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "tokens_match": true,
+        "native_token_lines": [
+          "STUDENT_NATIVE_TOKEN step=0 token=67 hidden=bf73,3fd7,c028,c035,3f03,3f0f,3f89,4007,3f5e,bda3,bfdb,bf28,3fa9,c006,bfd6,bfa3 logits=bfea,bfa6,bfd6,bfd3,c041,c00c,c01e,bfc6,400f,c016,c02f,c01f,c020,c030,bfee,bfc8,c066,c006,c02b,c00d,bfca,c017,c01c,4098,c011,c01c,bfd0,c01e,c024,c001,3fb8,bf77,c00b,c008,c014,c004,bfcc,c036,bfee,c00b,c024,c00e,c034,c060,bfd6,c00f,c029,c020,c024,c046,bfb8,c04a,3f3d,c039,bfd9,c003,bda0,c007,3ff9,c00a,bfbc,c02a,c00f,c00c,c02d,c012,c001,413b,bf62,3f2e,c001,bfab,c035,c057,bfc1,c004,c006,c024,c003,bffd,c00e,c046,3fcd,c002,4019,bfec,c020,c012,c029,bfed,bfbd,c000,4085,c007,c017,c03a,c014,bdac,c017,c000,bfe6,c00d,c02b,bfd3,c008,c003,bff3,c046,c006,c096,c008,c043,bff5,bfd6,c014,c062,bfc9,c005,bfe7,c012,c009,bfa9,c01e,c005,bfc7,c00c,c02f,bfde,c020,c024,c006,bfcc,c00c,c022,c014,c02e,bff9,bfd3,c001,c057,bfe9,c014,c024,bfff,c073,c01c,c037,c005,c00e,bfe3,c059,bfd2,bff7,bfbf,bff5,c01c,c009,bfa6,c017,bfb6,bff1,c018,c001,bfec,bff5,bff0,c025,c059,bfc6,c020,c009,c007,c003,bff2,bfbf,bfe5,c06f,c028,c021,c009,c01d,c00c,c03b,c010,bfc9,c042,bfc3,c02a,c042,bfae,c003,c015,bfc1,c00a,c035,c02d,bfde,c022,bffd,bff8,c002,bfc0,c00c,c018,c03a,bffe,c016,c027,c00a,c047,bfb7,bfdf,c013,c009,c013,c03c,bff6,bfed,c009,c009,c005,c037,c011,c006,c034,c063,c01a,bfe9,c026,bfd0,c066,c027,c02a,bffb,c011,c023,c016,bfe6,bfeb,bff5,c00b,c017,c003,c004,c021,c026,bfa6,c04f,c011,bf76,bfff,c012,c03e,bf89,bffd,c02c",
+          "STUDENT_NATIVE_TOKEN step=1 token=69 hidden=3e1b,c011,3e3f,bfe3,3fed,c01e,3fbc,3fe6,3f03,bf8d,3d78,c057,3f92,3f12,3f95,3fb4 logits=bede,bf79,bf71,bf4c,c0c4,bfab,beae,bfe2,405d,be5e,bfa8,bf7e,bf91,bf9c,bf35,c099,c0d0,bf44,bfc0,bfaa,bf28,bfee,bf65,c032,c003,bf84,bf79,bf17,bfb0,bf92,bf04,bffc,bf5c,bdc6,bfe0,3d22,bf13,bf34,bfcf,be23,bfb1,bf5b,bf67,bea9,bfb7,bf2d,bf32,bf5d,bf6c,3edb,bfca,4035,3e8b,bf75,bf6c,bfe5,3fd8,beea,bf58,bf84,bf74,bf98,bf8d,bf31,bf38,bfd0,bf45,bd98,3e3e,414a,bf62,bfda,bf14,4049,bf82,c01f,bf82,bf45,bf26,bf2b,bf03,bfba,403b,bee6,406d,be33,bf96,bfa7,3e05,bfb0,4074,bfd0,3f46,bf60,bf23,bfd4,bf9f,c01e,bf92,bf5f,bf6c,bf1a,bfac,bf84,bee8,bf10,bf16,c01a,bf1b,3fea,bf7a,be8f,be3c,bebd,bed5,bf90,bfc1,bf8e,bef6,becc,bf86,3e65,bfa7,bf41,bc9a,bf3d,bfbc,bf47,bfc4,bf6a,bf9e,bfce,bf4e,bfb0,beef,bf97,bf80,bfaf,3e12,bf11,bf4e,beb8,be94,bf1c,3e89,bf8c,be81,bf06,bf9a,bfa6,3d8b,bf48,bfd8,bfe6,bec4,c013,be81,bf4d,bfc3,bf1c,bfe8,bfa1,bfa0,bfa4,bf85,bfa1,be7b,bf2a,bf89,bf9d,bfa0,c012,3e4e,bf55,bf9c,c006,bc79,be43,bfb8,bec9,bf5b,bfa3,be93,beff,bfc6,bf81,bf77,bf48,bf5d,bf9a,bf7d,be90,bdaa,be29,bf77,bec5,bf4e,c00f,bf4b,bf2e,be5b,bf39,bf06,bf95,bf5d,bfbc,bfc9,be83,bf0a,bf5d,bf8a,bf97,bfb1,bf6b,bef0,bea8,3bbe,bfa4,bf51,c008,bf17,bef2,bf58,bf75,be85,bfda,bf0d,bf53,bf79,be8f,bf1e,bf4f,3de1,bfca,bfa6,be68,3dbb,bf4f,be5a,bf41,bfb2,bf35,bf58,bf18,be0d,bf55,3e46,bf21,bf6e,bf58,bf83,3dc6,bf83,3d2e,bf96,3e84",
+          "STUDENT_NATIVE_TOKEN step=2 token=84 hidden=c004,bfca,bfb0,3f9d,3f9d,4004,3f0c,c00c,3ed5,c007,bdfd,bfeb,3f40,bf15,3fbd,c03b logits=bfc1,c00b,c024,bfd7,3fa0,c032,c011,bff7,3fb7,bfb8,c005,c01b,bff2,c01c,bfd6,4012,bf80,bfa8,bfb5,c024,bfcf,bfe5,bfc2,bfda,c01e,bfb1,c03e,c012,bfa3,c005,c092,c020,bfcd,c010,c00d,c02f,bff3,bfe5,bfec,bfae,c021,c014,bffc,bfd3,c009,bfe1,bf28,bfe8,bfad,bff1,c044,4011,4054,bfe8,bfff,c02e,c0a4,c02b,c005,bfc4,bfc7,bff0,bfe6,bf81,c000,bffa,c023,402d,4082,4008,c033,c0e3,c02c,c00c,c01f,c033,c017,bfbe,bf79,bf88,bf8a,bff8,bfd7,bfc5,4129,bff8,bf9c,bfda,bfa8,bfb2,beea,bff8,40a8,c007,bff3,bfd4,bfd4,c085,bfd9,c01a,c00e,bfe4,c00c,bf7f,c018,c013,bfed,c00e,c006,c054,bf2a,bfa1,bf96,bf95,c020,bfd0,c01a,c07e,c002,bfec,c002,bfb2,bfda,bfe0,c00c,bff0,c03d,bfab,bfd0,bfd0,bfae,bfeb,bfc6,bfe1,bfcd,c04a,bfa9,c014,c002,c013,c01d,bfc0,bffa,c00e,bfe0,bffc,c007,c014,bfa0,c01a,bfcd,c03e,bfdd,c010,bfe5,c00c,c00c,c045,c011,bfc1,c010,bf6d,c000,bf4d,c024,bfb3,bfe2,c031,c00a,bfeb,c026,bff0,c006,bfd0,c007,c027,bff0,bf81,bfc8,bf8d,c00f,bfcf,c025,bfc6,c036,c045,c009,c01e,bff0,bf96,c03c,bf68,bf8f,bfeb,c031,c017,bfae,c045,c00f,bfd7,c019,c03f,bf77,bf9b,bfb4,c000,bfbe,c005,bf7e,bff9,c00b,bfd3,c020,c01e,bff4,c011,c024,bf8f,bfd5,c016,bf9a,c022,bf9d,bfe9,bfb3,bff7,bff8,c056,bfda,bffe,bfbd,bfd0,bfd1,c032,bfa9,bff9,c001,bfce,bf93,c011,bfe0,bf78,bfaa,c003,bfe9,c003,bfd0,bf4a,bfcf,bfd3,c00f,bfc6,bf14,c023,bfee,c017",
+          "STUDENT_NATIVE_TOKEN step=3 token=97 hidden=bf40,be37,3fcc,c007,bfc1,3fdd,c020,c001,c01d,3ffb,bfa7,be9f,3fd7,3dc4,bf65,3fcd logits=bf99,bf1a,bf49,bf1f,3fd4,bf71,bf94,bfab,bfa5,bef4,bf21,bf2a,bf18,bf7c,bf10,bf8d,4080,bf21,bfb4,bf5b,bec4,bee4,bf64,bfd1,bf9a,bf09,be8e,bf8f,bf59,3e0a,406d,bf85,bf1c,bf90,bf41,bf6b,bffd,bf38,bf47,bf6c,bf15,bfa1,bfcb,bfac,bf4c,bef6,bf86,bf24,bfce,bfd1,bf8d,3fe6,4088,bf8f,bf6e,beec,4003,bf16,c042,bf4b,bfbb,bfa7,bf97,bf55,bffc,bfe0,bf5d,bf83,3f64,bfde,be41,4025,bf8e,c0e3,bf35,bf1b,bf88,becc,bbeb,bf18,bf65,bfa3,c02a,bf88,c095,bf9c,bf31,bf88,befe,bfa9,3faf,bf89,4030,bf73,bf58,bdf9,bfc0,4154,bf9c,bf4d,bf7b,bf26,bee1,beea,bf93,bf7f,be9f,bf61,be90,3f43,bf4e,bf7e,bf0e,bf2b,bfa8,bf94,bf02,bd11,bf24,bfb3,be3a,bf34,bf95,be2e,bf37,beec,bf95,bef3,bfa7,bfba,bfc6,bf20,bfca,bfbe,bf59,bf59,c012,bf8a,bf89,bf17,bf62,bf21,bfb7,bf4e,bf6e,bf90,bfbd,bdfb,bf83,bf41,bf6f,bf87,be82,bf70,bf21,bedd,bef2,bf5e,bf72,bf57,be9a,bf8b,bf25,bf9d,bf23,bf59,bfb0,bf0d,bfb0,bf9c,bf89,bf8c,bf88,bf52,bdf2,bf5a,bf05,bf5f,bf5d,bfaa,bf42,bff9,bfd6,bf48,bf97,bf3d,beaf,bf6e,bf21,bf02,bf4f,bf8c,bf25,bf66,3d07,bfb5,bfea,bf7c,bf12,bf04,bf44,bf99,bf6f,bf91,bf2f,bfb7,bf50,bf7d,bf67,bf91,bef0,bf60,bf9d,bebf,bfaf,becc,bf1d,bffa,bf82,bf14,bf80,bfc0,bfc1,bf96,bf81,bf5f,bfa8,beae,bf8d,bf77,bf06,bef7,bf96,bfa7,beec,bf21,bf9c,bf78,bef7,bf45,bfe6,bf8f,bfc7,bf79,bf81,bfae,bf32,bfaf,bfa8,be23,bfc1,bf3a,bf37,bf6a,bf14,bf24",
+          "STUDENT_NATIVE_TOKEN step=4 token=90 hidden=bfb0,c003,3efe,3f21,3e5e,c011,c029,3f8a,bea7,bf3c,bfbe,c014,3fd6,3ff4,bff2,3f72 logits=3e3b,bea4,be96,be25,c0c2,3e15,3f39,bf41,3f98,3f6a,be73,bf02,3df6,bf33,3e26,3eb9,beae,3cc5,be25,bf3f,3e97,3eb6,3e7a,c08a,beae,3dde,bef6,be82,bee2,3e93,3f54,bf6e,3e9a,bce0,3d93,bcc7,bf5b,3e48,bcf3,3e62,ba8e,3e4f,bf3e,3f06,bf20,3f70,3f2a,3e83,bdc6,3f39,bfa5,403d,3ec0,bf1d,bdae,be1b,3fc7,bec4,3f0a,bec1,3d79,3db5,3da7,3b80,bc2e,bf89,bf0b,bf95,c09e,409e,3f14,bff5,3ea8,3d61,bf1e,be15,bf60,3f35,3e81,3f1b,be10,bd33,be97,3e9d,3cac,be06,be73,bf6a,3f83,bc3c,4138,beb8,4001,be47,3d2d,3e20,bdfe,3ff7,bebb,befd,bf2e,3ece,be7d,3f05,3e4f,3cbe,3e91,bf37,3ee1,3feb,3f35,be8e,3e1a,3f19,3d61,be2c,3d86,3d84,3efc,bca2,3d12,3ec1,bf6c,3ef6,3e9c,3f0a,be6c,3d0c,bf7f,be23,bf8a,bf03,beca,bf1a,bc32,3dc5,bf83,bf65,3ef1,3d8f,bf4e,3df9,bdaa,3e21,3f54,bef8,be80,3e48,3ebf,bf62,3f51,bf93,3f0e,bf94,3e7d,be6b,3f05,bf5d,bf32,3dc9,bede,bf0a,3db2,bd42,bf05,bf24,3f2c,bdd5,bf63,be18,bf29,bf08,3eda,3ee2,3e95,bf56,3f15,3f18,beab,beb4,3d12,bf79,be3b,3d8e,3c60,3eb3,3e1b,3ebd,3de8,3e9d,3dc2,3ed9,bf32,bec1,3f10,3f1c,bf86,bf91,bda6,bed7,be1e,bfa8,3f02,3c97,3ee9,bf80,bf2f,3f18,bd84,be58,3ed0,beba,bf6d,be2e,be81,3f33,3f18,bfb9,be29,bdb6,be30,bc75,bd34,bf42,3e95,becb,bf0b,bf0b,3963,bed1,3ead,be49,bed6,bf1f,3f39,3f60,3ead,bf0f,3e5a,3db8,bf36,beb1,bf31,bde2,3f78,3f11,bdfb,bdbd,3df8,bda6,bf95,be2e,3eee,bf2b,3ebc,3f4c",
+          "STUDENT_NATIVE_TOKEN step=5 token=56 hidden=3f82,bf99,bfe6,c01e,3f45,c010,bfd4,c00d,400f,3f34,bf0c,3e0d,bfe8,bf86,bf6d,4008 logits=bf9a,bed8,be7c,bf39,c0a6,3e68,3df6,bf24,403d,3df0,bf49,bf8e,bf17,bf26,3e83,4097,3ffc,bf93,bf71,bf29,bf6c,be0f,bee8,bec7,be37,bef4,3eed,3d6d,bdf8,bea3,3fb8,3e55,bee7,3e78,bf80,bd89,be8b,3ea9,be71,bf8c,bf95,bd5a,bf10,beae,3eba,bf31,bf8c,bed5,bf95,be80,3f14,3f31,c010,bf8a,be6c,bf04,4154,bf7a,c05c,bf78,3d9d,bf9c,bf8e,bdbf,bd15,bee4,bec5,3fc1,bddf,3fb3,bf84,3fee,bf13,bf90,bd20,be82,be3e,3f0e,bf8e,bf69,bf3b,bf20,3eba,bf40,c092,be0b,c002,be8f,bea3,bf17,c02a,bed3,4028,be46,bc4b,bf23,bf11,3edb,bf85,be1b,bf7c,3ef3,be08,be90,3ec9,bdb4,be95,bf8a,bf34,3f1c,bf47,bf75,be7a,bf1d,beeb,bfa2,bf82,bee9,bf65,3dff,bf95,be2f,3d8e,bf82,bf04,be45,bd89,be3c,bfe8,bed5,be99,bf2d,bf41,bff4,bf8e,bda5,bf18,3e57,bed5,bf86,bd5f,bea1,3bef,beb0,bf1e,bf4a,be92,bf24,bf65,bf8e,bf85,3f19,bf9c,3eee,bf08,bfaa,beff,3d46,3e30,be66,3eaa,bf73,bf31,3e28,bfab,bffe,bea6,3edd,bfe2,beaa,be06,bf4e,bea5,becc,bee0,3c7c,3e92,bec4,bf01,be87,bdb4,bfb0,bf3f,bf81,be1c,be1f,bf47,be3c,3e9c,bf8a,bea2,bf34,beb3,3f22,3eb9,3e96,bf66,bfa5,bf20,3eaa,be9d,3eb9,bfb6,bf9f,bfab,be12,bf75,bf10,bf64,be90,bee4,bf5c,be9a,bf46,3e8e,bf25,3ddc,3cd5,bea2,bf5e,bea7,bf30,bef9,bddd,bf57,bf63,bf1d,beda,be93,3e60,be63,bef0,bf2f,be69,bf90,3e15,bcb8,bef2,bdc1,bf43,bf07,bf4f,bd8b,be9d,bda1,bf0b,bee6,bf07,bf17,be99,bd99,bf5e,bf08,be71,bf15,bea5",
+          "STUDENT_NATIVE_TOKEN step=6 token=71 hidden=bfc7,3f86,bfd3,bfe7,bf8f,bf13,c00d,3f47,c01b,bf20,3fa3,3fdc,bedd,c01c,3fcd,4004 logits=bed0,bff7,bee1,bf1b,bf9b,bf7e,bfca,bf3a,bf9e,bf83,bfbb,bf8e,bf22,bf29,3ea1,402d,3f4e,3d36,bfa6,bfa0,bfba,bfd9,bf55,3d0b,bee3,bfa2,bf4c,bf70,bf1d,bf3a,3fb5,bf5f,c00d,bed9,c005,bf07,bf44,bf84,bf43,bf68,bfbf,bf4a,bfe5,bf86,bec9,bff0,bfad,bfc8,bffb,bfa1,bec3,be32,408c,bf68,beeb,bf83,3fde,bf96,4067,be87,bfa5,bfee,bf4a,bde5,bf7e,bf0e,bf23,4023,bfb9,c05b,bf8a,4150,bf44,c0aa,bf26,bfb8,bf8a,bf2d,3bdf,bf6e,bf1d,bfde,3f81,bfbb,c080,bf11,bee7,be81,bf7a,bf6f,c009,be12,c012,bf45,bf62,bf6b,bf22,4065,be08,bf8e,bf07,bf31,bf8d,bf6f,be8d,bfae,beba,bf99,bef8,402b,bf42,bf63,3dcf,bfd3,bf97,bf5a,bfe4,beaa,bf90,bf9b,bf48,bf20,bf77,bfe0,bf33,bf73,bfe7,bf9b,bf77,bf55,bf49,bf8f,bf77,c00a,bf18,bfc3,bf7b,bf41,bf78,bf94,bf24,3dd2,bfd6,bf30,bf49,bf24,bf86,bf71,bf4e,bf0c,bf3e,be42,bfd3,bf41,bf7b,bf5c,bfd7,be8f,bf89,bf73,bf8b,3ca1,bff1,bf30,bf05,bf85,bfa2,bf2b,bf7c,bf93,bfbd,bee1,bf7f,bfca,bf24,be76,bfd3,bf19,be72,bea1,bfaa,bfe6,bfb2,bf6f,bf79,bf26,bf91,bf94,bf8f,bf3b,bf9a,bf75,beaf,bdf7,bf6f,bf97,bfc7,bf86,bf9a,bf48,bf3f,bf50,bfc6,bedf,bf9e,bf33,3e17,bfb3,becc,bfbb,bec9,bfce,bf88,bdf4,bfa0,bf9e,bf90,bfb0,bfa0,bfc8,bf74,bf83,bec9,befb,c02e,bf90,bf3d,bf0a,bf67,bf16,bfda,bfb4,bf68,bf2c,bfdf,bf8c,bf07,3e8f,be5f,bf3b,bf33,bf63,bf3f,bf50,bfa2,bf85,bf0f,bf3b,bfa0,bf56,be8e,bf5f,bf89,bf31,bf5b,bed5",
+          "STUDENT_NATIVE_TOKEN step=7 token=51 hidden=3d9d,c00f,bef5,3ff7,4029,bf7d,3ee8,bfa2,c040,3ff4,be53,3f8b,4016,3ed4,3f4c,3f4f logits=c021,c046,c055,c00c,3fdb,c05e,c049,c026,3fa6,c01d,c02e,c04f,c00b,c040,c02e,bf42,3e82,c03b,c050,c04e,bffd,c064,c033,bfed,c052,c00f,c05f,c06b,c05f,c031,3fe9,c070,c026,c018,c043,c00e,c028,c05c,c04e,bff4,c04b,c041,c04f,c026,c07f,c047,c021,c077,c013,c00d,c08b,413f,c07e,c06a,c05f,c044,bf0c,c048,c075,c02e,c046,c04e,c028,c019,c049,c068,c075,c0a3,3f60,3f3f,c005,bf71,c04f,400d,c06d,c043,c07c,c02e,c003,c011,c02a,c06e,407b,c038,be8d,c021,bfd2,c055,bfdf,c018,3f2b,c053,3f16,c015,bfea,c01f,c062,4006,c05f,c017,c03a,c019,c055,c02f,c058,c027,c026,c04f,c02d,4005,c055,c009,c021,c03b,c026,c024,c02d,c025,c004,c063,c01f,bfef,c07e,bfe0,c014,c021,c046,c01b,c06e,c06b,c065,c03e,c062,c042,c04d,c031,c048,c090,c027,c004,c06e,c021,c062,c01f,c01b,c020,c00e,c05e,c005,c029,c027,c062,c032,c08a,c034,c02c,c04a,c035,c05f,c053,c06d,c02e,c048,c02b,c042,c018,c030,c026,c04e,c06b,c079,c04d,c030,c038,bffe,c05c,c02c,c006,c03c,c022,c087,c084,c033,c05f,c049,c00b,c01c,c059,c035,bfdb,c015,c010,c012,c04d,c019,c053,c036,c055,c012,c041,c050,c093,c044,c00c,c005,c05e,c032,c04e,c026,c041,c01e,c04f,c06e,c04d,c04f,c029,c015,c04b,c027,c03a,c023,c026,c018,c08c,c036,c048,c055,c04c,c06f,c040,c033,c04d,bff2,c032,c033,c027,c007,c02c,bff9,bff3,c076,c033,c06c,c068,c035,c04e,bfcc,c057,c053,c02f,c059,c046,c028,c013,c023,c01d",
+          "STUDENT_NATIVE_TOKEN step=8 token=82 hidden=bf20,c01a,c031,bffc,3fcb,beb0,3fdd,3fe2,bf5e,3e84,3fe9,3f87,3fa7,3fb5,bfdd,3f19 logits=c016,c004,c00f,bfc0,c0d6,c05d,c01a,bffb,3f9a,c016,c005,bfac,c00d,bff2,c037,bf60,c008,c039,c007,bffb,bf84,c02b,c01d,bf56,c010,bfdd,c00a,c005,c04f,c014,3ed2,c012,c008,bfca,bfbf,c005,bff0,c017,c010,bfa1,c01a,c05c,c023,bffb,c048,c014,c002,c01e,bfb6,bfe3,c022,405d,bfaf,bfb9,c002,c00a,bf2c,bff3,3f95,bff8,bfcc,c00b,c00e,c018,c02c,c035,c019,3f7b,3fcb,3ff6,bf96,3f4e,c016,bf4c,c006,c037,bf99,c01e,c00a,c03b,c013,c01e,4139,bfbc,bff6,c022,bfd6,c038,bfda,c020,3fb3,c03d,4010,bffe,bfcb,c029,c02c,c040,c01c,c013,c010,c00b,bfed,c01b,c003,c025,c00f,c00b,bfed,3f0b,c060,c000,bfe5,c003,bfbb,c004,bfee,c001,bfc2,c003,bf9e,bf9a,c019,bfaa,bff6,bfee,c00e,bfde,c01b,c034,bfeb,c047,c026,bfd1,c01f,c001,c00a,c02b,bf92,bfbd,c00d,c00e,c011,bfdd,bff5,bfed,bfef,c02b,c009,bfda,bfeb,c01b,c01f,c046,bfc9,bfe8,c017,bfe1,c01f,bfe8,c035,c006,c014,c028,bfb9,bf94,c00e,bfd6,bfd2,c00b,c000,c012,bfc2,bfed,c015,c03d,c015,c018,c037,bfec,c012,c011,bfc3,bfba,c037,c004,bfd2,c01f,c013,c01c,c003,bffc,bfb4,c019,bfcb,c017,c002,c001,bfcd,c01a,bfed,c015,c001,c015,bfc6,c001,c032,bfd7,c01b,bfcd,c01d,bfae,c005,c02e,bfff,bff6,bfd0,bfd6,bfec,c01e,bffe,c003,bfd2,c016,bfc9,c00a,bfe7,c002,c032,c000,c00a,c017,bf8f,c003,c01f,c014,bfec,bfef,c016,bfc6,c01c,c003,bfe6,c00e,c010,c021,bf43,c037,c03c,bfcd,c00d,bfb5,c01f,bfe8,bff2,c00d",
+          "STUDENT_NATIVE_TOKEN step=9 token=8 hidden=3fc7,c036,bf11,bf89,bf81,c023,3f72,bfde,3de8,c00e,bebc,3f28,3fc2,c010,bf40,bfc2 logits=c055,c04d,c058,c07b,4039,c083,c074,c05d,413a,c04f,c08a,c074,c090,c08b,c064,3e1a,c050,c087,c092,c050,c04f,c05e,c054,c05f,c074,c03b,c042,c072,c07f,c08e,bf85,c03a,c079,c00e,c056,c080,c052,c06f,c05f,c04e,c088,c092,c0ab,c06e,c062,c04e,c08e,c073,c08b,c06d,c049,3f39,3f50,c089,c02b,c082,3fa2,c094,c010,c091,c02e,c094,c06f,c07c,c05e,c095,c09c,3f42,3fa0,3d21,c034,c080,c06f,401a,c082,c085,c036,c01d,c06f,c083,c04f,c09f,3fa9,c055,bf72,c04f,c09d,c08c,c03b,c083,3dda,c099,bfff,c05b,c022,c085,c08d,c07c,c08b,c080,c08d,c01e,c044,c000,c024,c07d,c05b,c09c,c082,bf25,c069,c078,c05e,c07f,c033,c0a5,c079,c05c,c036,c05e,c05f,c022,c059,c04b,c031,c062,c08f,c000,c0a8,c086,c034,c067,c080,c095,c08a,c07f,c06d,c046,bfde,c076,c09d,c084,c055,c071,c076,c0a8,c080,c097,c044,c068,c074,c06f,c081,c045,c041,c072,c074,c035,c054,c00f,c053,c054,c090,c029,c08a,c08f,c099,c044,c053,c082,c062,c065,c022,c081,c088,c075,c060,c090,c0a7,c052,c048,c095,c080,c046,c054,c086,c052,c081,c051,c08a,c06b,c04d,c050,c048,c034,c046,c073,c099,c04a,c031,c0a3,c063,c087,c080,c082,c051,c084,c04b,c073,c062,c055,c07f,c06a,c084,c042,c05a,c021,c02a,c066,c083,c050,c086,c01d,c05e,c02a,c091,c0a1,c083,c079,c06a,c08b,c09b,c056,c041,c06e,c03c,c03e,c060,c05b,c050,c068,c07f,c027,c048,c03b,c07e,c01b,c08a,c088,c032,c052,c079,c061,c043,c084,c036",
+          "STUDENT_NATIVE_TOKEN step=10 token=4 hidden=3f37,3e27,3fcd,401e,bfeb,3efa,3ff1,bff2,c01e,3f61,bf9e,3fc2,3f2b,bfd6,3fb9,c00c logits=bfca,bfe2,bfee,bfff,414c,bff3,c00b,bfda,4036,c002,bfef,c000,c004,c00f,bffb,c02f,3f57,bfec,c006,bfea,bfd1,bfcc,bff3,3f5d,bfe0,bfd5,c002,c009,bff1,c001,bf8b,bfb5,c003,bfdb,bfc0,c01b,bfd4,c00c,bfce,bff6,bfd1,c00a,c021,c021,bfe9,bfe8,c016,c00b,bffb,c01b,bfe8,4017,bf83,c009,bfec,bfdf,c0c1,c016,bfac,c00a,bfbe,c001,bff8,bfff,c015,c018,c02c,c060,3fbd,c0c3,bfc7,c010,c00f,3fc8,c00a,bfcd,bff8,bfba,bfb4,bff1,bffb,c025,c082,bfd9,3fc6,bff8,bfef,bffe,c005,bff0,c079,bfef,c08b,bff6,bfd1,bfd1,c014,3fef,bfff,bfe3,bfe3,bfcd,bff5,bf8d,bfee,bfe7,bfe8,bff0,c009,bd64,bfca,c004,c019,c009,bfe1,c01c,bfbd,bfe2,bfb9,bff3,bffb,bfd0,c001,bfd6,bfc0,bff6,c012,bf92,c016,c003,bfd6,bf9f,bfff,c002,c001,c002,bffc,c000,bfbc,c00a,c025,c019,bffc,c007,c02d,c011,c011,c014,bfd4,bfe9,c017,c00c,bfb8,bfde,bfd2,bfb8,c003,bfc7,bfe3,bfbe,bfc8,bfdb,bffc,bfb1,c00b,bfcc,c026,c001,bf9f,c01a,c009,bfba,bfe1,c010,bff9,bfcc,c01c,c00f,c013,bff8,c012,c007,c00e,bfeb,bfca,c00d,bfcf,c002,bff7,bfc4,bfd3,bfe8,bfe7,c00d,bfee,c001,bfe6,bff4,bfb6,bfc1,c04c,c020,bff4,bffd,bfef,bfee,bfde,bff1,c001,c00b,bfcd,bfee,c00f,c003,bffd,c00b,bffc,bfdc,c003,bfdb,bfee,c01c,bfe4,c013,bfbb,c010,c036,bffb,c00e,c00c,c01f,c021,bfee,bfc9,bfc8,bfed,bff4,c001,bfe2,bfda,bff1,bfea,bff8,c00a,bffb,c013,bfd5,c016,c00a,bfbf,bfe2,c003,bfd7,bfcd,c000,bfed"
+        ],
+        "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=11 p1=1 p2=10 p3=40",
+        "instructions": 1769459,
+        "cycles": 17681961,
+        "seed": 0,
+        "input_image_sha256": "ed60b183f3ab48e2d687a4f5ee87a61d9d5c02897a10ed1d3825f6d00b923116",
+        "prompt_tokens": [
+          1,
+          2,
+          5,
+          6,
+          5,
+          73,
+          49,
+          59,
+          111,
+          3
+        ],
+        "question": "3+4是多少？"
+      },
+      "optimized": {
+        "tag": "opt-open-math34",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/math34",
+        "complete": true,
+        "exit_code": 0,
+        "seconds": 205.3502192609999,
+        "transcript_sha256": "94b1bc668e08913ed8dc159808c256d1a42f6583fe2b38aa5b73dda37560c7f2",
+        "tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "golden_tokens": [
+          67,
+          69,
+          84,
+          97,
+          90,
+          56,
+          71,
+          51,
+          82,
+          8,
+          4
+        ],
+        "tokens_match": true,
+        "native_token_lines": [
+          "STUDENT_NATIVE_TOKEN step=0 token=67 hidden=bf73,3fd7,c028,c035,3f03,3f0f,3f89,4007,3f5e,bda3,bfdb,bf28,3fa9,c006,bfd6,bfa3 logits=bfea,bfa6,bfd6,bfd3,c041,c00c,c01e,bfc6,400f,c016,c02f,c01f,c020,c030,bfee,bfc8,c066,c006,c02b,c00d,bfca,c017,c01c,4098,c011,c01c,bfd0,c01e,c024,c001,3fb8,bf77,c00b,c008,c014,c004,bfcc,c036,bfee,c00b,c024,c00e,c034,c060,bfd6,c00f,c029,c020,c024,c046,bfb8,c04a,3f3d,c039,bfd9,c003,bda0,c007,3ff9,c00a,bfbc,c02a,c00f,c00c,c02d,c012,c001,413b,bf62,3f2e,c001,bfab,c035,c057,bfc1,c004,c006,c024,c003,bffd,c00e,c046,3fcd,c002,4019,bfec,c020,c012,c029,bfed,bfbd,c000,4085,c007,c017,c03a,c014,bdac,c017,c000,bfe6,c00d,c02b,bfd3,c008,c003,bff3,c046,c006,c096,c008,c043,bff5,bfd6,c014,c062,bfc9,c005,bfe7,c012,c009,bfa9,c01e,c005,bfc7,c00c,c02f,bfde,c020,c024,c006,bfcc,c00c,c022,c014,c02e,bff9,bfd3,c001,c057,bfe9,c014,c024,bfff,c073,c01c,c037,c005,c00e,bfe3,c059,bfd2,bff7,bfbf,bff5,c01c,c009,bfa6,c017,bfb6,bff1,c018,c001,bfec,bff5,bff0,c025,c059,bfc6,c020,c009,c007,c003,bff2,bfbf,bfe5,c06f,c028,c021,c009,c01d,c00c,c03b,c010,bfc9,c042,bfc3,c02a,c042,bfae,c003,c015,bfc1,c00a,c035,c02d,bfde,c022,bffd,bff8,c002,bfc0,c00c,c018,c03a,bffe,c016,c027,c00a,c047,bfb7,bfdf,c013,c009,c013,c03c,bff6,bfed,c009,c009,c005,c037,c011,c006,c034,c063,c01a,bfe9,c026,bfd0,c066,c027,c02a,bffb,c011,c023,c016,bfe6,bfeb,bff5,c00b,c017,c003,c004,c021,c026,bfa6,c04f,c011,bf76,bfff,c012,c03e,bf89,bffd,c02c",
+          "STUDENT_NATIVE_TOKEN step=1 token=69 hidden=3e1b,c011,3e3f,bfe3,3fed,c01e,3fbc,3fe6,3f03,bf8d,3d78,c057,3f92,3f12,3f95,3fb4 logits=bede,bf79,bf71,bf4c,c0c4,bfab,beae,bfe2,405d,be5e,bfa8,bf7e,bf91,bf9c,bf35,c099,c0d0,bf44,bfc0,bfaa,bf28,bfee,bf65,c032,c003,bf84,bf79,bf17,bfb0,bf92,bf04,bffc,bf5c,bdc6,bfe0,3d22,bf13,bf34,bfcf,be23,bfb1,bf5b,bf67,bea9,bfb7,bf2d,bf32,bf5d,bf6c,3edb,bfca,4035,3e8b,bf75,bf6c,bfe5,3fd8,beea,bf58,bf84,bf74,bf98,bf8d,bf31,bf38,bfd0,bf45,bd98,3e3e,414a,bf62,bfda,bf14,4049,bf82,c01f,bf82,bf45,bf26,bf2b,bf03,bfba,403b,bee6,406d,be33,bf96,bfa7,3e05,bfb0,4074,bfd0,3f46,bf60,bf23,bfd4,bf9f,c01e,bf92,bf5f,bf6c,bf1a,bfac,bf84,bee8,bf10,bf16,c01a,bf1b,3fea,bf7a,be8f,be3c,bebd,bed5,bf90,bfc1,bf8e,bef6,becc,bf86,3e65,bfa7,bf41,bc9a,bf3d,bfbc,bf47,bfc4,bf6a,bf9e,bfce,bf4e,bfb0,beef,bf97,bf80,bfaf,3e12,bf11,bf4e,beb8,be94,bf1c,3e89,bf8c,be81,bf06,bf9a,bfa6,3d8b,bf48,bfd8,bfe6,bec4,c013,be81,bf4d,bfc3,bf1c,bfe8,bfa1,bfa0,bfa4,bf85,bfa1,be7b,bf2a,bf89,bf9d,bfa0,c012,3e4e,bf55,bf9c,c006,bc79,be43,bfb8,bec9,bf5b,bfa3,be93,beff,bfc6,bf81,bf77,bf48,bf5d,bf9a,bf7d,be90,bdaa,be29,bf77,bec5,bf4e,c00f,bf4b,bf2e,be5b,bf39,bf06,bf95,bf5d,bfbc,bfc9,be83,bf0a,bf5d,bf8a,bf97,bfb1,bf6b,bef0,bea8,3bbe,bfa4,bf51,c008,bf17,bef2,bf58,bf75,be85,bfda,bf0d,bf53,bf79,be8f,bf1e,bf4f,3de1,bfca,bfa6,be68,3dbb,bf4f,be5a,bf41,bfb2,bf35,bf58,bf18,be0d,bf55,3e46,bf21,bf6e,bf58,bf83,3dc6,bf83,3d2e,bf96,3e84",
+          "STUDENT_NATIVE_TOKEN step=2 token=84 hidden=c004,bfca,bfb0,3f9d,3f9d,4004,3f0c,c00c,3ed5,c007,bdfd,bfeb,3f40,bf15,3fbd,c03b logits=bfc1,c00b,c024,bfd7,3fa0,c032,c011,bff7,3fb7,bfb8,c005,c01b,bff2,c01c,bfd6,4012,bf80,bfa8,bfb5,c024,bfcf,bfe5,bfc2,bfda,c01e,bfb1,c03e,c012,bfa3,c005,c092,c020,bfcd,c010,c00d,c02f,bff3,bfe5,bfec,bfae,c021,c014,bffc,bfd3,c009,bfe1,bf28,bfe8,bfad,bff1,c044,4011,4054,bfe8,bfff,c02e,c0a4,c02b,c005,bfc4,bfc7,bff0,bfe6,bf81,c000,bffa,c023,402d,4082,4008,c033,c0e3,c02c,c00c,c01f,c033,c017,bfbe,bf79,bf88,bf8a,bff8,bfd7,bfc5,4129,bff8,bf9c,bfda,bfa8,bfb2,beea,bff8,40a8,c007,bff3,bfd4,bfd4,c085,bfd9,c01a,c00e,bfe4,c00c,bf7f,c018,c013,bfed,c00e,c006,c054,bf2a,bfa1,bf96,bf95,c020,bfd0,c01a,c07e,c002,bfec,c002,bfb2,bfda,bfe0,c00c,bff0,c03d,bfab,bfd0,bfd0,bfae,bfeb,bfc6,bfe1,bfcd,c04a,bfa9,c014,c002,c013,c01d,bfc0,bffa,c00e,bfe0,bffc,c007,c014,bfa0,c01a,bfcd,c03e,bfdd,c010,bfe5,c00c,c00c,c045,c011,bfc1,c010,bf6d,c000,bf4d,c024,bfb3,bfe2,c031,c00a,bfeb,c026,bff0,c006,bfd0,c007,c027,bff0,bf81,bfc8,bf8d,c00f,bfcf,c025,bfc6,c036,c045,c009,c01e,bff0,bf96,c03c,bf68,bf8f,bfeb,c031,c017,bfae,c045,c00f,bfd7,c019,c03f,bf77,bf9b,bfb4,c000,bfbe,c005,bf7e,bff9,c00b,bfd3,c020,c01e,bff4,c011,c024,bf8f,bfd5,c016,bf9a,c022,bf9d,bfe9,bfb3,bff7,bff8,c056,bfda,bffe,bfbd,bfd0,bfd1,c032,bfa9,bff9,c001,bfce,bf93,c011,bfe0,bf78,bfaa,c003,bfe9,c003,bfd0,bf4a,bfcf,bfd3,c00f,bfc6,bf14,c023,bfee,c017",
+          "STUDENT_NATIVE_TOKEN step=3 token=97 hidden=bf40,be37,3fcc,c007,bfc1,3fdd,c020,c001,c01d,3ffb,bfa7,be9f,3fd7,3dc4,bf65,3fcd logits=bf99,bf1a,bf49,bf1f,3fd4,bf71,bf94,bfab,bfa5,bef4,bf21,bf2a,bf18,bf7c,bf10,bf8d,4080,bf21,bfb4,bf5b,bec4,bee4,bf64,bfd1,bf9a,bf09,be8e,bf8f,bf59,3e0a,406d,bf85,bf1c,bf90,bf41,bf6b,bffd,bf38,bf47,bf6c,bf15,bfa1,bfcb,bfac,bf4c,bef6,bf86,bf24,bfce,bfd1,bf8d,3fe6,4088,bf8f,bf6e,beec,4003,bf16,c042,bf4b,bfbb,bfa7,bf97,bf55,bffc,bfe0,bf5d,bf83,3f64,bfde,be41,4025,bf8e,c0e3,bf35,bf1b,bf88,becc,bbeb,bf18,bf65,bfa3,c02a,bf88,c095,bf9c,bf31,bf88,befe,bfa9,3faf,bf89,4030,bf73,bf58,bdf9,bfc0,4154,bf9c,bf4d,bf7b,bf26,bee1,beea,bf93,bf7f,be9f,bf61,be90,3f43,bf4e,bf7e,bf0e,bf2b,bfa8,bf94,bf02,bd11,bf24,bfb3,be3a,bf34,bf95,be2e,bf37,beec,bf95,bef3,bfa7,bfba,bfc6,bf20,bfca,bfbe,bf59,bf59,c012,bf8a,bf89,bf17,bf62,bf21,bfb7,bf4e,bf6e,bf90,bfbd,bdfb,bf83,bf41,bf6f,bf87,be82,bf70,bf21,bedd,bef2,bf5e,bf72,bf57,be9a,bf8b,bf25,bf9d,bf23,bf59,bfb0,bf0d,bfb0,bf9c,bf89,bf8c,bf88,bf52,bdf2,bf5a,bf05,bf5f,bf5d,bfaa,bf42,bff9,bfd6,bf48,bf97,bf3d,beaf,bf6e,bf21,bf02,bf4f,bf8c,bf25,bf66,3d07,bfb5,bfea,bf7c,bf12,bf04,bf44,bf99,bf6f,bf91,bf2f,bfb7,bf50,bf7d,bf67,bf91,bef0,bf60,bf9d,bebf,bfaf,becc,bf1d,bffa,bf82,bf14,bf80,bfc0,bfc1,bf96,bf81,bf5f,bfa8,beae,bf8d,bf77,bf06,bef7,bf96,bfa7,beec,bf21,bf9c,bf78,bef7,bf45,bfe6,bf8f,bfc7,bf79,bf81,bfae,bf32,bfaf,bfa8,be23,bfc1,bf3a,bf37,bf6a,bf14,bf24",
+          "STUDENT_NATIVE_TOKEN step=4 token=90 hidden=bfb0,c003,3efe,3f21,3e5e,c011,c029,3f8a,bea7,bf3c,bfbe,c014,3fd6,3ff4,bff2,3f72 logits=3e3b,bea4,be96,be25,c0c2,3e15,3f39,bf41,3f98,3f6a,be73,bf02,3df6,bf33,3e26,3eb9,beae,3cc5,be25,bf3f,3e97,3eb6,3e7a,c08a,beae,3dde,bef6,be82,bee2,3e93,3f54,bf6e,3e9a,bce0,3d93,bcc7,bf5b,3e48,bcf3,3e62,ba8e,3e4f,bf3e,3f06,bf20,3f70,3f2a,3e83,bdc6,3f39,bfa5,403d,3ec0,bf1d,bdae,be1b,3fc7,bec4,3f0a,bec1,3d79,3db5,3da7,3b80,bc2e,bf89,bf0b,bf95,c09e,409e,3f14,bff5,3ea8,3d61,bf1e,be15,bf60,3f35,3e81,3f1b,be10,bd33,be97,3e9d,3cac,be06,be73,bf6a,3f83,bc3c,4138,beb8,4001,be47,3d2d,3e20,bdfe,3ff7,bebb,befd,bf2e,3ece,be7d,3f05,3e4f,3cbe,3e91,bf37,3ee1,3feb,3f35,be8e,3e1a,3f19,3d61,be2c,3d86,3d84,3efc,bca2,3d12,3ec1,bf6c,3ef6,3e9c,3f0a,be6c,3d0c,bf7f,be23,bf8a,bf03,beca,bf1a,bc32,3dc5,bf83,bf65,3ef1,3d8f,bf4e,3df9,bdaa,3e21,3f54,bef8,be80,3e48,3ebf,bf62,3f51,bf93,3f0e,bf94,3e7d,be6b,3f05,bf5d,bf32,3dc9,bede,bf0a,3db2,bd42,bf05,bf24,3f2c,bdd5,bf63,be18,bf29,bf08,3eda,3ee2,3e95,bf56,3f15,3f18,beab,beb4,3d12,bf79,be3b,3d8e,3c60,3eb3,3e1b,3ebd,3de8,3e9d,3dc2,3ed9,bf32,bec1,3f10,3f1c,bf86,bf91,bda6,bed7,be1e,bfa8,3f02,3c97,3ee9,bf80,bf2f,3f18,bd84,be58,3ed0,beba,bf6d,be2e,be81,3f33,3f18,bfb9,be29,bdb6,be30,bc75,bd34,bf42,3e95,becb,bf0b,bf0b,3963,bed1,3ead,be49,bed6,bf1f,3f39,3f60,3ead,bf0f,3e5a,3db8,bf36,beb1,bf31,bde2,3f78,3f11,bdfb,bdbd,3df8,bda6,bf95,be2e,3eee,bf2b,3ebc,3f4c",
+          "STUDENT_NATIVE_TOKEN step=5 token=56 hidden=3f82,bf99,bfe6,c01e,3f45,c010,bfd4,c00d,400f,3f34,bf0c,3e0d,bfe8,bf86,bf6d,4008 logits=bf9a,bed8,be7c,bf39,c0a6,3e68,3df6,bf24,403d,3df0,bf49,bf8e,bf17,bf26,3e83,4097,3ffc,bf93,bf71,bf29,bf6c,be0f,bee8,bec7,be37,bef4,3eed,3d6d,bdf8,bea3,3fb8,3e55,bee7,3e78,bf80,bd89,be8b,3ea9,be71,bf8c,bf95,bd5a,bf10,beae,3eba,bf31,bf8c,bed5,bf95,be80,3f14,3f31,c010,bf8a,be6c,bf04,4154,bf7a,c05c,bf78,3d9d,bf9c,bf8e,bdbf,bd15,bee4,bec5,3fc1,bddf,3fb3,bf84,3fee,bf13,bf90,bd20,be82,be3e,3f0e,bf8e,bf69,bf3b,bf20,3eba,bf40,c092,be0b,c002,be8f,bea3,bf17,c02a,bed3,4028,be46,bc4b,bf23,bf11,3edb,bf85,be1b,bf7c,3ef3,be08,be90,3ec9,bdb4,be95,bf8a,bf34,3f1c,bf47,bf75,be7a,bf1d,beeb,bfa2,bf82,bee9,bf65,3dff,bf95,be2f,3d8e,bf82,bf04,be45,bd89,be3c,bfe8,bed5,be99,bf2d,bf41,bff4,bf8e,bda5,bf18,3e57,bed5,bf86,bd5f,bea1,3bef,beb0,bf1e,bf4a,be92,bf24,bf65,bf8e,bf85,3f19,bf9c,3eee,bf08,bfaa,beff,3d46,3e30,be66,3eaa,bf73,bf31,3e28,bfab,bffe,bea6,3edd,bfe2,beaa,be06,bf4e,bea5,becc,bee0,3c7c,3e92,bec4,bf01,be87,bdb4,bfb0,bf3f,bf81,be1c,be1f,bf47,be3c,3e9c,bf8a,bea2,bf34,beb3,3f22,3eb9,3e96,bf66,bfa5,bf20,3eaa,be9d,3eb9,bfb6,bf9f,bfab,be12,bf75,bf10,bf64,be90,bee4,bf5c,be9a,bf46,3e8e,bf25,3ddc,3cd5,bea2,bf5e,bea7,bf30,bef9,bddd,bf57,bf63,bf1d,beda,be93,3e60,be63,bef0,bf2f,be69,bf90,3e15,bcb8,bef2,bdc1,bf43,bf07,bf4f,bd8b,be9d,bda1,bf0b,bee6,bf07,bf17,be99,bd99,bf5e,bf08,be71,bf15,bea5",
+          "STUDENT_NATIVE_TOKEN step=6 token=71 hidden=bfc7,3f86,bfd3,bfe7,bf8f,bf13,c00d,3f47,c01b,bf20,3fa3,3fdc,bedd,c01c,3fcd,4004 logits=bed0,bff7,bee1,bf1b,bf9b,bf7e,bfca,bf3a,bf9e,bf83,bfbb,bf8e,bf22,bf29,3ea1,402d,3f4e,3d36,bfa6,bfa0,bfba,bfd9,bf55,3d0b,bee3,bfa2,bf4c,bf70,bf1d,bf3a,3fb5,bf5f,c00d,bed9,c005,bf07,bf44,bf84,bf43,bf68,bfbf,bf4a,bfe5,bf86,bec9,bff0,bfad,bfc8,bffb,bfa1,bec3,be32,408c,bf68,beeb,bf83,3fde,bf96,4067,be87,bfa5,bfee,bf4a,bde5,bf7e,bf0e,bf23,4023,bfb9,c05b,bf8a,4150,bf44,c0aa,bf26,bfb8,bf8a,bf2d,3bdf,bf6e,bf1d,bfde,3f81,bfbb,c080,bf11,bee7,be81,bf7a,bf6f,c009,be12,c012,bf45,bf62,bf6b,bf22,4065,be08,bf8e,bf07,bf31,bf8d,bf6f,be8d,bfae,beba,bf99,bef8,402b,bf42,bf63,3dcf,bfd3,bf97,bf5a,bfe4,beaa,bf90,bf9b,bf48,bf20,bf77,bfe0,bf33,bf73,bfe7,bf9b,bf77,bf55,bf49,bf8f,bf77,c00a,bf18,bfc3,bf7b,bf41,bf78,bf94,bf24,3dd2,bfd6,bf30,bf49,bf24,bf86,bf71,bf4e,bf0c,bf3e,be42,bfd3,bf41,bf7b,bf5c,bfd7,be8f,bf89,bf73,bf8b,3ca1,bff1,bf30,bf05,bf85,bfa2,bf2b,bf7c,bf93,bfbd,bee1,bf7f,bfca,bf24,be76,bfd3,bf19,be72,bea1,bfaa,bfe6,bfb2,bf6f,bf79,bf26,bf91,bf94,bf8f,bf3b,bf9a,bf75,beaf,bdf7,bf6f,bf97,bfc7,bf86,bf9a,bf48,bf3f,bf50,bfc6,bedf,bf9e,bf33,3e17,bfb3,becc,bfbb,bec9,bfce,bf88,bdf4,bfa0,bf9e,bf90,bfb0,bfa0,bfc8,bf74,bf83,bec9,befb,c02e,bf90,bf3d,bf0a,bf67,bf16,bfda,bfb4,bf68,bf2c,bfdf,bf8c,bf07,3e8f,be5f,bf3b,bf33,bf63,bf3f,bf50,bfa2,bf85,bf0f,bf3b,bfa0,bf56,be8e,bf5f,bf89,bf31,bf5b,bed5",
+          "STUDENT_NATIVE_TOKEN step=7 token=51 hidden=3d9d,c00f,bef5,3ff7,4029,bf7d,3ee8,bfa2,c040,3ff4,be53,3f8b,4016,3ed4,3f4c,3f4f logits=c021,c046,c055,c00c,3fdb,c05e,c049,c026,3fa6,c01d,c02e,c04f,c00b,c040,c02e,bf42,3e82,c03b,c050,c04e,bffd,c064,c033,bfed,c052,c00f,c05f,c06b,c05f,c031,3fe9,c070,c026,c018,c043,c00e,c028,c05c,c04e,bff4,c04b,c041,c04f,c026,c07f,c047,c021,c077,c013,c00d,c08b,413f,c07e,c06a,c05f,c044,bf0c,c048,c075,c02e,c046,c04e,c028,c019,c049,c068,c075,c0a3,3f60,3f3f,c005,bf71,c04f,400d,c06d,c043,c07c,c02e,c003,c011,c02a,c06e,407b,c038,be8d,c021,bfd2,c055,bfdf,c018,3f2b,c053,3f16,c015,bfea,c01f,c062,4006,c05f,c017,c03a,c019,c055,c02f,c058,c027,c026,c04f,c02d,4005,c055,c009,c021,c03b,c026,c024,c02d,c025,c004,c063,c01f,bfef,c07e,bfe0,c014,c021,c046,c01b,c06e,c06b,c065,c03e,c062,c042,c04d,c031,c048,c090,c027,c004,c06e,c021,c062,c01f,c01b,c020,c00e,c05e,c005,c029,c027,c062,c032,c08a,c034,c02c,c04a,c035,c05f,c053,c06d,c02e,c048,c02b,c042,c018,c030,c026,c04e,c06b,c079,c04d,c030,c038,bffe,c05c,c02c,c006,c03c,c022,c087,c084,c033,c05f,c049,c00b,c01c,c059,c035,bfdb,c015,c010,c012,c04d,c019,c053,c036,c055,c012,c041,c050,c093,c044,c00c,c005,c05e,c032,c04e,c026,c041,c01e,c04f,c06e,c04d,c04f,c029,c015,c04b,c027,c03a,c023,c026,c018,c08c,c036,c048,c055,c04c,c06f,c040,c033,c04d,bff2,c032,c033,c027,c007,c02c,bff9,bff3,c076,c033,c06c,c068,c035,c04e,bfcc,c057,c053,c02f,c059,c046,c028,c013,c023,c01d",
+          "STUDENT_NATIVE_TOKEN step=8 token=82 hidden=bf20,c01a,c031,bffc,3fcb,beb0,3fdd,3fe2,bf5e,3e84,3fe9,3f87,3fa7,3fb5,bfdd,3f19 logits=c016,c004,c00f,bfc0,c0d6,c05d,c01a,bffb,3f9a,c016,c005,bfac,c00d,bff2,c037,bf60,c008,c039,c007,bffb,bf84,c02b,c01d,bf56,c010,bfdd,c00a,c005,c04f,c014,3ed2,c012,c008,bfca,bfbf,c005,bff0,c017,c010,bfa1,c01a,c05c,c023,bffb,c048,c014,c002,c01e,bfb6,bfe3,c022,405d,bfaf,bfb9,c002,c00a,bf2c,bff3,3f95,bff8,bfcc,c00b,c00e,c018,c02c,c035,c019,3f7b,3fcb,3ff6,bf96,3f4e,c016,bf4c,c006,c037,bf99,c01e,c00a,c03b,c013,c01e,4139,bfbc,bff6,c022,bfd6,c038,bfda,c020,3fb3,c03d,4010,bffe,bfcb,c029,c02c,c040,c01c,c013,c010,c00b,bfed,c01b,c003,c025,c00f,c00b,bfed,3f0b,c060,c000,bfe5,c003,bfbb,c004,bfee,c001,bfc2,c003,bf9e,bf9a,c019,bfaa,bff6,bfee,c00e,bfde,c01b,c034,bfeb,c047,c026,bfd1,c01f,c001,c00a,c02b,bf92,bfbd,c00d,c00e,c011,bfdd,bff5,bfed,bfef,c02b,c009,bfda,bfeb,c01b,c01f,c046,bfc9,bfe8,c017,bfe1,c01f,bfe8,c035,c006,c014,c028,bfb9,bf94,c00e,bfd6,bfd2,c00b,c000,c012,bfc2,bfed,c015,c03d,c015,c018,c037,bfec,c012,c011,bfc3,bfba,c037,c004,bfd2,c01f,c013,c01c,c003,bffc,bfb4,c019,bfcb,c017,c002,c001,bfcd,c01a,bfed,c015,c001,c015,bfc6,c001,c032,bfd7,c01b,bfcd,c01d,bfae,c005,c02e,bfff,bff6,bfd0,bfd6,bfec,c01e,bffe,c003,bfd2,c016,bfc9,c00a,bfe7,c002,c032,c000,c00a,c017,bf8f,c003,c01f,c014,bfec,bfef,c016,bfc6,c01c,c003,bfe6,c00e,c010,c021,bf43,c037,c03c,bfcd,c00d,bfb5,c01f,bfe8,bff2,c00d",
+          "STUDENT_NATIVE_TOKEN step=9 token=8 hidden=3fc7,c036,bf11,bf89,bf81,c023,3f72,bfde,3de8,c00e,bebc,3f28,3fc2,c010,bf40,bfc2 logits=c055,c04d,c058,c07b,4039,c083,c074,c05d,413a,c04f,c08a,c074,c090,c08b,c064,3e1a,c050,c087,c092,c050,c04f,c05e,c054,c05f,c074,c03b,c042,c072,c07f,c08e,bf85,c03a,c079,c00e,c056,c080,c052,c06f,c05f,c04e,c088,c092,c0ab,c06e,c062,c04e,c08e,c073,c08b,c06d,c049,3f39,3f50,c089,c02b,c082,3fa2,c094,c010,c091,c02e,c094,c06f,c07c,c05e,c095,c09c,3f42,3fa0,3d21,c034,c080,c06f,401a,c082,c085,c036,c01d,c06f,c083,c04f,c09f,3fa9,c055,bf72,c04f,c09d,c08c,c03b,c083,3dda,c099,bfff,c05b,c022,c085,c08d,c07c,c08b,c080,c08d,c01e,c044,c000,c024,c07d,c05b,c09c,c082,bf25,c069,c078,c05e,c07f,c033,c0a5,c079,c05c,c036,c05e,c05f,c022,c059,c04b,c031,c062,c08f,c000,c0a8,c086,c034,c067,c080,c095,c08a,c07f,c06d,c046,bfde,c076,c09d,c084,c055,c071,c076,c0a8,c080,c097,c044,c068,c074,c06f,c081,c045,c041,c072,c074,c035,c054,c00f,c053,c054,c090,c029,c08a,c08f,c099,c044,c053,c082,c062,c065,c022,c081,c088,c075,c060,c090,c0a7,c052,c048,c095,c080,c046,c054,c086,c052,c081,c051,c08a,c06b,c04d,c050,c048,c034,c046,c073,c099,c04a,c031,c0a3,c063,c087,c080,c082,c051,c084,c04b,c073,c062,c055,c07f,c06a,c084,c042,c05a,c021,c02a,c066,c083,c050,c086,c01d,c05e,c02a,c091,c0a1,c083,c079,c06a,c08b,c09b,c056,c041,c06e,c03c,c03e,c060,c05b,c050,c068,c07f,c027,c048,c03b,c07e,c01b,c08a,c088,c032,c052,c079,c061,c043,c084,c036",
+          "STUDENT_NATIVE_TOKEN step=10 token=4 hidden=3f37,3e27,3fcd,401e,bfeb,3efa,3ff1,bff2,c01e,3f61,bf9e,3fc2,3f2b,bfd6,3fb9,c00c logits=bfca,bfe2,bfee,bfff,414c,bff3,c00b,bfda,4036,c002,bfef,c000,c004,c00f,bffb,c02f,3f57,bfec,c006,bfea,bfd1,bfcc,bff3,3f5d,bfe0,bfd5,c002,c009,bff1,c001,bf8b,bfb5,c003,bfdb,bfc0,c01b,bfd4,c00c,bfce,bff6,bfd1,c00a,c021,c021,bfe9,bfe8,c016,c00b,bffb,c01b,bfe8,4017,bf83,c009,bfec,bfdf,c0c1,c016,bfac,c00a,bfbe,c001,bff8,bfff,c015,c018,c02c,c060,3fbd,c0c3,bfc7,c010,c00f,3fc8,c00a,bfcd,bff8,bfba,bfb4,bff1,bffb,c025,c082,bfd9,3fc6,bff8,bfef,bffe,c005,bff0,c079,bfef,c08b,bff6,bfd1,bfd1,c014,3fef,bfff,bfe3,bfe3,bfcd,bff5,bf8d,bfee,bfe7,bfe8,bff0,c009,bd64,bfca,c004,c019,c009,bfe1,c01c,bfbd,bfe2,bfb9,bff3,bffb,bfd0,c001,bfd6,bfc0,bff6,c012,bf92,c016,c003,bfd6,bf9f,bfff,c002,c001,c002,bffc,c000,bfbc,c00a,c025,c019,bffc,c007,c02d,c011,c011,c014,bfd4,bfe9,c017,c00c,bfb8,bfde,bfd2,bfb8,c003,bfc7,bfe3,bfbe,bfc8,bfdb,bffc,bfb1,c00b,bfcc,c026,c001,bf9f,c01a,c009,bfba,bfe1,c010,bff9,bfcc,c01c,c00f,c013,bff8,c012,c007,c00e,bfeb,bfca,c00d,bfcf,c002,bff7,bfc4,bfd3,bfe8,bfe7,c00d,bfee,c001,bfe6,bff4,bfb6,bfc1,c04c,c020,bff4,bffd,bfef,bfee,bfde,bff1,c001,c00b,bfcd,bfee,c00f,c003,bffd,c00b,bffc,bfdc,c003,bfdb,bfee,c01c,bfe4,c013,bfbb,c010,c036,bffb,c00e,c00c,c01f,c021,bfee,bfc9,bfc8,bfed,bff4,c001,bfe2,bfda,bff1,bfea,bff8,c00a,bffb,c013,bfd5,c016,c00a,bfbf,bfe2,c003,bfd7,bfcd,c000,bfed"
+        ],
+        "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=11 p1=1 p2=10 p3=40",
+        "instructions": 1388068,
+        "cycles": 13955854,
+        "seed": 0,
+        "input_image_sha256": "ed60b183f3ab48e2d687a4f5ee87a61d9d5c02897a10ed1d3825f6d00b923116",
+        "prompt_tokens": [
+          1,
+          2,
+          5,
+          6,
+          5,
+          73,
+          49,
+          59,
+          111,
+          3
+        ],
+        "question": "3+4是多少？"
+      },
+      "tokens_equal": true,
+      "baseline_tokens_match_golden": true,
+      "optimized_tokens_match_golden": true,
+      "answer_text": "我无法获知实时天气。",
+      "session_cycles_ratio": 1.2669924033312472,
+      "seed": 0
+    }
+  ],
   "first_token_measurement": {
     "baseline": {
       "tag": "first-base",
@@ -1820,6 +2234,8 @@
       "failures": 0,
       "note": "12 images x 101 scale variants, including 100 random valid scale sets per image"
     },
-    "open_question_tokens_match_golden": true
+    "open_question_tokens_match_golden": true,
+    "extra_open_probes_measured": 3,
+    "extra_open_probes_all_match_golden": true
   }
 }

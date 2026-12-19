@@ -114,6 +114,20 @@ other and to the host-reference golden:
   The GPU RTL run record is real (26/26 runs completed, including the open
   question), but NanoChat has no correct `根号5` answer.
 
+Additional open-question GPU RTL probes (same method, reusing already-built
+prompt-length kernels; baseline/optimized token sequences identical and match
+the host-reference golden):
+
+| Question | Prompt tokens | Baseline cycles | Optimized cycles | Speedup | Output text | Assessment |
+|---|---:|---:|---:|---:|---|---|
+| 你好吗？ | 7 | 7,380,024 | 5,519,846 | 1.33700× | 你好！ | reasonable greeting for a greeting-like out-of-set wording |
+| 你是谁 | 6 | 9,795,404 | 7,566,365 | 1.29459× | 我是小助手。 | reasonable identity answer |
+| 3+4是多少？ | 10 | 17,681,961 | 13,955,854 | 1.26699× | 我无法获知实时天气。 | off-topic weather fallback for arithmetic; not a correct sum |
+
+These show the model can answer some simple out-of-set phrasings reasonably
+when they resemble a trained domain, but fails off-domain arithmetic such as
+`根号5等于几？`/`3+4是多少？`.
+
 ## Scope and limitations
 
 - All 12 frozen questions are now measured on GPU mapped-core RTL for both
@@ -126,8 +140,9 @@ other and to the host-reference golden:
   Vortex hardware; no new physical signoff.
 - `results/native-metrics.json` has the per-question records (with seed=0,
   input image SHA-256, prompt tokens, golden tokens, baseline/optimized
-  cycles/instructions, tokens_match), the open-question record, the
-  first-token decomposition and the 12-question summary; raw transcripts and
+  cycles/instructions, tokens_match), the open-question record,
+  `extra_open_probes` (你好吗？/你是谁/3+4是多少？), the first-token
+  decomposition and the 12-question summary; raw transcripts and
   the open-question image/manifest/host-golden are copied to
   `gpu/evidence/raw/nano/full12/` with hashes in
   `gpu/evidence/raw/SHA256SUMS`;

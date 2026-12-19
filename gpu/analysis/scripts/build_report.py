@@ -318,6 +318,12 @@ def main() -> int:
     a("- 因此冻结测试中的 12 题输出来自词表/训练模板记忆与 11,344 参数的受限拟合：它学到的是短问法到领域答案的映射和字符序列，不具备通用世界知识或任意算术能力。天气题“今天天气怎么样？”在测试集，但训练集中有 12 个同类天气问法全部标为“我无法获知实时天气。”，模型输出该诚实回退；这解释的是“为什么这样回答”，不是运行时查询天气。")
     noq2 = native.get("open_question", {})
     a(f"- **开放问题 GPU RTL 记录**（`根号5等于几？`，prompt 10 tokens，不是 12 道冻结题之一）：用部署 `ptq.npz` 生成 input-only image（host 参考可复现冻结 12/12 golden；见 `tools/export_native_open_image.py`），复用 length-10 baseline/optimized kernel 在 mapped-core RTL 上各运行一次；baseline/optimized 输出 token 相同且与 host 参考一致：`{noq2.get('optimized', {}).get('tokens')}`，原文为“**{noq2.get('answer_text', '')}**”；baseline {noq2.get('baseline', {}).get('cycles', 0):,} → optimized {noq2.get('optimized', {}).get('cycles', 0):,} cycles（{noq2.get('session_cycles_ratio', 0):.4f}×）。该回答是模型把训练中天气类固定回退句套到域外算术题上的答非所问，**不是**正确 √5 计算，也不是编造实时天气事实；按原文如实报告（A3.2/A3.3/A3.4），不把它写成“会算根号”。")
+    extras = native.get("extra_open_probes", [])
+    if extras:
+        parts = []
+        for p in extras:
+            parts.append(f"`{p.get('question')}`→“{p.get('answer_text')}”（{p.get('baseline',{}).get('cycles',0):,}→{p.get('optimized',{}).get('cycles',0):,} cycles，{p.get('session_cycles_ratio',0):.4f}×，golden 一致={p.get('optimized_tokens_match_golden')}）")
+        a("- **额外开放问题 GPU RTL 探针**：" + "；".join(parts) + "。其中问候/身份改写可合理回答“你好！”/“我是小助手。”，而 `3+4是多少？` 与 `根号5等于几？` 均落回天气模板句——证明模型只在模板附近±小改写上合理，不具备域外算术能力；全部原文如实记录（`native-metrics.json` `extra_open_probes`）。")
     a("- **12 道冻结题 GPU RTL 全量**（baseline+optimized，共 24 runs 全部 complete 且 token 与 golden 逐 token 一致；`results/native-metrics.json`、`native-provenance.json`）：")
     a("")
     a("| # | 问题 | prompt tokens | 输出 tokens | Baseline cycles | Optimized cycles | Speedup | golden 一致 |")

@@ -60,8 +60,20 @@ def main() -> int:
             answer_text=metrics["open_question"]["answer_text"],
         ),
         native_metrics_sha256=sha(RESULTS / "native-metrics.json"),
+        extra_open_probes=[],
         seed_semantics=prov.get("seed_semantics"),
     )
+    for p in metrics.get("extra_open_probes", []):
+        tag = p["tag"]
+        length = len(p["prompt_tokens"])
+        bw = OLD_BASE if length == 7 else Path(work_map[f"base-{length}"]["work"])
+        ow = OLD_OPT if length == 7 else Path(work_map[f"opt-{length}"]["work"])
+        full["extra_open_probes"].append(dict(
+            tag=tag, question=p["question"], answer_text=p["answer_text"],
+            image_directory=p["image_directory"], image_sha256=p["image_sha256"],
+            baseline_record_sha256=sha(bw / "runs" / f"base-open-{tag}" / "record.json"),
+            optimized_record_sha256=sha(ow / "runs" / f"opt-open-{tag}" / "record.json"),
+        ))
     for prof in ("base", "opt"):
         for length in (4, 6, 9, 10, 11):
             work = Path(work_map[f"{prof}-{length}"]["work"])

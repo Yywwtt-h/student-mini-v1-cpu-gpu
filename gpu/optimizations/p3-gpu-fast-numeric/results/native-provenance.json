@@ -274,7 +274,36 @@
       "optimized_record_sha256": "a670f7801a84fb5283533831d16993d7316f7d6f428f8454b46300b55eaa3b97",
       "answer_text": "我无法获知实时天气。"
     },
-    "native_metrics_sha256": "34a7b436fc674782565c90419f8b345fa789eb08b2674e6f9c6ad946c5af4224",
+    "native_metrics_sha256": "a2005a7ddc61ca069e6ec0ec8f2a9113c27157d7c5f1a0b0f6b720154f5607e5",
+    "extra_open_probes": [
+      {
+        "tag": "hello_ma",
+        "question": "你好吗？",
+        "answer_text": "你好！",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/hello_ma",
+        "image_sha256": "5be7991f09b1c01dac1cac9aa263219385b03dbf0a1d59e1080bbe04932a73c4",
+        "baseline_record_sha256": "53425cabcfa17f086a9337a5b12d6305f7ae0d16767ceeed0ef59aae76e28764",
+        "optimized_record_sha256": "d215b52191f02f2948e8e1f834424a8b6f8679f411fc2d7959da97994907a961"
+      },
+      {
+        "tag": "who",
+        "question": "你是谁",
+        "answer_text": "我是小助手。",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/who",
+        "image_sha256": "cb9a7cf7521a860b11c7dee53f7e445f4367f88918a85e7b483c8a916fa4bd1e",
+        "baseline_record_sha256": "e5dde677c223ec4c52bf54e2043ee9f8252fb2625c61bc6aae6b96fb2845b25e",
+        "optimized_record_sha256": "2491b7f5071ada40cde6e3168ecd6db8740f3b8105040adc48416feddffeb0b2"
+      },
+      {
+        "tag": "math34",
+        "question": "3+4是多少？",
+        "answer_text": "我无法获知实时天气。",
+        "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/native-image-open/math34",
+        "image_sha256": "ed60b183f3ab48e2d687a4f5ee87a61d9d5c02897a10ed1d3825f6d00b923116",
+        "baseline_record_sha256": "9343d72c16d10510776fd7aac2ea346d2620531e68acae532118156490d1fe7d",
+        "optimized_record_sha256": "426f78d22c7992732551b0a20e4f7b850dce2fa6ce4f5b0b95454b0c0eca6ac7"
+      }
+    ],
     "seed_semantics": {
       "seed": 0,
       "note": "Deterministic greedy/argmax decoding; runtime uses no RNG. Input identity is bound by selected image image_sha256 in native-metrics.json."
