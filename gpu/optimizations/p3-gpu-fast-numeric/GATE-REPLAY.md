@@ -61,9 +61,24 @@ in WSL under `/home/ywt/gpu-resignoff/gate-replay/` and the activity work dir.
   1000-record post-route replay required for a strict D.2 "all questions on
   RTL and post-route netlist" claim. The older P2 ordinal 330 gate replay took
   464.52 s for 115,555 checked cycles; the new P2-final record took 131.85 s
-  for 112,338 checked cycles (`replay-p2-0330-p2patch.log`). Even at 2–8 min
-  per record, 1000 records would require tens to >100 hours serial plus RTL
-  trace generation; the full matrix was not run in this pass.
+  for 112,338 checked cycles (`replay-p2-0330-p2patch.log`).
+- Full 1000-record RTL port-trace matrices were generated and verified for both
+  the optimized final source (`a200…9089d`, work `4d8aded8…`) and the original
+  source (`9df7244e…`, work `d3ea9d0e…`) on the same boundary:
+  `results/trace-matrix-optimized.json` and `trace-matrix-baseline.json`
+  (1000/1000 complete traces ending in `E`, 1000/1000 outputs match golden;
+  RTL-boundary geomean 1.31354×; the 90 protocol-case baseline trace cycles
+  differ ~0.5% from frozen but instructions and outputs match).
+- A bulk equivalence-only gatesim derivative (`tools/gatesim_eq.cpp`,
+  `gatesim_eq3`) was validated equal to official gatesim on P1/P2/P3
+  representative records (`results/gatesim_eq_validation.json`). Pilot runs
+  over the full traces (`results/gate-matrix-pilot.json` and
+  `gate-matrix-pilot-ordinals/`): 2 optimized records took 136.4 s wall /
+  267.3 s CPU and 4 optimized records took 288.0 s wall / 1131.8 s CPU, all
+  with 0 mismatched cycles / 0 races. On this 4-core/8-thread WSL VM the two
+  1000-record matrices would require tens of hours (~20 h optimized + ~30 h
+  baseline extrapolated) due to memory/cache contention, so the full gate
+  matrices were not completed and are not claimed; D.2/A2 remain incomplete.
 - Hardware RTL/netlist and clock are unchanged by the optimization (software
   device-kernel change only); no new timing/DRC/antenna signoff is triggered,
   and the frozen physical signoff (setup +0.090 ns, hold +0.178 ns, DRC 0,

@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "scope": "RTL port-trace cycles from the gate-replay boundary (class 0) for all 1000 GPU operator records",
+  "speedup_geomean_all": 1.3135392117581737,
+  "operators": {
+    "p1": {
+      "records": 330,
+      "speedup_geomean": 1.0384083315993906
+    },
+    "p2": {
+      "records": 340,
+      "speedup_geomean": 1.1084094295590556
+    },
+    "p3": {
+      "records": 330,
+      "speedup_geomean": 1.979225970909392
+    }
+  },
+  "note": "Baseline is original scalar source 9df7244e... on boundary; optimized is final P3+P2 source a2004596.... 90 protocol-case records differ slightly from frozen baseline cycles (~0.5%) while instructions and outputs match."
+}

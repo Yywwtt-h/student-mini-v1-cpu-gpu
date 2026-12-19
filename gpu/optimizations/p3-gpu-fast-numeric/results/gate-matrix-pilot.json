@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "matrix": "test2",
+  "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/4d8aded830e1f46e39ee797838b185e4d64ffd4522aa02606ba840c0fdb7f582",
+  "gatesim": "/home/ywt/gpu-resignoff/gate-replay/gatesim_eq3",
+  "gatesim_sha256": "5ba0fe0c6307fad4da74fcc84324a54478cdfa7b9d7073ca5fd0acaf9ee69413",
+  "qualify_sha256": "13c2158abf56bcfc9a354a1552350afc2de4420900ec81936ca37d07a0505bed",
+  "total_requested": 2,
+  "result_files": 2,
+  "complete": 2,
+  "failed": [],
+  "total_rtl_cycles": 212083,
+  "total_checked_cycles": 212067,
+  "total_mismatched_cycles": 0,
+  "total_races": 0,
+  "total_macro_rw_conflicts": 1466,
+  "cpu_seconds_sum": 267.34868182399987,
+  "wall_seconds": 136.41787604900037,
+  "note": "Bulk matrix uses gatesim_eq3 (official gatesim event simulation with SAIF recording removed, validated equal cycles/mismatch/races/conflicts on representative records)."
+}

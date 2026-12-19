@@ -1,0 +1,23 @@
+{
+  "ordinal": 1,
+  "complete": true,
+  "exit_code": 0,
+  "seconds": 136.41241205400001,
+  "trace_sha256": "4c6161624b61a97c0f3d19d87d918184e3880cd30c5c7fbab80952041d721933",
+  "trace_bytes": 999430,
+  "begin_cycle": 8,
+  "gatesim": "/home/ywt/gpu-resignoff/gate-replay/gatesim_eq3",
+  "gatesim_sha256": "5ba0fe0c6307fad4da74fcc84324a54478cdfa7b9d7073ca5fd0acaf9ee69413",
+  "cycles": 109207,
+  "end_cycle": 109207,
+  "checked_cycles": 109199,
+  "mismatched_cycles": 0,
+  "first_mismatch_cycle": -1,
+  "first_mismatch_bits": "",
+  "races": 0,
+  "macro_read_write_conflicts": 733,
+  "nets": 695257,
+  "elements": 566226,
+  "flops": 126183,
+  "macros": 37
+}
