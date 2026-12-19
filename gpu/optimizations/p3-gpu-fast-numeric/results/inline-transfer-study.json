@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "purpose": "C.4 migration prediction test: does forcing COURSE_PROMOTION_RUNTIME_INLINE=1 collapse the P2 fast-numeric gain?",
+  "boundary": "/home/ywt/gpu-resignoff/gate-replay/boundary-icache-timing",
+  "ordinal": 330,
+  "case_id": "P2-MINI-01",
+  "change": "Prepended '#define COURSE_PROMOTION_RUNTIME_INLINE 1' to integration/vortex/platform_full.cu for functional preparation only; restored afterwards.",
+  "source_hashes": {
+    "platform_full.cu_original": "a782df1ff5c418c2fbf7170f6841413a3228fe33498b943b62eeb6765684d62a",
+    "scalar_p2_final": "a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d",
+    "scalar_original": "9df7244eb3077dca32dec59da773c26f8df2efc1824530144435ab6c0098e37f"
+  },
+  "works": {
+    "p2_inline": {
+      "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/26721b9a769d3df6f49f8b4181f02b0576b228dcc1653330dd9c211423923c5c",
+      "cycles": 109140,
+      "instructions": 9382,
+      "output_bits": [48608, 48448, 48448, 48608, 48544, 48640, 15808, 15776]
+    },
+    "baseline_inline": {
+      "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl/b021a3711630e01d7bcb8a7a81272c0613d896cb7a0eb9340087eb1d026cab48",
+      "cycles": 112572,
+      "instructions": 9681,
+      "output_bits": [48608, 48448, 48448, 48608, 48544, 48640, 15808, 15776]
+    }
+  },
+  "speedup_with_macro": 112572.0 / 109140.0,
+  "expected_if_full_inline_collapse": "close to 1.0x (0.2-1% branch/layout only)",
+  "observed": "1.03145x (3.1% gain remains)",
+  "why_prediction_was_too_strong": "platform_full.cu still marks nested gpu_signed_magnitude_i32/i64 and popcount explicitly __attribute__((noinline,optnone)); COURSE_PROMOTION_RUNTIME_INLINE only changes COURSE_GPU_FIXED_ATTR wrappers, so baseline helper chains still cross an opaque noinline subcall and P2 fast path still removes it. Also p2_update/p2_merge source structure differs from baseline update/merge. A true collapse test needs removing those hardcoded noinline attributes or comparing fully inlined baseline vs fully inlined fast paths.",
+  "conclusion": "The original simple migration prediction is falsified/refined by experiment: forcing the documented macro alone does not collapse the gain (1.03145x remains); full helper-chain inlining is required for the predicted collapse."
+}
