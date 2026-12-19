@@ -29,8 +29,14 @@ Unified GPU reproduction entry (prepared WSL environment):
 bash gpu/analysis/reproduce_gpu_all.sh evidence   # raw copies + handcalc + figures + report
 bash gpu/analysis/reproduce_gpu_all.sh collect    # re-collect P2 340/full1000 + Native Nano 12/open metrics
 bash gpu/analysis/reproduce_gpu_all.sh p2-run     # rebuild/run P2 340 records x classes 0/4/7 (long)
+bash gpu/analysis/reproduce_gpu_all.sh nano-build # build Native Nano missing prompt-length kernels (long)
 bash gpu/analysis/reproduce_gpu_all.sh nano-run   # run Native Nano 12 frozen + open question RTL (long)
 ```
+
+For open-question host golden generation, `export_native_open_image.py`
+expects `ml_dtypes` under `/home/ywt/gpu-resignoff/pylibs`
+(`pip3 install --target /home/ywt/gpu-resignoff/pylibs ml_dtypes`) and injects
+the missing `deepseek_v32.Status` stub itself; it uses the deployed `ptq.npz`.
 
 P2 fast-numeric RTL reproduction (prepared WSL environment):
 

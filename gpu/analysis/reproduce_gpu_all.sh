@@ -4,6 +4,7 @@
 #   evidence  - rebuild report-side evidence (raw copies, handcalc, figures, report)
 #   collect   - re-collect P2 340/full1000 metrics + Native Nano 12/open metrics
 #   p2-run    - rebuild and run P2 340 records x classes 0/4/7 (long)
+#   nano-build- build Native Nano baseline/optimized kernels for missing prompt lengths (long)
 #   nano-run  - run Native Nano 12 + open question on mapped-core RTL (long)
 #   all       - evidence + collect
 #
@@ -59,10 +60,13 @@ case "$STAGE" in
     bash gpu/optimizations/p2-gpu-fast-numeric/tools/build_p2_rtl.sh
     for k in 0 1 2 3; do bash gpu/optimizations/p2-gpu-fast-numeric/tools/run_p2_rtl.sh "$k" 4; done
     ;;
+  nano-build)
+    $PY gpu/optimizations/p3-gpu-fast-numeric/tools/native_build_full12.py
+    ;;
   nano-run)
     $PY gpu/optimizations/p3-gpu-fast-numeric/tools/native_run_full12.py
     ;;
   all) run_evidence; run_p2_collect; run_nano_collect ;;
-  *) echo "usage: $0 evidence|collect|p2-run|nano-run|all" >&2; exit 2 ;;
+  *) echo "usage: $0 evidence|collect|p2-run|nano-build|nano-run|all" >&2; exit 2 ;;
 esac
 echo "GPU reproduction stage '$STAGE' complete."
