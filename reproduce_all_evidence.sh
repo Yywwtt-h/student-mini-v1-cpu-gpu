@@ -18,8 +18,27 @@ PY=${PYTHON:-python3}
 
 echo "== CPU evidence audit =="
 bash cpu/submission/repro/run_cpu_audit.sh
-$PY cpu/submission/scripts/add_ablation_provenance.py
-$PY cpu/submission/scripts/b1_hand_calc.py
+IMAGE_DIR=${CPU_SQRT5_IMAGE_DIR:-/home/ywt/cpu-resignoff/mini/sqrt5-image}
+if [ -f "$IMAGE_DIR/image.bin" ]; then
+  CPU_SQRT5_IMAGE_DIR="$IMAGE_DIR" $PY cpu/submission/scripts/add_ablation_provenance.py
+else
+  echo "frozen sqrt5-image not present; keeping checked-in ablation provenance (set CPU_SQRT5_IMAGE_DIR to regenerate)"
+fi
+LIBERTY=${LIBERTY:-}
+if [ -z "$LIBERTY" ]; then
+  for candidate in \
+    /home/ywt/cpu-resignoff/orfs-flow/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib \
+    /home/ywt/src/orfs-clean-aabf2a/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib \
+    "$ROOT/gpu/sources/third_party/src/openroad-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib" \
+    "$ROOT/third_party/src/openroad-flow-scripts/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib"; do
+    if [ -f "$candidate" ]; then LIBERTY=$candidate; break; fi
+  done
+fi
+if [ -n "$LIBERTY" ] && [ -f "$LIBERTY" ]; then
+  $PY cpu/submission/scripts/b1_hand_calc.py --liberty "$LIBERTY" >/dev/null
+else
+  echo "sky130 liberty not found; keeping checked-in b1_hand_calculations.json (set LIBERTY=/path/to/lib)"
+fi
 
 if [ "${RUN_CPU_1000:-0}" = "1" ]; then
   echo "== CPU 1000-case RTL replay =="

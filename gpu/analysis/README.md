@@ -23,7 +23,7 @@ python3 gpu/analysis/scripts/generate_figures.py    # B4.1 SVG figures (6 includ
 python3 gpu/analysis/scripts/build_report.py        # consolidated GPU-FINAL-REPORT.md
 ```
 
-Repo-wide combined entry: `SKIP_GPU=0 bash reproduce_all_evidence.sh` (CPU audit + GPU evidence/collect; `SKIP_GPU=1` for CPU only, `RUN_HEAVY=1` for long RTL replay). GPU-specific asset preparation is still required as documented below.
+Repo-wide combined entry: `bash setup_and_reproduce.sh` (optionally runs the upstream `gpu/sources/scripts/install_and_run_p1_p4.sh --phase setup --yes` when base tools are absent, then `reproduce_all_evidence.sh`; `SKIP_GPU=1` for CPU only, `RUN_CPU_1000=1` for CPU 1000-case RTL, `RUN_HEAVY=1` for long GPU RTL replay). GPU-specific asset preparation is still required as documented below; on a host without `/home/ywt/gpu-resignoff` the GPU stages are skipped explicitly while CPU evidence still regenerates/verifies.
 
 Unified GPU reproduction entry (prepared WSL environment):
 

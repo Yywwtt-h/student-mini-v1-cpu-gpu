@@ -91,8 +91,9 @@ The generated `results/evidence_audit.json` records the current evidence state:
   `cpu/optimizations/p3-cpu-fast-numeric/interactive/results/open-probes-cpu.json`
   and `.txt` (`根号5等于几？` honest fallback, `你好吗？`/`你是谁`/`一加一？`
   reasonable answers, `3+4是多少？` honest failure recorded).
-- Unified entry: repo-root `reproduce_all_evidence.sh` (`SKIP_GPU=1` CPU-only);
-  CPU 1000-case replay entry
+- Unified entry: repo-root `setup_and_reproduce.sh` (invokes the upstream
+  tool installer when base tools are missing, then `reproduce_all_evidence.sh`;
+  `SKIP_GPU=1` CPU-only); CPU 1000-case replay entry
   `cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh`.
 
 ## Known gaps to close
