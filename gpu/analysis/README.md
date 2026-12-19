@@ -23,6 +23,8 @@ python3 gpu/analysis/scripts/generate_figures.py    # B4.1 SVG figures (6 includ
 python3 gpu/analysis/scripts/build_report.py        # consolidated GPU-FINAL-REPORT.md
 ```
 
+Repo-wide combined entry: `SKIP_GPU=0 bash reproduce_all_evidence.sh` (CPU audit + GPU evidence/collect; `SKIP_GPU=1` for CPU only, `RUN_HEAVY=1` for long RTL replay). GPU-specific asset preparation is still required as documented below.
+
 Unified GPU reproduction entry (prepared WSL environment):
 
 ```bash

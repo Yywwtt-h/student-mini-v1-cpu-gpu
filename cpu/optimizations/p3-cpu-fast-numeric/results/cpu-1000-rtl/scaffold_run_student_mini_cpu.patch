@@ -1,0 +1,11 @@
+--- /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/sources/scripts/run_student_mini_cpu.py	2026-10-14 22:24:00.000000000 +0800
++++ /home/ywt/cpu-resignoff/scalar-1000/sources/scripts/run_student_mini_cpu.py	2026-12-19 17:56:24.272224705 +0800
+@@ -48,7 +48,7 @@
+     (work/'inputs.json').write_text(json.dumps(inputs,indent=2)+'\n')
+     (work/'inputs.bin').write_bytes((source/'inputs.bin').read_bytes()[:count*1936])
+     cpus=sorted(os.sched_getaffinity(0))[:2];os.sched_setaffinity(0,cpus)
+-    tool='/home/soclab/tools/verilator-5.040/bin/verilator'
++    tool='/usr/bin/verilator'
+     env=dict(os.environ,COURSE_STUDENT_MINI='1',COURSE_VERILATOR_BIN=tool,MAKEFLAGS='-j2',PYTHONUNBUFFERED='1')
+     cap_enforced=limits=={'memory.max':str(8*1024**3),'memory.swap.max':'0','cpu.max':'200000 100000'}
+     result=dict(status='HOLD',formal_baseline=False,input_sha256=identity,records_expected=count,cpu_affinity=cpus,aggregate_8gib_cap_validated=False,resource_limits=limits)

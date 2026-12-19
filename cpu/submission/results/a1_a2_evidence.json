@@ -201,7 +201,29 @@
   "four_location_status": {
     "pre_optimization_rtl": "present (cpu.jsonl, backend vexriscv-rtl/cpu-protocol-run)",
     "pre_optimization_routed_netlist": "not present as a full 1000-case CPU matrix",
-    "post_optimization_rtl": "only 12/12 NanoChat preflight + single P3 Q&A; full 1000-case matrix not present",
-    "post_optimization_routed_netlist": "not present as a full 1000-case CPU matrix; final A2 netlist/SDF available at results/final-2026-12-16"
+    "post_optimization_rtl": "present: full 1000-case scalar-kernel RTL replay in results/cpu-1000-rtl/cpu-1000-rtl.json; optimized output/status/primitive/selection match golden 1000/1000",
+    "post_optimization_routed_netlist": "not present as a full 1000-case CPU matrix; final A2 netlist/SDF available at results/final-2026-12-16 and zero-delay Verilator gate-level 11-token chat passes"
+  },
+  "cpu_1000_rtl_d1": {
+    "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/cpu-1000-rtl.json",
+    "sha256": "b97aa55a2890912e94a74872519aca8edf9a74862e57ed0723567e061fb7cc08",
+    "cases": 1000,
+    "geomean_speedup": 1.3420476634339902,
+    "geomean_speedup_pct": 34.204766343399015,
+    "by_operator_geomean_speedup": {
+      "p1": 1.187695842049083,
+      "p2": 1.4212678198985398,
+      "p3": 1.4294463974403153
+    },
+    "output_match_baseline_vs_golden": true,
+    "output_match_optimized_vs_golden": true,
+    "output_match_optimized_vs_frozen_record": true,
+    "faster_cases": 999,
+    "equal_cases": 0,
+    "slower_cases": 1,
+    "raw_logs": {
+      "baseline": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/baseline_console.log",
+      "optimized": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/optimized_console.log"
+    }
   }
 }

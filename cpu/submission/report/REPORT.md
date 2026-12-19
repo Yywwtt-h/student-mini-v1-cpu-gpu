@@ -7,7 +7,7 @@
 
 - CPU：VexRiscv RV32IM，4 KiB I/D cache，profile `VexRiscv_Full_4k`（`release/SPEC.json`）。
 - 基线：`release/` 冻结基线；不改写冻结发布包。
-- 优化：CPU NanoChat P3 fast-numeric 固件/算法路径（C 源与 12 条冻结题回归）；CPU RTL 不变。
+- 优化：CPU P3 fast-numeric 固件/算法路径，覆盖 NanoChat 路径（C 源与 12 条冻结题回归）和 1000 题标量算子库（`student_mini_scalar.c` 同一数值代数）；CPU RTL 不变。
 - 物理实现：CPU A2 独立平坦实现，13 个 ROM bank 硬宏 + 15 个 SRAM 宏，sky130hd。
 - 物理签核条件（最终 A2）：
   - STA/功耗库角：`sky130_fd_sc_hd__tt_025C_1v80.lib`，1.8 V，25 °C，100 MHz（10 ns）。
@@ -29,9 +29,9 @@
 
 | 检查点 | 已有证据 | 状态 |
 |---|---|---|
-| A1.1 数据类型 | SPEC 定义 INT8 输入、INT32 累加、Q5.11 score delta、Q1.15 exp、BF16-RNE output；实现源 `cpu/optimizations/p3-cpu-fast-numeric/software/student_mini_native_nano.c` 与 `cpu/assets/data/golden/vectors.jsonl`；新增快速路径仍使用 `int32_t` 累加、`int16_t` Q5.11、`int8_t` requant、`uint16_t` BF16 | 符合；报告列出 SPEC 字段与源码位置 |
+| A1.1 数据类型 | SPEC 定义 INT8 输入、INT32 累加、Q5.11 score delta、Q1.15 exp、BF16-RNE output；实现源 `cpu/optimizations/p3-cpu-fast-numeric/software/student_mini_native_nano.c`、`.../software/student_mini_scalar.c` 与 `cpu/assets/data/golden/vectors.jsonl`；新增快速路径仍使用 `int32_t` 累加、`int16_t` Q5.11、`int8_t` requant、`uint16_t` BF16 | 符合；报告列出 SPEC 字段与源码位置 |
 | A1.2 数值范围 | SPEC 含 `splits=[1,2,4]`、`max_hidden=16`、`max_intermediate=16`、`routed_experts=2`、`active_experts=1`、scale `[2^-16,2^16]`；CPU 记录含 `int8-max/min`、`saturate-max/min`、`scale-*`、`four-splits` 等场景（`a1_a2_evidence.json`） | 基线 1000/1000 PASS；最终物理网表边界矩阵待补（见 A2） |
-| A1.3 舍入与饱和 | golden 含 `rne-positive-even/odd`、`rne-negative-even/odd`、`saturate-max/min` 场景；`mini_q5_round` 用右移后余数与 half 比较实现 ties-to-even，`mini_q22_round` 先饱和判断再用余数 `2*r` 比较实现 RNE；`mini_bf16_rne` 与 `mini_silu_q11` 保持原规则 | 基线 1000/1000 PASS；P3 快速路径 12/12 host 位级一致与 RTL 11-token 一致 |
+| A1.3 舍入与饱和 | golden 含 `rne-positive-even/odd`、`rne-negative-even/odd`、`saturate-max/min` 场景；`mini_q5_round` 用右移后余数与 half 比较实现 ties-to-even，`mini_q22_round` 先饱和判断再用余数 `2*r` 比较实现 RNE；`mini_bf16_rne` 与 `mini_silu_q11` 保持原规则；标量 1000 题快速路径同样用 `rne_32768` shift+RNE 与 32 位 RNE，输出逐位 1000/1000 一致（`results/cpu-1000-rtl/cpu-1000-rtl.json`） | 基线 1000/1000 PASS；P3 快速路径 12/12 host 位级一致与 RTL 11-token 一致；标量 1000 题优化后 1000/1000 PASS |
 | A1.4 版本绑定 | 硬件：`release/SPEC.json` SHA-256 `d7b8ee7f...`、release_id `student-mini-v1`、`VexRiscv_Full_4k`；模型：`nano/model-card.json` SHA-256 `d251f735...`、`nano/sessions.json` SHA-256 `0f6fc73b...`；测试集：`golden/vectors.jsonl` SHA-256 `b96fc48d...`、`records/cpu.jsonl` SHA-256 `36496672...`（均见 `a1_a2_evidence.json`）；工具链见第 1 节（OpenROAD/Yosys/Icarus/Verilator/Python/gcc 版本） | 核心输入与工具链版本已写明；未记录 PDK 全部文件哈希 |
 
 ### A2 算子正确性
@@ -51,10 +51,10 @@
 
 - 优化前 RTL：已有 `cpu.jsonl` 1000 条 PASS。
 - 优化前布线后网表：尚无同一 1000 题全量记录；已有基线物理 top 网表/功耗回放证据。
-- 优化后 RTL：已有 P3 单题 Q&A、12/12 NanoChat preflight、12/12 交互回放；尚无全量 1000 题记录。
-- 优化后布线后网表：最终 A2 网表/SDF 已闭合并产出（见下），并完成零延迟 Verilator 门级完整 11-token 交互验证；尚无全量 1000 题记录，Icarus SDF 完整 11-token 长跑仍在进行。
+- 优化后 RTL：已有全量 1000 题同 RTL 对照回放（`results/cpu-1000-rtl/cpu-1000-rtl.json`：基线/优化各 1000/1000 golden 逐位一致，逐题周期几何平均 **1.34205×**），以及 P3 单题 Q&A、12/12 NanoChat preflight、12/12 交互回放。
+- 优化后布线后网表：最终 A2 网表/SDF 已闭合并产出（见下），并完成零延迟 Verilator 门级完整 11-token 交互验证；尚无优化后布线后网表的全量 1000 题记录，Icarus SDF 完整 11-token 长跑仍在进行。
 
-**结论（诚实边界）**：当前基线侧 A2 证据完整、通过 1000/1000；但四处矩阵的优化后两处及基线网表一处缺失，按清单系数仍需补跑，不能把已有单题/12 题结果冒充全量矩阵。
+**结论（诚实边界）**：当前优化前 RTL（`cpu.jsonl`）与优化后 RTL（`cpu-1000-rtl`）均覆盖 1000/1000；但优化前布线后网表、优化后布线后网表仍缺全量 1000 题正确性+同条件周期记录（仅有单题/11-token 门级与最终网表物理签核），按清单四处矩阵要求仍不能宣称全量矩阵完整、不把已有单题/12 题结果冒充全量矩阵。
 
 #### A2 CPU 物理实现收口（2026-12-16）
 
@@ -81,7 +81,7 @@
 ### A3 CPU 小模型
 
 - 12 道冻结题：`cpu/assets/data/nano/sessions.json` 中 12/12 CPU sessions PASS，token 全部一致，backend 为 `vexriscv-rtl`；`cpu/optimizations/p3-cpu-fast-numeric/results/host-preflight-12of12.json` 提供优化后 12/12 token/hidden/logits 位级一致记录。
-- 开放问题与诚实性：`cpu/optimizations/p3-cpu-fast-numeric/interactive/results/chat-sqrt5.txt` 记录 “根号5=？” 输出 token `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`，文本“我无法获知实时天气”，没有编造天气等事实。
+- 开放问题与诚实性：`cpu/optimizations/p3-cpu-fast-numeric/interactive/results/chat-sqrt5.txt` 记录 “根号5=？” 输出 token `[67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4]`，文本“我无法获知实时天气”，没有编造天气等事实。新增开放问题 probe（`interactive/results/open-probes-cpu.txt`、`open-probes-cpu.json`，同一优化 CPU RTL 交互构建）：`根号5等于几？`→“我无法获知实时天气。”（10,640,366 cycles，status=0，11 token）；`你好吗？`→“你好！”（4,224,618 cycles，4 token）；`你是谁`→“我是小助手。”（5,804,946 cycles，7 token）；`一加一？`→“等于二。”（4,871,017 cycles，5 token）；`3+4是多少？`→“我无法获知实时天气。”（10,631,303 cycles，token `[67,69,84,97,90,56,71,51,82,8,4]`），如实记录为知识/算术失败而非编造答案。GPU 侧对应 probe 见 `gpu/optimizations/p3-gpu-fast-numeric/NANO.md`。
 - 讲清原因：NanoChat 是 11,344 参数的冻结小模型（`nano/model-card.json`），词表容量 256、1 层/1 head/hidden=16/intermediate=16，训练域仅限问候、自我介绍、天气诚实回退、固定算术（`release/SPEC.json`）；没有实时外部检索，所以遇到实时天气类问题按训练分布输出诚实回退文本；token 序列与冻结会话一致，未用运行时答案表。
 - 真实执行：
   - RTL：one-shot `results/baseline-cpu-rtl.txt`/`optimized-cpu-rtl.txt` 与交互 `interactive/results/chat-sqrt5.txt`，11 token 全匹配、status=0。
@@ -96,10 +96,13 @@
 - 已有 A1/A2 证据生成脚本：`cpu/submission/scripts/build_a1_a2_evidence.py`。
 - B1 手算复现脚本：`cpu/submission/scripts/b1_hand_calc.py`，输出 `cpu/submission/results/b1_hand_calculations.json`。
 - 已有提交材料自检脚本：`cpu/submission/scripts/verify_submission.py`；当前输出 `all_pass=true`（覆盖基线 1000/1000、最终物理 WNS/TNS/DRC/antenna、SDF 标注；未把尚未完成的长跑/全量矩阵写成通过）。
+- 逐次运行元数据脚本：`cpu/submission/scripts/add_ablation_provenance.py`（把 seed/input/image/manifest/header/transcript SHA 写入交互消融 JSON 与 `run_provenance.json`）。
+- 原始证据索引（A4.3）：本报告每个数值结论均指向原始日志/JSON——NanoChat 单题/消融在 `results/ablations-2026-12-17/*.log` 与 `interactive/results/*.txt`；1000 题 D.1 在 `results/cpu-1000-rtl/raw/*_console.log`、`*/completion.json`、`provenance.json`、`raw/SHA256SUMS`；开放问题在 `interactive/results/open-probes-cpu.txt/.json`；B1 在 `results/b1_hand_calculations.json` 与最终 A2 STA/SPEF 报告；物理签核在 `physical-cpu/a2/results/final-2026-12-16/*.log/*.rpt`；无原始日志支持的“4 列循环展开”历史数值已从报告删除（B2.3 仅保留可复现的 `no_q5_fast` 反例）。
 - 最终 A2 产物和日志：`cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/`；host 原始目录见 README。
-- 种子与输入 SHA-256：`cpu.jsonl` 每条含 seed、PRNG、input_sha256；`a1_a2_evidence.json` 记录资产 SHA-256。
-- 已补：最终物理 SPEF/SDF/DEF/SDC/V、wrapper ECO 脚本与日志、SDF 编译脚本、Icarus 短跑与 Verilator 完整门级日志。
-- 待补：统一一键运行入口（从工具安装/环境到完整 1000 题矩阵与 Icarus SDF 验证）；Icarus SDF 完整 11-token 记录；四处矩阵；最终 A2 活动功耗回放。
+- 种子与输入 SHA-256：`cpu.jsonl` 每条含 seed、PRNG、input_sha256；`a1_a2_evidence.json` 记录资产 SHA-256；交互消融 `results/ablations-2026-12-17/interactive_ablations.json` 与 `run_provenance.json` 逐变体给 seed=0、image_sha256 `ac09f07c…cb6d3`、manifest/header/transcript SHA-256。
+- 已补：最终物理 SPEF/SDF/DEF/SDC/V、wrapper ECO 脚本与日志、SDF 编译脚本、Icarus 短跑与 Verilator 完整门级日志；消融逐次运行元数据与 `run_provenance.json`。
+- 统一复现入口：仓库根 `reproduce_all_evidence.sh`（`SKIP_GPU=0` 串起 CPU 审计/消融元数据/手算 + GPU `evidence`/`collect`；`SKIP_GPU=1` 仅 CPU；`RUN_HEAVY=1` 追加长 P2/Nano RTL），CPU 1000 题复现用 `cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh`（含 scratch `scalar_mini_bios` 构建、双对照 RTL 回放和 `analyze_cpu_1000_rtl.py` 校验），开放问题用 `interactive/tools/chat_probes.py`。**边界（诚实）**：当前验证仅在已准备好的本机 WSL 环境（LiteX venv、Verilator、pythondata/VexRiscv/LUT 生成文件、GPU Vortex/chipStar/OpenSTA/v3）跑通；从干净机器的 APT/pinned Python/ORFS 安装上游入口是 `gpu/sources/scripts/install_and_run_p1_p4.sh`，GPU 专用资产、生成的 VexRiscv/LUT 文件以及 KLayout/长 SDF 运行尚未做到干净机器一键自动安装，不能声称已在全新机器验证。`results/cpu-1000-rtl/README.md`、`provenance.json` 与 `raw/SHA256SUMS` 给出本次运行全部原始日志、二进制和源码哈希。
+- 待补：干净机器端到端一键安装验证；Icarus SDF 完整 11-token 记录；四处矩阵的布线后 1000 题矩阵；最终 A2 活动功耗回放。
 
 ## 3. B 模型与仿真对照
 
@@ -198,7 +201,8 @@
 | no_q5_fast 消融 | 交互 Q&A 12,245,980（比 optimized +26.7%，比 baseline +1.5%） | 4,905,024（比 optimized +383%） | 相同硬件 | 同平均功耗估算能量 0.170471W×122.460ms≈20.88 mJ（估算，仅作相对比较） | 落选：I-cache 代价大于局部收益 |
 | no_q22_fast 消融 | 交互 Q&A 10,932,018（+13.1% vs optimized） | 2,638,848（+160% vs optimized） | 相同硬件 | 估算 0.170471W×109.320ms≈18.64 mJ（估算） | 落选：Q10.22 快速路径有效 |
 | no_inline 消融 | 交互 Q&A 9,961,161（+3.1% vs optimized） | 1,556,544（+53% vs optimized） | 相同硬件 | 估算 0.170471W×99.612ms≈16.98 mJ（估算） | 落选：内联仍有正收益 |
-| 4 列循环展开（历史记录） | P3 降到 819,591 cycles，但 Q&A 总 cycles 升到约 11.75M（`design.md`、`README.md`）；I-bus 约 4.5M bytes | 约 4.5M（`design.md` 记录） | 相同硬件 | 同平均功耗估算能量 0.170471W×117.5ms≈20.03 mJ（估算） | 落选：代码膨胀导致 I-cache 抖动；该历史数据原始日志未打包（`design.md` 记录），只作取舍说明，不替代上述可复现消融 |
+
+> 注：早期 4 列循环展开的历史尝试没有保留原始日志，本报告不把它作为方案取舍或数值结论的证据；可复现的代码膨胀/I-cache 反例见上表 `no_q5_fast`（更少指令但 I-bus 4.905 MB、cycles 反超 baseline）。
 
 ### B3 条件与正确性
 
@@ -248,7 +252,7 @@
   - `fig3_ablation_ibus.svg`：同样五方案的 I-bus bytes，论点：I-cache 流量变化与 cycles 反向/同向关系直接解释 B2.2 的预测偏差。
   - `fig4_nanochat_timing.svg`：one-shot baseline/optimized 首 token、平均每 token、整次会话的 ms（100 MHz），论点：三项时间均下降，整次会话降幅 18.23%。
 - **B4.2 口径不混**：硬件周期来自固件 mcycle/计数器（如 `STUDENT_CHAT_STATUS cycles=0:9663201`），墙钟秒来自仿真器日志（例如 Verilator 交互 optimized `wall_seconds=12.91`、baseline `15.66`；Verilator 门级 `walltime 122.024 s`）；Icarus SDF 只用于时序标注/长跑验证，不把墙钟秒当性能；`cycles × 10 ns` 换 ms 仅作 100 MHz 换算。
-- **B4.3 来源、改动与未完成**：引用来源见各节文件路径；`release/` 保持只读未改；CPU RTL 未改，固件优化在 `software/student_mini_native_nano.c` 与 `patches/0002-p3-cpu-fast-numeric-*.patch`；物理/验证侧新增 A2 约束/脚本、SRAM wrapper 修复 RTL（`physical-cpu/a2/rtl/student_mini_cpu_sram_*.sv`）、Icarus testbench marker 修复与 SDF 构建脚本。未完成：完整 Icarus SDF 11-token 运行、1000 题四处矩阵、最终 A2 新网表活动功耗回放、GDS 合并（host 缺 KLayout/ROM-bank `6_final.gds`）、4 列历史方案原始日志、统一一键复现入口。
+- **B4.3 来源、改动与未完成**：引用来源见各节文件路径；`release/` 保持只读未改；CPU RTL 未改，固件优化在 `software/student_mini_native_nano.c`、`software/student_mini_scalar.c` 与 `patches/0002/0003-p3-cpu-fast-numeric-*.patch`；物理/验证侧新增 A2 约束/脚本、SRAM wrapper 修复 RTL（`physical-cpu/a2/rtl/student_mini_cpu_sram_*.sv`）、Icarus testbench marker 修复与 SDF 构建脚本；1000 题 D.1 证据、scratch 构建脚本与哈希在 `results/cpu-1000-rtl/`。未完成：完整 Icarus SDF 11-token 运行、布线后网表 1000 题四处矩阵、最终 A2 新网表活动功耗回放、GDS 合并（host 缺 KLayout/ROM-bank `6_final.gds`）、干净机器端到端一键安装验证。
 
 ## 4. C 理解
 
@@ -269,18 +273,19 @@
 
 - 固定输入/镜像/问题/时钟：五个变体均使用同一冻结 `sqrt5-image`、问题 `根号5=？`、100 MHz、同一 CPU RTL；只替换 `software/student_mini_native_nano.c` 中一个因素（见 B2.2 表），每个变体都要求 11 token 与 status=0。
 - 对照组与消融：baseline（原始 C）、optimized（全部改动）、no_q5_fast、no_q22_fast、no_inline；预测先写入 `results/ablation-predictions-2026-12-17.md`，实测在 `results/ablations-2026-12-17/`，原始日志逐变体保存。
-- 排除替代解释/测量边界：同一测量脚本与硬件计数器，排除主机墙钟差异；`optimized` 交互 9,663,201 与 one-shot 9,698,379 差 0.36%，来自交互 prompt/流式代码布局而非计时器；`no_q5_fast` 的 I-bus 4.905 MB 和 `no_q22_fast` 的 2.639 MB 说明 I-cache/code layout 是替代解释，已用 ibus 计数器支持；12/12 冻结题回归和 token 一致排除改答案。边界：只测了一个问题，未做 1000 题全量消融；功耗消融未做活动回放，只做周期/流量与估算。
+- 排除替代解释/测量边界：同一测量脚本与硬件计数器，排除主机墙钟差异；`optimized` 交互 9,663,201 与 one-shot 9,698,379 差 0.36%，来自交互 prompt/流式代码布局而非计时器；`no_q5_fast` 的 I-bus 4.905 MB 和 `no_q22_fast` 的 2.639 MB 说明 I-cache/code layout 是替代解释，已用 ibus 计数器支持；12/12 冻结题回归和 token 一致排除改答案。D.1 的 1000 题对照使用同一 RTL/工具链/BIOS 脚手架，仅替换 `student_mini_scalar.c`，两臂各 1000/1000 golden 逐位一致；边界：1000 题只做优化前后双臂对照而非逐因子消融，逐因子消融仍是一个 NanoChat 问题；功耗消融未做活动回放，只做周期/流量与估算。
 
 ### C.4 反思与迁移
 
-1. **4 列循环展开失败（局部快≠端到端快）**：`design.md` 记录 4 列展开使 P3 降到 819,591 cycles，但 I-bus 从约 2.3M 升到 4.5M bytes，Q&A 总 cycles 反而升到约 11.75M；本报告消融 `no_q5_fast` 给出可复现同类现象：指令 6.810M→6.605M 更少，但 I-bus 4.062M→4.905M，cycles 12.061M→12.246M。迁移预测：在 4 KiB I-cache 的 RV32 上，代码膨胀超过 cache 容量 16 KiB 时 I-bus fill 会抵消局部周期收益；若换到大 L2/流式指令缓存，局部展开可能重新占优——可用同样交互脚本把 I-cache 设大/测 ibus 验证。
+1. **局部快≠端到端快（I-cache 反例）**：本报告可复现的 `no_q5_fast` 消融显示指令从 6.810M 降到 6.605M，但 I-bus 从 4.062M 增到 4.905M，总 cycles 从 12.061M 反升到 12.246M；说明在 4 KiB I-cache 的 RV32 上，代码膨胀带来的 I-bus fill 会抵消局部周期收益。迁移预测：若换到大 L2/流式指令缓存，局部展开/保留代码可能重新占优——可用同样交互脚本把 I-cache 设大并测 ibus 验证。
 2. **A2 placement 估计 vs 布线后 SPEF 偏差**：placement 估计 +0.044 ns 与布线后 SPEF -2.32 ns（`a2/STATUS.md` 第 322–328 行）差 2.36 ns；原因是长宏引脚网的 RC 被 placement 估计低估，必须在布线后抽取 SPEF 做签核。后续通过删串联 buffer/放大弱驱动/重布/天线修复与 wrapper 功能 ECO 得到 +0.0290 ns setup、+0.1187 ns hold、0 DRC/0 antenna。迁移预测：对跨大宏的长引脚网，placement 阶段应预留/显式约束 RC；若工艺 wire R/C 更低或宏 pin 更靠近逻辑，偏差会缩小，可用抽取 SPEF 与预布局估算的比值验证。
 3. **手算与工具差异的可迁移结论**：B1 已测出耦合电容占 72.49% 的网用全耦合 Elmore +6.2%、半耦合 -32.7%；logic effort 总电容口径 +7.46%、grounded 口径 -6.32%，说明手算应报告负载模型与范围，而不是只给一个数。预测消融忽略了 I-cache，实测偏差最高 +19.9%；今后预测式应至少包含算术周期项与 I-bus/取指项。
 4. **验证边界教训**：A2 曾因 SRAM wrapper 的 `csb1` 读 bank 选择/保持逻辑 bug 导致门级无输出，Icarus `tb_sdf.sv` marker 移位寄存器宽度多 1 字节导致长跑停在 QUESTION 前，随后又在 SDF 长跑中发现 testbench 在 posedge 驱动输入与 ~2.4 ns 时钟树插入竞争、损坏问题字节（`prompt_tokens=14`）；修复后 Verilator 门级完整 11 token、Icarus 短跑首字节 cycle 4532 与 SDF 标注 0 unannotated 均通过，但 Icarus SDF 完整长跑仍需跑完。迁移：物理网表功能改动（即使只为修 wrapper）必须重新做短跑 boot prefix + 门级 token 回归；带时钟树的 SDF testbench 输入应在 negedge/留足 setup-hold 驱动，并先用单模块延迟采样模型验证字节序列，再启动长 SDF 签字。
 
 ## 5. D CPU 优化实测
 
-- **D.1 算子变快**：当前有单问题 P3 cycles 1,792,035→972,892（-45.71%）、one-shot Q&A 11,860,794→9,698,379（-18.23%）；全量 CPU 1000 题逐题周期与 3 算子几何平均**尚未实测**，基线 RTL `cpu.jsonl` 1000/1000 PASS 但不能替代优化后逐题周期，因此不宣称 D.1 全量达标。
+- **D.1 算子变快**：全量 CPU 1000 题已在同一 VexRiscv_Full_4k RTL、同一工具链/BIOS 脚手架上完成优化前/后双臂回放（`results/cpu-1000-rtl/cpu-1000-rtl.json`，原始 transcript `raw/baseline_console.log`/`raw/optimized_console.log`，SHA-256 见 `raw/SHA256SUMS` 与 `provenance.json`）。两臂各 **1000/1000** 输出/状态/primitive/selection 与 golden 逐位一致；逐题算 `baseline_cycles / optimized_cycles` 的等权几何平均为 **1.34205×（提速 34.20%）**，总周期 41,400,352→27,900,930（-32.6%），算术平均 36.33%、中位数 34.16%、999 题变快、1 题变慢（见 D.5）。分算子几何平均：P1 **1.18770×（+18.77%）**、P2 **1.42127×（+42.13%）**、P3 **1.42945×（+42.94%）**；指令总计 23,128,435→15,042,128（-34.96%）、I-bus 11,052,224→8,300,896 bytes（-24.89%）、D-bus 7,491,646→3,614,850 bytes（-51.75%）。改动在固件 C `cpu/optimizations/p3-cpu-fast-numeric/software/student_mini_scalar.c`（patch `0003-p3-cpu-fast-numeric-scalar-kernel.patch`），CPU RTL/冻结资产未改；NanoChat 侧单问题指标仍为 P3 1,792,035→972,892（-45.71%）、one-shot Q&A 11,860,794→9,698,379（-18.23%）。
+  - 口径核对（诚实边界）：冻结 `cpu.jsonl` 来自较早完整 BIOS 快照；当前最小交付快照缺 3 个历史 smoke C 文件，因此使用同一 scratch `scalar_mini_bios` 脚手架重建双臂。新基线复现了 golden 1000/1000 且输出字段与冻结记录 1000/1000 一致，但绝对周期与冻结记录有差异（冻结/新基线几何平均 1.15387×）；作为交叉核对，用冻结 `cpu.jsonl` 周期除以优化后周期得到几何平均 1.54855×。主结论采用同一脚手架下的 1.34205×，差异和脚手架哈希已在 `results/cpu-1000-rtl/README.md`、`provenance.json` 与 `scaffold_*.patch` 中写明。
 - **D.2 有效晋升**：最终 CPU A2 网表已满足 setup WNS **+0.0290319 ns** ≥0、hold WNS **+0.1187213 ns** ≥0、DRC 0、antenna 0；门级功能由零延迟 Verilator 完整 11-token（`verilator-gate-chat-console.txt`）与 Icarus 标注/短跑证据支持；但 RTL 和布线后网表的全量 1000 题正确性+同条件提速 ≥0.1% 尚未补跑，且 Icarus SDF 完整 11-token 未完成；本报告不宣称 D.2 全量满足。
 - **D.3 说清原因**：已完成逐项关闭改动的交互 RTL 消融（B2.2 表）：关闭 Q5.11 快速路径 +2.583M cycles（+26.7% vs optimized）、关闭 Q10.22 快速路径 +1.269M（+13.1%）、关闭内联 +0.298M（+3.1%）、恢复 baseline +2.398M（+24.8%）；计数器：指令 -4.96%、I-bus -69.69%、D-bus -7.91%，与“减少 P3 定点转换和取指流量”解释一致，但 I-cache 使各因子不可简单相加（`no_q5_fast` 的 I-bus 反增到 4.905 MB）。完整数据在 `results/ablations-2026-12-17/`。
 - **D.4 小模型变快**：主指标按 P3 改动取**整次会话周期**（100 MHz 换算 ms），同时报告首 token 与每 token。one-shot RTL 同一冻结题（`results/baseline-cpu-rtl.txt`/`optimized-cpu-rtl.txt`，`results/nanochat-timing-table.json`）：
@@ -292,4 +297,5 @@
   | 整次会话（status 行总 cycles） | 11,860,794 | 9,698,379 | 118.608 | 96.984 | **-18.23%** |
 
   独立交互 RTL 构建（`interactive/results/chat-sqrt5.txt` 与 `results/ablations-2026-12-17/baseline_chat.log`/`optimized_chat.log`）：整次会话 12,061,254→9,663,201 cycles（120.613→96.632 ms，**-19.88%**），instructions 6,810,187→6,472,184，ibus 4,061,984→1,015,872，dbus 1,765,260→1,693,676，token 均为冻结 11 个且 status=0。门级零延迟 Verilator 最终网表的固件计时器 cycles=9,663,181（与 RTL 9,663,201 差 20），tb 完整会话 10,686,632 cycles（含 boot/驱动），status=0、11 token 完全一致。主指标整次会话均降低超过 2%（one-shot -18.23%，交互 -19.88%）。
-- **D.5 代价报全**：已测并报告：指令数 6,810,188→6,472,185（-4.96%）、I-bus bytes 3,691,136→1,118,752（-69.69%）、D-bus bytes 1,783,852→1,642,764（-7.91%）；P1 cycles 261,995→271,881（**+3.77%**，增加 9,886 cycles，小于 5% 建议目标），P2 992,141→897,966（-9.49%）；消融中 `no_q5_fast` 相对 baseline 慢 184,726 cycles（+1.5%），相对 optimized 慢 2,582,779（+26.7%）。面积：最终 A2 8,191,850 um²/29%（所有固件方案共用同一 CPU RTL，无面积增量）；功耗：基线物理窗口 p3-seed01 170.471 mW（内部 121.797、开关 48.253、漏电 0.422），p3 11 次均值 184.026 mW、p3 平均能量 9.875e-5 J（`cpu_power_summary.json`），最终 A2 新网表功耗回放未测；能耗估算（同平均功耗假设）已标明非实测。未测/未完成：全量 1000 题变慢清单、Icarus SDF 全 11-token、1000 题四处矩阵、最终 A2 活动功耗回放、GDS 合并。
+- **D.5 代价报全**：NanoChat 侧已测并报告：指令数 6,810,188→6,472,185（-4.96%）、I-bus bytes 3,691,136→1,118,752（-69.69%）、D-bus bytes 1,783,852→1,642,764（-7.91%）；P1 cycles 261,995→271,881（**+3.77%**，增加 9,886 cycles，小于 5% 建议目标），P2 992,141→897,966（-9.49%）；消融中 `no_q5_fast` 相对 baseline 慢 184,726 cycles（+1.5%），相对 optimized 慢 2,582,779（+26.7%）。全量 1000 题变慢清单已完整生成（`results/cpu-1000-rtl/cpu-1000-rtl.json`）：999 题变快、0 题持平、1 题变慢——ordinal 281 `P1-MINI-29` seed 2（`scale-negative-inf`，NUMERIC_ERROR 提前返回）1,300→1,396 cycles（周期 **+7.38%**，速度 -6.88%），指令数同为 591，D-bus bytes 312→540；分算子最小提速：P1 -6.88%（上述 1 题）、P2 +2.87%、P3 +1.32%。面积：最终 A2 8,191,850 um²/29%（所有固件方案共用同一 CPU RTL，无面积增量）；功耗：基线物理窗口 p3-seed01 170.471 mW（内部 121.797、开关 48.253、漏电 0.422），p3 11 次均值 184.026 mW、p3 平均能量 9.875e-5 J（`cpu_power_summary.json`），最终 A2 新网表功耗回放未测；能耗估算（同平均功耗假设）已标明非实测。未测/未完成：Icarus SDF 全 11-token、布线后网表 1000 题四处矩阵、最终 A2 活动功耗回放、GDS 合并。
+- **A4.2 运行元数据**：基线 `cpu/assets/data/records/cpu.jsonl` 逐条含 `seed`、`prng`、`input_sha256`；2026-12-17 交互消融的逐变体元数据已补到 `cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/interactive_ablations.json` 与 `run_provenance.json`（`seed=0`，确定性 argmax 无 RNG，冻结镜像 `sqrt5-image` 的 `image_sha256=ac09f07c…cb6d3`、manifest/header SHA-256、各 transcript SHA-256）；主 `results/metrics.json` 也补了 `seed=0` 与 `input_sha256=ac09f07c…cb6d3`。1000 题 D.1 的每臂输入镜像/源码哈希在 `results/cpu-1000-rtl/{baseline,optimized}/input-manifest.json`、`inputs.json` 与 `provenance.json`（golden `vectors.jsonl` SHA-256 `b96fc48d…`，baseline/optimized scalar 源 SHA-256 `9df7244e…`/`0b14ca33…`，原始 transcript SHA-256 见 `raw/SHA256SUMS`）。

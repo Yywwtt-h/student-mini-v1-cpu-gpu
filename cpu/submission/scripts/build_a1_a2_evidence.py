@@ -132,10 +132,35 @@ def main() -> None:
         "four_location_status": {
             "pre_optimization_rtl": "present (cpu.jsonl, backend vexriscv-rtl/cpu-protocol-run)",
             "pre_optimization_routed_netlist": "not present as a full 1000-case CPU matrix",
-            "post_optimization_rtl": "only 12/12 NanoChat preflight + single P3 Q&A; full 1000-case matrix not present",
-            "post_optimization_routed_netlist": "not present as a full 1000-case CPU matrix; final A2 netlist/SDF available at results/final-2026-12-16",
+            "post_optimization_rtl": "present: full 1000-case scalar-kernel RTL replay in results/cpu-1000-rtl/cpu-1000-rtl.json; optimized output/status/primitive/selection match golden 1000/1000",
+            "post_optimization_routed_netlist": "not present as a full 1000-case CPU matrix; final A2 netlist/SDF available at results/final-2026-12-16 and zero-delay Verilator gate-level 11-token chat passes",
         },
     }
+    d1_path = CPU / "optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/cpu-1000-rtl.json"
+    if d1_path.is_file():
+        d1 = json.loads(d1_path.read_text(encoding="utf-8"))
+        all1000 = d1["all_1000"]
+        out["cpu_1000_rtl_d1"] = {
+            "path": str(d1_path.relative_to(ROOT)).replace("\\", "/"),
+            "sha256": sha256(d1_path),
+            "cases": all1000["cases"],
+            "geomean_speedup": all1000["case_weighted_geomean_speedup"],
+            "geomean_speedup_pct": all1000["geomean_speedup_pct"],
+            "by_operator_geomean_speedup": {
+                op: v["case_weighted_geomean_speedup"]
+                for op, v in d1["by_operator"].items()
+            },
+            "output_match_baseline_vs_golden": all1000["output_match_baseline_vs_golden"],
+            "output_match_optimized_vs_golden": all1000["output_match_optimized_vs_golden"],
+            "output_match_optimized_vs_frozen_record": all1000["output_match_optimized_vs_frozen_record"],
+            "faster_cases": all1000["faster_cases"],
+            "equal_cases": all1000["equal_cases"],
+            "slower_cases": all1000["slower_cases"],
+            "raw_logs": {
+                "baseline": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/baseline_console.log",
+                "optimized": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/optimized_console.log",
+            },
+        }
     out_dir = CPU / "submission" / "results"
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "a1_a2_evidence.json").write_text(

@@ -1,0 +1,11 @@
+--- /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/sources/integration/litex/soc.py	2026-10-14 22:23:54.000000000 +0800
++++ /home/ywt/cpu-resignoff/scalar-1000/sources/integration/litex/soc.py	2026-12-19 17:59:48.313898774 +0800
+@@ -1625,7 +1625,7 @@
+     if control_smoke or numeric_smoke or nano_session or cpu_b0:
+         # Replace only the BIOS package.  The custom Makefile reuses upstream
+         # BIOS sources and adds one init hook after SDRAM initialization.
+-        builder.add_software_package("bios", str(Path(__file__).with_name("bios")))
++        builder.add_software_package("bios", str(Path(__file__).with_name("scalar_mini_bios")))
+     # The LiteX simulator is an interactive BIOS and does not exit after its
+     # memory test.  Always compile first; smoke mode then uses a bounded,
+     # marker-based success condition.

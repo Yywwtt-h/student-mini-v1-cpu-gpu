@@ -26,6 +26,26 @@ CPU 固件/C 快速路径、交互运行时和 CPU 物理/门级验证。
 
 生成 token 序列完全不变；这是数值语义等价的性能优化，不是改答案。
 
+## 1000 题标量算子库（D.1，2026-12-19）
+
+同一 P3 fast-numeric 代数也应用到 1000 题标量路径
+`software/student_mini_scalar.c`（patch `patches/0003-p3-cpu-fast-numeric-scalar-kernel.patch`）：
+每算子调用预解码 scale、Q5.11 shift+RNE、Q10.22 饱和预判+32 位 RNE、
+online-softmax `rne_32768` shift+RNE，并融合 P3 gate/up 点积循环。在同一个
+VexRiscv_Full_4k RTL、同一工具链/BIOS 脚手架上双臂回放（`results/cpu-1000-rtl/`）：
+
+- 两臂各 **1000/1000** 输出/状态/primitive/selection 与 golden 逐位一致；
+- 逐题周期比等权几何平均 **1.34205×（+34.20%）**；P1 **1.18770×（+18.77%）**、
+  P2 **1.42127×（+42.13%）**、P3 **1.42945×（+42.94%）**；
+- 总周期 41,400,352→27,900,930，指令 -34.96%，I-bus -24.89%，D-bus -51.75%；
+- 999 题变快、1 题变慢：`P1-MINI-29` seed 2（scale-negative-inf，NUMERIC_ERROR）
+  1,300→1,396 cycles（周期 +7.38%）；
+- 原始 transcript：`results/cpu-1000-rtl/raw/{baseline,optimized}_console.log`，
+  统计 JSON：`results/cpu-1000-rtl/cpu-1000-rtl.json`，哈希/脚手架：
+  `results/cpu-1000-rtl/provenance.json`；复现脚本：
+  `tools/run_cpu_1000_rtl.sh`。冻结 `cpu.jsonl` 来自较早完整 BIOS 快照，
+  与新脚手架的差异在 `results/cpu-1000-rtl/README.md` 中如实说明。
+
 ## 这一刀
 
 基线里 P3 的每个 intermediate 元素都要调用：
@@ -42,9 +62,9 @@ CPU 固件/C 快速路径、交互运行时和 CPU 物理/门级验证。
 3. Q10.22 先和饱和阈值比较；未饱和时 `numerator < 128 * significand < 2^31`，
    用 RV32M 的 32 位 `divu` 一条硬件除法完成；
 4. SiLU LUT 查表和 BF16-RNE 内联，减少函数调用；
-5. 保留原来的 16 元素简单循环，不做 4 列展开——实验显示 4 列展开虽然把 P3 降到
-   0.82M cycles，但代码膨胀导致 I-cache 抖动，Q&A 总时间反而升到 11.75M cycles，
-   因此丢弃。
+5. 保留原来的 16 元素简单循环，不做未保留原始日志的 4 列展开历史尝试；可复现的
+   代码膨胀/I-cache 反例见 `results/ablations-2026-12-17/` 的 `no_q5_fast`（指令更少但
+   I-bus 4.905 MB、cycles 反超 baseline）。
 
 ## 交互版
 
@@ -72,7 +92,8 @@ CPU 固件/C 快速路径、交互运行时和 CPU 物理/门级验证。
 - [`results/baseline-cpu-rtl.txt`](results/baseline-cpu-rtl.txt)
 - [`results/optimized-cpu-rtl.txt`](results/optimized-cpu-rtl.txt)
 - [`results/host-preflight-12of12.json`](results/host-preflight-12of12.json)
-- [`interactive/results/`](interactive/results/)
+- [`interactive/results/`](interactive/results/)（含新增开放问题 probe `open-probes-cpu.{txt,json}`）
+- [`results/cpu-1000-rtl/`](results/cpu-1000-rtl/)（1000 题前后 RTL transcript、JSON、provenance）
 
 ## CPU 物理 / 门级状态
 

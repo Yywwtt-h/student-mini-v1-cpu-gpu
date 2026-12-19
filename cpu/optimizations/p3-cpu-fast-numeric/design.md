@@ -103,9 +103,9 @@ if (2*r > d || (2*r == d && (q & 1))) ++q;
 
 - `course_silu_q11()` 的 Q5.11→Q5.6 RNE、clamp、2049-entry LUT 查表内联；
 - `course_bf16_rne_bits()` 内联；
-- 没有做 4 列循环展开。实验数据：4 列展开把 P3 降到 819,591 cycles，但代码体积
-  膨胀使 I-bus bytes 从 2.3M 升到 4.5M，Q&A 总 cycles 反而从 10.48M 升到 11.75M，
-  因此回退到简单循环。
+- 没有采用未保留原始日志的 4 列循环展开历史尝试；可复现的代码膨胀/I-cache 反例是
+  `results/ablations-2026-12-17/` 的 `no_q5_fast`（指令更少但 I-bus 4.905 MB、Q&A
+  cycles 反超 baseline），详见该目录 README。
 
 ## 4. CPU 物理/门级
 

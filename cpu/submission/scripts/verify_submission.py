@@ -64,6 +64,19 @@ def main():
     checks.append(check("baseline_cpu_1000_pass",
                         base.get("all_1000_pass") is True and base.get("rows") == 1000,
                         {"rows": base.get("rows")}))
+    d1 = audit.get("cpu_1000_rtl_d1", {})
+    checks.append(check("optimized_cpu_1000_golden_match",
+                        d1.get("cases") == 1000
+                        and d1.get("output_match_baseline_vs_golden") is True
+                        and d1.get("output_match_optimized_vs_golden") is True
+                        and d1.get("output_match_optimized_vs_frozen_record") is True,
+                        {"cases": d1.get("cases"),
+                         "path": d1.get("path")}))
+    checks.append(check("optimized_cpu_1000_geomean_gt_1",
+                        (d1.get("geomean_speedup") or 0) > 1.0,
+                        {"geomean_speedup": d1.get("geomean_speedup"),
+                         "faster": d1.get("faster_cases"),
+                         "slower": d1.get("slower_cases")}))
 
     out = {
         "all_pass": all(c["ok"] for c in checks),
@@ -72,7 +85,8 @@ def main():
             "Full 11-token Icarus SDF chat completion is monitored separately "
             "(the same fixed netlist completes all 11 tokens in the auxiliary "
             "zero-delay Verilator gate-level run);",
-            "full 1000-case optimized RTL/netlist four-location matrix is still open.",
+            "optimized RTL 1000-case replay is present (results/cpu-1000-rtl/cpu-1000-rtl.json); "
+            "full 1000-case baseline/optimized routed-netlist four-location matrices are still open.",
         ],
     }
     out_path = ROOT / "cpu" / "submission" / "results" / "submission_verification.json"

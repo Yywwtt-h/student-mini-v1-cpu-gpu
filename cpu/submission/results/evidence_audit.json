@@ -551,7 +551,10 @@
       "host_c_preflight": "12/12 token/hidden/logits bit-exact",
       "interactive_chat": "12/12 frozen CPU questions token-exact",
       "tokens_unchanged": true
-    }
+    },
+    "seed": 0,
+    "seed_semantics": "deterministic argmax decoding; no RNG",
+    "input_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3"
   },
   "a2_results_present": {
     "host_2026_12_15_readme": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/host-2026-12-15/README.md",
@@ -618,8 +621,8 @@
       "path": "cpu/optimizations/p3-cpu-fast-numeric/results/metrics.json",
       "exists": true,
       "is_dir": false,
-      "size": 1580,
-      "sha256": "38e96e3c64572b5fe2a4e82a67a1e5bf10588906a2325eac41125ac0eff610d1"
+      "size": 1823,
+      "sha256": "0024cf8abd3b9edd1d4b53518f1fee7d56ab183c52e815368a66a73fbe3d1f6e"
     },
     {
       "path": "cpu/optimizations/p3-cpu-fast-numeric/results/host-preflight-12of12.json",
@@ -627,6 +630,48 @@
       "is_dir": false,
       "size": 3425,
       "sha256": "a10fe2b2af9a3b613f547cb5dc71e1f936d98b73f13fa8d5e932f8fc2b6049c8"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/cpu-1000-rtl.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 528967,
+      "sha256": "b97aa55a2890912e94a74872519aca8edf9a74862e57ed0723567e061fb7cc08"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/provenance.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 7378,
+      "sha256": "0e6d34193ce8c367f943a986c44532bb81bb7219436ec77a1f69698d210bdbc3"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/SHA256SUMS",
+      "exists": true,
+      "is_dir": false,
+      "size": 1590,
+      "sha256": "50fe24eb08868ecb7d5ab1bb466fb53bf159ba78e606d21ec52916aae30a9483"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/interactive/results/open-probes-cpu.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 2754,
+      "sha256": "db1ff98b63f146b16b4be0c9f44914de993a9a2763f20c3dbb3a3dea1c1a291b"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/interactive/tools/chat_probes.py",
+      "exists": true,
+      "is_dir": false,
+      "size": 4332,
+      "sha256": "df184b86f7a91d9f9baad8378f44360e59e45052f60ff013a5f7a41de1da5f5f"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh",
+      "exists": true,
+      "is_dir": false,
+      "size": 5444,
+      "sha256": "bd642d4b875b157524209ed0aa340d1cd7a45bee902e0c54d1b2558d064a0f97"
     },
     {
       "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/STATUS.md",

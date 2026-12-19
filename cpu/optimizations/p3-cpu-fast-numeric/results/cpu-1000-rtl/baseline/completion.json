@@ -1,0 +1,30 @@
+{
+  "status": "HOLD",
+  "formal_baseline": false,
+  "input_sha256": "149a4e7532d01234e339200a15f3aa8822e129b8f9616746d44abca302d23cff",
+  "records_expected": 1000,
+  "cpu_affinity": [
+    0,
+    1
+  ],
+  "aggregate_8gib_cap_validated": false,
+  "resource_limits": {
+    "memory.max": "max",
+    "memory.swap.max": "max",
+    "cpu.max": "max 100000"
+  },
+  "build_seconds": 60.09330004000003,
+  "target_run_complete": true,
+  "reason": "Target transcript collected; strict output join, adapter fault/protocol and remaining release gates still required",
+  "elapsed_seconds": 187.66643944299904,
+  "artifacts": {
+    "inputs.bin": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+    "console.log": "692e81a94d725b5afd324549e78b6bd816c4b9dc7d0a9de86495a3e9c376e23e",
+    "inputs.json": "ca64855596dbb1a358f226e0cd191095c03f6a2b77a53e1b97c5d96c86523fcb",
+    "build.log": "e2ac4a01b0a3e896127c6acf22ad786b8189e8149ca1670239f7872abf713c0a",
+    "soc/software/bios/bios.bin": "392c8b097b9c7ba4ab7e90694b743fceb47edad579ccb7bf3bf9cf240540f8bd",
+    "soc/gateware/obj_dir/Vsim": "589ef35bec3c21d5fb63ac97f669db998262304302250cda64b4ee8e0f507189",
+    "soc/gateware/sim.v": "7cdf29acd8cc8b17b869132dfb3f2d2efa6dcc73b58cec7d84fb98c3d0b0640c",
+    "soc/csr.csv": "4304b56aa4c706628b5656ebc6b2b27564bbff600492513aa639b2679b79732d"
+  }
+}

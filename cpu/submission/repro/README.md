@@ -4,7 +4,29 @@ Run under WSL/Linux from the repository root:
 
 ```bash
 bash cpu/submission/repro/run_cpu_audit.sh
+# CPU + GPU combined evidence regeneration/audit (prepared GPU WSL env):
+SKIP_GPU=0 bash reproduce_all_evidence.sh
+# CPU-only check:
+SKIP_GPU=1 bash reproduce_all_evidence.sh
+# optional full CPU 1000-case RTL replay (build ~2 min/arm, run ~2 min/arm):
+RUN_CPU_1000=1 SKIP_GPU=1 bash reproduce_all_evidence.sh
+# optional heavy GPU RTL replay (long):
+RUN_HEAVY=1 bash reproduce_all_evidence.sh
 ```
+
+The combined entry `reproduce_all_evidence.sh` calls this CPU audit (which
+re-verifies the raw 1000-case transcripts with `analyze_cpu_1000_rtl.py`), the
+ablation seed/input metadata script, B1 hand calculation, optional CPU 1000
+RTL replay (`RUN_CPU_1000=1`), and (unless `SKIP_GPU=1`) the GPU
+evidence/collection stages. GPU-specific Vortex/chipStar/OpenSTA/v3 assets
+still require the prepared WSL environment documented in `gpu/README.md` and
+`gpu/analysis/README.md`; APT/pinned Python/ORFS from-zero installation
+remains the upstream `gpu/sources/scripts/install_and_run_p1_p4.sh` boundary
+and is not fully automated here.  The CPU 1000-case replay additionally needs
+the generated `VexRiscv_Full_4k.v` and two LUT `.mem` files from a prepared
+CPU WSL workspace (documented in
+`cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh`).  These
+entries were validated on the prepared WSL host, not on a clean machine.
 
 This regenerates and checks the CPU evidence summaries currently in the
 working package:
@@ -13,12 +35,14 @@ working package:
 - `results/cpu_power_summary.json`
 - `results/a1_a2_evidence.json`
 - `results/submission_verification.json`
+- `cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/cpu-1000-rtl.json`
 
-It verifies the frozen CPU 1000-case baseline records, existing NanoChat
-evidence, final A2 physical signoff numbers/logs, model/SDF annotation counts
-and archived final A2 artifacts. It does **not** pretend to run the still-open
-full 1000-case four-location optimized matrix or the long Icarus SDF 11-token
-chat run; those are noted explicitly in the verification output.
+It verifies the frozen CPU 1000-case baseline records, the optimized RTL
+1000-case golden match/geomean, existing NanoChat evidence, final A2 physical
+signoff numbers/logs, model/SDF annotation counts and archived final A2
+artifacts. It does **not** pretend to run the still-open routed-netlist
+1000-case matrices or the long Icarus SDF 11-token chat run; those are noted
+explicitly in the verification output.
 
 Report B1 hand calculations and figures can be regenerated with:
 

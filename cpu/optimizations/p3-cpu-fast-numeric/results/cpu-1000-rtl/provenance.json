@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "experiment": "CPU 1000-case scalar operator kernel before/after P3 fast-numeric RTL replay",
+  "target": "VexRiscv_Full_4k RTL (same RTL and toolchain for both arms)",
+  "toolchain": {
+    "verilator": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "riscv_gcc": "riscv64-unknown-elf-gcc (14.2.0+19) 14.2.0",
+    "python": "Python 3.14.4",
+    "litex_venv": "/home/ywt/cpu-resignoff/mini/.venv"
+  },
+  "source_files": {
+    "baseline_scalar_c": "cpu/sources/software/student_mini_scalar.c",
+    "baseline_scalar_c_sha256": "9df7244eb3077dca32dec59da773c26f8df2efc1824530144435ab6c0098e37f",
+    "optimized_scalar_c": "cpu/optimizations/p3-cpu-fast-numeric/software/student_mini_scalar.c",
+    "optimized_scalar_c_sha256": "0b14ca3318f37560ae4a6e33d5409e521dd04915aa539d7fb853e0450561071b",
+    "scalar_patch": "cpu/optimizations/p3-cpu-fast-numeric/patches/0003-p3-cpu-fast-numeric-scalar-kernel.patch",
+    "scalar_patch_sha256": "07f88b96c23c6292a10ca4a3cba1a880c03eddaebef7de21a8f98d90964dd4dc",
+    "operator_scalar_c_sha256": "0033aeca594b264570c6d4ddfd03d11bb4c3c69e7d3b6238970a4120c065c910",
+    "student_mini_session_c_sha256": "1639f038ba677172bea4e7666664d611df754b2ab1df10a6bf91b91080b8bd10",
+    "scalar_mini_bios_makefile": "cpu/optimizations/p3-cpu-fast-numeric/tools/scalar_mini_bios.Makefile",
+    "scalar_mini_bios_makefile_sha256": "b427b4554110b4ddf7579bdde68ade6ea1d577bc7895b2aed49c868cf1b34eae",
+    "scaffold_run_patch": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/scaffold_run_student_mini_cpu.patch",
+    "scaffold_soc_patch": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/scaffold_soc.patch",
+    "frozen_vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "frozen_cpu_records_sha256": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6"
+  },
+  "note_on_scaffold": "The delivered minimal source snapshot omits three historical smoke-hook C files referenced by integration/litex/bios/Makefile; a scratch scalar_mini_bios Makefile includes the locked upstream BIOS plus student_mini_session/scalar/operator scalar objects. Both arms use the identical scaffold; the frozen baseline cpu.jsonl remains the pre-optimization PASS reference and its outputs/status match both fresh arms 1000/1000 (absolute cycles differ ~15% geomean because the original historical BIOS binary is not reconstructible from this snapshot).",
+  "arms": {
+    "baseline": {
+      "input_sha256": "149a4e7532d01234e339200a15f3aa8822e129b8f9616746d44abca302d23cff",
+      "records_expected": 1000,
+      "target_run_complete": true,
+      "build_seconds": 60.09330004000003,
+      "elapsed_seconds": 187.66643944299904,
+      "artifacts": {
+        "inputs.bin": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+        "console.log": "692e81a94d725b5afd324549e78b6bd816c4b9dc7d0a9de86495a3e9c376e23e",
+        "inputs.json": "ca64855596dbb1a358f226e0cd191095c03f6a2b77a53e1b97c5d96c86523fcb",
+        "build.log": "e2ac4a01b0a3e896127c6acf22ad786b8189e8149ca1670239f7872abf713c0a",
+        "soc/software/bios/bios.bin": "392c8b097b9c7ba4ab7e90694b743fceb47edad579ccb7bf3bf9cf240540f8bd",
+        "soc/gateware/obj_dir/Vsim": "589ef35bec3c21d5fb63ac97f669db998262304302250cda64b4ee8e0f507189",
+        "soc/gateware/sim.v": "7cdf29acd8cc8b17b869132dfb3f2d2efa6dcc73b58cec7d84fb98c3d0b0640c",
+        "soc/csr.csv": "4304b56aa4c706628b5656ebc6b2b27564bbff600492513aa639b2679b79732d"
+      },
+      "input_manifest_sha256": "0f697fedc011b33efe65c5a57ac91b25a97a5fa8e3c263105a3ee0514f891e44",
+      "input_bin_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+      "manifest_bindings_scalar": {
+        "software/student_mini_scalar.c": "9df7244eb3077dca32dec59da773c26f8df2efc1824530144435ab6c0098e37f",
+        "software/include/student_mini_scalar.h": "293c697925faaafabc729fd580a202f718b0f8d48b94226b0d26ad1683f3a688",
+        "software/operator_scalar.c": "0033aeca594b264570c6d4ddfd03d11bb4c3c69e7d3b6238970a4120c065c910"
+      },
+      "console_log_sha256": "692e81a94d725b5afd324549e78b6bd816c4b9dc7d0a9de86495a3e9c376e23e",
+      "console_log": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/baseline_console.log",
+      "bios_sha256": "392c8b097b9c7ba4ab7e90694b743fceb47edad579ccb7bf3bf9cf240540f8bd",
+      "sim_v_sha256": "7cdf29acd8cc8b17b869132dfb3f2d2efa6dcc73b58cec7d84fb98c3d0b0640c",
+      "work_dir_wsl": "/home/ywt/cpu-resignoff/scalar-1000/sources/build/student-mini/cpu/149a4e7532d01234e339200a15f3aa8822e129b8f9616746d44abca302d23cff"
+    },
+    "optimized": {
+      "input_sha256": "dfebdeb4c77c3916699b50807d66759aa15b5fd87e3553bdca3cf41bc577e7af",
+      "records_expected": 1000,
+      "target_run_complete": true,
+      "build_seconds": 60.406510786999206,
+      "elapsed_seconds": 169.44503519799946,
+      "artifacts": {
+        "inputs.bin": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+        "console.log": "923edf076a00cef4c7a3ce3079c8623119222eb8dbe51a072649c35320f6e65f",
+        "inputs.json": "0562c60c0413397c206f63e87edfab07101649f511dba35f39fb4ef69a232ad6",
+        "build.log": "56d92f4bbbcbdacd5ddd2b01f146ec963e6040a2c5ab9f39d92d5ec3ddecb311",
+        "soc/software/bios/bios.bin": "6908809862d75822373e155311cef4b627e78b1d2811677ed2d0fac4b711bd9c",
+        "soc/gateware/obj_dir/Vsim": "9f530209cac76d695fbdfb57e18b06846a54bab60bbf1f8e980b6f6c09ff2ac5",
+        "soc/gateware/sim.v": "319491f3478fce36f08a304073fcfd83ac528c714357bac4648f6413225890f7",
+        "soc/csr.csv": "1fa4f3011dc38026e50f136062da0717692f4c22a8d8f84a964050536bf6a38a"
+      },
+      "input_manifest_sha256": "b474fd162bd2519c2eced2659a448eb0bcaec78595707375b9b3f35e76802aea",
+      "input_bin_sha256": "baafeaeb6b75e03a6df72a6841d043140154d74bfcbede6011eaf69948c83bf6",
+      "manifest_bindings_scalar": {
+        "software/student_mini_scalar.c": "0b14ca3318f37560ae4a6e33d5409e521dd04915aa539d7fb853e0450561071b",
+        "software/include/student_mini_scalar.h": "293c697925faaafabc729fd580a202f718b0f8d48b94226b0d26ad1683f3a688",
+        "software/operator_scalar.c": "0033aeca594b264570c6d4ddfd03d11bb4c3c69e7d3b6238970a4120c065c910"
+      },
+      "console_log_sha256": "923edf076a00cef4c7a3ce3079c8623119222eb8dbe51a072649c35320f6e65f",
+      "console_log": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/optimized_console.log",
+      "bios_sha256": "6908809862d75822373e155311cef4b627e78b1d2811677ed2d0fac4b711bd9c",
+      "sim_v_sha256": "319491f3478fce36f08a304073fcfd83ac528c714357bac4648f6413225890f7",
+      "work_dir_wsl": "/home/ywt/cpu-resignoff/scalar-1000/sources/build/student-mini/cpu/dfebdeb4c77c3916699b50807d66759aa15b5fd87e3553bdca3cf41bc577e7af"
+    }
+  },
+  "analysis": {
+    "script": "cpu/submission/scripts/analyze_cpu_1000_rtl.py",
+    "script_sha256": "6b1fc956b14a0f263355afabc58a2e9a1ae8a9b4b05bec2c8ebd8fd29e94956e",
+    "result_json": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/cpu-1000-rtl.json",
+    "result_json_sha256": "b97aa55a2890912e94a74872519aca8edf9a74862e57ed0723567e061fb7cc08",
+    "raw_sha256sums": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/SHA256SUMS",
+    "raw_sha256sums_sha256": "50fe24eb08868ecb7d5ab1bb466fb53bf159ba78e606d21ec52916aae30a9483"
+  }
+}

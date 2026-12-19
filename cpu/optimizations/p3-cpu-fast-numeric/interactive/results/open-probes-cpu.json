@@ -1,0 +1,114 @@
+{
+  "target": "VexRiscv_Full_4k RTL interactive chat (optimized CPU P3 build)",
+  "questions": [
+    {
+      "question": "根号5=？",
+      "done": true,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "text": "我无法获知实时天气。",
+      "cycles": 9663117,
+      "instructions": 6472184,
+      "status_line": "STUDENT_CHAT_STATUS status=0 count=11 cycles=0:9663117 instructions=0:6472184 ibus_bytes=0:1015872 dbus_bytes=0:1693676 dma_bytes=0:0"
+    },
+    {
+      "question": "根号5等于几？",
+      "done": true,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "text": "我无法获知实时天气。",
+      "cycles": 10640366,
+      "instructions": 7124349,
+      "status_line": "STUDENT_CHAT_STATUS status=0 count=11 cycles=0:10640366 instructions=0:7124349 ibus_bytes=0:1127616 dbus_bytes=0:1871054 dma_bytes=0:0"
+    },
+    {
+      "question": "你好吗？",
+      "done": true,
+      "tokens": [
+        23,
+        52,
+        109,
+        4
+      ],
+      "text": "你好！",
+      "cycles": 4224618,
+      "instructions": 2800128,
+      "status_line": "STUDENT_CHAT_STATUS status=0 count=4 cycles=0:4224618 instructions=0:2800128 ibus_bytes=0:478848 dbus_bytes=0:739540 dma_bytes=0:0"
+    },
+    {
+      "question": "你是谁",
+      "done": true,
+      "tokens": [
+        67,
+        73,
+        58,
+        30,
+        68,
+        8,
+        4
+      ],
+      "text": "我是小助手。",
+      "cycles": 5804946,
+      "instructions": 3878655,
+      "status_line": "STUDENT_CHAT_STATUS status=0 count=7 cycles=0:5804946 instructions=0:3878655 ibus_bytes=0:618816 dbus_bytes=0:999790 dma_bytes=0:0"
+    },
+    {
+      "question": "3+4是多少？",
+      "done": true,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ],
+      "text": "我无法获知实时天气。",
+      "cycles": 10631303,
+      "instructions": 7122096,
+      "status_line": "STUDENT_CHAT_STATUS status=0 count=11 cycles=0:10631303 instructions=0:7122096 ibus_bytes=0:1124896 dbus_bytes=0:1857326 dma_bytes=0:0"
+    },
+    {
+      "question": "一加一？",
+      "done": true,
+      "tokens": [
+        92,
+        16,
+        15,
+        8,
+        4
+      ],
+      "text": "等于二。",
+      "cycles": 4871017,
+      "instructions": 3234267,
+      "status_line": "STUDENT_CHAT_STATUS status=0 count=5 cycles=0:4871017 instructions=0:3234267 ibus_bytes=0:539232 dbus_bytes=0:858528 dma_bytes=0:0"
+    }
+  ]
+}

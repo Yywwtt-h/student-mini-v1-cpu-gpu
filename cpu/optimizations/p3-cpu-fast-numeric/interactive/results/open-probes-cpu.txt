@@ -1,0 +1,179 @@
+[xgmii_ethernet] loaded (0x55e08b38c060)
+[jtagremote] loaded (0x55e08b38c060)
+[clocker] loaded
+[gmii_ethernet] loaded (0x55e08b38c060)
+[spdeeprom] loaded (addr = 0x0)
+[serial2console] loaded (0x55e08b38c060)
+[serial2tcp] loaded (0x55e08b38c060)
+[ethernet] loaded (0x55e08b38c060)
+[clocker] sys_clk: freq_hz=1000000, phase_deg=0
+
+[1m        __   _ __      _  __[0m
+[1m       / /  (_) /____ | |/_/[0m
+[1m      / /__/ / __/ -_)>  <[0m
+[1m     /____/_/\__/\__/_/|_|[0m
+[1m   Build your hardware, easily![0m
+
+ (c) Copyright 2012-2024 Enjoy-Digital
+ (c) Copyright 2007-2015 M-Labs
+
+ BIOS CRC passed (66ff4750)
+
+ LiteX git sha1: --------
+
+--=============== [1mSoC[0m ==================--
+[1mCPU[0m:		VexRiscv_Full @ 1MHz
+[1mBUS[0m:		wishbone 32-bit @ 4GiB
+[1mCSR[0m:		32-bit data
+[1mROM[0m:		128.0KiB
+[1mSRAM[0m:		8.0KiB
+[1mL2[0m:		8.0KiB
+[1mSDRAM[0m:		256.0MiB 128-bit @ 1MT/s (CL-2 CWL-2)
+[1mMAIN-RAM[0m:	256.0MiB
+
+--========== [1mInitialization[0m ============--
+
+Initializing SDRAM @0x40000000...
+Switching SDRAM to software control.
+Switching SDRAM to hardware control.
+
+STUDENT_CHAT_READY
+student-mini> 根号5=？
+STUDENT_CHAT_BEGIN prompt_tokens=8
+STUDENT_CHAT_STATUS status=0 count=11 cycles=0:9663117 instructions=0:6472184 ibus_bytes=0:1015872 dbus_bytes=0:1693676 dma_bytes=0:0
+A2_ITL 10599908 STATUS
+STUDENT_CHAT_TOKEN step=0 token=67
+A2_ITL 10606953 TOKEN 0 67
+STUDENT_CHAT_TOKEN step=1 token=69
+A2_ITL 10614033 TOKEN 1 69
+STUDENT_CHAT_TOKEN step=2 token=84
+A2_ITL 10621113 TOKEN 2 84
+STUDENT_CHAT_TOKEN step=3 token=97
+A2_ITL 10628193 TOKEN 3 97
+STUDENT_CHAT_TOKEN step=4 token=90
+A2_ITL 10635306 TOKEN 4 90
+STUDENT_CHAT_TOKEN step=5 token=56
+A2_ITL 10642386 TOKEN 5 56
+STUDENT_CHAT_TOKEN step=6 token=71
+A2_ITL 10649466 TOKEN 6 71
+STUDENT_CHAT_TOKEN step=7 token=51
+A2_ITL 10656546 TOKEN 7 51
+STUDENT_CHAT_TOKEN step=8 token=82
+A2_ITL 10663626 TOKEN 8 82
+STUDENT_CHAT_TOKEN step=9 token=8
+A2_ITL 10670132 TOKEN 9 8
+STUDENT_CHAT_TOKEN step=10 token=4
+A2_ITL 10677212 TOKEN 10 4
+STUDENT_CHAT_TEXT 我无法获知实时天气。
+STUDENT_CHAT_DONE count=11 p1=1 p2=10 p3=36
+A2_ITL 10695034 DONE
+student-mini> 根号5等于几？
+STUDENT_CHAT_BEGIN prompt_tokens=10
+STUDENT_CHAT_STATUS status=0 count=11 cycles=0:10640366 instructions=0:7124349 ibus_bytes=0:1127616 dbus_bytes=0:1871054 dma_bytes=0:0
+A2_ITL 21418941 STATUS
+STUDENT_CHAT_TOKEN step=0 token=67
+A2_ITL 21425986 TOKEN 0 67
+STUDENT_CHAT_TOKEN step=1 token=69
+A2_ITL 21433066 TOKEN 1 69
+STUDENT_CHAT_TOKEN step=2 token=84
+A2_ITL 21440146 TOKEN 2 84
+STUDENT_CHAT_TOKEN step=3 token=97
+A2_ITL 21447226 TOKEN 3 97
+STUDENT_CHAT_TOKEN step=4 token=90
+A2_ITL 21454339 TOKEN 4 90
+STUDENT_CHAT_TOKEN step=5 token=56
+A2_ITL 21461419 TOKEN 5 56
+STUDENT_CHAT_TOKEN step=6 token=71
+A2_ITL 21468499 TOKEN 6 71
+STUDENT_CHAT_TOKEN step=7 token=51
+A2_ITL 21475579 TOKEN 7 51
+STUDENT_CHAT_TOKEN step=8 token=82
+A2_ITL 21482659 TOKEN 8 82
+STUDENT_CHAT_TOKEN step=9 token=8
+A2_ITL 21489165 TOKEN 9 8
+STUDENT_CHAT_TOKEN step=10 token=4
+A2_ITL 21496245 TOKEN 10 4
+STUDENT_CHAT_TEXT 我无法获知实时天气。
+STUDENT_CHAT_DONE count=11 p1=1 p2=10 p3=40
+A2_ITL 21514067 DONE
+student-mini> 你好吗？
+STUDENT_CHAT_BEGIN prompt_tokens=7
+STUDENT_CHAT_STATUS status=0 count=4 cycles=0:4224618 instructions=0:2800128 ibus_bytes=0:478848 dbus_bytes=0:739540 dma_bytes=0:0
+A2_ITL 25800471 STATUS
+STUDENT_CHAT_TOKEN step=0 token=23
+A2_ITL 25807516 TOKEN 0 23
+STUDENT_CHAT_TOKEN step=1 token=52
+A2_ITL 25814596 TOKEN 1 52
+STUDENT_CHAT_TOKEN step=2 token=109
+A2_ITL 25822250 TOKEN 2 109
+STUDENT_CHAT_TOKEN step=3 token=4
+A2_ITL 25828756 TOKEN 3 4
+STUDENT_CHAT_TEXT 你好！
+STUDENT_CHAT_DONE count=4 p1=1 p2=3 p3=20
+A2_ITL 25842351 DONE
+student-mini> 你是谁
+STUDENT_CHAT_BEGIN prompt_tokens=6
+STUDENT_CHAT_STATUS status=0 count=7 cycles=0:5804946 instructions=0:3878655 ibus_bytes=0:618816 dbus_bytes=0:999790 dma_bytes=0:0
+A2_ITL 31707456 STATUS
+STUDENT_CHAT_TOKEN step=0 token=67
+A2_ITL 31714501 TOKEN 0 67
+STUDENT_CHAT_TOKEN step=1 token=73
+A2_ITL 31721581 TOKEN 1 73
+STUDENT_CHAT_TOKEN step=2 token=58
+A2_ITL 31728661 TOKEN 2 58
+STUDENT_CHAT_TOKEN step=3 token=30
+A2_ITL 31735741 TOKEN 3 30
+STUDENT_CHAT_TOKEN step=4 token=68
+A2_ITL 31742854 TOKEN 4 68
+STUDENT_CHAT_TOKEN step=5 token=8
+A2_ITL 31749360 TOKEN 5 8
+STUDENT_CHAT_TOKEN step=6 token=4
+A2_ITL 31755866 TOKEN 6 4
+STUDENT_CHAT_TEXT 我是小助手。
+STUDENT_CHAT_DONE count=7 p1=1 p2=6 p3=24
+A2_ITL 31770751 DONE
+student-mini> 3+4是多少？
+STUDENT_CHAT_BEGIN prompt_tokens=10
+STUDENT_CHAT_STATUS status=0 count=11 cycles=0:10631303 instructions=0:7122096 ibus_bytes=0:1124896 dbus_bytes=0:1857326 dma_bytes=0:0
+A2_ITL 42476930 STATUS
+STUDENT_CHAT_TOKEN step=0 token=67
+A2_ITL 42483975 TOKEN 0 67
+STUDENT_CHAT_TOKEN step=1 token=69
+A2_ITL 42491055 TOKEN 1 69
+STUDENT_CHAT_TOKEN step=2 token=84
+A2_ITL 42498135 TOKEN 2 84
+STUDENT_CHAT_TOKEN step=3 token=97
+A2_ITL 42505215 TOKEN 3 97
+STUDENT_CHAT_TOKEN step=4 token=90
+A2_ITL 42512328 TOKEN 4 90
+STUDENT_CHAT_TOKEN step=5 token=56
+A2_ITL 42519408 TOKEN 5 56
+STUDENT_CHAT_TOKEN step=6 token=71
+A2_ITL 42526488 TOKEN 6 71
+STUDENT_CHAT_TOKEN step=7 token=51
+A2_ITL 42533568 TOKEN 7 51
+STUDENT_CHAT_TOKEN step=8 token=82
+A2_ITL 42540648 TOKEN 8 82
+STUDENT_CHAT_TOKEN step=9 token=8
+A2_ITL 42547154 TOKEN 9 8
+STUDENT_CHAT_TOKEN step=10 token=4
+A2_ITL 42554234 TOKEN 10 4
+STUDENT_CHAT_TEXT 我无法获知实时天气。
+STUDENT_CHAT_DONE count=11 p1=1 p2=10 p3=40
+A2_ITL 42572070 DONE
+student-mini> 一加一？
+STUDENT_CHAT_BEGIN prompt_tokens=7
+STUDENT_CHAT_STATUS status=0 count=5 cycles=0:4871017 instructions=0:3234267 ibus_bytes=0:539232 dbus_bytes=0:858528 dma_bytes=0:0
+A2_ITL 47500587 STATUS
+STUDENT_CHAT_TOKEN step=0 token=92
+A2_ITL 47507632 TOKEN 0 92
+STUDENT_CHAT_TOKEN step=1 token=16
+A2_ITL 47514712 TOKEN 1 16
+STUDENT_CHAT_TOKEN step=2 token=15
+A2_ITL 47521792 TOKEN 2 15
+STUDENT_CHAT_TOKEN step=3 token=8
+A2_ITL 47528298 TOKEN 3 8
+STUDENT_CHAT_TOKEN step=4 token=4
+A2_ITL 47534837 TOKEN 4 4
+STUDENT_CHAT_TEXT 等于二。
+STUDENT_CHAT_DONE count=5 p1=1 p2=4 p3=22

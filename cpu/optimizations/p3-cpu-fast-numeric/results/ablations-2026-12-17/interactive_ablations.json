@@ -19,7 +19,27 @@
       8,
       4
     ],
-    "wall_seconds": 12.91
+    "wall_seconds": 12.91,
+    "seed": 0,
+    "seed_semantics": "deterministic argmax decoding; no RNG",
+    "input_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_manifest_sha256": "9c595583c7de365a2906ea844fe414f29bf35619e992c65845f50a012e66c5dd",
+    "image_header_sha256": "b46cdc4a85fbc1d259e0923f754e619430c4e12b4ffe8ee3f5504c03fdaa60ab",
+    "image_directory": "/home/ywt/cpu-resignoff/mini/sqrt5-image",
+    "image_bytes": 1066432,
+    "question": "根号5=？",
+    "prompt_tokens": [
+      1,
+      2,
+      5,
+      5,
+      5,
+      5,
+      111,
+      3
+    ],
+    "model": "NanoChat 11344 int8 params (frozen ptq.npz deployed image)"
   },
   "baseline": {
     "run_rc": 0,
@@ -41,7 +61,27 @@
       8,
       4
     ],
-    "wall_seconds": 15.66
+    "wall_seconds": 15.66,
+    "seed": 0,
+    "seed_semantics": "deterministic argmax decoding; no RNG",
+    "input_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_manifest_sha256": "9c595583c7de365a2906ea844fe414f29bf35619e992c65845f50a012e66c5dd",
+    "image_header_sha256": "b46cdc4a85fbc1d259e0923f754e619430c4e12b4ffe8ee3f5504c03fdaa60ab",
+    "image_directory": "/home/ywt/cpu-resignoff/mini/sqrt5-image",
+    "image_bytes": 1066432,
+    "question": "根号5=？",
+    "prompt_tokens": [
+      1,
+      2,
+      5,
+      5,
+      5,
+      5,
+      111,
+      3
+    ],
+    "model": "NanoChat 11344 int8 params (frozen ptq.npz deployed image)"
   },
   "no_q5_fast": {
     "run_rc": 0,
@@ -63,7 +103,27 @@
       8,
       4
     ],
-    "wall_seconds": 16.03
+    "wall_seconds": 16.03,
+    "seed": 0,
+    "seed_semantics": "deterministic argmax decoding; no RNG",
+    "input_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_manifest_sha256": "9c595583c7de365a2906ea844fe414f29bf35619e992c65845f50a012e66c5dd",
+    "image_header_sha256": "b46cdc4a85fbc1d259e0923f754e619430c4e12b4ffe8ee3f5504c03fdaa60ab",
+    "image_directory": "/home/ywt/cpu-resignoff/mini/sqrt5-image",
+    "image_bytes": 1066432,
+    "question": "根号5=？",
+    "prompt_tokens": [
+      1,
+      2,
+      5,
+      5,
+      5,
+      5,
+      111,
+      3
+    ],
+    "model": "NanoChat 11344 int8 params (frozen ptq.npz deployed image)"
   },
   "no_q22_fast": {
     "run_rc": 0,
@@ -85,7 +145,27 @@
       8,
       4
     ],
-    "wall_seconds": 14.52
+    "wall_seconds": 14.52,
+    "seed": 0,
+    "seed_semantics": "deterministic argmax decoding; no RNG",
+    "input_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_manifest_sha256": "9c595583c7de365a2906ea844fe414f29bf35619e992c65845f50a012e66c5dd",
+    "image_header_sha256": "b46cdc4a85fbc1d259e0923f754e619430c4e12b4ffe8ee3f5504c03fdaa60ab",
+    "image_directory": "/home/ywt/cpu-resignoff/mini/sqrt5-image",
+    "image_bytes": 1066432,
+    "question": "根号5=？",
+    "prompt_tokens": [
+      1,
+      2,
+      5,
+      5,
+      5,
+      5,
+      111,
+      3
+    ],
+    "model": "NanoChat 11344 int8 params (frozen ptq.npz deployed image)"
   },
   "no_inline": {
     "run_rc": 0,
@@ -107,6 +187,26 @@
       8,
       4
     ],
-    "wall_seconds": 12.98
+    "wall_seconds": 12.98,
+    "seed": 0,
+    "seed_semantics": "deterministic argmax decoding; no RNG",
+    "input_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+    "image_manifest_sha256": "9c595583c7de365a2906ea844fe414f29bf35619e992c65845f50a012e66c5dd",
+    "image_header_sha256": "b46cdc4a85fbc1d259e0923f754e619430c4e12b4ffe8ee3f5504c03fdaa60ab",
+    "image_directory": "/home/ywt/cpu-resignoff/mini/sqrt5-image",
+    "image_bytes": 1066432,
+    "question": "根号5=？",
+    "prompt_tokens": [
+      1,
+      2,
+      5,
+      5,
+      5,
+      5,
+      111,
+      3
+    ],
+    "model": "NanoChat 11344 int8 params (frozen ptq.npz deployed image)"
   }
 }

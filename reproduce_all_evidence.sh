@@ -1,0 +1,51 @@
+#!/usr/bin/env bash
+# Unified CPU + GPU evidence regeneration and audit entry point.
+#
+# Environment:
+#   - CPU audit/hand-calc scripts need Python 3 and the repository tree.
+#   - GPU evidence/collect stages need the prepared GPU WSL environment
+#     documented in gpu/README.md and gpu/analysis/README.md.
+#   - Clean-room tool installation is handled upstream by
+#     gpu/sources/scripts/install_and_run_p1_p4.sh for APT/pinned Python/
+#     OpenROAD-SKY130; GPU-specific Vortex/chipStar/OpenSTA/v3 assets must be
+#     prepared as documented there.  Set SKIP_GPU=1 to run only CPU audits.
+#   - Set RUN_HEAVY=1 to additionally replay long P2/Nano RTL matrices.
+#   - Set RUN_CPU_1000=1 to rebuild/replay both CPU 1000-case RTL arms (WSL).
+set -euo pipefail
+ROOT=$(cd "$(dirname "$0")" && pwd)
+cd "$ROOT"
+PY=${PYTHON:-python3}
+
+echo "== CPU evidence audit =="
+bash cpu/submission/repro/run_cpu_audit.sh
+$PY cpu/submission/scripts/add_ablation_provenance.py
+$PY cpu/submission/scripts/b1_hand_calc.py
+
+if [ "${RUN_CPU_1000:-0}" = "1" ]; then
+  echo "== CPU 1000-case RTL replay =="
+  bash cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh --arm both
+fi
+
+if [ "${SKIP_GPU:-0}" = "1" ]; then
+  echo "SKIP_GPU=1: skipped GPU evidence stages"
+  exit 0
+fi
+
+if [ -d /home/ywt/gpu-resignoff/sources/build/student-mini/gpu-platform-rtl ]; then
+  echo "== GPU report evidence =="
+  SKIP_STA_FIELDS=${SKIP_STA_FIELDS:-1} bash gpu/analysis/reproduce_gpu_all.sh evidence
+  echo "== GPU metric collection =="
+  bash gpu/analysis/reproduce_gpu_all.sh collect
+else
+  echo "Prepared GPU WSL environment (/home/ywt/gpu-resignoff) not found; skipping GPU evidence stages."
+fi
+
+if [ "${RUN_HEAVY:-0}" = "1" ]; then
+  echo "== Heavy GPU RTL replays =="
+  bash gpu/optimizations/p2-gpu-fast-numeric/tools/build_p2_rtl.sh
+  for k in 0 1 2 3; do bash gpu/optimizations/p2-gpu-fast-numeric/tools/run_p2_rtl.sh "$k" 4; done
+  W=$(cat /home/ywt/gpu-resignoff/p2-gpu-work.txt)
+  $PY gpu/optimizations/p2-gpu-fast-numeric/tools/collect_p2_full1000.py --work "$W"
+  bash gpu/analysis/reproduce_gpu_all.sh nano-run
+fi
+echo "All requested evidence stages completed."

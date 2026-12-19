@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "purpose": "Per-run seed/input provenance for CPU interactive ablations (2026-12-17)",
+  "image_directory": "/home/ywt/cpu-resignoff/mini/sqrt5-image",
+  "image_bytes": 1066432,
+  "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
+  "image_manifest_sha256": "9c595583c7de365a2906ea844fe414f29bf35619e992c65845f50a012e66c5dd",
+  "image_header_sha256": "b46cdc4a85fbc1d259e0923f754e619430c4e12b4ffe8ee3f5504c03fdaa60ab",
+  "seed": 0,
+  "seed_semantics": "deterministic argmax decoding; no RNG",
+  "question": "根号5=？",
+  "prompt_tokens": [
+    1,
+    2,
+    5,
+    5,
+    5,
+    5,
+    111,
+    3
+  ],
+  "variants": {
+    "baseline": {
+      "record_source": "cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/interactive_ablations.json#baseline",
+      "transcript": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/baseline_chat.log",
+      "transcript_sha256": "cb3ff69c16c0366fb427fe5140e9f5ace9216fc862465c9c4bb73a78b1ed6dd2",
+      "cycles": 12061254,
+      "instructions": 6810187,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ]
+    },
+    "no_inline": {
+      "record_source": "cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/interactive_ablations.json#no_inline",
+      "transcript": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/no_inline_chat.log",
+      "transcript_sha256": "62e99189bed6ca04914e4d3152b4970411ea63b53da404e26875d85a0d37aedf",
+      "cycles": 9961161,
+      "instructions": 6469150,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ]
+    },
+    "no_q22_fast": {
+      "record_source": "cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/interactive_ablations.json#no_q22_fast",
+      "transcript": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/no_q22_fast_chat.log",
+      "transcript_sha256": "c4e500c1f773bf7d1b40352f2e604db54af216c0584a5b74780fb421b4ec6d7c",
+      "cycles": 10932018,
+      "instructions": 6596851,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ]
+    },
+    "no_q5_fast": {
+      "record_source": "cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/interactive_ablations.json#no_q5_fast",
+      "transcript": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/no_q5_fast_chat.log",
+      "transcript_sha256": "503121b0f619a2b303e74123cf1b5d5a8b953e8e2be4d0927b320202702b88c4",
+      "cycles": 12245980,
+      "instructions": 6604765,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ]
+    },
+    "optimized": {
+      "record_source": "cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/interactive_ablations.json#optimized",
+      "transcript": "/mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/ablations-2026-12-17/optimized_chat.log",
+      "transcript_sha256": "6c2e1fa2da49dcdb30102bf9c10a71c69db916188f5d6405f265dde733b89a81",
+      "cycles": 9663201,
+      "instructions": 6472184,
+      "tokens": [
+        67,
+        69,
+        84,
+        97,
+        90,
+        56,
+        71,
+        51,
+        82,
+        8,
+        4
+      ]
+    }
+  }
+}

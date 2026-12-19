@@ -81,19 +81,34 @@ The generated `results/evidence_audit.json` records the current evidence state:
   (also generates `results/submission_verification.json`).
 - A1/A2 baseline evidence summary: `results/a1_a2_evidence.json`.
 - CPU power summary: `results/cpu_power_summary.json`.
+- CPU D.1 full 1000-case before/after RTL replay (2026-12-19):
+  `cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/` with raw
+  `raw/{baseline,optimized}_console.log`, `cpu-1000-rtl.json` and
+  `provenance.json`.  Both arms match golden 1000/1000; per-case cycle geomean
+  1.34205x (+34.20%; P1 1.18770x, P2 1.42127x, P3 1.42945x), 999 faster /
+  1 slower (`P1-MINI-29` seed 2, -6.88% speedup).
+- CPU A3.2 extra open-question probes (same optimized interactive RTL):
+  `cpu/optimizations/p3-cpu-fast-numeric/interactive/results/open-probes-cpu.json`
+  and `.txt` (`根号5等于几？` honest fallback, `你好吗？`/`你是谁`/`一加一？`
+  reasonable answers, `3+4是多少？` honest failure recorded).
+- Unified entry: repo-root `reproduce_all_evidence.sh` (`SKIP_GPU=1` CPU-only);
+  CPU 1000-case replay entry
+  `cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh`.
 
 ## Known gaps to close
 
-1. CPU A2 full four-location matrix: baseline RTL records exist; baseline
-   routed netlist, optimized RTL full 1000-case matrix, and optimized routed
-   netlist runs still need to be produced with the same golden comparison.
+1. CPU A2 full four-location matrix: baseline RTL (`cpu.jsonl`) and optimized
+   RTL (`results/cpu-1000-rtl/`) exist; baseline routed netlist and optimized
+   routed netlist full 1000-case runs still need to be produced with the same
+   golden comparison.
 2. Icarus SDF full 11-token chat completion and timing-violation count
    (restarted 2026-12-17 in `sim_final_fixed/` with fixed `tb_sdf.sv`).
    GDS merge is still blocked on host by missing KLayout/ROM-bank GDS; routed
    DEF/netlist/SPEF/SDF/SDC and OpenROAD DRC/antenna evidence exist.
-3. CPU D1/D2 full 1000-case geometric mean and valid-promotion matrix remain
-   open; final A2 activity power replay is not yet run.  Single-question D3
-   ablations and D4 per-token/first-token/whole-session measurements are now
-   written in the report.
-4. Unified end-to-end reproduction entry point (tool install -> full matrix ->
-   Icarus SDF audit) still needs to be assembled.
+3. CPU D.1 optimized RTL 1000-case geomean is measured; D.2 valid-promotion
+   routed-netlist matrix remains open; final A2 activity power replay is not
+   yet run.  Single-question D.3 ablations and D.4 per-token/first-token/
+   whole-session measurements are in the report.
+4. Clean-machine end-to-end tool installation / one-command validation (the
+   current combined entry runs on the prepared WSL host; upstream install is
+   `gpu/sources/scripts/install_and_run_p1_p4.sh`).

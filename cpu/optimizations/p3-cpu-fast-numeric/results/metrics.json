@@ -5,8 +5,29 @@
   "operator": "p3",
   "date": "2026-12-07",
   "question": "根号5=？",
-  "prompt_tokens": [1, 2, 5, 5, 5, 5, 111, 3],
-  "generated_tokens": [67, 69, 84, 97, 90, 56, 71, 51, 82, 8, 4],
+  "prompt_tokens": [
+    1,
+    2,
+    5,
+    5,
+    5,
+    5,
+    111,
+    3
+  ],
+  "generated_tokens": [
+    67,
+    69,
+    84,
+    97,
+    90,
+    56,
+    71,
+    51,
+    82,
+    8,
+    4
+  ],
   "generated_text": "我无法获知实时天气。",
   "image_size_bytes": 1066432,
   "image_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3",
@@ -34,7 +55,7 @@
     "cpu_cycles_saved": 2162415,
     "cpu_cycles_percent": 18.232,
     "p3_cycles_saved": 819143,
-    "p3_cycles_percent": 45.710,
+    "p3_cycles_percent": 45.71,
     "instructions_percent": 4.963,
     "ibus_bytes_percent": 69.691,
     "dbus_bytes_percent": 7.909,
@@ -51,5 +72,8 @@
     "host_c_preflight": "12/12 token/hidden/logits bit-exact",
     "interactive_chat": "12/12 frozen CPU questions token-exact",
     "tokens_unchanged": true
-  }
+  },
+  "seed": 0,
+  "seed_semantics": "deterministic argmax decoding; no RNG",
+  "input_sha256": "ac09f07caeb1085ea267869a47dbe088da8f0420bc6711b8030da00e727cb6d3"
 }
