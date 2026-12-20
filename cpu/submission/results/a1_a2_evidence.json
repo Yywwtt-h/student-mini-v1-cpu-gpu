@@ -200,9 +200,9 @@
   },
   "four_location_status": {
     "pre_optimization_rtl": "present (cpu.jsonl, backend vexriscv-rtl/cpu-protocol-run)",
-    "pre_optimization_routed_netlist": "not present as a full 1000-case CPU matrix",
+    "pre_optimization_routed_netlist": "present: final A2 routed netlist 6_final.v with baseline scalar-1000 firmware in results/cpu-1000-gate/cpu-1000-gate.json (1000/1000 golden; identical netlist and scaffolding as optimized arm)",
     "post_optimization_rtl": "present: full 1000-case scalar-kernel RTL replay in results/cpu-1000-rtl/cpu-1000-rtl.json; optimized output/status/primitive/selection match golden 1000/1000",
-    "post_optimization_routed_netlist": "not present as a full 1000-case CPU matrix; final A2 netlist/SDF available at results/final-2026-12-16 and zero-delay Verilator gate-level 11-token chat passes"
+    "post_optimization_routed_netlist": "present: final A2 routed netlist 6_final.v with optimized scalar-1000 firmware in results/cpu-1000-gate/cpu-1000-gate.json (1000/1000 golden; all gate cycles/instructions/ibus/dbus counters equal the RTL replay case by case)"
   },
   "cpu_1000_rtl_d1": {
     "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/cpu-1000-rtl.json",
@@ -224,6 +224,33 @@
     "raw_logs": {
       "baseline": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/baseline_console.log",
       "optimized": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/optimized_console.log"
+    }
+  },
+  "cpu_1000_gate_d2": {
+    "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/cpu-1000-gate.json",
+    "sha256": "275d4de427026f3478c5e251a7fb3e602ca3f67089e03b8740a7bba69a1f8391",
+    "cases": 1000,
+    "netlist_sha256": "70ccf7857683a948b32a80602de488075868bb97e2224cf8555d099f4de9e0e0",
+    "geomean_speedup": 1.3420476634339902,
+    "geomean_speedup_pct": 34.204766343399015,
+    "by_operator_geomean_speedup": {
+      "p1": 1.187695842049083,
+      "p2": 1.4212678198985398,
+      "p3": 1.4294463974403153
+    },
+    "baseline_cycles_sum": 41400352,
+    "optimized_cycles_sum": 27900930,
+    "output_match_baseline_vs_golden": true,
+    "output_match_optimized_vs_golden": true,
+    "output_match_optimized_vs_frozen_record": true,
+    "faster_cases": 999,
+    "equal_cases": 0,
+    "slower_cases": 1,
+    "gate_vs_rtl_all_1000_identical": true,
+    "gate_engine": "Verilator 5.032 --binary -O2 zero-delay functional cells_timing.v + macro_sim_model.v + sdram_model.v + 13 ROM-bank behavioral models + router netlist 6_final.v; UART console capture testbench tb_scalar.sv",
+    "raw_logs": {
+      "baseline": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/baseline_console.log",
+      "optimized": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/optimized_console.log"
     }
   }
 }

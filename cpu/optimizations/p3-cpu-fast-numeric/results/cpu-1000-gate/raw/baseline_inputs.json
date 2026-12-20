@@ -1,0 +1,14 @@
+{
+  "arm": "baseline",
+  "rtl_gateware_dir_wsl": "/home/ywt/cpu-resignoff/scalar-1000/sources/build/student-mini/cpu/149a4e7532d01234e339200a15f3aa8822e129b8f9616746d44abca302d23cff/soc/gateware",
+  "sim_rom_words": 10440,
+  "sim_rom_sha256": "9260d3a4effb01a068b7545a982d818c4da310c3723a1a1c8b0543b99e4e4f49",
+  "sim_mem_sha256": {
+    "sim_mem_1.init": "32271c1643ede0c0fb73c3d16daa4502ae58380926bd0c92c61735dfee8cecf2",
+    "sim_mem_2.init": "4950cd5f068e04b928ba48446a14bb3cd09b9012fbc0600032fa4597884440e2",
+    "sim_mem_3.init": "851946906ee1bcd471e20f9ef18cf709a83da96f6dd10f2bd60ee84ca85fb1a7",
+    "sim_mem_4.init": "9c20e75a3c9e47ba6dc0011c0805dcde04614926dd6ee6325a9465b012e326d9"
+  },
+  "bios_sha256": "392c8b097b9c7ba4ab7e90694b743fceb47edad579ccb7bf3bf9cf240540f8bd",
+  "netlist_sha256": "70ccf7857683a948b32a80602de488075868bb97e2224cf8555d099f4de9e0e0"
+}

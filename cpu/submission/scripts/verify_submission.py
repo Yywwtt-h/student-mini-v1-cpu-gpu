@@ -77,6 +77,23 @@ def main():
                         {"geomean_speedup": d1.get("geomean_speedup"),
                          "faster": d1.get("faster_cases"),
                          "slower": d1.get("slower_cases")}))
+    d2 = audit.get("cpu_1000_gate_d2", {})
+    checks.append(check("routed_gate_cpu_1000_golden_match",
+                        d2.get("cases") == 1000
+                        and d2.get("output_match_baseline_vs_golden") is True
+                        and d2.get("output_match_optimized_vs_golden") is True
+                        and d2.get("output_match_optimized_vs_frozen_record") is True,
+                        {"cases": d2.get("cases"),
+                         "path": d2.get("path"),
+                         "netlist_sha256": d2.get("netlist_sha256")}))
+    checks.append(check("routed_gate_cpu_1000_geomean_gt_1",
+                        (d2.get("geomean_speedup") or 0) > 1.0,
+                        {"geomean_speedup": d2.get("geomean_speedup"),
+                         "faster": d2.get("faster_cases"),
+                         "slower": d2.get("slower_cases")}))
+    checks.append(check("routed_gate_vs_rtl_all_1000_identical",
+                        d2.get("gate_vs_rtl_all_1000_identical") is True,
+                        {"gate_vs_rtl_all_1000_identical": d2.get("gate_vs_rtl_all_1000_identical")}))
 
     out = {
         "all_pass": all(c["ok"] for c in checks),
@@ -85,8 +102,11 @@ def main():
             "Full 11-token Icarus SDF chat completion is monitored separately "
             "(the same fixed netlist completes all 11 tokens in the auxiliary "
             "zero-delay Verilator gate-level run);",
-            "optimized RTL 1000-case replay is present (results/cpu-1000-rtl/cpu-1000-rtl.json); "
-            "full 1000-case baseline/optimized routed-netlist four-location matrices are still open.",
+            "CPU 1000-case RTL replay is present (results/cpu-1000-rtl/cpu-1000-rtl.json) "
+            "and both baseline/optimized arms of the final A2 routed netlist 1000-case "
+            "gate matrix are present (results/cpu-1000-gate/cpu-1000-gate.json) with "
+            "gate counters identical to the RTL replay case by case;",
+            "final A2 activity power replay and Icarus SDF 11-token timing simulation remain open.",
         ],
     }
     out_path = ROOT / "cpu" / "submission" / "results" / "submission_verification.json"

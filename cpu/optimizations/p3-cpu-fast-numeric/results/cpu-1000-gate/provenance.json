@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "netlist_sha256": "70ccf7857683a948b32a80602de488075868bb97e2224cf8555d099f4de9e0e0",
+  "experiment": "CPU 1000-case scalar operator kernel before/after final A2 routed-netlist gate-level replay",
+  "target": "Final A2 routed netlist cpu_student_mini_physical_top_asic (6_final.v) in zero-delay Verilator functional gate simulation with final routed SRAM/SDRAM behavioral models and 13 ROM-bank behavioral models generated from each ARM exact scalar-1000 firmware",
+  "toolchain": {
+    "verilator": "Verilator 5.032 2025-01-01 rev (Debian 5.032-1)",
+    "g++": "g++ (Ubuntu 15.2.0-16ubuntu1) 15.2.0",
+    "python": "Python 3.14.4"
+  },
+  "netlist": {
+    "repo_compressed": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/6_final.v.gz",
+    "repo_gz_sha256": "1020239dc6dc6a8cda84cae3ed1ce321b68f2124afca4fdcf50a2cfa2f17fc19",
+    "uncompressed_sha256": "70ccf7857683a948b32a80602de488075868bb97e2224cf8555d099f4de9e0e0",
+    "host_path_wsl": "/home/ywt/cpu-resignoff/a2/verilator_fixed/6_final.v",
+    "matches_checked_in_final_a2_netlist": true,
+    "same_netlist_for_both_arms": true
+  },
+  "models": {
+    "cells_timing.v": "acb6cf828bb0b89d2f37e9fc5bb4ee88d6472691dba6010976996e8dc6dfff03",
+    "macro_sim_model.v": "abff4d00e6bbdf38d6e04d98de3357312c8cbafa62c98854261254e82e4e4c42",
+    "sdram_model.v": "3f94afbbad60f0db40bf9336ec217bde93c694988cde28c57631dbed3b1b1a21",
+    "note": "cells_timing.v is functional (zero-delay) standard-cell model; macro_sim_model.v and sdram_model.v are the final A2 functional macro/SDRAM models; ROM banks are generated per arm from exact RTL sim_rom.init words by tools/prepare_cpu_1000_gate.py"
+  },
+  "source_files": {
+    "baseline_scalar_c": "cpu/sources/software/student_mini_scalar.c",
+    "baseline_scalar_c_sha256": "9df7244eb3077dca32dec59da773c26f8df2efc1824530144435ab6c0098e37f",
+    "optimized_scalar_c": "cpu/optimizations/p3-cpu-fast-numeric/software/student_mini_scalar.c",
+    "optimized_scalar_c_sha256": "0b14ca3318f37560ae4a6e33d5409e521dd04915aa539d7fb853e0450561071b",
+    "gate_tb": "cpu/optimizations/p3-cpu-fast-numeric/tools/scalar_1000_gate_tb.sv",
+    "gate_tb_sha256": "1f98f948116232a03b19a98ad1f66f771db8319d55ac654a406f293d78036b0f",
+    "prepare_script": "cpu/optimizations/p3-cpu-fast-numeric/tools/prepare_cpu_1000_gate.py",
+    "prepare_script_sha256": "9e47329e0f8a9daad9865fcb3fb5d5cf4142addba0f76786e59ed82504611179",
+    "run_script": "cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_gate.sh",
+    "run_script_sha256": "4d16c2e4c0a19bd9a88f8f772ebcf51b61ef3eac393239dcb82f1e70d11a1049",
+    "analysis_script": "cpu/submission/scripts/analyze_cpu_1000_gate.py",
+    "analysis_script_sha256": "aab8936c2e356ac2f272320629058a0f2c2e8f64448f96d0a46277502c49431d",
+    "golden_vectors_sha256": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974",
+    "frozen_cpu_records_sha256": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6"
+  },
+  "arms": {
+    "baseline": {
+      "work_dir_wsl": "/home/ywt/cpu-resignoff/scalar-gate-1000/baseline",
+      "rtl_gateware_dir_wsl": "/home/ywt/cpu-resignoff/scalar-1000/sources/build/student-mini/cpu/149a4e7532d01234e339200a15f3aa8822e129b8f9616746d44abca302d23cff/soc/gateware",
+      "bios_sha256": "392c8b097b9c7ba4ab7e90694b743fceb47edad579ccb7bf3bf9cf240540f8bd",
+      "sim_rom_words": 10440,
+      "sim_rom_sha256": "9260d3a4effb01a068b7545a982d818c4da310c3723a1a1c8b0543b99e4e4f49",
+      "sim_mem_sha256": {
+        "sim_mem_1.init": "32271c1643ede0c0fb73c3d16daa4502ae58380926bd0c92c61735dfee8cecf2",
+        "sim_mem_2.init": "4950cd5f068e04b928ba48446a14bb3cd09b9012fbc0600032fa4597884440e2",
+        "sim_mem_3.init": "851946906ee1bcd471e20f9ef18cf709a83da96f6dd10f2bd60ee84ca85fb1a7",
+        "sim_mem_4.init": "9c20e75a3c9e47ba6dc0011c0805dcde04614926dd6ee6325a9465b012e326d9"
+      },
+      "rom_block_sha256": "1e67555c1982318ea933a3ca673201b6e63b9a4f278e71cb3d5b65a776b52eea",
+      "rom_bank_models_sha256": {
+        "student_mini_cpu_rom_bank_00.v": "2f930e1acbbd94caefa9c42e862467d968ae8f856b2e4fd055885ce1e8399908",
+        "student_mini_cpu_rom_bank_01.v": "50db50b002595b2f75babd66113c71f4e432f153dfdad6a9e111cc7029913522",
+        "student_mini_cpu_rom_bank_02.v": "c2e05cd1b47704b940c6744cd4246dfdbe32a948d198484cb6186f359e6f2cb4",
+        "student_mini_cpu_rom_bank_03.v": "d7760e1e2fe7659fe62472b67116f938ac36d9432f47327f64592f5cc7b023b9",
+        "student_mini_cpu_rom_bank_04.v": "f5fc1f673b1c5756647b861817a0f0562d78d256c6b2dde5b06545703d96420f",
+        "student_mini_cpu_rom_bank_05.v": "c3481b73360189c270195651142f1d1eeab9981bffcd41a21a159f307b165cad",
+        "student_mini_cpu_rom_bank_06.v": "0af497573e297c2a74d95cf568bcf68e124fcafa74c900ebd50b48b01864ee27",
+        "student_mini_cpu_rom_bank_07.v": "59e070d67488042e95badc5876ff80e2505e2a106ae1c99f9349412e583b5024",
+        "student_mini_cpu_rom_bank_08.v": "07e35ec094b5bc6fbabb95cdd873e1d4ce590d26bdb7ea33ddcbd681c0f45d5d",
+        "student_mini_cpu_rom_bank_09.v": "63970b817befce069d98353ab313c042459603a77f8dba410b001538aaba6544",
+        "student_mini_cpu_rom_bank_10.v": "c6c89a96ad710274ae778b7378fa64630d83bffe09966b9f7b1c8be41f9aa537",
+        "student_mini_cpu_rom_bank_11.v": "e4ea3482527f4cd442fa905bde9bf8b0d518977108b5dca2e054979ccf0ce7bf",
+        "student_mini_cpu_rom_bank_12.v": "beabcb8c77f0d62f165b7f86967cd97d145cf321a5412c09ba0d2765e420cfbf"
+      },
+      "inputs_json_sha256": "bd582911595a244395f5bab030524de4bbccd692f7afcad7a16959bcb423cf94",
+      "console_log": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/baseline_console.log",
+      "console_log_sha256": "c12caaab65406526f6845047cd1889a484c84fd0020616d7a41dad1728bc4c67",
+      "console_log_bytes": 210222,
+      "console_log_lines": 1033,
+      "compile_log_sha256": "e3e328466fa39e7e9d8681b24818065f92b57ac4ddc98196bab70b052e3545b9",
+      "run_log_sha256": "2962d911153544190d90eb8ea3061e96c94b56ada463180a6c976bd3c3210f1e",
+      "elapsed_seconds": 1697.04,
+      "sim_cycles": 128525333,
+      "console_bytes": 210222,
+      "verilator_walltime_s": 1696.594,
+      "verilator_speed_us_per_s": 758.486,
+      "max_rss_kb": 268328,
+      "returncode": 0
+    },
+    "optimized": {
+      "work_dir_wsl": "/home/ywt/cpu-resignoff/scalar-gate-1000/optimized",
+      "rtl_gateware_dir_wsl": "/home/ywt/cpu-resignoff/scalar-1000/sources/build/student-mini/cpu/dfebdeb4c77c3916699b50807d66759aa15b5fd87e3553bdca3cf41bc577e7af/soc/gateware",
+      "bios_sha256": "6908809862d75822373e155311cef4b627e78b1d2811677ed2d0fac4b711bd9c",
+      "sim_rom_words": 10744,
+      "sim_rom_sha256": "8623b0686c1ca8af067321f1d0749743e8efe64f9c4ac1b075155c3826deac49",
+      "sim_mem_sha256": {
+        "sim_mem_1.init": "32271c1643ede0c0fb73c3d16daa4502ae58380926bd0c92c61735dfee8cecf2",
+        "sim_mem_2.init": "4950cd5f068e04b928ba48446a14bb3cd09b9012fbc0600032fa4597884440e2",
+        "sim_mem_3.init": "851946906ee1bcd471e20f9ef18cf709a83da96f6dd10f2bd60ee84ca85fb1a7",
+        "sim_mem_4.init": "9c20e75a3c9e47ba6dc0011c0805dcde04614926dd6ee6325a9465b012e326d9"
+      },
+      "rom_block_sha256": "1e67555c1982318ea933a3ca673201b6e63b9a4f278e71cb3d5b65a776b52eea",
+      "rom_bank_models_sha256": {
+        "student_mini_cpu_rom_bank_00.v": "81a9eff44078897d4c3bf0709b9bb255fb2498bf4587a82413c3866c774c0156",
+        "student_mini_cpu_rom_bank_01.v": "6c8b4d379e4cd13a3ff4ef3e638d26020e0c3678aadb4a0071defc342504389e",
+        "student_mini_cpu_rom_bank_02.v": "6279c1ee27228655b4f0e821edc3e4d1c9e47b970a981eacdf0b6b4276191b7b",
+        "student_mini_cpu_rom_bank_03.v": "58799dd4ff6a766514f8c42a50894bb2843146f8061c91e1e22c1415eda87415",
+        "student_mini_cpu_rom_bank_04.v": "51bbb7d49236b93bd33e46dade7f1bb067de204bd7db96aa686715e2ec689855",
+        "student_mini_cpu_rom_bank_05.v": "674e492c38b8c0a4b3753d2d6be46bbe516c496410fd0e5f29865447ba2b0210",
+        "student_mini_cpu_rom_bank_06.v": "29b8cc21297d1b916ab8b7ae28376d76c89c11c2d2b89bdddf0569996138d71d",
+        "student_mini_cpu_rom_bank_07.v": "cd157019d0e87264f5536a72de2ecdc75efb525d48fa054be5e00a94c8b9ba23",
+        "student_mini_cpu_rom_bank_08.v": "5a53a35a1e41a380e4b505c6c8aaebdd84720aa186fc00cd2c588a29720ff099",
+        "student_mini_cpu_rom_bank_09.v": "38d17dc44273389d061270138837c11121aa15aaf63ab23bc1c4625820b19a3b",
+        "student_mini_cpu_rom_bank_10.v": "3ae39bf49d145cb7f18ad61a0f6bf8d300acfe205b114d20f09c50da9862e281",
+        "student_mini_cpu_rom_bank_11.v": "e4ea3482527f4cd442fa905bde9bf8b0d518977108b5dca2e054979ccf0ce7bf",
+        "student_mini_cpu_rom_bank_12.v": "beabcb8c77f0d62f165b7f86967cd97d145cf321a5412c09ba0d2765e420cfbf"
+      },
+      "inputs_json_sha256": "74b380f11b2bca155a18d1e845039b5a628d92790ee3cd821144535204f23ea5",
+      "console_log": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/optimized_console.log",
+      "console_log_sha256": "d07d7829e428f83d879e48a99459d09a53e6f0b097c338e9fa84b9d0778cc9cc",
+      "console_log_bytes": 209793,
+      "console_log_lines": 1033,
+      "compile_log_sha256": "002431d318e6b04f83af6017f05b8cc82250757abb6a4635eeef151fb73393f8",
+      "run_log_sha256": "e9212680414db01dc36a86d6d30a4430982e9d9ce2ce51a1626b66978c6354fd",
+      "elapsed_seconds": 1500.68,
+      "sim_cycles": 114964838,
+      "console_bytes": 209793,
+      "verilator_walltime_s": 1500.147,
+      "verilator_speed_us_per_s": 767.388,
+      "max_rss_kb": 268468,
+      "returncode": 0
+    }
+  },
+  "protocol": {
+    "baseline_vs_optimized": "identical final A2 routed netlist, macro/SDRAM models, gate TB and Verilator build flags; only the scalar-1000 firmware ROM-bank words (from each arm RTL build sim_rom.init) and SDRAM input-image init files differ (same arrangement as the RTL 1000 replay)",
+    "testbench_timeout_cycles": 200000000,
+    "testbench_clock_half_period_ps": 5000,
+    "reset_half_cycles": 400
+  },
+  "analysis": {
+    "script": "cpu/submission/scripts/analyze_cpu_1000_gate.py",
+    "script_sha256": "aab8936c2e356ac2f272320629058a0f2c2e8f64448f96d0a46277502c49431d",
+    "result_json": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/cpu-1000-gate.json",
+    "raw_sha256sums": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/SHA256SUMS",
+    "raw_sha256sums_sha256": "9e8202a43e3f8a1fe7f9ca210498e5268300d55e7645286a186a38fb7c4396ed"
+  }
+}

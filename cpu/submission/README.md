@@ -49,7 +49,7 @@ The generated `results/evidence_audit.json` records the current evidence state:
 - CPU A2 implementation status and host logs are under
   `cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/`.
 
-## Current progress (2026-12-17)
+## Current progress (2026-12-20)
 
 - CPU A2 routed closure plus the SRAM-wrapper functional ECO are complete:
   setup WNS +0.0290319 ns / hold WNS +0.1187213 ns (TNS 0, 0 violating
@@ -87,29 +87,39 @@ The generated `results/evidence_audit.json` records the current evidence state:
   `provenance.json`.  Both arms match golden 1000/1000; per-case cycle geomean
   1.34205x (+34.20%; P1 1.18770x, P2 1.42127x, P3 1.42945x), 999 faster /
   1 slower (`P1-MINI-29` seed 2, -6.88% speedup).
+- CPU full 1000-case routed-netlist matrix (2026-12-20):
+  `cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/` runs both
+  scalar-kernel arms on the same final A2 routed netlist `6_final.v` (zero-delay
+  Verilator functional gate simulation with the final routed SRAM/SDRAM models
+  and 13 ROM banks generated from each arm's exact scalar-1000 firmware).  Both
+  arms match golden 1000/1000; every gate case has the same cycles/instructions/
+  ibus/dbus counters as the RTL replay; per-case cycle geomean 1.34205x.  Raw
+  transcripts, SHA-256 sums, metadata and provenance are under
+  `results/cpu-1000-gate/`.  This closes the four-location CPU A2 matrix
+  (baseline/optimized RTL + baseline/optimized routed netlist) and supplies the
+  full D.2 RTL+routed-netlist correctness/speedup evidence; the Icarus SDF full
+  11-token timing run is still pending and is not claimed.
 - CPU A3.2 extra open-question probes (same optimized interactive RTL):
   `cpu/optimizations/p3-cpu-fast-numeric/interactive/results/open-probes-cpu.json`
   and `.txt` (`根号5等于几？` honest fallback, `你好吗？`/`你是谁`/`一加一？`
   reasonable answers, `3+4是多少？` honest failure recorded).
 - Unified entry: repo-root `setup_and_reproduce.sh` (invokes the upstream
   tool installer when base tools are missing, then `reproduce_all_evidence.sh`;
-  `SKIP_GPU=1` CPU-only); CPU 1000-case replay entry
-  `cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh`.
+  `SKIP_GPU=1` CPU-only); CPU 1000-case replay entries
+  `cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh` (RTL) and
+  `tools/run_cpu_1000_gate.sh` (final A2 routed netlist).
 
 ## Known gaps to close
 
-1. CPU A2 full four-location matrix: baseline RTL (`cpu.jsonl`) and optimized
-   RTL (`results/cpu-1000-rtl/`) exist; baseline routed netlist and optimized
-   routed netlist full 1000-case runs still need to be produced with the same
-   golden comparison.
-2. Icarus SDF full 11-token chat completion and timing-violation count
-   (restarted 2026-12-17 in `sim_final_fixed/` with fixed `tb_sdf.sv`).
-   GDS merge is still blocked on host by missing KLayout/ROM-bank GDS; routed
-   DEF/netlist/SPEF/SDF/SDC and OpenROAD DRC/antenna evidence exist.
-3. CPU D.1 optimized RTL 1000-case geomean is measured; D.2 valid-promotion
-   routed-netlist matrix remains open; final A2 activity power replay is not
-   yet run.  Single-question D.3 ablations and D.4 per-token/first-token/
-   whole-session measurements are in the report.
-4. Clean-machine end-to-end tool installation / one-command validation (the
+1. Icarus SDF full 11-token chat completion and timing-violation count
+   (restarted in host `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` with fixed
+   `tb_sdf.sv`; still running at snapshot, only first console byte cycle 4532
+   recorded).  GDS merge is still blocked on host by missing KLayout/ROM-bank
+   GDS; routed DEF/netlist/SPEF/SDF/SDC and OpenROAD DRC/antenna evidence exist.
+2. Final A2 new-netlist activity power replay is not yet run (power summary
+   still quotes the baseline physical-top `p3-seed01` SAIF report and clearly
+   labels the A2 replay as unmeasured).  Single-question D.3 ablations and D.4
+   per-token/first-token/whole-session measurements are in the report.
+3. Clean-machine end-to-end tool installation / one-command validation (the
    current combined entry runs on the prepared WSL host; upstream install is
    `gpu/sources/scripts/install_and_run_p1_p4.sh`).

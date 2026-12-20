@@ -653,6 +653,27 @@
       "sha256": "50fe24eb08868ecb7d5ab1bb466fb53bf159ba78e606d21ec52916aae30a9483"
     },
     {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/cpu-1000-gate.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 639868,
+      "sha256": "275d4de427026f3478c5e251a7fb3e602ca3f67089e03b8740a7bba69a1f8391"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/provenance.json",
+      "exists": true,
+      "is_dir": false,
+      "size": 10432,
+      "sha256": "fcb502beac7146ce2923649431a7b8a1d0e902758ee9382a5994e88efec7cd50"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/SHA256SUMS",
+      "exists": true,
+      "is_dir": false,
+      "size": 1806,
+      "sha256": "9e8202a43e3f8a1fe7f9ca210498e5268300d55e7645286a186a38fb7c4396ed"
+    },
+    {
       "path": "cpu/optimizations/p3-cpu-fast-numeric/interactive/results/open-probes-cpu.json",
       "exists": true,
       "is_dir": false,
@@ -672,6 +693,13 @@
       "is_dir": false,
       "size": 5444,
       "sha256": "bd642d4b875b157524209ed0aa340d1cd7a45bee902e0c54d1b2558d064a0f97"
+    },
+    {
+      "path": "cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_gate.sh",
+      "exists": true,
+      "is_dir": false,
+      "size": 3171,
+      "sha256": "4d16c2e4c0a19bd9a88f8f772ebcf51b61ef3eac393239dcb82f1e70d11a1049"
     },
     {
       "path": "cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/STATUS.md",

@@ -1,0 +1,9 @@
+e3e328466fa39e7e9d8681b24818065f92b57ac4ddc98196bab70b052e3545b9  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/baseline_compile.log
+c12caaab65406526f6845047cd1889a484c84fd0020616d7a41dad1728bc4c67  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/baseline_console.log
+bd582911595a244395f5bab030524de4bbccd692f7afcad7a16959bcb423cf94  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/baseline_inputs.json
+2962d911153544190d90eb8ea3061e96c94b56ada463180a6c976bd3c3210f1e  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/baseline_run.log
+002431d318e6b04f83af6017f05b8cc82250757abb6a4635eeef151fb73393f8  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/optimized_compile.log
+d07d7829e428f83d879e48a99459d09a53e6f0b097c338e9fa84b9d0778cc9cc  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/optimized_console.log
+74b380f11b2bca155a18d1e845039b5a628d92790ee3cd821144535204f23ea5  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/optimized_inputs.json
+e9212680414db01dc36a86d6d30a4430982e9d9ce2ce51a1626b66978c6354fd  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/optimized_run.log
+1f98f948116232a03b19a98ad1f66f771db8319d55ac654a406f293d78036b0f  /mnt/c/Users/19201/Desktop/student-mini-v1-cpu-gpu/cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/tb_scalar.sv

@@ -9,12 +9,12 @@
 | `gpu/` | GPU（Vortex 1c2w4t）基线证据、GPU-only 重签核脚本与恢复快照的独立工作区 | 是 |
 | `shared/` | PDK/ORFS/OpenROAD/Yosys/Verilator 等共享工具链脚本，以及双芯片资源协调规则 | 是 |
 
-## 当前执行状态（2026-12-09 18:30 +08:00）
+## 当前执行状态（2026-12-20）
 
-- **所有 EDA/仿真计算任务已停止**：WSL 内没有 OpenROAD、ORFS、Yosys、Verilator 或 podman 计算进程；内存约 12 GiB 空闲。
-- **发布包完整性**：`release/` 通过 `verify_release.py`，`problems = []`；发布状态仍是 `PARTIAL_NOT_RELEASED`，唯一未通过的门是 `one-hour`（如实保留，未改写）。
-- **CPU**：冻结基线的 1000 条记录、物理实现（top + 25 个 ROM bank）和逐 seed 功耗均已完成；P3 快速数值优化完成；A2 独立平坦物理实现停在全局布线拥塞，门级启动仍未打通。详见 `cpu/STATUS.md`。
-- **GPU**：1000/1000 RTL 重放通过；OpenRAM 宏、分区和 7400 块流程已做过但 DRC 不收敛；9000 die 的配置已就绪，但平面 floorplan/GP、分区、四块、顶层和全芯片 STA 尚未开始。详见 `gpu/STATUS.md`。
+- **发布包完整性**：`release/` 保持只读冻结，通过 `verify_release.py`，`problems = []`；发布状态仍是 `PARTIAL_NOT_RELEASED`，唯一未通过的门是 `one-hour`（如实保留，未改写）。
+- **CPU**：最终 A2 独立平坦物理实现（13 个 ROM bank 硬宏 + 15 个 SRAM 宏）已闭合与签核：setup WNS +0.0290318888 ns、hold WNS +0.1187212584 ns、TNS 0、DRC 0、antenna 0。1000 题运行/算子正确性四处矩阵已补齐：基线 RTL、优化后 RTL（逐题周期几何平均 1.34205×）、以及同一最终 A2 布线后网表 `6_final.v` 上的基线/优化双臂门级矩阵（各 1000/1000 golden，逐题 cycles/instructions/ibus/dbus 与 RTL 完全相同）。详细证据与诚实边界见 `cpu/submission/report/REPORT.md` 和 `cpu/submission/evidence-index.md`；Icarus SDF 完整 11-token 长跑仍在进行、尚未宣称通过。
+- **GPU**：Vortex P3 GPU 最终边界已完成 A3.5 单题完整门级 replay（0 mismatch/0 races）与全量 1000+1000 后布线门级算子矩阵（0 mismatch/0 races，门级周期几何平均 1.30768×），已提交并推送；详见 `gpu/optimizations/p3-gpu-fast-numeric/GPU-FINAL-REPORT.md` 与 `GATE-REPLAY.md`。
+- **仍未完成/未测**：CPU Icarus SDF 完整 11-token 时序长跑、最终 A2 新网表活动功耗回放、GDS 合并（host 缺 KLayout/ROM-bank GDS）、干净机器端到端一键安装验证；均已在各报告注明，不写成通过。
 - **外部风险**：另一个会话如果执行 `wsl --shutdown`，会同时杀掉两个芯片的任务；目录隔离无法隔离 WSL 内核。恢复长任务前请确认没有这种循环。
 
 ## 隔离规则

@@ -93,10 +93,36 @@
         "faster": 999,
         "slower": 1
       }
+    },
+    {
+      "name": "routed_gate_cpu_1000_golden_match",
+      "ok": true,
+      "detail": {
+        "cases": 1000,
+        "path": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/cpu-1000-gate.json",
+        "netlist_sha256": "70ccf7857683a948b32a80602de488075868bb97e2224cf8555d099f4de9e0e0"
+      }
+    },
+    {
+      "name": "routed_gate_cpu_1000_geomean_gt_1",
+      "ok": true,
+      "detail": {
+        "geomean_speedup": 1.3420476634339902,
+        "faster": 999,
+        "slower": 1
+      }
+    },
+    {
+      "name": "routed_gate_vs_rtl_all_1000_identical",
+      "ok": true,
+      "detail": {
+        "gate_vs_rtl_all_1000_identical": true
+      }
     }
   ],
   "notes": [
     "Full 11-token Icarus SDF chat completion is monitored separately (the same fixed netlist completes all 11 tokens in the auxiliary zero-delay Verilator gate-level run);",
-    "optimized RTL 1000-case replay is present (results/cpu-1000-rtl/cpu-1000-rtl.json); full 1000-case baseline/optimized routed-netlist four-location matrices are still open."
+    "CPU 1000-case RTL replay is present (results/cpu-1000-rtl/cpu-1000-rtl.json) and both baseline/optimized arms of the final A2 routed netlist 1000-case gate matrix are present (results/cpu-1000-gate/cpu-1000-gate.json) with gate counters identical to the RTL replay case by case;",
+    "final A2 activity power replay and Icarus SDF 11-token timing simulation remain open."
   ]
 }

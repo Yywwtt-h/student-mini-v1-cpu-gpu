@@ -131,9 +131,9 @@ def main() -> None:
         },
         "four_location_status": {
             "pre_optimization_rtl": "present (cpu.jsonl, backend vexriscv-rtl/cpu-protocol-run)",
-            "pre_optimization_routed_netlist": "not present as a full 1000-case CPU matrix",
+            "pre_optimization_routed_netlist": "present: final A2 routed netlist 6_final.v with baseline scalar-1000 firmware in results/cpu-1000-gate/cpu-1000-gate.json (1000/1000 golden; identical netlist and scaffolding as optimized arm)",
             "post_optimization_rtl": "present: full 1000-case scalar-kernel RTL replay in results/cpu-1000-rtl/cpu-1000-rtl.json; optimized output/status/primitive/selection match golden 1000/1000",
-            "post_optimization_routed_netlist": "not present as a full 1000-case CPU matrix; final A2 netlist/SDF available at results/final-2026-12-16 and zero-delay Verilator gate-level 11-token chat passes",
+            "post_optimization_routed_netlist": "present: final A2 routed netlist 6_final.v with optimized scalar-1000 firmware in results/cpu-1000-gate/cpu-1000-gate.json (1000/1000 golden; all gate cycles/instructions/ibus/dbus counters equal the RTL replay case by case)",
         },
     }
     d1_path = CPU / "optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/cpu-1000-rtl.json"
@@ -159,6 +159,36 @@ def main() -> None:
             "raw_logs": {
                 "baseline": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/baseline_console.log",
                 "optimized": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw/optimized_console.log",
+            },
+        }
+    gate_path = CPU / "optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/cpu-1000-gate.json"
+    if gate_path.is_file():
+        gate = json.loads(gate_path.read_text(encoding="utf-8"))
+        g1000 = gate["all_1000"]
+        out["cpu_1000_gate_d2"] = {
+            "path": str(gate_path.relative_to(ROOT)).replace("\\", "/"),
+            "sha256": sha256(gate_path),
+            "cases": g1000["cases"],
+            "netlist_sha256": gate.get("netlist_sha256"),
+            "geomean_speedup": g1000["case_weighted_geomean_speedup"],
+            "geomean_speedup_pct": g1000["geomean_speedup_pct"],
+            "by_operator_geomean_speedup": {
+                op: v["case_weighted_geomean_speedup"]
+                for op, v in gate["by_operator"].items()
+            },
+            "baseline_cycles_sum": g1000["baseline_cycles_sum"],
+            "optimized_cycles_sum": g1000["optimized_cycles_sum"],
+            "output_match_baseline_vs_golden": g1000["output_match_baseline_vs_golden"],
+            "output_match_optimized_vs_golden": g1000["output_match_optimized_vs_golden"],
+            "output_match_optimized_vs_frozen_record": g1000["output_match_optimized_vs_frozen_record"],
+            "faster_cases": g1000["faster_cases"],
+            "equal_cases": g1000["equal_cases"],
+            "slower_cases": g1000["slower_cases"],
+            "gate_vs_rtl_all_1000_identical": gate["gate_vs_rtl"]["all_1000_identical"],
+            "gate_engine": gate.get("gate_engine"),
+            "raw_logs": {
+                "baseline": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/baseline_console.log",
+                "optimized": "cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw/optimized_console.log",
             },
         }
     out_dir = CPU / "submission" / "results"
