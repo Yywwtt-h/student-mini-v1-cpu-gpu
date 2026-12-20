@@ -22,7 +22,7 @@ source (`parent-student_mini_scalar.c`, SHA-256
 | Mean cycles (340) | 129,366.55 → 113,906.76 (−5,256,327 total; −11.95% mean) |
 | Mean instructions (340) | 11,211.66 → 9,770.02 (−490,160 total; −6.87% mean) |
 | Hardware area / physical signoff | unchanged (software-only device kernel change); frozen release physical PASS is the hardware record; new physical signoff not run |
-| Optimized gate-level power/energy | **没有测** (not measured; P2 new patch has no gate-level replay; existing 3-record gate replay predates patch 0003) |
+| Optimized gate-level power/energy | **没有测** (not measured; functional post-route gate-level equivalence for all 1000+1000 optimized/baseline records is now complete with 0 mismatches / 0 races in `results/gate-matrix.json`, but no new power SAIF/signoff was measured) |
 
 ## What changed
 
@@ -163,7 +163,10 @@ its decomposition are reported here.
 All listed optimization schemes are software-only device-kernel changes, so
 logic/hardware area is unchanged and the frozen release physical signoff
 applies to the hardware; optimized-kernel dynamic power/energy and new
-gate-level (D.2) signoff were **not measured** and are not claimed.
+physical signoff were **not measured** and are not claimed. Functional
+post-route gate-level equivalence for the full 1000 optimized + 1000 baseline
+records is recorded separately in `GATE-REPLAY.md` and
+`results/gate-matrix.json` (0 mismatched cycles / 0 races).
 
 ## Provenance and files
 
@@ -195,5 +198,5 @@ gate-level (D.2) signoff were **not measured** and are not claimed.
   (`108,939` RTL cycles / `112,346` gate cycles / `112,338` checked,
   `0` mismatched / `0` races, gatesim `131.85` s; see
   `gpu/optimizations/p3-gpu-fast-numeric/results/gate-replay.json` and
-  `GATE-REPLAY.md`). No full 1000-record gate-level matrix was run. Host/CPU
+  `GATE-REPLAY.md`). The full 1000-record optimized+baseline post-route gate-level matrix is now complete on the final boundary (0 mismatches / 0 races; see `GATE-REPLAY.md` and `results/gate-matrix.json`). Host/CPU
   code is untouched.

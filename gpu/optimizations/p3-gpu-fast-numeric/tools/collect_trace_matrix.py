@@ -69,8 +69,10 @@ def collect(work: Path, vecs, label: str) -> dict:
         total_rtl_cycles=sum(r["rtl_cycles"] for r in rows if r["rtl_cycles"]),
         mean_rtl_cycles=sum(r["rtl_cycles"] for r in rows if r["rtl_cycles"]) / len(sp),
         total_instructions=sum(r["rtl_instructions"] for r in rows if r["rtl_instructions"]),
-        boundary_project_banked_sha256="bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03",
-        note="Port traces recorded on the reconstructed release boundary (class 0) with the same activity-trace producer used for gate replay.",
+        boundary_project_banked_sha256="77865a9f6bb178749cf04ae9ae8e3000fffedc8c35a2c166a7d4c84f4389c64d",
+        note=("Port traces recorded on the final release-equivalent mapped boundary reconstructed by "
+              "tools/reconstruct_final_boundary.py (class 0) with the same activity-trace producer used for gate replay; "
+              "the earlier boundary-icache-timing traces are stale and are not used."),
     )
     return dict(summary=summary, rows=rows)
 

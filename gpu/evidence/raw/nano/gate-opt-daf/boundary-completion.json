@@ -1,0 +1,13 @@
+{
+  "status": "GPU_FINAL_RECONSTRUCTED_BOUNDARY",
+  "boundary_complete": true,
+  "artifacts": {
+    "gpu_status_command_adapter.sv": "9709855410d00767ed0dec79d2ae0d71971a51187ecdb7d400397f22b2b41f04",
+    "gpu_fault_memory_adapter.sv": "5ef56b0c67bc08c9e3629b6bdbd0b0fe443f084a413075e9e0210f36ab402663",
+    "macros-blackboxes.v": "f35b76cc55f25c8e9727829b64aed6d05059debec3bb912d16b60cb1244898ba",
+    "project-banked.v": "77865a9f6bb178749cf04ae9ae8e3000fffedc8c35a2c166a7d4c84f4389c64d",
+    "vortex_physical_top.sv": "26274b6f1acd07f130292440af011d3ee1598fb28d43ae7eb3b6a4434c177c6c"
+  },
+  "configs": "-DVX_CFG_NUM_CORES=1 -DVX_CFG_NUM_WARPS=2 -DVX_CFG_NUM_THREADS=4 -DVX_CFG_XLEN=32 -DVX_CFG_FPU_TYPE=STD -DVX_CFG_FDIV_LATENCY=57 -DVX_CFG_FSQRT_LATENCY=57",
+  "note": "reconstructed final sign57/multiplier/initial-diff/hold-idle/icache3/FMA-split/perf-delta boundary for RTL trace"
+}

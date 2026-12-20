@@ -128,6 +128,52 @@ print("nano full12 transcripts:", len(seen))
 PY
 fi
 
+# Native Nano gate replay macro-collision root-cause evidence (if generated).
+if [ -d "$ROOT/gate-replay/macro-order-evidence" ]; then
+  mkdir -p "$RAW/nano/gate-opt-daf-macro-order"
+  cp -f "$ROOT/gate-replay/macro-order-evidence/"* "$RAW/nano/gate-opt-daf-macro-order/"
+  for name in trace-91565 trace-91620; do
+    src="$ROOT/gate-replay/matrix-dbg/$name.txt"
+    if [ -f "$src" ]; then
+      gzip -c "$src" > "$RAW/nano/gate-opt-daf-macro-order/$name.txt.gz"
+    fi
+  done
+fi
+if [ -f "$ROOT/gate-replay/nano-opt-daf-trace-eq4/native-gate-replay.json" ]; then
+  mkdir -p "$RAW/nano/gate-opt-daf-stale-boundary"
+  cp -f "$ROOT/gate-replay/nano-opt-daf-trace-eq4/native-gate-replay.json" "$RAW/nano/gate-opt-daf-stale-boundary/native-gate-replay.json"
+fi
+if [ -f "$ROOT/final-recon/boundary/completion.json" ]; then
+  mkdir -p "$RAW/nano/gate-opt-daf"
+  cp -f "$ROOT/final-recon/boundary/completion.json" "$RAW/nano/gate-opt-daf/boundary-completion.json"
+fi
+if [ -d "$ROOT/gate-replay/port-fix" ]; then
+  mkdir -p "$RAW/gate-replay/port-fix"
+  cp -f "$ROOT/gate-replay/port-fix/"* "$RAW/gate-replay/port-fix/"
+fi
+if [ -d "$ROOT/gate-replay/verilator-engine" ]; then
+  mkdir -p "$RAW/gate-replay/verilator-engine"
+  cp -Rf "$ROOT/gate-replay/verilator-engine/." "$RAW/gate-replay/verilator-engine/"
+fi
+if [ -d "$ROOT/gate-replay/matrix-opt-final-recon" ] && [ -d "$ROOT/gate-replay/matrix-base-orig-recon" ]; then
+  mkdir -p "$RAW/gate-matrix"
+  for tag in opt-final-recon base-orig-recon; do
+    d="$ROOT/gate-replay/matrix-$tag"
+    cp -f "$d/summary.json" "$RAW/gate-matrix/$tag.summary.json"
+    if [ -f "$d/qualify.txt" ]; then cp -f "$d/qualify.txt" "$RAW/gate-matrix/$tag.qualify.txt"; fi
+    if [ -f "$d/run.log" ]; then cp -f "$d/run.log" "$RAW/gate-matrix/$tag.run.log"; fi
+    python3 - "$d/ordinals" "$RAW/gate-matrix/$tag.ordinals.jsonl.gz" <<'PY'
+import gzip, json, sys
+from pathlib import Path
+src, out = Path(sys.argv[1]), Path(sys.argv[2])
+rows = [json.loads(p.read_text()) for p in sorted(src.glob("*.json"))]
+payload = "".join(json.dumps(r, sort_keys=True) + "\n" for r in rows).encode("utf-8")
+out.write_bytes(gzip.compress(payload, mtime=0))
+print("gate matrix rows:", len(rows), out.name)
+PY
+  done
+fi
+
 # Hashes make the copied raw logs self-checking.
 ( cd "$RAW" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum ) > "$RAW/SHA256SUMS"
 echo "copied raw evidence: $(wc -l < "$RAW/SHA256SUMS") files"

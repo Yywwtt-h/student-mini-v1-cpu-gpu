@@ -88,9 +88,9 @@ SHA-256 `b6d538d5…b096`).
   area is unchanged. **Power and energy were not re-measured (`没有测`)**; the
   frozen physical power report still describes the same hardware netlist but
   the optimized kernel's dynamic power/energy is not measured here. Physical
-  signoff was not re-run for this software-only change. A gate-level netlist
-  replay of the optimized kernel is not completed for all 1000 records in this
-  step (representative P1/P2/P3 replays below).
+  signoff was not re-run for this software-only change. Representative
+  post-route replays and the final-boundary gate matrix status are in
+  `GATE-REPLAY.md` and `results/gate-matrix*.json`.
 
 ### Ablation (sampled P3 records, class 0, earlier `ae31…` boundary)
 
@@ -127,33 +127,33 @@ loads/hoist regressed cycles by ~10% and were dropped.
 A second device-only patch (`patches/0002-gpu-native-nano-p3-fast-numeric.patch`)
 applies the same exact Q5.11/Q22 fast numeric conversions to
 `mini_native_scalar_expert` in `software/student_mini_native_nano.c`. On GPU
-mapped-core RTL, all four measured length-7-prompt questions keep identical
-golden tokens; whole-session geomean speedup is **1.3022×** (+30.2%) and the
-`一加一？` session falls from 8,394,731 to 6,354,437 cycles (**1.3211×**).
+mapped-core RTL, all 12 measured questions keep identical golden tokens;
+whole-session geomean speedup is **1.3046×** (+30.5%) and the `一加一？` session
+falls from 8,394,731 to 6,354,437 cycles (**1.3211×**).
 First-token speedup on that question is **1.4254×**; per-token-after-first
 speedup is **1.2249×**; host equivalence is 1,212/1,212 sessions bit-exact
-(all 12 images plus random scale variants). See [`NANO.md`](NANO.md),
-`results/native-metrics.json`, `results/native-provenance.json`.
+(all 12 images plus random scale variants). Post-route gate-level token
+reproduction passes for one frozen Nano question (`嗨`: 4,511,913 checked
+cycles, 0 mismatches, 0 races, tokens `[23, 52, 109, 4]`); see
+[`NANO.md`](NANO.md), `results/native-metrics.json`,
+`results/nano-gate-replay.json` and `results/native-provenance.json`.
 
 ### Post-route netlist replay (D.2)
 
-The frozen physical netlist was recompiled with `tools/gatesim` (695,257 nets,
-566,226 elements, 126,183 flops, 37 OpenRAM macros). A reconstructed release
-boundary (icache-pipeline + timing cuts; original scalar RTL reproduces the
-frozen baseline cycles exactly: 211,720 for ordinal 660, 393,003 for ordinal
-670) was used to generate optimized port traces. Representative post-route
-replays on the routed top + four block netlists all have **0 mismatched output
-cycles and 0 races**:
+The frozen physical netlist was compiled with `gatesim_eq4` (695,257 nets,
+566,226 elements, 126,183 flops, 37 OpenRAM macros) from the port-order-
+corrected replay top (`mem_rsp_error_i` declared `[0:1]` like the RTL; see
+`GATE-REPLAY.md` and `gpu/evidence/raw/gate-replay/port-fix/`). All 1000
+operator records for both the optimized final source and the original source
+were traced on the final reconstructed boundary (`project-banked.v` SHA-256
+`77865a9f…c938964d`) and replayed on the routed top + four block netlists:
+checking **301,736,145**
+output cycles with **0** mismatched cycles and
+**0** races; gate-cycle geomean speedup
+**1.30768×**. Details, per-operator results and raw
+evidence are in [`GATE-REPLAY.md`](GATE-REPLAY.md),
+`results/gate-matrix.json` and `gpu/evidence/raw/gate-matrix/`.
 
-| Operator | Ordinal | Checked cycles | Mismatches | Races |
-|---|---:|---:|---:|---:|
-| p3 | 660 | 98,915 | 0 | 0 |
-| p1 | 0 | 107,514 | 0 | 0 |
-| p2 | 330 | 115,555 | 0 | 0 |
-
-This is representative (3 records), not the full 1000-record post-route
-matrix; `results/gate-replay.json` and [`GATE-REPLAY.md`](GATE-REPLAY.md)
-record the boundary hashes, program summary, trace hashes and that limitation.
 
 ## Reproduction
 

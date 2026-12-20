@@ -1,0 +1,123 @@
+{"done": 10, "total": 1000, "ok": 10, "elapsed": 87.1, "last_ordinal": 9, "last_complete": true, "last_error": null, "last_cycles": 115320}
+{"done": 20, "total": 1000, "ok": 20, "elapsed": 156.6, "last_ordinal": 19, "last_complete": true, "last_error": null, "last_cycles": 126255}
+{"done": 30, "total": 1000, "ok": 30, "elapsed": 250.0, "last_ordinal": 29, "last_complete": true, "last_error": null, "last_cycles": 128687}
+{"done": 40, "total": 1000, "ok": 40, "elapsed": 389.7, "last_ordinal": 39, "last_complete": true, "last_error": null, "last_cycles": 220108}
+{"done": 50, "total": 1000, "ok": 50, "elapsed": 524.6, "last_ordinal": 50, "last_complete": true, "last_error": null, "last_cycles": 110347}
+{"done": 60, "total": 1000, "ok": 60, "elapsed": 591.6, "last_ordinal": 59, "last_complete": true, "last_error": null, "last_cycles": 117656}
+{"done": 70, "total": 1000, "ok": 70, "elapsed": 681.4, "last_ordinal": 70, "last_complete": true, "last_error": null, "last_cycles": 107983}
+{"done": 80, "total": 1000, "ok": 80, "elapsed": 745.1, "last_ordinal": 79, "last_complete": true, "last_error": null, "last_cycles": 115292}
+{"done": 90, "total": 1000, "ok": 90, "elapsed": 836.5, "last_ordinal": 90, "last_complete": true, "last_error": null, "last_cycles": 129715}
+{"done": 100, "total": 1000, "ok": 100, "elapsed": 908.1, "last_ordinal": 99, "last_complete": true, "last_error": null, "last_cycles": 128687}
+{"done": 110, "total": 1000, "ok": 110, "elapsed": 1048.4, "last_ordinal": 111, "last_complete": true, "last_error": null, "last_cycles": 29877}
+{"done": 120, "total": 1000, "ok": 120, "elapsed": 1097.4, "last_ordinal": 121, "last_complete": true, "last_error": null, "last_cycles": 71412}
+{"done": 130, "total": 1000, "ok": 130, "elapsed": 1136.6, "last_ordinal": 128, "last_complete": true, "last_error": null, "last_cycles": 71412}
+{"done": 140, "total": 1000, "ok": 140, "elapsed": 1242.1, "last_ordinal": 139, "last_complete": true, "last_error": null, "last_cycles": 143068}
+{"done": 150, "total": 1000, "ok": 150, "elapsed": 1318.2, "last_ordinal": 149, "last_complete": true, "last_error": null, "last_cycles": 140460}
+{"done": 160, "total": 1000, "ok": 160, "elapsed": 1418.3, "last_ordinal": 161, "last_complete": true, "last_error": null, "last_cycles": 114918}
+{"done": 170, "total": 1000, "ok": 170, "elapsed": 1487.4, "last_ordinal": 169, "last_complete": true, "last_error": null, "last_cycles": 128912}
+{"done": 180, "total": 1000, "ok": 180, "elapsed": 1571.9, "last_ordinal": 179, "last_complete": true, "last_error": null, "last_cycles": 117388}
+{"done": 190, "total": 1000, "ok": 190, "elapsed": 1648.5, "last_ordinal": 189, "last_complete": true, "last_error": null, "last_cycles": 129321}
+{"done": 200, "total": 1000, "ok": 200, "elapsed": 1735.9, "last_ordinal": 199, "last_complete": true, "last_error": null, "last_cycles": 129331}
+{"done": 210, "total": 1000, "ok": 210, "elapsed": 1811.2, "last_ordinal": 209, "last_complete": true, "last_error": null, "last_cycles": 129321}
+{"done": 220, "total": 1000, "ok": 220, "elapsed": 1898.9, "last_ordinal": 219, "last_complete": true, "last_error": null, "last_cycles": 129331}
+{"done": 230, "total": 1000, "ok": 230, "elapsed": 1971.6, "last_ordinal": 229, "last_complete": true, "last_error": null, "last_cycles": 128945}
+{"done": 240, "total": 1000, "ok": 240, "elapsed": 2044.0, "last_ordinal": 241, "last_complete": true, "last_error": null, "last_cycles": 30794}
+{"done": 250, "total": 1000, "ok": 250, "elapsed": 2069.1, "last_ordinal": 249, "last_complete": true, "last_error": null, "last_cycles": 30794}
+{"done": 260, "total": 1000, "ok": 260, "elapsed": 2088.1, "last_ordinal": 259, "last_complete": true, "last_error": null, "last_cycles": 30794}
+{"done": 270, "total": 1000, "ok": 270, "elapsed": 2108.5, "last_ordinal": 269, "last_complete": true, "last_error": null, "last_cycles": 30794}
+{"done": 280, "total": 1000, "ok": 280, "elapsed": 2128.2, "last_ordinal": 279, "last_complete": true, "last_error": null, "last_cycles": 30866}
+{"done": 290, "total": 1000, "ok": 290, "elapsed": 2147.6, "last_ordinal": 289, "last_complete": true, "last_error": null, "last_cycles": 30794}
+{"done": 300, "total": 1000, "ok": 300, "elapsed": 2167.2, "last_ordinal": 299, "last_complete": true, "last_error": null, "last_cycles": 31380}
+{"done": 310, "total": 1000, "ok": 310, "elapsed": 2263.0, "last_ordinal": 309, "last_complete": true, "last_error": null, "last_cycles": 128687}
+{"done": 320, "total": 1000, "ok": 320, "elapsed": 2330.3, "last_ordinal": 319, "last_complete": true, "last_error": null, "last_cycles": 128687}
+{"done": 330, "total": 1000, "ok": 330, "elapsed": 2420.5, "last_ordinal": 330, "last_complete": true, "last_error": null, "last_cycles": 115998}
+{"done": 340, "total": 1000, "ok": 340, "elapsed": 2479.9, "last_ordinal": 338, "last_complete": true, "last_error": null, "last_cycles": 116678}
+{"done": 350, "total": 1000, "ok": 350, "elapsed": 2576.3, "last_ordinal": 349, "last_complete": true, "last_error": null, "last_cycles": 130997}
+{"done": 360, "total": 1000, "ok": 360, "elapsed": 2652.8, "last_ordinal": 359, "last_complete": true, "last_error": null, "last_cycles": 140935}
+{"done": 370, "total": 1000, "ok": 370, "elapsed": 2770.4, "last_ordinal": 369, "last_complete": true, "last_error": null, "last_cycles": 155598}
+{"done": 380, "total": 1000, "ok": 380, "elapsed": 2884.1, "last_ordinal": 379, "last_complete": true, "last_error": null, "last_cycles": 200725}
+{"done": 390, "total": 1000, "ok": 390, "elapsed": 2987.6, "last_ordinal": 389, "last_complete": true, "last_error": null, "last_cycles": 156839}
+{"done": 400, "total": 1000, "ok": 400, "elapsed": 3084.0, "last_ordinal": 399, "last_complete": true, "last_error": null, "last_cycles": 160123}
+{"done": 410, "total": 1000, "ok": 410, "elapsed": 3211.7, "last_ordinal": 410, "last_complete": true, "last_error": null, "last_cycles": 153936}
+{"done": 420, "total": 1000, "ok": 420, "elapsed": 3304.0, "last_ordinal": 419, "last_complete": true, "last_error": null, "last_cycles": 155598}
+{"done": 430, "total": 1000, "ok": 430, "elapsed": 3386.9, "last_ordinal": 431, "last_complete": true, "last_error": null, "last_cycles": 30039}
+{"done": 440, "total": 1000, "ok": 440, "elapsed": 3414.6, "last_ordinal": 439, "last_complete": true, "last_error": null, "last_cycles": 30039}
+{"done": 450, "total": 1000, "ok": 450, "elapsed": 3433.3, "last_ordinal": 449, "last_complete": true, "last_error": null, "last_cycles": 30566}
+{"done": 460, "total": 1000, "ok": 460, "elapsed": 3508.1, "last_ordinal": 459, "last_complete": true, "last_error": null, "last_cycles": 102597}
+{"done": 470, "total": 1000, "ok": 470, "elapsed": 3615.2, "last_ordinal": 469, "last_complete": true, "last_error": null, "last_cycles": 174253}
+{"done": 480, "total": 1000, "ok": 480, "elapsed": 3729.7, "last_ordinal": 479, "last_complete": true, "last_error": null, "last_cycles": 174253}
+{"done": 490, "total": 1000, "ok": 490, "elapsed": 3834.0, "last_ordinal": 489, "last_complete": true, "last_error": null, "last_cycles": 174253}
+{"done": 500, "total": 1000, "ok": 500, "elapsed": 3939.1, "last_ordinal": 499, "last_complete": true, "last_error": null, "last_cycles": 154668}
+{"done": 510, "total": 1000, "ok": 510, "elapsed": 4023.5, "last_ordinal": 508, "last_complete": true, "last_error": null, "last_cycles": 140109}
+{"done": 520, "total": 1000, "ok": 520, "elapsed": 4133.4, "last_ordinal": 519, "last_complete": true, "last_error": null, "last_cycles": 156232}
+{"done": 530, "total": 1000, "ok": 530, "elapsed": 4221.8, "last_ordinal": 529, "last_complete": true, "last_error": null, "last_cycles": 156242}
+{"done": 540, "total": 1000, "ok": 540, "elapsed": 4331.4, "last_ordinal": 539, "last_complete": true, "last_error": null, "last_cycles": 156232}
+{"done": 550, "total": 1000, "ok": 550, "elapsed": 4419.4, "last_ordinal": 549, "last_complete": true, "last_error": null, "last_cycles": 156242}
+{"done": 560, "total": 1000, "ok": 560, "elapsed": 4531.2, "last_ordinal": 559, "last_complete": true, "last_error": null, "last_cycles": 155856}
+{"done": 570, "total": 1000, "ok": 570, "elapsed": 4611.7, "last_ordinal": 568, "last_complete": true, "last_error": null, "last_cycles": 156432}
+{"done": 580, "total": 1000, "ok": 580, "elapsed": 4634.6, "last_ordinal": 579, "last_complete": true, "last_error": null, "last_cycles": 30842}
+{"done": 590, "total": 1000, "ok": 590, "elapsed": 4651.7, "last_ordinal": 589, "last_complete": true, "last_error": null, "last_cycles": 30842}
+{"done": 600, "total": 1000, "ok": 600, "elapsed": 4673.8, "last_ordinal": 599, "last_complete": true, "last_error": null, "last_cycles": 30842}
+{"done": 610, "total": 1000, "ok": 610, "elapsed": 4691.1, "last_ordinal": 609, "last_complete": true, "last_error": null, "last_cycles": 30914}
+{"done": 620, "total": 1000, "ok": 620, "elapsed": 4713.4, "last_ordinal": 619, "last_complete": true, "last_error": null, "last_cycles": 30842}
+{"done": 630, "total": 1000, "ok": 630, "elapsed": 4731.3, "last_ordinal": 629, "last_complete": true, "last_error": null, "last_cycles": 31428}
+{"done": 640, "total": 1000, "ok": 640, "elapsed": 4851.0, "last_ordinal": 639, "last_complete": true, "last_error": null, "last_cycles": 155598}
+{"done": 650, "total": 1000, "ok": 650, "elapsed": 4931.9, "last_ordinal": 649, "last_complete": true, "last_error": null, "last_cycles": 155598}
+{"done": 660, "total": 1000, "ok": 660, "elapsed": 5049.4, "last_ordinal": 659, "last_complete": true, "last_error": null, "last_cycles": 155598}
+{"done": 670, "total": 1000, "ok": 670, "elapsed": 5173.0, "last_ordinal": 669, "last_complete": true, "last_error": null, "last_cycles": 214975}
+{"done": 680, "total": 1000, "ok": 680, "elapsed": 5452.0, "last_ordinal": 679, "last_complete": true, "last_error": null, "last_cycles": 396038}
+{"done": 690, "total": 1000, "ok": 690, "elapsed": 5671.6, "last_ordinal": 689, "last_complete": true, "last_error": null, "last_cycles": 396282}
+{"done": 700, "total": 1000, "ok": 700, "elapsed": 5949.4, "last_ordinal": 699, "last_complete": true, "last_error": null, "last_cycles": 396282}
+{"done": 710, "total": 1000, "ok": 710, "elapsed": 6171.2, "last_ordinal": 709, "last_complete": true, "last_error": null, "last_cycles": 396282}
+{"done": 720, "total": 1000, "ok": 720, "elapsed": 6430.0, "last_ordinal": 718, "last_complete": true, "last_error": null, "last_cycles": 372078}
+{"done": 730, "total": 1000, "ok": 730, "elapsed": 6662.3, "last_ordinal": 729, "last_complete": true, "last_error": null, "last_cycles": 396038}
+{"done": 740, "total": 1000, "ok": 740, "elapsed": 6934.5, "last_ordinal": 738, "last_complete": true, "last_error": null, "last_cycles": 396286}
+{"done": 750, "total": 1000, "ok": 750, "elapsed": 7165.9, "last_ordinal": 749, "last_complete": true, "last_error": null, "last_cycles": 396038}
+{"done": 760, "total": 1000, "ok": 760, "elapsed": 7368.1, "last_ordinal": 761, "last_complete": true, "last_error": null, "last_cycles": 30446}
+{"done": 770, "total": 1000, "ok": 770, "elapsed": 7407.1, "last_ordinal": 771, "last_complete": true, "last_error": null, "last_cycles": 30052}
+{"done": 780, "total": 1000, "ok": 780, "elapsed": 7437.5, "last_ordinal": 779, "last_complete": true, "last_error": null, "last_cycles": 30052}
+{"done": 790, "total": 1000, "ok": 790, "elapsed": 7735.5, "last_ordinal": 789, "last_complete": true, "last_error": null, "last_cycles": 397782}
+{"done": 800, "total": 1000, "ok": 800, "elapsed": 7941.1, "last_ordinal": 799, "last_complete": true, "last_error": null, "last_cycles": 397782}
+{"done": 810, "total": 1000, "ok": 810, "elapsed": 8240.7, "last_ordinal": 810, "last_complete": true, "last_error": null, "last_cycles": 397782}
+{"done": 820, "total": 1000, "ok": 820, "elapsed": 8443.4, "last_ordinal": 818, "last_complete": true, "last_error": null, "last_cycles": 397782}
+{"done": 830, "total": 1000, "ok": 830, "elapsed": 8744.5, "last_ordinal": 830, "last_complete": true, "last_error": null, "last_cycles": 396382}
+{"done": 840, "total": 1000, "ok": 840, "elapsed": 8945.0, "last_ordinal": 838, "last_complete": true, "last_error": null, "last_cycles": 396286}
+{"done": 850, "total": 1000, "ok": 850, "elapsed": 9243.4, "last_ordinal": 849, "last_complete": true, "last_error": null, "last_cycles": 396672}
+{"done": 860, "total": 1000, "ok": 860, "elapsed": 9449.2, "last_ordinal": 858, "last_complete": true, "last_error": null, "last_cycles": 396930}
+{"done": 870, "total": 1000, "ok": 870, "elapsed": 9746.5, "last_ordinal": 870, "last_complete": true, "last_error": null, "last_cycles": 397026}
+{"done": 880, "total": 1000, "ok": 880, "elapsed": 9948.9, "last_ordinal": 879, "last_complete": true, "last_error": null, "last_cycles": 396682}
+{"done": 890, "total": 1000, "ok": 890, "elapsed": 10246.3, "last_ordinal": 888, "last_complete": true, "last_error": null, "last_cycles": 396544}
+{"done": 900, "total": 1000, "ok": 900, "elapsed": 10449.9, "last_ordinal": 898, "last_complete": true, "last_error": null, "last_cycles": 396544}
+{"done": 910, "total": 1000, "ok": 910, "elapsed": 10470.9, "last_ordinal": 909, "last_complete": true, "last_error": null, "last_cycles": 30950}
+{"done": 920, "total": 1000, "ok": 920, "elapsed": 10489.3, "last_ordinal": 919, "last_complete": true, "last_error": null, "last_cycles": 30950}
+{"done": 930, "total": 1000, "ok": 930, "elapsed": 10509.5, "last_ordinal": 929, "last_complete": true, "last_error": null, "last_cycles": 30950}
+{"done": 940, "total": 1000, "ok": 940, "elapsed": 10529.3, "last_ordinal": 939, "last_complete": true, "last_error": null, "last_cycles": 31000}
+{"done": 950, "total": 1000, "ok": 950, "elapsed": 10549.3, "last_ordinal": 949, "last_complete": true, "last_error": null, "last_cycles": 30950}
+{"done": 960, "total": 1000, "ok": 960, "elapsed": 10569.8, "last_ordinal": 959, "last_complete": true, "last_error": null, "last_cycles": 32265}
+{"done": 970, "total": 1000, "ok": 970, "elapsed": 10866.0, "last_ordinal": 969, "last_complete": true, "last_error": null, "last_cycles": 396038}
+{"done": 980, "total": 1000, "ok": 980, "elapsed": 11072.1, "last_ordinal": 979, "last_complete": true, "last_error": null, "last_cycles": 396038}
+{"done": 990, "total": 1000, "ok": 990, "elapsed": 11362.5, "last_ordinal": 990, "last_complete": true, "last_error": null, "last_cycles": 360916}
+{"done": 1000, "total": 1000, "ok": 1000, "elapsed": 11545.4, "last_ordinal": 999, "last_complete": true, "last_error": null, "last_cycles": 358766}
+{
+  "schema_version": 1,
+  "matrix": "base-orig-recon",
+  "work": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/c12e3bbe32dd4075296ee7970094e55a09e96cf4ac527da91caf7819dead253e",
+  "gatesim": "/home/ywt/gpu-resignoff/gate-verilator/vgatesim",
+  "gatesim_sha256": "9d976a4584053698e00b1f57f66b0a51965daeeb3cb516ddc30d9ed887289b61",
+  "engine": "verilator-zero-delay-gate-netlist",
+  "program_dir": "/home/ywt/gpu-resignoff/gate-replay/program-fixed",
+  "program_sha256": "cd7fc0b9fcf1af9fe869a0fea64d35af65208fa2b9efe22126c0843ba30746f7",
+  "saifmap_sha256": "fb2338357d1ee97ebe1ff70a15566c3c0d512fff99a29a111e7c6b9b27de69a6",
+  "qualify_sha256": "13c2158abf56bcfc9a354a1552350afc2de4420900ec81936ca37d07a0505bed",
+  "total_requested": 1000,
+  "result_files": 1000,
+  "complete": 1000,
+  "total_rtl_cycles": 182774672,
+  "total_checked_cycles": 182766672,
+  "total_mismatched_cycles": 0,
+  "total_races": 0,
+  "total_macro_rw_conflicts": 0,
+  "cpu_seconds_sum": 46064.09157242296,
+  "wall_seconds": 11545.453860154004,
+  "note": "Bulk matrix engine: vgatesim (Verilator-compiled frozen routed gate netlist with Liberty-derived zero-delay cell models and read-old zero-delay OpenRAM macro models; port-order-corrected replay top)"
+}

@@ -1,0 +1,77 @@
+{
+  "bug": "earlier replay-top.v changed 5 of 6 per-memory-port vector declarations to RTL [0:1] but left mem_rsp_error_i [1:0]; trace MSB-first error bits were swapped relative to valid/ready, so bus-error responses set the wrong port fault register and status reads returned 0 instead of BUS_ERROR (10 dma-error records per operator, first observed P1 ordinal 290 cycle 30607 bit33)",
+  "fix": "all six per-memory-port vectors including mem_rsp_error_i declared [0:1] like the RTL; internal connections unchanged",
+  "source_top_sha256": "1986b073afda29bed1003432daefb23c2595b6367156281050a462c5b5edde55",
+  "buggy_replay_top_sha256": "c29bd3647c42885c35a278c35a91f6bf8b3e972b4acd38b71768ba380bbea517",
+  "fixed_replay_top_sha256": "2d0f51633d1f171398226f643685614aa13f5e2180abf73eb3f787eaddb8ebbe",
+  "old_program_sha256": "19d3f87111ed2775472924076428f6809478769ba31538f3f8c068eb225cc4f0",
+  "fixed_program_sha256": "cd7fc0b9fcf1af9fe869a0fea64d35af65208fa2b9efe22126c0843ba30746f7",
+  "fixed_program_compile_log": "compile-fixed.log",
+  "validation": {
+    "trace": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/2bfcf46a74ba1f46deb1ad8c2da05c80fc962a4ec41bd2ff7d4ce4e0e19eab11/runs/0290-c0/port-trace.txt",
+    "trace_sha256": "8689897bad161d5a1e4fbc9c3021e1c2d805bbb30cb44997e9d0ab7a427fd0a9",
+    "tool": "gatesim_eq4 program-fixed with old program: 1 mismatched cycle (30607 bit33); fixed program: 0 mismatched cycles, 0 races, 30906 checked cycles",
+    "fixed_result": {
+      "cycles": 30914,
+      "end_cycle": 30914,
+      "stopped_after_last_window": false,
+      "checked_cycles": 30906,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "first_mismatch_bits": "",
+      "races": 0,
+      "macro_read_write_conflicts": 572,
+      "nets": 695257,
+      "elements": 566226,
+      "flops": 126183,
+      "macros": 37,
+      "saif_instances": 0,
+      "saif_pins": 0,
+      "windows_seen": 1,
+      "windows": [
+        {
+          "index": 0,
+          "begin_cycle": 8,
+          "end_cycle": 30914,
+          "duration_ps": 309060000,
+          "checked_cycles": 30906,
+          "mismatched_cycles": 0,
+          "total_toggles": 0,
+          "macro_reads": [],
+          "macro_writes": []
+        }
+      ]
+    },
+    "buggy_result": {
+      "cycles": 30914,
+      "end_cycle": 30914,
+      "stopped_after_last_window": false,
+      "checked_cycles": 30906,
+      "mismatched_cycles": 1,
+      "first_mismatch_cycle": 30607,
+      "first_mismatch_bits": "33 ",
+      "races": 0,
+      "macro_read_write_conflicts": 572,
+      "nets": 695257,
+      "elements": 566226,
+      "flops": 126183,
+      "macros": 37,
+      "saif_instances": 0,
+      "saif_pins": 0,
+      "windows_seen": 1,
+      "windows": [
+        {
+          "index": 0,
+          "begin_cycle": 8,
+          "end_cycle": 30914,
+          "duration_ps": 309060000,
+          "checked_cycles": 30906,
+          "mismatched_cycles": 1,
+          "total_toggles": 0,
+          "macro_reads": [],
+          "macro_writes": []
+        }
+      ]
+    }
+  }
+}

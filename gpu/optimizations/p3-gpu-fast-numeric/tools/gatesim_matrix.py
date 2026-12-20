@@ -1,11 +1,18 @@
 #!/usr/bin/env python3
 """Run the routed gate-level equivalence replay over a matrix of RTL port traces.
 
-Bulk matrix runs use the event-simulation-only gatesim_eq binary (compiled from
-the official gatesim.cpp with SAIF toggle-count/write overhead removed; the
-event propagation, flop/macro model, race check and output comparison are
-unchanged and validated on representative records).  Each ordinal is
-resumable: results are written atomically to <out>/ordinals/<ord>.json.
+Bulk matrix runs use gatesim_eq4 (built from tools/gatesim_eq_readold.cpp from
+the official gatesim.cpp with SAIF activity counters removed).  It keeps the
+event propagation, flop/macro model, race check and output comparison, and
+orders a same-edge OpenRAM port-0 write / port-1 read collision as
+read-before-write to match Verilator's evaluation of the frozen behavioural
+macro model (see tools/native_replay_gate.py).
+
+The gatesim program must be compiled from the corrected replay top netlist
+where every per-memory-port vector port (including mem_rsp_error_i) is
+declared in the RTL [0:1] order; see tools/prepare_gate_replay_netlist.py and
+the raw gate-replay port-fix evidence.  Each ordinal is resumable: results are
+written atomically to <out>/ordinals/<ord>.json.
 """
 from __future__ import annotations
 
@@ -34,16 +41,26 @@ def run_one(ordinal: int, args, qualify_path: Path | None) -> dict:
     out_dir = Path(args.out_dir)
     res_dir = out_dir / "ordinals"
     res_path = res_dir / f"{ordinal:04d}.json"
-    if res_path.is_file():
-        try:
-            old = json.loads(res_path.read_text())
-            if old.get("mismatched_cycles") == 0 and old.get("races") == 0 and old.get("complete") is True:
-                return old
-        except Exception:
-            pass
     trace = Path(args.work) / "runs" / f"{ordinal:04d}-c0" / "port-trace.txt"
     if not trace.is_file():
         return dict(ordinal=ordinal, complete=False, error="missing trace", trace=str(trace))
+    program = Path(args.program_dir)
+    trace_digest = sha(trace)
+    gatesim_digest = sha(Path(args.gatesim))
+    program_digest = sha(program / "program.txt")
+    engine = "verilator-zero-delay-gate-netlist" if Path(args.gatesim).name.startswith("vgatesim") else "gatesim-event"
+    if res_path.is_file():
+        try:
+            old = json.loads(res_path.read_text())
+            if (old.get("mismatched_cycles") == 0 and old.get("races") == 0
+                    and old.get("complete") is True
+                    and old.get("trace_sha256") == trace_digest
+                    and old.get("gatesim_sha256") == gatesim_digest
+                    and old.get("program_sha256") == program_digest
+                    and old.get("engine") == engine):
+                return old
+        except Exception:
+            pass
     scratch = out_dir / "scratch" / f"{ordinal:04d}"
     if scratch.exists():
         shutil.rmtree(scratch)
@@ -56,7 +73,7 @@ def run_one(ordinal: int, args, qualify_path: Path | None) -> dict:
             q = qualify_path
         begin = reset_release_cycle(trace, "rst_ni")
         t0 = time.monotonic()
-        cmd = [args.gatesim, str(GATE / "program/program.txt"), str(GATE / "program/saifmap.txt"),
+        cmd = [args.gatesim, str(program / "program.txt"), str(program / "saifmap.txt"),
                str(trace), str(scratch), "--begin", str(begin), "--check-from", str(begin),
                "--qualify", str(q), "--mismatch-log", "20"]
         with (scratch / "gatesim.log").open("w") as logf:
@@ -66,7 +83,11 @@ def run_one(ordinal: int, args, qualify_path: Path | None) -> dict:
         result = dict(ordinal=ordinal, complete=False, exit_code=code, seconds=elapsed,
                       trace_sha256=sha(trace), trace_bytes=trace.stat().st_size,
                       begin_cycle=begin, gatesim=args.gatesim,
-                      gatesim_sha256=sha(Path(args.gatesim)))
+                      gatesim_sha256=sha(Path(args.gatesim)),
+                      engine=engine,
+                      program_dir=str(program),
+                      program_sha256=sha(program / "program.txt"),
+                      saifmap_sha256=sha(program / "saifmap.txt"))
         if gj.is_file():
             g = json.loads(gj.read_text())
             result.update(
@@ -102,7 +123,9 @@ def main() -> int:
     ap.add_argument("--work", required=True, help="activity-trace work directory")
     ap.add_argument("--tag", required=True)
     ap.add_argument("--out-dir", default=None)
-    ap.add_argument("--gatesim", default="/home/ywt/gpu-resignoff/gate-replay/gatesim_eq3")
+    ap.add_argument("--gatesim", default="/home/ywt/gpu-resignoff/gate-replay/gatesim_eq4")
+    ap.add_argument("--program-dir", default="/home/ywt/gpu-resignoff/gate-replay/program-fixed",
+                    help="gatesim program compiled from the port-order-corrected replay top")
     ap.add_argument("--workers", type=int, default=8)
     ap.add_argument("--ordinals", nargs="*", type=int, default=list(range(1000)))
     ap.add_argument("--qualify", default="", help="reuse a single qualify file (port layout is identical)")
@@ -151,6 +174,10 @@ def main() -> int:
         work=args.work,
         gatesim=args.gatesim,
         gatesim_sha256=sha(Path(args.gatesim)),
+        engine=("verilator-zero-delay-gate-netlist" if Path(args.gatesim).name.startswith("vgatesim") else "gatesim-event"),
+        program_dir=str(Path(args.program_dir)),
+        program_sha256=sha(Path(args.program_dir) / "program.txt"),
+        saifmap_sha256=sha(Path(args.program_dir) / "saifmap.txt"),
         qualify_sha256=sha(q_reuse),
         total_requested=len(args.ordinals),
         result_files=len(all_rows),
@@ -163,7 +190,7 @@ def main() -> int:
         total_macro_rw_conflicts=sum(r.get("macro_read_write_conflicts", 0) for r in complete),
         cpu_seconds_sum=sum(r.get("seconds", 0) for r in complete),
         wall_seconds=time.monotonic() - started,
-        note="Bulk matrix uses gatesim_eq3 (official gatesim event simulation with SAIF recording removed, validated equal cycles/mismatch/races/conflicts on representative records).",
+        note=("Bulk matrix engine: " + ("vgatesim (Verilator-compiled frozen routed gate netlist with Liberty-derived zero-delay cell models and read-old zero-delay OpenRAM macro models; port-order-corrected replay top)" if Path(args.gatesim).name.startswith("vgatesim") else "gatesim_eq4 (official event simulation with SAIF recording removed, OpenRAM same-edge read-before-write, port-order-corrected program where mem_rsp_error_i is declared [0:1] like the RTL)")),
     )
     (out_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({k: v for k, v in summary.items() if k != "failed"}, indent=2), flush=True)

@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "engine": "vgatesim (Verilator 5.050 compiled frozen routed gate netlist)",
+  "verilator": "/home/ywt/tools/vortex-tools/verilator/bin/verilator",
+  "verilator_version": "Verilator 5.050 2026-07-01 rev v5.050",
+  "vgatesim": "/home/ywt/gpu-resignoff/gate-verilator/vgatesim",
+  "vgatesim_sha256": "9d976a4584053698e00b1f57f66b0a51965daeeb3cb516ddc30d9ed887289b61",
+  "vgatesim_cpp_sha256": "7d056652b1f965380c9ba76926b5a2ee17e65e719e1995cfd3f1831c2618ff1b",
+  "sky130_cells_sha256": "28390682eabb56d6ffaf44b208c2f183cdaf48bd389c3100523ade816f095124",
+  "macros_zero_delay_sha256": "de51f8db6775c4e334b041bfc51b1f215b817293d830c09edaf6af9ddff9cdfd",
+  "netlist_hashes": {
+    "netlists/replay-top.v": "2d0f51633d1f171398226f643685614aa13f5e2180abf73eb3f787eaddb8ebbe",
+    "netlists/q0.v": "e76c47db887ce9b588e0b4c41ff48c4e592396ca98f9a98b6eb2e14183a52ce7",
+    "netlists/q1.v": "1f6333af107ad1f2b274459ce8a0d5e50c326cbfdd1fa17c3c4b003996e72ea7",
+    "netlists/q2.v": "561f2c306203fc28e59fc55b55c9273f42dcfb4563dd7bb3fee6822716495a31",
+    "netlists/q3.v": "30cee57b8cd74ddffbd6b3e1c35d69c83ab29afd3eda5a798b2c6372211a8fdf"
+  },
+  "build": {
+    "verilate_command": "verilator --cc --top-module vortex_physical_top -Wno-fatal --x-assign 0 --x-initial 0 --no-timing --output-split 50000 --Mdir obj_dir replay-top.v q0.v q1.v q2.v q3.v sky130_cells.v macros_zero_delay.v",
+    "harness_command": "make -f Vvortex_physical_top.mk -j4 VM_USER_CLASSES=vgatesim libVvortex_physical_top.a libverilated.a; g++ -O2 -o ../vgatesim vgatesim.o libVvortex_physical_top.a libverilated.a -pthread",
+    "opt_fast": "-Os (Verilator default in verilated.mk)",
+    "verilate_wall_seconds": 519.465,
+    "verilate_max_rss_mb": 7612,
+    "note": "cell models generated from sky130_fd_sc_hd__tt_025C_1v80.lib truth tables; sequential cells dfxtp_1/2/4 and edfxtp_1 modelled as edge-triggered IQ; macro models rewritten as zero-delay read-before-write posedge-capture/negedge-access models matching gatesim_eq4/Verilator RTL trace semantics; top replay netlist uses the port-order-corrected replay-top.v (mem_rsp_error_i [0:1])"
+  },
+  "validation": [
+    {
+      "label": "opt-0290-vgatesim",
+      "trace": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/2bfcf46a74ba1f46deb1ad8c2da05c80fc962a4ec41bd2ff7d4ce4e0e19eab11/runs/0290-c0/port-trace.txt",
+      "trace_sha256": "8689897bad161d5a1e4fbc9c3021e1c2d805bbb30cb44997e9d0ab7a427fd0a9",
+      "engine": "vgatesim",
+      "cycles": 30914,
+      "checked_cycles": 30906,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "result_json": null,
+      "result_file": "validation/opt-0290-vgatesim.json"
+    },
+    {
+      "label": "opt-0000-vgatesim",
+      "trace": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/2bfcf46a74ba1f46deb1ad8c2da05c80fc962a4ec41bd2ff7d4ce4e0e19eab11/runs/0000-c0/port-trace.txt",
+      "trace_sha256": "bf0826fdd45b345780a5f607794350af1d3edb0332d17011181d6b4b3ce01bf3",
+      "engine": "vgatesim",
+      "cycles": 102876,
+      "checked_cycles": 102868,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "result_json": null,
+      "result_file": "validation/opt-0000-vgatesim.json"
+    },
+    {
+      "label": "opt-0620-vgatesim",
+      "trace": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/2bfcf46a74ba1f46deb1ad8c2da05c80fc962a4ec41bd2ff7d4ce4e0e19eab11/runs/0620-c0/port-trace.txt",
+      "trace_sha256": "30050e28984abe7c19e3a66b91e25b3cd765b31505ade3a8779c099ccc34ec6b",
+      "engine": "vgatesim",
+      "cycles": 30985,
+      "checked_cycles": 30977,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "result_json": null,
+      "result_file": "validation/opt-0620-vgatesim.json"
+    },
+    {
+      "label": "opt-0950-vgatesim",
+      "trace": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/2bfcf46a74ba1f46deb1ad8c2da05c80fc962a4ec41bd2ff7d4ce4e0e19eab11/runs/0950-c0/port-trace.txt",
+      "trace_sha256": "a9f5608fc52656ad261fa659b22aa897eb71c7f5069ed581fae9fb4764039ff8",
+      "engine": "vgatesim",
+      "cycles": 31786,
+      "checked_cycles": 31778,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "result_json": null,
+      "result_file": "validation/opt-0950-vgatesim.json"
+    },
+    {
+      "label": "base-0000-vgatesim",
+      "trace": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/c12e3bbe32dd4075296ee7970094e55a09e96cf4ac527da91caf7819dead253e/runs/0000-c0/port-trace.txt",
+      "trace_sha256": "cc0b507879ccf329af52b6224fa29666cbe795898d9b3ff67efe64443f056be8",
+      "engine": "vgatesim",
+      "cycles": 108011,
+      "checked_cycles": 108003,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "result_json": null,
+      "result_file": "validation/base-0000-vgatesim.json"
+    },
+    {
+      "label": "opt-0290-gatesim_eq4",
+      "trace": "/home/ywt/gpu-resignoff/sources/build/student-mini/gpu-activity-rtl/2bfcf46a74ba1f46deb1ad8c2da05c80fc962a4ec41bd2ff7d4ce4e0e19eab11/runs/0290-c0/port-trace.txt",
+      "trace_sha256": "8689897bad161d5a1e4fbc9c3021e1c2d805bbb30cb44997e9d0ab7a427fd0a9",
+      "engine": "gatesim_eq4",
+      "cycles": 30914,
+      "checked_cycles": 30906,
+      "mismatched_cycles": 0,
+      "first_mismatch_cycle": -1,
+      "result_json": null,
+      "result_file": "validation/opt-0290-gatesim_eq4.json"
+    }
+  ]
+}

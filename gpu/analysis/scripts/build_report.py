@@ -43,6 +43,14 @@ def main() -> int:
     sessions = json.loads((REPO / "gpu/assets/data/nano/sessions.json").read_text(encoding="utf-8"))["gpu"]["sessions"]
     top_v3 = json.loads((EVID / "top-route-v3.json").read_text(encoding="utf-8"))
     phys = json.loads((EVID / "gpu-physical-signoff.json").read_text(encoding="utf-8"))
+    gm_path = OPT / "gate-matrix.json"
+    gate_matrix = json.loads(gm_path.read_text(encoding="utf-8")) if gm_path.is_file() else None
+    ng_path = OPT / "nano-gate-replay.json"
+    nano_gate = json.loads(ng_path.read_text(encoding="utf-8")) if ng_path.is_file() else None
+    gate_matrix_ok = bool(gate_matrix is not None and gate_matrix.get("all_complete")
+                          and gate_matrix.get("optimized_mismatched_cycles") == 0
+                          and gate_matrix.get("optimized_races") == 0)
+    nano_gate_pass = bool(nano_gate and all((nano_gate.get("verification") or {}).values()))
     power_report = json.loads((REPO / "gpu/assets/power/completion.json").read_text(encoding="utf-8"))
     rec = next(r for r in power_report["records"] if r["seed"] == 1 and r["operator"] == "p1")
     path = parse_first_path((EVID / "fullchip-sta-v3/fullchip.rpt").read_text(encoding="utf-8", errors="replace"))
@@ -99,7 +107,7 @@ def main() -> int:
     a("- 平台：GPU。冻结记录：`gpu/assets/data/records/gpu.jsonl`，1000 条，SHA-256 `bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee`；golden vectors SHA-256 `b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974`。")
     a("- 优化补丁：`gpu/optimizations/p3-gpu-fast-numeric/patches/0001-p3-gpu-fast-numeric.patch`（SHA-256 `b6d538d5f5151d72396896b97925866c0d5538422d67ebd3f6f70cd48a80b096`），只修改 `software/student_mini_scalar.c` 的设备端 P3 数值路径；GPU 硬件 RTL/netlist、时钟、输入和 golden 未变。Nano 补丁 `0002-gpu-native-nano-p3-fast-numeric.patch` 同样只修改设备端。")
     a(f"- P2 补丁：`gpu/optimizations/p2-gpu-fast-numeric/patches/0003-p2-gpu-fast-numeric.patch`（SHA-256 `{p2prov['patch_sha256']}`），在 P3-patched 父源 `9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9` 上只增加 `op==2` 设备端快速数值路径；P2 最终设备源 `student_mini_scalar_p2.c` SHA-256 `{p2prov['p2_scalar_sha256']}`。P3/P2 均为设备端标量软件优化，GPU 硬件 RTL/netlist、时钟、输入和 golden 未变，CPU/host 分支未改。")
-    a("- 优化后最终标量源 SHA-256：P3-only `9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9`，含 P2 的最终源 `a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d`；重建 release 边界 `project-banked.v` SHA-256：`bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03`。")
+    a("- 优化后最终标量源 SHA-256：P3-only `9c63f93dbe5bd8113aad37bf0c01007ae62417d73c661d469ccc89929f14bce9`，含 P2 的最终源 `a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d`；早期 RTL 重放/代表门级所用边界 `project-banked.v` SHA-256：`bf9002ed46c42cfbc0d5cfd44c57f0ff8aeee3a577a21530133f57101494fa03`；最终重建 release 等效边界（含 57-cycle FPU sign-cut/initial-difference、signed33 乘数 cut、SRAM idle-read hold、icache latency 3、FMA split/perf delta；`tools/reconstruct_final_boundary.py`）`project-banked.v` SHA-256：`77865a9f6bb178749cf04ae9ae8e3000fffedc8c35a2c166a7d4c84f4389c64d`，用于 Nano 单题门级重放与 GPU 算子全量门级矩阵。")
     a("- 工具链/模型/测试集版本：")
     a(f"  - 工具版本（`conditions.json` `tool_versions`）：ORFS `{cond['tool_versions']['orfs']}`，OpenROAD `{cond['tool_versions']['openroad']}`，OpenSTA `{cond['tool_versions']['opensta']}`，Yosys `{cond['tool_versions']['yosys']}`，Verilator `{cond['tool_versions']['verilator']}`，Vortex `{cond['tool_versions']['vortex']}`，OpenRAM `{cond['tool_versions']['openram']}`。")
     a(f"  - 标准单元 Liberty：`{cond['process']['stdcell_liberty']}`，SHA-256 `{cond['process']['stdcell_liberty_sha256']}`；工艺角 `{cond['process']['pdk']} {cond['process']['corner']}`，电压 {cond['process']['voltage_v']} V，温度 {cond['process']['temperature_c']} °C。")
@@ -117,14 +125,16 @@ def main() -> int:
     a("| `results/ablations.json` | 每个 sample 已补 `seed` | 每个 sample 已补 `input_sha256` | 另记录 `boundary_project_banked_sha256`、`records_sha256`、`vectors_sha256`、`prng` |")
     a("| `results/native-metrics.json` | 顶层及每个 `questions[i]`/baseline/optimized/first-token/`open_question` 记录 `seed=0`，并注明确定性 argmax 无 RNG | 每个记录补 `input_image_sha256`（image.bin SHA）、`prompt_tokens`、`question` | 来源：12 个 frozen selected image manifest + 开放问题 input-only image（`根号5等于几？`）；`native-provenance.json` `full12` 记录各长度 work/run SHA |")
     a("| `results/native-provenance.json` | 补 `seed_semantics` | 绑定 build/binary/run/record SHA | 与 `native-metrics.json` 互相对应 |")
-    a("| `results/gate-replay.json` | 每条记录已补 `seed` | 每条记录已补 `input_sha256`、`trace_sha256` | 另记录 records/vectors SHA |")
+    a("| `results/gate-replay.json` | 每条记录已补 `seed` | 每条记录已补 `input_sha256`、`trace_sha256` | 另记录 records/vectors SHA（4 条早期边界代表记录） |")
+    a("| `results/gate-matrix.json` / `gate-matrix.csv`（及 `-optimized/-baseline.json`） | 逐条 `operator`/`case_id`/`seed`（1000 条） | 逐条 `input_sha256`、`baseline_trace_sha256`、`optimized_trace_sha256` | 最终重建边界 1000+1000 门级矩阵；另含 `vgatesim`/program SHA、checked/mismatch/races 与逐题 gate speedup |")
+    a("| `results/nano-gate-replay.json` | 问题 `嗨`（`prompt_tokens`、golden/native tokens） | `image_sha256`、`port_trace_sha256`、RTL transcript SHA | 最终重建边界 Nano 单题门级 replay；含 `mem_rsp_error_i` 0 校验与旧边界/stale program 说明 |")
     a("| `gpu/assets/power/completion.json` | 每记录 `seed` | 每记录 `input_sha256`（30 条 p1/p2/p3 记录） | 每个 seed 的 SAIF/activity SHA 也在 `records` 中 |")
     a("")
     a("### 1.2 原始日志/数据副本（A4.3）")
     a("")
     raw_dir = EVID / "raw"
     raw_count = sum(1 for p in raw_dir.rglob("*") if p.is_file() and p.name != "SHA256SUMS")
-    a(f"- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 {raw_count} 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript；`raw/nano/full12/` 另有全部 12 题新增 prompt 长度的 18 条 baseline/optimized transcript 与开放问题 image/manifest/host-golden）、`gpu/evidence/raw/gate-replay/`（代表性回放日志）、`gpu/evidence/raw/p2/`（4 条代表 P2 ordinal、最终源 P1 ordinal 0 与 P3 ordinal 660 的 record/transcript，以及全部 1020 条 P2 record 的 `all-records.jsonl.gz` 索引）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。")
+    a(f"- `gpu/evidence/raw/` 保存了本报告引用的原始日志压缩副本，共 {raw_count} 个文件：`gpu/evidence/raw/fullchip-sta-v3/sta-real.log.gz`、`gpu/evidence/raw/top-v3/`（route/finish/audit JSON 与日志）、`gpu/evidence/raw/nano/`（4 题 baseline/optimized + first-token 的 transcript；`raw/nano/full12/` 另有全部 12 题新增 prompt 长度的 18 条 baseline/optimized transcript 与开放问题 image/manifest/host-golden；`raw/nano/gate-opt-daf/` 为 Nano 单题最终边界门级 replay 原始命令/日志/trace/边界回执，`raw/nano/gate-opt-daf-macro-order/` 为 OpenRAM 同沿读写顺序根因证据，`raw/nano/gate-opt-daf-stale-boundary/` 为旧边界失败记录）、`gpu/evidence/raw/gate-replay/`（4 条代表回放日志、`port-fix/` 端口位序修复 diff/校验、`verilator-engine/` Verilator 门级引擎模型/构建/校验记录）、`gpu/evidence/raw/gate-matrix/`（优化后/优化前各 1000 条门级矩阵 summary、qualify 与全部 2000 条 per-ordinal 结果 JSONL）、`gpu/evidence/raw/p2/`（4 条代表 P2 ordinal、最终源 P1 ordinal 0 与 P3 ordinal 660 的 record/transcript，以及全部 1020 条 P2 record 的 `all-records.jsonl.gz` 索引）。所有文件哈希列在 `gpu/evidence/raw/SHA256SUMS`。")
     a("- v3 全芯片 STA 工作包已有 `gpu/evidence/fullchip-sta-v3/fullchip.rpt`、`completion.json`、`6_report.json`、`5_2_route.json`、`audit.log`；其 STA 详细 fields 报告与手算输入输出在 `gpu/evidence/handcalc/sta-fields/`。")
     a("- `gpu/evidence/handcalc/conditions.json` 给出条件字段和来源；`power-abcvf.json/csv`、`logical-effort-vs-sta.json/csv`、`elmore-vs-spef.json/csv` 给出可机读的手算与 STA/SPEF 对照。")
     a("")
@@ -144,9 +154,24 @@ def main() -> int:
     else:
         a(f"- D.1 组合口径：P3 工作树的全 1000 条结果与 P2 工作树的 340 条结果来自两个独立构建；把 P2 340 条替换进同基线 1000 条列表得到指示性合并 geomean **{merged_geomean:.5f}×**（非同一次 1000 条全量运行，报告不把它当作单次全量结果；单次全量结果以 P3 1000 条 1.25750× 与 P2 340 条 1.10855× 分开列出）。")
     a(f"- Host 等价性：`results/host-equiv.txt` 16,501,000 次比较，0 失败；A1 数据类型/范围/舍入与饱和的逐位等价论证见 `design.md` 第 61–77 行。")
-    a(f"- 布线后门级重放：有 4 条官方 gatesim 代表记录（P3 660、P1 0、P2 330 原 P3 build，以及 P2 补丁 0003 最终源 ordinal 330），均 0 mismatched cycles / 0 races（`results/gate-replay.json`；新增 P2 final 记录 gatesim 131.85 s / 112,338 checked cycles，output bits 与 golden 一致；trace wrapper teardown 退出 -11 已注明）。另外已生成并验证优化后/优化前各 1000 条 RTL 端口 trace 矩阵（`trace-matrix-optimized.json` / `trace-matrix-baseline.json`：1000/1000 trace 完整、输出 1000/1000 匹配 golden，RTL 边界 geomean 1.31354×），并用验证过的 `gatesim_eq3` 做了 2 条/4 条优化后门级 pilot（0 mismatch/0 race；2 条 136.4 s wall、4 条 288.0 s wall，`gate-matrix-pilot.json`）。实测该 4 核/8 线程 WSL VM 上全 1000 优化前后两套门级矩阵外推需数十小时（约 20h+30h），本轮未完成全量门级矩阵，D.2/A2 仍不声称通过；`GATE-REPLAY.md` 已如实记录。")
+    a(f"- 布线后门级重放：有 4 条早期官方 gatesim 代表记录（P3 660、P1 0、P2 330 原 P3 build，以及 P2 补丁 0003 最终源 ordinal 330），均 0 mismatched cycles / 0 races（`results/gate-replay.json`；新增 P2 final 记录 gatesim 131.85 s / 112,338 checked cycles，output bits 与 golden 一致；trace wrapper teardown 退出 -11 已注明）；这 4 条代表记录使用早期边界 `bf9002…fa03`，其边界差异已由下述最终重建边界全量矩阵与 Nano 记录单独说明。另外已生成并验证优化后/优化前各 1000 条 RTL 端口 trace 矩阵（`trace-matrix-optimized.json` / `trace-matrix-baseline.json`：最终重建边界 `77865a9f…c938964d` 下 1000/1000 trace 完整、输出 1000/1000 匹配 golden，逐题 cycles/instructions 与早期边界结果 1000/1000 相同（0 差异；trace 字节仅在未限定的 idle `mem_req_data_o` 字段不同），RTL 边界 geomean 1.31354×），并用验证过的 `gatesim_eq3` 做了 2 条/4 条优化后门级 pilot（0 mismatch/0 race；2 条 136.4 s wall、4 条 288.0 s wall，`gate-matrix-pilot.json`）。")
+    if gate_matrix_ok:
+        a(f"- **全量布线后门级矩阵（GPU 算子 1000+1000）**：优化后/优化前各 1000 条 record 在最终重建边界 `77865a9f…c938964d` 的 RTL 端口 trace 上，于路由后 top + 四块网表用 Verilator 5.050 编译的冻结门级网表引擎 `vgatesim`（Liberty 真值表零延迟标准单元 + 读旧值 OpenRAM 宏模型；由修正全部六个 mem-port 向量（含 `mem_rsp_error_i`）位序后的 replay-top 直接编译；代表记录含 normal/dma-error 与 gatesim_eq4 交叉校验见 `gpu/evidence/raw/gate-replay/verilator-engine/build.json`）全部回放完成（`all_complete={gate_matrix.get('all_complete')}`，optimized checked cycles {gate_matrix.get('optimized_checked_cycles_total'):,}，baseline checked cycles {gate_matrix.get('baseline_checked_cycles_total'):,}，optimized total gate cycles {gate_matrix.get('optimized_gate_cycles_total'):,}，baseline total gate cycles {gate_matrix.get('baseline_gate_cycles_total'):,}）；mismatched cycles **{gate_matrix.get('optimized_mismatched_cycles')}**（baseline **{gate_matrix.get('baseline_mismatched_cycles')}**）、races **{gate_matrix.get('optimized_races')}**；逐题基线/优化后门级周期 geomean **{gate_matrix.get('speedup_geomean_all'):.5f}×**（min {gate_matrix.get('speedup_min'):.5f}× / max {gate_matrix.get('speedup_max'):.5f}×），分算子：{', '.join(f"{op} {v['records']} 条 {v['speedup_geomean']:.5f}×" for op, v in sorted(gate_matrix.get('operators', {}).items()))}。结果 `results/gate-matrix.json` / `gate-matrix-optimized.json` / `gate-matrix-baseline.json` / `gate-matrix.csv`（GPU D.2 的布线后网表全量正确性与提速≥0.1% 证据成立；硬件未变，release 物理签核沿用）。")
+    else:
+        a("- 全量优化前后两套门级矩阵在本报告生成时尚未完成/未通过（`GATE-REPLAY.md` 如实记录；D.2/A2 不声称通过）。")
     noq = native.get("open_question", {})
-    a(f"- Nano（D.4/A3）：全部 **12 题**冻结问题 GPU RTL（baseline+optimized；26 runs 含开放问题 probe）均 complete 且输出 token 与 golden 逐 token 一致；12 题 whole-session geomean **{native['summary']['session_speedup_geomean']:.4f}×**（min {native['summary'].get('session_speedup_min',0):.4f}× / max {native['summary'].get('session_speedup_max',0):.4f}×）；`一加一？` session 8,394,731→6,354,437 cycles（1.3211×），首 token 4,344,767→3,048,018（1.4254×），后续 per-token 1,012,491→826,604.8（1.2249×）；host 等价 1,212/1,212 通过。开放问题 `根号5等于几？`（prompt 10 tokens，复用 length-10 kernel）GPU RTL baseline/optimized tokens 均为 `{noq.get('optimized',{}).get('tokens')}`、与 host golden 一致，输出原文“**{noq.get('answer_text','')}**”；这是模型从天气领域模板学到的回退句，不是正确 √5 计算，如实记录（A3.2/A3.3/A3.4）。Nano 门级未跑（`NANO.md`）。")
+    nano_gate_text = None
+    if nano_gate_pass:
+        nano_gate_text = (
+            f" **Nano 布线后网表 token 复现（A3.5）**：问题 `{nano_gate.get('question')}`（RTL 转录题，golden tokens `{nano_gate.get('golden_tokens')}`），在最终重建 release 等效边界 `77865a9f…c938964d`（含 57-cycle FPU sign-cut/initial-difference、乘数 cut、SRAM read-hold、icache latency 3、FMA split/perf delta）上录制 RTL 端口 trace（E {nano_gate['rtl_trace_run'].get('port_trace_end_cycle')}，RTL {nano_gate['rtl_trace_run'].get('cycles'):,} cycles）并在同一路由后 top+四块网表 replay（`gatesim_eq4`，OpenRAM 同沿读写冲突按 RTL Verilator 语义读旧值）：checked cycles {nano_gate['gate_replay'].get('checked_cycles'):,}，mismatched **{nano_gate['gate_replay'].get('mismatched_cycles')}**，races **{nano_gate['gate_replay'].get('races')}**；token 与 RTL/golden 一致 `{nano_gate.get('gate_replay',{}).get('gate_tokens')}`（旧边界 `bf9002…fa03` 因缺 FPU/乘数/SRAM hold 补丁在 123139 失败，失败记录保留在 `gpu/evidence/raw/nano/gate-opt-daf-stale-boundary/`；OpenRAM 同沿读写冲突根因见 `gpu/evidence/raw/nano/gate-opt-daf-macro-order/`）。证据 `results/nano-gate-replay.json`、`NANO.md`、`gpu/evidence/raw/nano/gate-opt-daf/`（单题门级复现，其余 11 题未在门级重跑）。"
+        )
+    elif nano_gate is not None:
+        nano_gate_text = (
+            f" Nano 布线后网表复现未通过：checked cycles {nano_gate.get('gate_replay',{}).get('checked_cycles')}，mismatched {nano_gate.get('gate_replay',{}).get('mismatched_cycles')}，first mismatch cycle {nano_gate.get('gate_replay',{}).get('first_mismatch_cycle')}；不声称 A3.5 通过。"
+        )
+    else:
+        nano_gate_text = " Nano 门级未跑（`NANO.md`）。"
+    a(f"- Nano（D.4/A3）：全部 **12 题**冻结问题 GPU RTL（baseline+optimized；26 runs 含开放问题 probe）均 complete 且输出 token 与 golden 逐 token 一致；12 题 whole-session geomean **{native['summary']['session_speedup_geomean']:.4f}×**（min {native['summary'].get('session_speedup_min',0):.4f}× / max {native['summary'].get('session_speedup_max',0):.4f}×）；`一加一？` session 8,394,731→6,354,437 cycles（1.3211×），首 token 4,344,767→3,048,018（1.4254×），后续 per-token 1,012,491→826,604.8（1.2249×）；host 等价 1,212/1,212 通过。开放问题 `根号5等于几？`（prompt 10 tokens，复用 length-10 kernel）GPU RTL baseline/optimized tokens 均为 `{noq.get('optimized',{}).get('tokens')}`、与 host golden 一致，输出原文“**{noq.get('answer_text','')}**”；这是模型从天气领域模板学到的回退句，不是正确 √5 计算，如实记录（A3.2/A3.3/A3.4）。" + nano_gate_text)
     a("- 物理状态（与 P3 软件优化分开）：冻结 release 物理 PASS；GPU-only 10000 µm 重签核 v3 顶层 DRC 0、天线 0、PDM PASS，但块残余 DRC 0/0/1/0、天线 9，全芯片 setup WNS −19.302 ns / hold −1.511 ns，因此 100 MHz 重签核仍为 **HOLD**（`gpu-physical-signoff.json`、`top-route-v3.json`）。")
     a("")
     a("### 2.1 三个算子与 CPU/GPU 实现差别（C.1）")
@@ -278,7 +303,17 @@ def main() -> int:
     a("| P3 power-of-two fast-path 消融（ordinal 670） | 关 Q5 pow2：163,456（慢 9.9%）；关 Q22 pow2：148,887（+0.1%，中性） | 不变 | **没有测** | Q5 pow2 路径值得保留，Q22 pow2 中性 |")
     a("")
     a("- 面积/物理：以上优化全是设备端标量软件改动，硬件逻辑面积不变；P3/P2 的 D.2 父版本取冻结 release 物理 PASS（`gpu/assets/data/summary/physical.json`），独立未闭合的 10000 µm v3 重签核仍为 HOLD，不作为软件优化的硬件签核；P2 新补丁没有新的门级全量/单条回放，门级代表 3 条记录早于 0003。")
-    a("- **尚未完成/边界**：Nano 布线后网表 token 复现尚未完成（A3.5 的网表半边）；全 1000 条门级四矩阵尚未完成；A4.1 的原工作包脚本 `gpu/sources/scripts/install_and_run_p1_p4.sh` 提供 APT/Python/OpenROAD/ORFS 安装与 P1–P4 golden/RTL/PPA 入口，但 GPU 专用 Vortex/chipStar/OpenSTA/v3 资产的从零安装尚未在干净机器验证，本轮只在已准备 WSL 环境提供 `reproduce_gpu_all.sh` / `reproduce_gpu_evidence.sh` 与 P2/P3/Nano 构建/运行脚本。开放问题的 GPU RTL 回答已记录但其原文是模板回退句，不能声称模型会算 √5；不声称 A3.5 或 D.2 全量通过。")
+    gate_matrix_ok = bool(gate_matrix is not None and gate_matrix.get("all_complete")
+                          and gate_matrix.get("optimized_mismatched_cycles") == 0
+                          and gate_matrix.get("optimized_races") == 0)
+    gate_line = (
+        "GPU 算子全 1000+1000 门级矩阵已完成（0 mismatch/0 race，见 `results/gate-matrix.json`），GPU D.2 的 RTL+布线后网表全量证据已具备；CPU 布线后网表全量 1000 题矩阵仍未完成（A2 四处矩阵仍不能宣称全满）"
+        if gate_matrix_ok else
+        "全 1000 条门级四矩阵尚未完成")
+    nano_line = (
+        "Nano 单题（`" + str(nano_gate.get('question')) + "`）在最终重建边界 `77865a9f…c938964d` 的布线后网表 token 已零失配复现（A3.5 所需 RTL+网表 token 记录具备；其余 11 题未逐题做门级）"
+        if nano_gate_pass else "Nano 布线后网表 token 复现尚未完成")
+    a("- **尚未完成/边界**：" + nano_line + "；" + gate_line + "；A4.1 的顶层入口 `setup_and_reproduce.sh` 会在基础工具缺失时调用上游 `gpu/sources/scripts/install_and_run_p1_p4.sh --phase setup --yes` 再跑 `reproduce_all_evidence.sh`，但 GPU 专用 Vortex/chipStar/OpenSTA/v3 资产的从零安装尚未在干净机器验证，本轮已在准备 WSL 环境实跑 `SKIP_GPU=1 bash setup_and_reproduce.sh`；GPU 侧另提供 `reproduce_gpu_all.sh` / `reproduce_gpu_evidence.sh` 与 P2/P3/Nano 构建/运行脚本。开放问题的 GPU RTL 回答已记录但其原文是模板回退句，不能声称模型会算 √5。")
     a("")
     a("### 5.3 实验控制与测量边界（C3）")
     a("")
@@ -332,7 +367,9 @@ def main() -> int:
         b = r["baseline"]; o = r["optimized"]
         a(f"| {r.get('session_index', '')} | {r.get('question', '')} | {len(r.get('prompt_tokens', []))} | {r.get('token_count', len(b.get('tokens', [])))} | {b.get('cycles', 0):,} | {o.get('cycles', 0):,} | {r.get('session_cycles_ratio', 0):.5f}× | {'yes' if r.get('tokens_equal') and r.get('baseline_tokens_match_golden') and r.get('optimized_tokens_match_golden') else 'NO'} |")
     a("")
-    a(f"- 汇总：12 题 whole-session geomean **{native['summary'].get('session_speedup_geomean', 0):.5f}×**（min {native['summary'].get('session_speedup_min', 0):.5f}× / max {native['summary'].get('session_speedup_max', 0):.5f}×）；host 等价 1,212/1,212 全字节一致；开放问题 probe 也完成。A3.5 的 Nano 布线后网表 token 复现仍未跑，报告中如实保留为未完成项（现有 3 条门级代表记录只覆盖 P1/P2/P3 算子记录，不含 Nano session）。")
+    a(f"- 汇总：12 题 whole-session geomean **{native['summary'].get('session_speedup_geomean', 0):.5f}×**（min {native['summary'].get('session_speedup_min', 0):.5f}× / max {native['summary'].get('session_speedup_max', 0):.5f}×）；host 等价 1,212/1,212 全字节一致；开放问题 probe 也完成。" + (
+        f"Nano 布线后网表复现（A3.5）：在最终重建 release 等效边界 `77865a9f…c938964d` 上录制 `{nano_gate.get('question')}` 的完整端口 trace 并在路由后 top+四块网表 replay（`gatesim_eq4`，OpenRAM 同沿读写冲突按 RTL 旧值顺序），checked cycles {nano_gate['gate_replay'].get('checked_cycles'):,}、mismatched {nano_gate['gate_replay'].get('mismatched_cycles')}、races {nano_gate['gate_replay'].get('races')}，RTL 转录 token `{nano_gate['rtl_trace_run'].get('tokens')}` 与 golden/native RTL 一致；`results/nano-gate-replay.json`、`gpu/evidence/raw/nano/gate-opt-daf/`、旧边界失败记录 `gpu/evidence/raw/nano/gate-opt-daf-stale-boundary/` 与宏冲突根因记录 `gpu/evidence/raw/nano/gate-opt-daf-macro-order/`。其余 11 题未逐题做门级。"
+        if nano_gate_pass else "A3.5 的 Nano 布线后网表 token 复现未通过/未跑，报告中如实保留为未完成项（现有 3 条门级代表记录只覆盖 P1/P2/P3 算子记录，不含 Nano session）。"))
     a("")
     a("## 8. 口径与来源（B4.2 / B4.3）")
     a("")

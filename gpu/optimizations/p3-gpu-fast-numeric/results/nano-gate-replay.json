@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "checkpoint": "A3.5 Native Nano GPU post-route gate-level token reproduction",
+  "rtl_boundary_note": "RTL trace recorded on the final release-equivalent mapped boundary reconstructed by tools/reconstruct_final_boundary.py (pinned vendor source; FPU sign-cut/initial-difference 57-cycle, signed33 multiplier cut, SRAM idle-read hold, icache latency 3, FMA split/perf delta, fault adapters). The frozen routed netlist feature matrix contains the same patches; the earlier boundary-icache-timing replay copy lacks FPU/multiplier/hold-idle patches and fails at cycle 123139 (retained as stale-boundary failure evidence).",
+  "question": "嗨",
+  "prompt_tokens": [
+    1,
+    2,
+    46,
+    3
+  ],
+  "image_directory": "/home/ywt/gpu-resignoff/sources/build/student-mini/selected-native-image/daff2462ea9ae84f0685b7430a088df6fcb9d1c20dbfd34b9bb3b4edda219cbe",
+  "image_sha256": "916941cb2e26280e30be46a82e9769bdd68fa7a44d641171ee16af2da3b34fda",
+  "golden_tokens": [
+    23,
+    52,
+    109,
+    4
+  ],
+  "golden_text": "你好！",
+  "frozen_session": {
+    "index": 2,
+    "question": "嗨",
+    "domain": "greeting",
+    "expected_tokens": [
+      23,
+      52,
+      109,
+      4
+    ],
+    "expected_text": "你好！",
+    "status": "PASS",
+    "session": "/mnt/c/Users/admin/Downloads/open-soc-ai-labs/grading/evidence/student-mini-v1/selected-native-sessions/3d332d6d7dcd51469f572977103acd09205c138bf4a8c9f49e917e6970705f20/session.json",
+    "session_sha256": "e9008e2359f818ca84d833e4d304645f47227a60ef3e0fdd7a21cea1dc6e5e6c",
+    "session_status": "NUMERICAL_SESSION_STAGE_PASS",
+    "tokens": [
+      23,
+      52,
+      109,
+      4
+    ],
+    "token_sha256": "f8b585f700fd9a17e7e8953c879d745c6aab60df3ef69c2a3f5cbf36362efbd7",
+    "backend": "simx"
+  },
+  "rtl_trace_run": {
+    "work": "/home/ywt/gpu-resignoff/native-gpu-trace-final-recon/897e48beaff44ac6345dd3d52c28439c8204a711ea78ea8da303a9eb3a21feba",
+    "boundary": "/home/ywt/gpu-resignoff/final-recon/boundary",
+    "boundary_project_banked_sha256": "77865a9f6bb178749cf04ae9ae8e3000fffedc8c35a2c166a7d4c84f4389c64d",
+    "clock_period_ns": 10,
+    "transcript": "/home/ywt/gpu-resignoff/native-gpu-trace-final-recon/897e48beaff44ac6345dd3d52c28439c8204a711ea78ea8da303a9eb3a21feba/library.log",
+    "transcript_sha256": "bb8d54d6fed4551af1875fb869d2c7796111247a41213e0231a517163415023d",
+    "tokens": [
+      23,
+      52,
+      109,
+      4
+    ],
+    "complete_line": "STUDENT_NATIVE_GPU_COMPLETE count=4 p1=1 p2=3 p3=14",
+    "cycles": 4508080,
+    "instructions": 406919,
+    "tokens_match_golden": true,
+    "port_trace": "/home/ywt/gpu-resignoff/native-gpu-trace-final-recon/897e48beaff44ac6345dd3d52c28439c8204a711ea78ea8da303a9eb3a21feba/port-trace.txt",
+    "port_trace_sha256": "901cf56ab640106a2df0851c0be104a4c189b5b791acbbf7bbb35e5dbd6962c6",
+    "port_trace_bytes": 7968611,
+    "port_trace_end": "E 4511921",
+    "port_trace_end_cycle": 4511921,
+    "trace_complete": true,
+    "note": "The port recorder closes the trace in final(); the Verilator teardown segfaulted after the complete transcript and E line (known operator-trace behavior). The complete library-run trace is used for gate replay."
+  },
+  "native_rtl_reference_ae31": {
+    "tokens_optimized": [
+      23,
+      52,
+      109,
+      4
+    ],
+    "tokens_baseline": [
+      23,
+      52,
+      109,
+      4
+    ],
+    "optimized_cycles": 4074626,
+    "baseline_cycles": 5376194,
+    "note": "Earlier D.4/A3 RTL run on the ae31 timing boundary; same tokens. The trace run above uses the final release-equivalent mapped boundary reconstructed by tools/reconstruct_final_boundary.py (project-banked.v SHA-256 77865a9f…c938964d: pinned vendor source with 57-cycle FPU sign-cut/initial-difference, signed33 multiplier cut, SRAM idle-read hold, icache latency 3, FMA split/perf delta and fault adapters) so it is source-equivalent to the frozen routed netlist."
+  },
+  "gate_replay": {
+    "trace_sha256": "901cf56ab640106a2df0851c0be104a4c189b5b791acbbf7bbb35e5dbd6962c6",
+    "gatesim": "/home/ywt/gpu-resignoff/gate-replay/gatesim_eq4",
+    "gatesim_sha256": "48896be08bba243e35e8a070853070bb45a17fb30e0ab527ec751a96f3e89d95",
+    "program_dir": "/home/ywt/gpu-resignoff/gate-replay/program",
+    "program_note": "The complete Native Nano replay was run with the pre-port-fix program directory; that program declared mem_rsp_error_i [1:0] instead of the RTL [0:1], swapping the two error bits relative to valid/data only when mem_rsp_error_i is nonzero. This Nano trace drives mem_rsp_error_i = 0 at every cycle, so the old and corrected programs produce identical gate behaviour. The operator gate matrix uses the corrected program-fixed directory (see raw gate-replay port-fix evidence).",
+    "program_mem_rsp_error_i_or": 0,
+    "qualify_sha256": "13c2158abf56bcfc9a354a1552350afc2de4420900ec81936ca37d07a0505bed",
+    "begin_cycle": 8,
+    "exit_code": 0,
+    "wall_seconds": 13503.292083238004,
+    "cycles": 4511921,
+    "end_cycle": 4511921,
+    "checked_cycles": 4511913,
+    "mismatched_cycles": 0,
+    "first_mismatch_cycle": -1,
+    "races": 0,
+    "macro_read_write_conflicts": 9076,
+    "nets": 695257,
+    "elements": 566226,
+    "flops": 126183,
+    "macros": 37,
+    "complete": true,
+    "gate_tokens": [
+      23,
+      52,
+      109,
+      4
+    ],
+    "gatesim_macro_collision_order": "read-before-write (tools/gatesim_eq_readold.cpp, gatesim_eq4): matches Verilator evaluation of the frozen OpenRAM behavioural macro model when port 0 writes and port 1 reads the same address on the same edge. Official write-then-read gatesim fails at cycle 91559 because a fill overwrites the evicted dirty cache line (see raw nano/gate-opt-daf-macro-order evidence).",
+    "token_equivalence": "gatesim compares every vortex_physical_top output port on every checked cycle (host_cmd_ready/host_rsp_valid/data/error/busy/mem_req_valid/rw/byteen/addr/data/tag and mem_rsp_ready; data fields qualified by valid/write as in gpu_rule). 0 mismatched cycles and 0 races over the complete trace prove the routed netlist produces the identical result-memory writes and host response stream that the RTL host transcript decoded into tokens."
+  },
+  "verification": {
+    "rtl_tokens_match_golden": true,
+    "rtl_tokens_match_native_reference": true,
+    "gate_replay_zero_mismatch": true,
+    "gate_replay_zero_races": true,
+    "gate_tokens_equal_rtl": true,
+    "gate_tokens_match_golden": true,
+    "nano_trace_mem_rsp_error_zero": true
+  },
+  "raw_evidence_directory": "gpu/evidence/raw/nano/gate-opt-daf"
+}

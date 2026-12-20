@@ -1,0 +1,1 @@
+{"cycles": 31786, "end_cycle": 31786, "stopped_after_last_window": false, "checked_cycles": 31778, "mismatched_cycles": 0, "first_mismatch_cycle": -1, "first_mismatch_bits": "", "races": 0, "macro_read_write_conflicts": 0, "nets": 695257, "elements": 566226, "flops": 126183, "macros": 37, "saif_instances": 0, "saif_pins": 0, "windows_seen": 1, "windows": []}

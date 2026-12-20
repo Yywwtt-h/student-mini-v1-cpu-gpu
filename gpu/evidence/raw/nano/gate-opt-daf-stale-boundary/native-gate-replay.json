@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "trace": "/home/ywt/gpu-resignoff/native-gpu-trace/8c552cc43e17a7d7183fb2e0004d38c08dd8ee05056b0a57f0005e209d6c6162/port-trace.txt",
+  "trace_sha256": "73f570f1a22e8e8093bc89b7fd4dbd03392d820cfe6438e876216008603ee818",
+  "trace_bytes": 7968611,
+  "gatesim": "/home/ywt/gpu-resignoff/gate-replay/gatesim_eq4",
+  "gatesim_sha256": "48896be08bba243e35e8a070853070bb45a17fb30e0ab527ec751a96f3e89d95",
+  "qualify_sha256": "13c2158abf56bcfc9a354a1552350afc2de4420900ec81936ca37d07a0505bed",
+  "begin_cycle": 8,
+  "exit_code": 1,
+  "wall_seconds": 6682.523692593,
+  "gatesim_json": {
+    "cycles": 4425686,
+    "end_cycle": 4425686,
+    "stopped_after_last_window": false,
+    "checked_cycles": 4425678,
+    "mismatched_cycles": 4293504,
+    "first_mismatch_cycle": 123139,
+    "first_mismatch_bits": "36 216 217 218 219 ",
+    "races": 0,
+    "macro_read_write_conflicts": 6204,
+    "nets": 695257,
+    "elements": 566226,
+    "flops": 126183,
+    "macros": 37,
+    "saif_instances": 0,
+    "saif_pins": 0,
+    "windows_seen": 1
+  },
+  "complete": false
+}

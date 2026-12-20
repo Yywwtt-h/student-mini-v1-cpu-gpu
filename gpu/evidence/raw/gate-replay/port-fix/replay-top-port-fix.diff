@@ -1,0 +1,11 @@
+--- replay-top-errswap-bug.v
++++ replay-top.v
+@@ -42,7 +42,7 @@
+  output [19:0] mem_req_tag_o;
+  output [0:1] mem_req_valid_o;
+  input [1023:0] mem_rsp_data_i;
+- input [1:0] mem_rsp_error_i;
++ input [0:1] mem_rsp_error_i;
+  output [0:1] mem_rsp_ready_o;
+  input [19:0] mem_rsp_tag_i;
+  input [0:1] mem_rsp_valid_i;

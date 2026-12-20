@@ -1,0 +1,28 @@
+{
+  "question": "嗨",
+  "prompt_tokens": [
+    1,
+    2,
+    46,
+    3
+  ],
+  "tokens": [
+    23,
+    52,
+    109,
+    4
+  ],
+  "golden_tokens": [
+    23,
+    52,
+    109,
+    4
+  ],
+  "golden_text": "你好！",
+  "cycles": 4508080,
+  "instructions": 406919,
+  "port_trace_sha256": "901cf56ab640106a2df0851c0be104a4c189b5b791acbbf7bbb35e5dbd6962c6",
+  "port_trace_end": "E 4511921",
+  "boundary": "/home/ywt/gpu-resignoff/final-recon/boundary",
+  "note": "RTL trace run from build/library stage (transcript library.log, complete E port trace)"
+}

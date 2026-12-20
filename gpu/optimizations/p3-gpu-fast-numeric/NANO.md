@@ -128,14 +128,52 @@ These show the model can answer some simple out-of-set phrasings reasonably
 when they resemble a trained domain, but fails off-domain arithmetic such as
 `根号5等于几？`/`3+4是多少？`.
 
+## Post-route gate-level replay (A3.5)
+
+The Native Nano post-route gate-level replay now passes for the frozen question
+`嗨` (the RTL trace question with the gate-compatible selected image
+`daff2462…`):
+
+- **Final RTL boundary:** reconstructed by
+  `tools/reconstruct_final_boundary.py` from the pinned vendor source with the
+  FPU sign-cut/initial-difference 57-cycle configuration, signed33 multiplier
+  cut, SRAM idle-read hold, icache latency 3, FMA split/perf delta and fault
+  adapters (`project-banked.v` SHA-256
+  `77865a9f6bb178749cf04ae9ae8e3000fffedc8c35a2c166a7d4c84f4389c64d`). The
+  frozen routed netlist contains the same feature patches; the earlier
+  `boundary-icache-timing` copy (`bf9002…fa03`) lacked the FPU/multiplier/hold
+  patches and its trace failed replay at cycle 123139 (failure record retained
+  under `gpu/evidence/raw/nano/gate-opt-daf-stale-boundary/`).
+- **RTL trace:** work `897e48be…`, `port-trace.txt` SHA-256
+  `901cf56ab640106a2df0851c0be104a4c189b5b791acbbf7bbb35e5dbd6962c6`,
+  ends `E 4511921`; transcript cycles 4,508,080 / instructions 406,919;
+  tokens `[23, 52, 109, 4]`, identical to golden and the native RTL reference.
+- **Gate replay:** routed top + four block netlists with `gatesim_eq4`
+  (OpenRAM same-edge port-0 write / port-1 read ordered read-before-write to
+  match Verilator, see the macro-order evidence) and the complete trace:
+  checked cycles **4,511,913**, mismatched cycles **0**, races **0**, macro
+  R/W conflicts 9,076; gate tokens `[23, 52, 109, 4]` equal RTL/golden.
+  A 130,000-cycle truncation had already checked 129,992 cycles with 0
+  mismatch / 0 races across the old 123139 failure point.
+- **Evidence:** `results/nano-gate-replay.json`, `NANO.md`,
+  `gpu/evidence/raw/nano/gate-opt-daf/` (RTL trace, raw transcript, gatesim
+  logs/command, boundary receipt); the operator-matrix port-order fix is
+  recorded separately in `gpu/evidence/raw/gate-replay/port-fix/`. That fix
+  corrects `mem_rsp_error_i` declaration order `[1:0]` → `[0:1]` in the replay
+  top; the complete Nano trace above was run with the pre-fix program and
+  drives `mem_rsp_error_i = 0` at every cycle, so the two orders are
+  behaviourally identical for this trace (recorded in the result JSON).
+- **Scope:** this proves post-route netlist token reproduction for this one
+  frozen Nano question; the other 11 Nano questions were measured on RTL, not
+  individually gate-replayed.
+
 ## Scope and limitations
 
 - All 12 frozen questions are now measured on GPU mapped-core RTL for both
   baseline and optimized kernels (26 RTL runs including the open question);
-  gate-level replay of the Native Nano kernel was **not** run, so A3.5's
-  post-route netlist token reproduction remains unverified for Nano (see
-  `gpu/optimizations/p3-gpu-fast-numeric/GATE-REPLAY.md` for the separate
-  three-record operator gate replay).
+  post-route gate-level token reproduction was run for one frozen Nano question
+  (`嗨`, zero mismatches over the complete 4.4M-cycle trace) and is recorded
+  above; the other 11 Nano questions were not individually gate-replayed.
 - No hardware RTL/netlist change: the optimized kernel runs on the same mapped
   Vortex hardware; no new physical signoff.
 - `results/native-metrics.json` has the per-question records (with seed=0,
