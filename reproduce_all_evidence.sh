@@ -11,6 +11,8 @@
 #     prepared as documented there.  Set SKIP_GPU=1 to run only CPU audits.
 #   - Set RUN_HEAVY=1 to additionally replay long P2/Nano RTL matrices.
 #   - Set RUN_CPU_1000=1 to rebuild/replay both CPU 1000-case RTL arms (WSL).
+#   - Set RUN_CPU_1000_GATE=1 to rebuild/replay the CPU 1000-case final A2
+#     routed-netlist gate matrix (Verilator, ~25 min/arm).
 set -euo pipefail
 ROOT=$(cd "$(dirname "$0")" && pwd)
 cd "$ROOT"
@@ -43,6 +45,10 @@ fi
 if [ "${RUN_CPU_1000:-0}" = "1" ]; then
   echo "== CPU 1000-case RTL replay =="
   bash cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_rtl.sh --arm both
+fi
+if [ "${RUN_CPU_1000_GATE:-0}" = "1" ]; then
+  echo "== CPU 1000-case final A2 routed-netlist gate matrix =="
+  bash cpu/optimizations/p3-cpu-fast-numeric/tools/run_cpu_1000_gate.sh --arm both
 fi
 
 if [ "${SKIP_GPU:-0}" = "1" ]; then
