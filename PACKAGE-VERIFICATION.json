@@ -1,0 +1,374 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-21T12:11:17.437813+00:00",
+  "tool": "verify_package.py",
+  "package_root": "/mnt/d/student-mini-v1-cpu-gpu-package-20261221",
+  "manifest": {
+    "entries": 10662,
+    "total_bytes_hashed": 6178562935,
+    "quick": false
+  },
+  "total_checks": 55,
+  "passed_checks": 55,
+  "failed_checks": 0,
+  "all_pass": true,
+  "checks": [
+    {
+      "name": "manifest:entries_present",
+      "ok": true,
+      "detail": {
+        "entries": 10662
+      }
+    },
+    {
+      "name": "manifest:all_files_exist",
+      "ok": true,
+      "detail": {
+        "missing_count": 0,
+        "missing_sample": []
+      }
+    },
+    {
+      "name": "manifest:all_sha256_match",
+      "ok": true,
+      "detail": {
+        "mismatched_count": 0,
+        "sample": []
+      }
+    },
+    {
+      "name": "manifest:no_unlisted_files_outside_git",
+      "ok": true,
+      "detail": {
+        "extra_count": 0,
+        "sample": []
+      }
+    },
+    {
+      "name": "anchor:release/SPEC.json",
+      "ok": true,
+      "detail": "d7b8ee7fb1d1f985ab144c9b0207a226d3e4d5b3cef52f9d7924707dfe579e20"
+    },
+    {
+      "name": "anchor:release/data/golden/vectors.jsonl",
+      "ok": true,
+      "detail": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
+    },
+    {
+      "name": "anchor:cpu/assets/data/golden/vectors.jsonl",
+      "ok": true,
+      "detail": "b96fc48dc57b6792203c39682dc08c51c65187f03c2e8f54444f32892858b974"
+    },
+    {
+      "name": "anchor:cpu/assets/data/records/cpu.jsonl",
+      "ok": true,
+      "detail": "36496672bc181855d15a173238ec16e396ec007013a340e1aa9fcc6f953aa6f6"
+    },
+    {
+      "name": "anchor:gpu/assets/data/records/gpu.jsonl",
+      "ok": true,
+      "detail": "bfb03b3df6b760b400818af8f890701462e971d2e7ecbe38c715cb97925a8fee"
+    },
+    {
+      "name": "anchor:cpu/sources/software/student_mini_scalar.c",
+      "ok": true,
+      "detail": "9df7244eb3077dca32dec59da773c26f8df2efc1824530144435ab6c0098e37f"
+    },
+    {
+      "name": "anchor:cpu/optimizations/p3-cpu-fast-numeric/software/student_mini_scalar.c",
+      "ok": true,
+      "detail": "0b14ca3318f37560ae4a6e33d5409e521dd04915aa539d7fb853e0450561071b"
+    },
+    {
+      "name": "anchor:gpu/optimizations/p2-gpu-fast-numeric/student_mini_scalar_p2.c",
+      "ok": true,
+      "detail": "a2004596927d5fb99971b18d521d815b396157d4f821c9dc7876e13755c9089d"
+    },
+    {
+      "name": "anchor:gpu/optimizations/p3-gpu-fast-numeric/patches/0001-p3-gpu-fast-numeric.patch",
+      "ok": true,
+      "detail": "b6d538d5f5151d72396896b97925866c0d5538422d67ebd3f6f70cd48a80b096"
+    },
+    {
+      "name": "anchor:gpu/optimizations/p2-gpu-fast-numeric/patches/0003-p2-gpu-fast-numeric.patch",
+      "ok": true,
+      "detail": "738fcb8d653af2a4f83b10b57e8c2a753abcfdcadb0f07870584cc5f5394cf5f"
+    },
+    {
+      "name": "anchor:cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/results/final-2026-12-16/6_final.v.gz",
+      "ok": true,
+      "detail": "1020239dc6dc6a8cda84cae3ed1ce321b68f2124afca4fdcf50a2cfa2f17fc19"
+    },
+    {
+      "name": "doc:PACKAGE-README.md",
+      "ok": true,
+      "detail": "PACKAGE-README.md"
+    },
+    {
+      "name": "doc:SCORING-REPORT.md",
+      "ok": true,
+      "detail": "SCORING-REPORT.md"
+    },
+    {
+      "name": "doc:UNIFIED-EVIDENCE-INDEX.md",
+      "ok": true,
+      "detail": "UNIFIED-EVIDENCE-INDEX.md"
+    },
+    {
+      "name": "doc:EVIDENCE-DISCREPANCIES.md",
+      "ok": true,
+      "detail": "EVIDENCE-DISCREPANCIES.md"
+    },
+    {
+      "name": "doc:GIT-VERSION.txt",
+      "ok": true,
+      "detail": "GIT-VERSION.txt"
+    },
+    {
+      "name": "doc:PACKAGE-MANIFEST.sha256",
+      "ok": true,
+      "detail": "PACKAGE-MANIFEST.sha256"
+    },
+    {
+      "name": "doc:cpu/submission/report/REPORT.md",
+      "ok": true,
+      "detail": "cpu/submission/report/REPORT.md"
+    },
+    {
+      "name": "doc:gpu/evidence/GPU-FINAL-REPORT.md",
+      "ok": true,
+      "detail": "gpu/evidence/GPU-FINAL-REPORT.md"
+    },
+    {
+      "name": "doc:release/verify_release.py",
+      "ok": true,
+      "detail": "release/verify_release.py"
+    },
+    {
+      "name": "doc:cpu/submission/results/submission_verification.json",
+      "ok": true,
+      "detail": "cpu/submission/results/submission_verification.json"
+    },
+    {
+      "name": "doc:cpu/submission/results/a1_a2_evidence.json",
+      "ok": true,
+      "detail": "cpu/submission/results/a1_a2_evidence.json"
+    },
+    {
+      "name": "doc:cpu/submission/results/b1_hand_calculations.json",
+      "ok": true,
+      "detail": "cpu/submission/results/b1_hand_calculations.json"
+    },
+    {
+      "name": "doc:gpu/evidence/handcalc/conditions.json",
+      "ok": true,
+      "detail": "gpu/evidence/handcalc/conditions.json"
+    },
+    {
+      "name": "doc:gpu/evidence/handcalc/format-variants.json",
+      "ok": true,
+      "detail": "gpu/evidence/handcalc/format-variants.json"
+    },
+    {
+      "name": "cpu_rtl:cases_1000_golden_both_arms",
+      "ok": true,
+      "detail": {
+        "cases": 1000,
+        "baseline": true,
+        "optimized": true
+      }
+    },
+    {
+      "name": "cpu_rtl:geomean_1.34205",
+      "ok": true,
+      "detail": 1.3420476634339902
+    },
+    {
+      "name": "cpu_rtl:faster_999_slower_1",
+      "ok": true,
+      "detail": {
+        "faster": 999,
+        "slower": 1
+      }
+    },
+    {
+      "name": "cpu_gate:cases_1000_golden_both_arms",
+      "ok": true,
+      "detail": {
+        "cases": 1000
+      }
+    },
+    {
+      "name": "cpu_gate:geomean_and_netlist",
+      "ok": true,
+      "detail": {
+        "geomean": 1.3420476634339902,
+        "netlist": "70ccf7857683a948b32a80602de488075868bb97e2224cf8555d099f4de9e0e0"
+      }
+    },
+    {
+      "name": "cpu_gate:identical_to_rtl_1000",
+      "ok": true,
+      "detail": []
+    },
+    {
+      "name": "cpu_gate:categories_360_360_180_100",
+      "ok": true,
+      "detail": {
+        "A2.1_basic_01_12": 360,
+        "A2.2_boundary_13_24": 360,
+        "A2.3_layout_illegal_25_30": 180,
+        "A2.4_protocol_31_plus": 100
+      }
+    },
+    {
+      "name": "cpu_submission:all_pass",
+      "ok": true,
+      "detail": {
+        "checks": 19,
+        "failed": []
+      }
+    },
+    {
+      "name": "gpu_rtl:1000_measured_no_mismatch",
+      "ok": true,
+      "detail": {
+        "measured": 1000,
+        "mismatches": 0,
+        "class_drift": 0
+      }
+    },
+    {
+      "name": "gpu_rtl:geomean_1.31368",
+      "ok": true,
+      "detail": 1.3136769244748723
+    },
+    {
+      "name": "gpu_gate:1000_complete_0_mismatch_0_race",
+      "ok": true,
+      "detail": {
+        "records": 1000,
+        "complete": true,
+        "mismatch": 0,
+        "races": 0
+      }
+    },
+    {
+      "name": "gpu_gate:geomean_1.30768_and_boundary",
+      "ok": true,
+      "detail": {
+        "geomean": 1.307681882879317,
+        "boundary": "77865a9f6bb178749cf04ae9ae8e3000fffedc8c35a2c166a7d4c84f4389c64d"
+      }
+    },
+    {
+      "name": "gpu_gate_raw:opt-final-recon_1000_ok",
+      "ok": true,
+      "detail": {
+        "rows": 1000,
+        "ok": 1000
+      }
+    },
+    {
+      "name": "gpu_gate_raw:base-orig-recon_1000_ok",
+      "ok": true,
+      "detail": {
+        "rows": 1000,
+        "ok": 1000
+      }
+    },
+    {
+      "name": "gpu_gate_csv:1000_rows_clean_with_seed_input_sha",
+      "ok": true,
+      "detail": {
+        "rows": 1000,
+        "all_clean": true
+      }
+    },
+    {
+      "name": "gpu_nano_rtl:12_questions_geomean_1.30458",
+      "ok": true,
+      "detail": {
+        "questions_measured": 12,
+        "all_tokens_match": true,
+        "session_speedup_geomean": 1.30458334005816
+      }
+    },
+    {
+      "name": "gpu_nano_gate:question_hai_zero_mismatch_same_tokens",
+      "ok": true,
+      "detail": {
+        "checked_cycles": 4511913,
+        "mismatch": 0,
+        "races": 0,
+        "gate_tokens": [
+          23,
+          52,
+          109,
+          4
+        ]
+      }
+    },
+    {
+      "name": "cpu_baseline_records:1000_all_pass",
+      "ok": true,
+      "detail": {
+        "rows": 1000,
+        "all_1000_pass": true
+      }
+    },
+    {
+      "name": "cpu_b1_handcalc:present",
+      "ok": true,
+      "detail": {
+        "keys": 3
+      }
+    },
+    {
+      "name": "gpu_conditions:present",
+      "ok": true,
+      "detail": {
+        "keys": 9
+      }
+    },
+    {
+      "name": "cpu_signoff:setup_and_hold_wns_in_log",
+      "ok": true,
+      "detail": "contains setup WNS string"
+    },
+    {
+      "name": "cpu_signoff:antenna_zero",
+      "ok": true,
+      "detail": "CHECK_ANTENNAS_RC=0"
+    },
+    {
+      "name": "cpu_signoff:drc_report_empty",
+      "ok": true,
+      "detail": 0
+    },
+    {
+      "name": "raw_sha256sums:gpu_evidence_raw",
+      "ok": true,
+      "detail": {
+        "files": 122,
+        "bad": []
+      }
+    },
+    {
+      "name": "raw_sha256sums:cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-rtl/raw",
+      "ok": true,
+      "detail": {
+        "files": 8,
+        "bad": []
+      }
+    },
+    {
+      "name": "raw_sha256sums:cpu/optimizations/p3-cpu-fast-numeric/results/cpu-1000-gate/raw",
+      "ok": true,
+      "detail": {
+        "files": 9,
+        "bad": []
+      }
+    }
+  ]
+}

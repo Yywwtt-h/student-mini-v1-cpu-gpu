@@ -1,0 +1,9 @@
+﻿Package integration date: 2026-12-21 (local +08:00)
+Source repository: https://github.com/Yywwtt-h/student-mini-v1-cpu-gpu.git
+Branch: p3-fast-numeric
+HEAD commit: 78185780d1b92a5290bb1813b3ff32b20750372f
+HEAD date: 2026-12-21 19:44:29 +0800
+HEAD subject: cpu a2: pause Icarus SDF replay at 5.2M cycles and save snapshot
+Working tree status at copy time: clean (verified before and after copy)
+Git history included: yes (.git directory copied)
+Excluded from copy: only __pycache__/ and *.pyc caches (not evidence)
