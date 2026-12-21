@@ -73,8 +73,14 @@ python3 cpu/optimizations/p3-cpu-fast-numeric/physical-cpu/a2/scripts/build_sdf_
     `icarus-sdf-prompt-timing-bug-sim.log` (truncated at ~1.4M cycles when the
     server restarted).
   - A fresh full Icarus SDF chat run with the negedge-driver `tb_sdf.sv` and
-    corrected SDRAM init files was rebuilt in
-    `/home/ywt/cpu-resignoff/a2/sim_final_fixed/` and restarted from reset on
-    2026-12-18.  At the time of this snapshot it was still running (long-running,
-    ~40-84 cycles/s).  Full 11-token Icarus SDF completion and 0-timing-violation
-    audit are therefore still pending and are NOT claimed as passed here.
+    corrected SDRAM init files was rebuilt from reset and run on 2026-12-20/21.
+    It reached `STUDENT_CHAT_READY` at cycle 858,624, echoed the exact UTF-8
+    question `根号5=？` bytes and printed `STUDENT_CHAT_BEGIN
+    prompt_tokens=8` (confirming the negedge-driver fix), then reached
+    `A2_CYCLE 5200000` before being paused at user request on 2026-12-21.
+    Snapshot files: `icarus-sdf-pause-2026-12-21-console.txt`,
+    `icarus-sdf-pause-2026-12-21-sim.log`,
+    `icarus-sdf-pause-2026-12-21-status.json`; the host scheduled task was
+    stopped and disabled.  No generated token or `STUDENT_CHAT_DONE` was reached
+    before the pause, so full 11-token Icarus SDF completion and
+    0-timing-violation audit remain pending and are NOT claimed as passed.

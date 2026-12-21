@@ -61,9 +61,11 @@ The generated `results/evidence_audit.json` records the current evidence state:
   at cycle 4532.  A fresh full 11-token Icarus SDF run with fixed
   `rtl/tb_sdf.sv` marker widths + negedge question drive (after exposing a
   posedge/clock-tree-insertion race in the prior prompt run) and corrected
-  SDRAM init files was rebuilt and restarted from reset on 2026-12-18; it is
-  running on host in `/home/ywt/cpu-resignoff/a2/sim_final_fixed/`, full
-  completion still pending.
+  SDRAM init files was rebuilt and run from reset on 2026-12-20/21; it reached
+  READY at cycle 858,624 with the exact question and `prompt_tokens=8`, then
+  reached `A2_CYCLE 5200000` before being paused at user request on 2026-12-21
+  (snapshot in `results/final-2026-12-16/sim/icarus-sdf-pause-2026-12-21-*`;
+  host task disabled). Full 11-token completion still pending.
 - Auxiliary zero-delay Verilator gate-level run of the same final netlist and
   corrected SDRAM init files completes the full 11-token chat (status=0,
   tokens `[67,69,84,97,90,56,71,51,82,8,4]`, cycle 10,686,632); transcript in

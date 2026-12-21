@@ -1,0 +1,12 @@
+{
+  "status": "paused_by_user_2026-12-21",
+  "last_A2_CYCLE": 5200000,
+  "last_console_marker": "STUDENT_CHAT_BEGIN prompt_tokens=8",
+  "console_bytes": 884,
+  "chat_ready_cycle": 858624,
+  "snapshot_files": [
+    "icarus-sdf-pause-2026-12-21-console.txt",
+    "icarus-sdf-pause-2026-12-21-sim.log"
+  ],
+  "note": "No full 11-token completion; prompt received with correct prompt_tokens=8 after negedge-driver fix."
+}

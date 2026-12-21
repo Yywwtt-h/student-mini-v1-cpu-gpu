@@ -87,8 +87,11 @@ not filled here. `release/` is read-only and unchanged.
    11 tokens (`verilator-gate-chat-console.txt`, status=0, count=11, firmware
    cycles 9,663,181). **Icarus SDF**: 42,423/42,423 annotated, 0 unannotated,
    0 zero-arc; short run first console byte cycle 4532; full 11-token Icarus SDF
-   run is still running on host (`/home/ywt/cpu-resignoff/a2/sim_final_fixed/`)
-   and is **not claimed complete** (only first console byte reached at snapshot).
+   run reached READY at cycle 858,624 with exact question bytes and
+   `prompt_tokens=8`, reached `A2_CYCLE 5200000`, then was paused at user
+   request on 2026-12-21 (snapshot
+   `results/final-2026-12-16/sim/icarus-sdf-pause-2026-12-21-*`; host task
+   stopped/disabled) and is **not claimed complete** (no token/DONE reached yet).
 4. **Open / not claimed**: full Icarus SDF 11-token timing run; final A2
    new-netlist activity power replay (only baseline physical top power report
    exists); GDS merge (host lacks KLayout/ROM-bank `6_final.gds`); clean-machine

@@ -120,9 +120,12 @@ full Icarus SDF chat run was restarted.  That run reached READY at cycle
 `sim/icarus-sdf-prompt-timing-bug-console.txt`/`.log`).  The sender is now
 driven on negedge (verified against a delayed-capture model to deliver exactly
 the 12 frozen question bytes), and a fresh full Icarus SDF run was rebuilt and
-restarted from reset on 2026-12-18.  At snapshot time it is still running;
-final Icarus SDF token/timing-violation completion is still pending and not
-claimed.
+run on 2026-12-20/21.  That run reached READY at cycle 858,624, echoed the exact
+question bytes and printed `STUDENT_CHAT_BEGIN prompt_tokens=8`, then reached
+`A2_CYCLE 5200000` before being paused at user request on 2026-12-21 (snapshot
+in `sim/icarus-sdf-pause-2026-12-21-*`; host task stopped/disabled).  No token
+or `STUDENT_CHAT_DONE` had been printed yet, so final Icarus SDF
+token/timing-violation completion is still pending and not claimed.
 
 ## Reproduced host scripts
 
